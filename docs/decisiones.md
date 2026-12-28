@@ -55,3 +55,17 @@
 - **Decisión:** se sigue [plan-escala-juego.md](plan-escala-juego.md) y la gestión de datos de [datos-grandes.md](datos-grandes.md).
 - **Motivo:** a 1:19,9 los pueblos no caben enteros y hay que elegir qué entra.
 - **Pendiente:** consultar con el tutor o la tutora el título y los objetivos, que hablan de 1:1.
+
+## 011 - Alrededores de Alcañiz obligatorios (2026-12-29, pedido por Rubén)
+- **Decisión:** La Estanca, el circuito de MotorLand y el resto de los alrededores de Alcañiz tienen que estar en el mapa, no solo la ciudad.
+- **Condición:** el circuito va con nombre ficticio y sin logotipos (regla 5). El trazado y los edificios sí se parecen al real.
+- **Pendiente:** la lista exacta de lugares sale de la etapa 2, con su ficha y su versión.
+
+## 012 - Todas las calles de Alcañiz (2026-12-29, requisito obligatorio de Rubén)
+- **Decisión:** entran todas las calles de Alcañiz, también las secundarias. Lista: [calles_alcaniz.csv](calles_alcaniz.csv).
+- **Consecuencia (propuesta, pendiente de OK):** el casco va a 1:2 y el ensanche se reparte alrededor. Alternativas: 1:1 (se traga los pueblos vecinos) y 1:3 (no hay fondo para las casas).
+- **Anula** la idea de no construir las calles que no caben ([plan-escala-juego.md](plan-escala-juego.md)).
+
+## 013 - Todos los pueblos de paso, como son (2026-12-29, requisito mínimo de Rubén)
+- **Decisión:** entra todo pueblo que cruce una carretera del mod, parecido al real, también fuera de la comarca. Lista: [pueblos.csv](pueblos.csv).
+- **Límite:** el largo de la travesía se reduce, porque a 1:19,9 no hay sitio entre pueblos (propuesta, pendiente de OK).

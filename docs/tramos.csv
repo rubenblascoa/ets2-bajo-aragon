@@ -1,0 +1,23 @@
+version,nombre,km_reales,km_nuevos,m_juego_nuevos,m_choque
+v0.1,N-232 norte: enlace Zaragoza - Híjar - Alcañiz,62.2,62.2,3131,0
+v0.1,N-232 sur: Alcañiz - Monroyo - Morella - enlace costa,114.3,112.8,5678,0
+v0.1,N-211 este: Alcañiz - Caspe - enlace Lleida,82.0,81.0,4078,0
+v0.1,N-211 oeste: Alcañiz - Calanda - Alcorisa - Gargallo - enlace N-211,112.1,111.5,5615,40
+v0.1,N-420: Valdealgorfa - Calaceite - enlace Tarragona,91.4,91.4,4599,40
+v0.1,A-226: Calanda - Mas de las Matas - Castellote - Cantavieja - enlace Teruel,149.9,149.5,7525,0
+v0.3,Alcañiz: travesía N-232a,5.4,5.4,271,230
+v0.3,Alcañiz: travesía N-211a y puente,1.9,1.9,94,0
+v0.4,Accesos al circuito y a La Estanca,9.6,2.8,139,130
+v0.4,A-1409: Alcañiz - Castelserás,8.2,8.2,410,90
+v0.4,TE-V-7032: Alcañiz - Valmuel - Puigmoreno,16.1,15.7,792,60
+v0.6,A-1702: Gargallo - Ejulve - Villarluengo - Cantavieja,68.1,55.6,2797,120
+v0.7,A-225: Alcorisa - Mas de las Matas - Aguaviva,19.9,17.8,894,0
+v0.7,A-223: Alcorisa - Andorra - Albalate - Híjar,44.2,40.8,2056,70
+v0.7,A-1409: Castelserás - Torrecilla - La Codoñera - Belmonte,27.7,22.0,1109,0
+v0.7,A-1406/A-1409: Torrevelilla - La Cañada - La Ginebrosa - Aguaviva,26.7,17.0,853,10
+v0.7,La Cerollera - N-232,13.5,7.4,371,120
+v0.7,Foz-Calanda,6.3,3.0,152,50
+v0.7,Alcorisa - Berge - Molinos - Ejulve,35.4,22.4,1126,350
+v0.7,Seno - Castellote,18.1,15.6,784,0
+v0.7,Las Parras de Castellote,10.2,9.9,499,0
+v0.7,A-1407 / A-1408 completas,28.9,28.9,1455,0

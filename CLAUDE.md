@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapas 0 y 1 cerradas** (2026-12-29). Siguiente: etapa 2, documentación y plano. No empezarla hasta que Rubén la mande.
+**Etapa 2 (documentación y plano): hecha, pendiente del OK de Rubén** al plano, los km por versión y los recortes ([docs/etapa-2.md](docs/etapa-2.md)). Etapas 0 y 1 cerradas. No empezar la 2B ni la 3 hasta que las mande.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -23,6 +23,7 @@ Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).
 - Rubén puede ir a la zona a hacer fotos y medir.
 - **A la escala del juego (1:19,9), en su hueco real y unido por carretera, sin ferris ni pasos** (decisión 007, sustituye al 1:1 del plan). Conversión: `data/escala_juego.json`. Entran todas sus carreteras reales ([docs/enlaces.md](docs/enlaces.md)).
+- **Obligatorio:** todas las calles de Alcañiz, también las secundarias (012); todos los pueblos que cruza la carretera, como son en la realidad (013); La Estanca, MotorLand (con nombre ficticio) y los alrededores de Alcañiz (011).
 - Radares fijos en su sitio real, con su sentido y su límite ([docs/radares.md](docs/radares.md)).
 - Misma escala en toda la zona. Edificios y anchos de carretera a tamaño real, como hace SCS.
 - Requisito único: juego base + DLC Iberia. Compatible con ProMods, sin incluir archivos suyos.
