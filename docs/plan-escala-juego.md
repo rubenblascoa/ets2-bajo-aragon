@@ -1,4 +1,4 @@
-# Plan adaptado a la escala del juego (propuesta, pendiente del OK de Rubén)
+# Plan adaptado a la escala del juego (aprobado por Rubén el 2026-12-29)
 
 El plan original ([plan.md](plan.md)) no se toca. Esto recoge solo lo que cambia con la decisión 007. Donde no se dice nada, sigue valiendo lo que dice el original.
 

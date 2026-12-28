@@ -1,4 +1,4 @@
-# Datos grandes del IGN (propuesta, pendiente del OK de Rubén)
+# Datos grandes del IGN (aprobado por Rubén el 2026-12-29)
 
 **Problema:** el LiDAR, la ortofoto y el MDT de toda la comarca ocupan demasiado para git. GitHub avisa a partir de 50 MB por archivo y rechaza los de más de 100 MB.
 

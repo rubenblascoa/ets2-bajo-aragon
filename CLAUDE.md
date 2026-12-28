@@ -3,9 +3,9 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 1 (repositorio y herramientas): en curso.** La etapa 0 está aprobada ([docs/viabilidad.md](docs/viabilidad.md)). Falta: que Rubén lo active en su juego y cargue, y su OK a `docs/datos-grandes.md` y `docs/plan-escala-juego.md`. No pasar a la etapa 2 sin su OK.
+**Etapas 0 y 1 cerradas** (2026-12-29). Siguiente: etapa 2, documentación y plano. No empezarla hasta que Rubén la mande.
 
-Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Adaptación del plan a la escala del juego, pendiente de OK: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
+Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
 Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](docs/estandar-calidad.md).
 
