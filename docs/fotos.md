@@ -33,7 +33,7 @@ Las horas son orientativas: no he podido comprobar hacia dónde da cada fachada.
 |---|---|---|---|---|
 | 17 | Ejulve | entrada y travesía | 10 h | pueblo |
 | 18 | Mirador y monumento de la ruta | general y panorámica | 10-11 h | hito |
-| 19 | Majalinos | cartel del puerto y panorámica | 11 h | fondo lejano |
+| 19 | Majalinos (desvío por la A-2403 desde Ejulve) | cartel del puerto y panorámica | 11 h | fondo lejano |
 | 20 | Órganos de Montoro | desde los dos miradores: entera, detalle y color | probar mañana y tarde | paredes de roca |
 | 21 | Valloré y Montoro | cortados desde el mirador | mediodía | paredes de roca |
 | 22 | Mirador de Pitarque | panorámica | tarde | fondo |

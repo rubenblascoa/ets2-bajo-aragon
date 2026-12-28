@@ -35,7 +35,7 @@ La planta es el rectángulo que encierra la parcela edificada: puede incluir edi
 ## Ruta del Silencio (A-1702)
 | Hito | Lat, lon | Datos | Prioridad |
 |---|---|---|---|
-| Puerto de Majalinos | 40,7519, -0,5964 | 1.456 m [O] y [M]: coinciden | 1 |
+| Puerto de Majalinos | 40,7519, -0,5964 | 1.456 m [O] y [M]: coinciden. **No está en la A-1702:** queda a 3,8 km, en la A-2403. Entra con un desvío de 7,8 km reales desde Ejulve | 1 |
 | Órganos de Montoro | 40,6753, -0,5489 (mirador) | agujas de caliza casi verticales, más de 200 m [W4]; mirador a 947 m [M]; color SV | 1 |
 | Mirador de los Órganos, norte | 40,6936, -0,5619 | [O] | 2 |
 | Cortados del Guadalope (Valloré) | 40,6934, -0,6035 | mirador y estrechos [O], 1.067 m [M]; altura SV. Queda fuera de la A-1702 | 2 |

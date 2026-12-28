@@ -19,6 +19,7 @@ T = [("v0.1", "N-232 norte: enlace Zaragoza - Híjar - Alcañiz", [(41.482, -.56
  ("v0.4", "A-1409: Alcañiz - Castelserás", [(41.0447, -.1307), "Castelserás"], ["A-1409"]),
  ("v0.4", "TE-V-7032: Alcañiz - Valmuel - Puigmoreno", [(41.0519, -.1421), "Valmuel", "Puigmoreno"], ["TE-V-7032", "TE-V-7033"]),
  ("v0.6", "A-1702: Gargallo - Ejulve - Villarluengo - Cantavieja", ["Gargallo", "Ejulve", "Villarluengo", "Cantavieja"], ["A-1702"]),
+ ("v0.6", "Desvío a Majalinos (A-2403)", ["Ejulve", (40.7519, -.5964)], ["A-2403"]),
  ("v0.7", "A-225: Alcorisa - Mas de las Matas - Aguaviva", ["Alcorisa", "Mas de las Matas", "Aguaviva"], ["A-225"]),
  ("v0.7", "A-223: Alcorisa - Andorra - Albalate - Híjar", ["Alcorisa", "Andorra", (41.1205, -.5110), "Híjar"], ["A-223", "A-224"]),
  ("v0.7", "A-1409: Castelserás - Torrecilla - La Codoñera - Belmonte", ["Castelserás", "Torrecilla de Alcañiz", "La Codoñera", "Belmonte de San José"], ["A-1409", "A-2407"]),

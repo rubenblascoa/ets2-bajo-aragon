@@ -10,7 +10,7 @@ Q = {
  "agua": f'way["waterway"="river"]["name"]{B};nwr["natural"="water"]["name"]{B};',
 }
 def baja(k):
-    q = f"[out:json][timeout:80];({Q[k]});out tags center{' geom' if k in ('viario', 'agua') else ''};"
+    q = f"[out:json][timeout:80];({Q[k]});out {'geom' if k in ('viario', 'agua') else 'tags center'};"
     r = urllib.request.Request("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), {"User-Agent": "map-tools/1.0"})
     try: d = json.load(urllib.request.urlopen(r, timeout=90))
     except Exception as e: return f"{k}: FALLO {e}"

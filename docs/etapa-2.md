@@ -4,6 +4,8 @@ El mensaje de la etapa estaba escrito para 1:1. Se ha hecho con la escala vigent
 
 ![Plano](plano.png)
 
+**Esquemas para verlo de un vistazo:** general, Alcañiz y Ruta del Silencio, en `docs/esquemas/`.
+
 ## 1. Dónde va y dónde se une
 La zona ocupa el hueco entre Zaragoza, Lleida, Tarragona, Castellón y Teruel. Fuera de los enlaces, ninguna carretera nuestra queda a menos de 350 m de una del juego base con Iberia. **Sin comprobar:** montañas y decorado de SCS en cada trazado (en la N-232 hubo que mover tres montañas) y ProMods.
 
@@ -53,12 +55,12 @@ Detalle por tramo en [tramos.csv](tramos.csv), calles en [calles_alcaniz.csv](ca
 | v0.2 | muestra con calidad final: N-232a, de la rotonda oeste al centro | (dentro de v0.3) | unos 0,8 | 40 |
 | v0.3 a v0.5 | **todas las calles de Alcañiz**, hitos y servicios | 43 | 21,5 | 415 con los alrededores |
 | v0.3 a v0.5 | La Estanca, circuito, Castelserás, Valmuel y Puigmoreno | 27 | 1,3 | (en la fila de arriba) |
-| v0.6 | Ruta del Silencio | 56 | 2,8 | 45 |
+| v0.6 | Ruta del Silencio, con desvío a Majalinos | 63 | 3,2 | 45 |
 | v0.7 | carreteras entre pueblos | 185 | 9,3 | 20 |
 | v0.7 | **los 51 pueblos que cruza la carretera** | (dentro de las carreteras) | por fijar | 330 |
 | v0.8 y v0.9 | mapa, GPS, tráfico y pulido | | | 60 |
 | Aparte | fotos (72) e inventario 2B (20) | | | 92 |
-| **Total** | | **unos 919** | **unos 65,5** | **unas 1080** |
+| **Total** | | **unos 926** | **unos 66** | **unas 1080** |
 
 **Las horas son una estimación mía, no una medida.** Cuentan solo tu trabajo: revisar conduciendo, editor, Blender y fotos. No incluyen la memoria. Supuestos: 2 h por km de juego normal, 4 h por km de calle y 6 h por km de la Ruta del Silencio; 25 h por hito grande, 8 a 10 h por hito mediano, 0,1 h por edificio corriente, 12 h por pueblo de más de 1.000 habitantes, 5 h por los demás y 10 h por cruce nuevo. A 40 h por semana son unas 27 semanas. Se corrigen al acabar la v0.2, con horas reales.
 
@@ -73,6 +75,7 @@ Son **179 calles con nombre y 43,1 km**, incluidos el paseo de Andrade, la aveni
 | **1:2 (propuesta)** | 934 m | 41 % | **caben todas; los pueblos se apartan un poco y siguen en su orden** |
 | 1:3 | 623 m | 58 % | más de la mitad de las manzanas sin fondo para casas |
 
+- El polígono Las Horcas queda fuera del casco: sus 5,9 km de calle van aparte y no están sumados.
 - Anchos de calle y edificios a tamaño real. Lo que encoge es el largo de la calle y el fondo de las manzanas: en el 41 %, una fila de casas sirve para dos calles.
 - El ensanche se nota hasta 2,4 km de juego del centro. Más allá, incluidos los seis enlaces, no cambia nada. Los kilómetros de carretera de la tabla están sin contar ese ensanche.
 - El tramo de la N-232 ya hecho habrá que rehacerlo en la etapa 3, porque Alcañiz crece.
