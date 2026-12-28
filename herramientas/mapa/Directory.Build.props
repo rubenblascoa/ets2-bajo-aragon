@@ -1,5 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <TruckLibDir Condition="'$(TruckLibDir)' == ''">C:/Users/Ruben/ets2-mcp/server/vendor/trucklib-0.1.7/TruckLib</TruckLibDir>
-  </PropertyGroup>
-</Project>

@@ -43,3 +43,15 @@
 ## 008 - Radares en su sitio real (2026-12-28, decidido por Rubén)
 - **Decisión:** los radares fijos se colocan donde están en la realidad, con su sentido y su límite. Lista en [radares.md](radares.md).
 - **Consecuencia:** con la escala 1:19,9 la posición se pasa sobre la carretera del juego. Dos radares separados 9 km quedan a unos 450 m.
+
+## 009 - Repositorio y construcción (2026-12-28, etapa 1)
+- **Licencia GPL v2** para el código. Motivo: el generador enlaza con TruckLib, que es GPL v2.
+- **TruckLib desde NuGet, fijada en 0.1.7**, en vez de una copia local. Motivo: el repositorio se compila en otro PC y en GitHub Actions.
+- **Los sectores se leen del juego en cada construcción** y no se guardan. Motivo: no puede haber archivos del juego en git.
+- **Identificadores fijos**, calculados según qué es cada elemento y dónde está. Alternativa: los de TruckLib, al azar. Motivo: el mismo código da el mismo mod y las partidas no pierden la referencia entre versiones.
+- **El validador solo juzga lo nuestro** y solo admite modelos del juego base y de Iberia. Motivo: es el requisito del mod.
+
+## 010 - Alcance a la escala del juego (2026-12-29, aprobado por Rubén)
+- **Decisión:** se sigue [plan-escala-juego.md](plan-escala-juego.md) y la gestión de datos de [datos-grandes.md](datos-grandes.md).
+- **Motivo:** a 1:19,9 los pueblos no caben enteros y hay que elegir qué entra.
+- **Pendiente:** consultar con el tutor o la tutora el título y los objetivos, que hablan de 1:1.

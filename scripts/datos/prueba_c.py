@@ -1,17 +1,17 @@
-"""Prueba C: 2 km reales de la A-1409 a 1:1. Lee OSM y MDT del IGN, escribe datos/prueba_c.json y mide el error."""
+"""Prueba C: 2 km reales de la A-1409 a 1:1. Lee OSM y MDT del IGN, escribe data/prueba_c.json y mide el error."""
 import json, math, sys
 import numpy as np, tifffile
 import geo
 sys.stdout.reconfigure(encoding="utf-8")
 
-W = json.load(open("referencias/osm/carreteras.json", encoding="utf-8"))["elements"]
+W = json.load(open("data/osm/carreteras.json", encoding="utf-8"))["elements"]
 via = next(w for w in W if w["id"] == 50235794)
 ll = [(p["lat"], p["lon"]) for p in via["geometry"]][::-1]          # de Alcaniz hacia el sur
 real = sum(geo.geodesica(a, b) for a, b in zip(ll, ll[1:]))
 osm = np.array([geo.juego(*p) for p in ll])
 
 # --- Relieve: MDT 5 m del IGN (CC BY 4.0 scne.es)
-with tifffile.TiffFile("datos/ign/mdt5_a1409.tif") as t:
+with tifffile.TiffFile("data/ign/mdt5_a1409.tif") as t:
     mdt = t.asarray().astype(float); tg = t.pages[0].tags
     dx, dy, _ = tg["ModelPixelScaleTag"].value; tie = tg["ModelTiepointTag"].value
 def altitud(x, z):
@@ -58,5 +58,5 @@ inf = dict(longitud_real_m=round(real, 1), longitud_juego_m=round(float(largo), 
            desvio_max_m=round(float(err.max()), 2), desvio_medio_m=round(float(err.mean()), 2), nodos=len(nodos),
            altitud_min=round(float(y.min()), 1), altitud_max=round(float(y.max()), 1), pendiente_max_pct=round(float(pend.max()), 1),
            ajuste_rasante_max_m=round(float(np.abs(np.array([suave(v) for v in ss])-bruto).max()), 2))
-json.dump(dict(nodos=nodos, informe=inf), open("datos/prueba_c.json", "w"), indent=1)
+json.dump(dict(nodos=nodos, informe=inf), open("data/prueba_c.json", "w"), indent=1)
 print(json.dumps(inf, indent=1, ensure_ascii=False)); print("norte", nodos[0], "sur", nodos[-1])

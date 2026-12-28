@@ -1,0 +1,14 @@
+SiiNunit
+{
+mod_package : .ba11.package
+{
+	package_version: "0.0.3"
+	display_name: "Bajo Aragón"
+	author: "Rubén Blasco (TFG)"
+	category[]: "map"
+	compatible_versions[]: "1.52.*"
+	dlc_dependencies[]: "dlc_iberia"
+	icon: "icono.jpg"
+	description_file: "descripcion.txt"
+}
+}

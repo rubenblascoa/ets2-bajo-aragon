@@ -1,9 +1,9 @@
 """Trazado de la N-232 a la escala del juego, desde la autovia cortada de Zaragoza hasta Alcaniz.
-Uso: python ruta_escala.py salida.json"""
+Uso: python scripts/datos/ruta_escala.py salida.json"""
 import heapq, json, math, sys
 import numpy as np
 
-C = json.load(open("datos/escala_juego.json"))
+C = json.load(open("data/escala_juego.json"))
 K = math.cos(math.radians(41))
 def T(la, lo):
     x, z = lo * 111.32 * K, -la * 111.2
@@ -13,7 +13,7 @@ CORTE = np.array([-50243.39, 45960.73]); G = math.radians(-131.3)     # nodo fin
 D = np.array([-math.sin(G), -math.cos(G)])
 RECTA = 180                                                            # 120 m de autovia y 60 m de la pieza de union
 g, pos = {}, {}
-for w in json.load(open("referencias/osm/carreteras.json", encoding="utf-8"))["elements"]:
+for w in json.load(open("data/osm/carreteras.json", encoding="utf-8"))["elements"]:
     if "geometry" not in w or "N-232" not in w.get("tags", {}).get("ref", ""): continue
     q = [(round(p["lat"], 6), round(p["lon"], 6)) for p in w["geometry"]]
     for p in q: pos[p] = np.array(T(*p))

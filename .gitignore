@@ -7,3 +7,7 @@ bin/
 obj/
 salida/
 __pycache__/
+
+# Datos grandes: ver docs/datos-grandes.md
+data/grande/
+data/local/

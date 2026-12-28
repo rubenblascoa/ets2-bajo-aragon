@@ -1,0 +1,28 @@
+# Créditos y licencias
+
+Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
+
+## Datos
+| Archivo | Origen | Licencia | Se usa en el mod |
+|---|---|---|---|
+| `data/osm/*` | OpenStreetMap, descargado el 2026-12-28 | ODbL 1.0, © colaboradores de OpenStreetMap | sí: trazado de la N-232 |
+| `data/ruta_escala.json`, `data/prueba_c.json` | derivados de OpenStreetMap; el segundo también del MDT05 | ODbL 1.0 | el primero, sí |
+| `data/ign/mdt5_a1409.*` | MDT05 del IGN, recorte | CC BY 4.0, obra derivada de MDT05 CC-BY 4.0 scne.es | no: solo en la prueba C |
+| `data/escala_juego.json` | cálculo propio | GPL v2 | sí |
+| `referencias/bajo_aragon.jpg` | folleto turístico de la Comarca, aportado por Rubén | **derechos de terceros, sin licencia** | no: solo para mirar |
+
+Si algún día el repositorio se hace público, hay que quitar antes `referencias/bajo_aragon.jpg`, también del historial.
+
+## Texturas y modelos
+| Archivo | Origen | Licencia |
+|---|---|---|
+| `mod/icono.jpg` | propio, dibujado con `scripts/datos/icono.py` | GPL v2 |
+
+El mod usa modelos del juego base y del DLC Iberia por su nombre, sin copiarlos. El `.scs` sí lleva dos sectores del mapa de Iberia modificados (son de SCS Software): se generan en cada PC a partir de su propio juego y no están en git.
+
+## Programas
+| Programa | Licencia | Uso |
+|---|---|---|
+| [TruckLib](https://github.com/sk-zk/TruckLib) 0.1.7 | GPL v2 | leer y escribir el mapa |
+| [xUnit](https://xunit.net) | Apache 2.0 | pruebas |
+| [map-docs](https://github.com/sk-zk/map-docs/wiki) | documentación, solo consulta | formato del mapa |

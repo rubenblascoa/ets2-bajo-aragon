@@ -1,23 +1,25 @@
 using System.Globalization;
 using System.Numerics;
 using System.Text.Json;
-using TruckLib.HashFs;
 using TruckLib.Models.Ppd;
 using TruckLib.ScsMap;
 
-// Escala del juego: carretera seguida desde la autovia cortada de Zaragoza hasta Alcaniz, sin pasos.
+// Genera el mapa del mod: carretera seguida desde la autovia cortada de Zaragoza hasta Alcaniz, a la escala del juego.
 // Orden: autovia ibe6 (120 m) | pieza ibe13 (60 m, como la coloca SCS) | carretera ibe14 por la N-232.
-static class PruebaE
+static class Generador
 {
     const ulong Cortada = 0x35358868340f0001;
     // lo unico que cierra el ramal de Zaragoza: "direction blocker" (scheme30) e "invisible wall" (scheme29)
     static readonly ulong[] Muros = [0x32f0667c91cf0001, 0x3959e794f54b0001];
     static readonly string[] Sectores = ["sec-0013+0011", "sec-0013+0012"];
 
-    public static void Ejecutar(string json, string original, string iberia, string salida)
+    public static void Ejecutar(string carpetaJuego, string json, string plantilla, string mod)
     {
+        using var juego = new Juego(carpetaJuego);
+        var original = Directory.CreateTempSubdirectory("ba11s").FullName;
+        foreach (var s in Sectores) juego.Sector(s, original);
         var j = JsonDocument.Parse(File.ReadAllText(json)).RootElement;
-        var antes = Abrir(original);
+        var antes = Insercion.Abrir(original, Sectores);
         var vieja = (Road)antes.MapItems[Cortada]; var fin = vieja.ForwardNode; var p0 = fin.Position;
         var d = Vector3.Normalize(Vector3.Transform(-Vector3.UnitZ, fin.Rotation) with { Y = 0 });
         var p = j.GetProperty("nodos").EnumerateArray().Select(v => new Vector3(v[0].GetSingle(), p0.Y, v[1].GetSingle())).ToList();
@@ -28,8 +30,7 @@ static class PruebaE
         Quaternion Giro(Vector3 v) => Quaternion.CreateFromAxisAngle(Vector3.UnitY, Rumbo(v));
 
         var m = new Map("t");
-        using var scs = HashFsReader.Open(iberia);
-        var pf = Prefab.Add(m, b, "ibe13", PrefabDescriptor.Open("/prefab2/fork_temp/ibe/ibe_hw2_sr_fork_tmpl.ppd", scs));
+        var pf = Prefab.Add(m, b, "ibe13", PrefabDescriptor.Open("/prefab2/fork_temp/ibe/ibe_hw2_sr_fork_tmpl.ppd", juego.Archivo("dlc_iberia")));
         pf.ChangeOrigin(1); pf.Variant = "default"; pf.Look = "1_ibe";
         pf.Nodes[0].Position = a; pf.Nodes[1].Position = b;
 
@@ -90,15 +91,15 @@ static class PruebaE
         foreach (var i in m.MapItems.Values) Comun.Caja(i, i switch { Road => 170, Prefab => 120, CityArea => 210, Model mm when mm.Name == "1143" => 700, _ => 40 });
 
         var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false);
-        var mod = Path.Combine(salida, "mod_e");
+        var fijos = Identificador.Tabla(m);
         if (Directory.Exists(mod)) Directory.Delete(mod, true);
         var dest = Directory.CreateDirectory(Path.Combine(mod, "map", "europe")).FullName;
         foreach (var s in m.Sectors.Keys.Select(k => $"sec{k.X:+0000;-0000}{k.Z:+0000;-0000}"))
         {
             if (!Sectores.Contains(s)) throw new InvalidDataException("sector no previsto: " + s);
-            byte[] O(string e) => s == Sectores[0] && e == ".base" ? bas : s == Sectores[0] && e == ".aux" ? aux : File.ReadAllBytes(Path.Combine(original, s + e)); byte[] N(string e) => File.ReadAllBytes(Path.Combine(tmp, "t", s + e));
+            byte[] O(string e) => s == Sectores[0] && e == ".base" ? bas : s == Sectores[0] && e == ".aux" ? aux : File.ReadAllBytes(Path.Combine(original, s + e)); byte[] N(string e) => Identificador.Aplicar(File.ReadAllBytes(Path.Combine(tmp, "t", s + e)), fijos);
             foreach (var f in Directory.GetFiles(original, s + ".*")) File.Copy(f, Path.Combine(dest, Path.GetFileName(f)));
-            (ulong, ulong)? unir = s == Sectores[0] ? (autovia.Node.Uid, fin.Uid) : null;
+            (ulong, ulong)? unir = s == Sectores[0] ? (fijos[autovia.Node.Uid], fin.Uid) : null;
             File.WriteAllBytes(Path.Combine(dest, s + ".base"), Insercion.Mezclar(O(".base"), N(".base"), unir));
             File.WriteAllBytes(Path.Combine(dest, s + ".aux"), Insercion.Mezclar(O(".aux"), N(".aux"), null));
             File.WriteAllBytes(Path.Combine(dest, s + ".data"), Insercion.MezclarDatos(O(".data"), N(".data")));
@@ -108,7 +109,7 @@ static class PruebaE
         int Dif(string e, byte[] n) { var o = File.ReadAllBytes(Path.Combine(original, Sectores[0] + e)); return o.Length != n.Length ? -1 : Enumerable.Range(0, o.Length).Count(k => o[k] != n[k]); }
         Console.WriteLine($"bytes de SCS cambiados: base {Dif(".base", bas)}, aux {Dif(".aux", aux)}");
         // comprobacion: nada perdido y se puede ir pieza a pieza desde la autovia del juego hasta Alcaniz
-        var luego = Abrir(dest);
+        var luego = Insercion.Abrir(dest, Sectores);
         int perdidos = antes.MapItems.Keys.Except(luego.MapItems.Keys).Count();
         IMapObject x = luego.MapItems[Cortada]; var visto = new List<string>(); float largo = 0; INode ult = null;
         while (x is Road or Prefab)
@@ -122,17 +123,10 @@ static class PruebaE
         Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"cadena: {cad}; {largo:F0} m nuevos; acaba en {ult.Position}"));
         if (perdidos != 0 || luego.MapItems.Count != antes.MapItems.Count + m.MapItems.Count || Vector3.Distance(ult.Position, centro) > 1) throw new InvalidDataException("la carretera no queda seguida o falta algo");
 
-        Directory.CreateDirectory(Path.Combine(mod, "def"));
-        File.Copy(Path.Combine(salida, "mod_c", "def", "city.ba11.sii"), Path.Combine(mod, "def", "city.ba11.sii"));
-        Comun.Manifiesto(mod, "BA11 Prueba E: Zaragoza - Alcaniz a la escala del juego", "Prueba tecnica del TFG. No compatible con ProMods. Datos: (c) colaboradores de OpenStreetMap (ODbL).");
-        Comun.Empaquetar(mod, Path.Combine(salida, "ba11_prueba_e.scs"));
-    }
-
-    static Map Abrir(string dir)
-    {
-        var raiz = Directory.CreateTempSubdirectory("ba11v").FullName; Archivos.Cabecera(raiz);
-        Directory.CreateDirectory(Path.Combine(raiz, "europe"));
-        foreach (var s in Sectores) foreach (var f in Directory.GetFiles(dir, s + ".*")) File.Copy(f, Path.Combine(raiz, "europe", Path.GetFileName(f)));
-        return Map.Open(Path.Combine(raiz, "europe.mbd"));
+        // lo escrito a mano: manifest, definiciones, icono y descripcion
+        foreach (var f in Directory.GetFiles(plantilla, "*", SearchOption.AllDirectories))
+        {
+            var o = Path.Combine(mod, Path.GetRelativePath(plantilla, f)); Directory.CreateDirectory(Path.GetDirectoryName(o)); File.Copy(f, o);
+        }
     }
 }

@@ -97,6 +97,8 @@ Conexión de ferry entre el puerto de **Valencia**, que ya existe en Iberia, y u
 La versión para la 1.52 es la **2.72**, y Rubén ya la tiene. La página oficial rechazó la consulta automática (error 403), así que no se ha verificado si sigue descargable. **Conviene guardar una copia de los ficheros.**
 
 ## 6. Decisión recomendada
+> Los puntos 3 y 4 quedan anulados por la decisión 007: la zona va en su sitio y a la escala del juego.
+
 1. Seguir en **1.52** con TruckLib 0.1.7. No actualizar el juego: rompería la compatibilidad con ProMods 2.72 y con nuestras herramientas.
 2. Método mixto: carreteras, relieve y edificios por código; cruces, hitos y retoques en el editor oficial.
 3. Zona guardada en el Atlántico, con entradas por carretera desde su sitio real ([enlaces.md](enlaces.md)). Sin barco ni ferry de Valencia.
@@ -104,12 +106,9 @@ La versión para la 1.52 es la **2.72**, y Rubén ya la tiene. La página oficia
 
 ## 7. Cómo repetirlo
 ```
-source herramientas/net.sh && compilar
-python herramientas/prueba_c.py
-mapa pruebaB <sectores de Iberia extraidos> salida
-mapa pruebaC datos/prueba_c.json <base.scs> salida
-powershell -File herramientas/ver_editor.ps1 -Mapa europe
+.\ba11 -SinInstalar
 ```
+Las pruebas B, C y D de la etapa 0 siguen en `src/generador/Etapa0`; se lanzan con `ba11 pruebaB`, `pruebaC` y `pruebaD`.
 
 ## 8. Prueba D: entrada por Zaragoza (preparada, solo "compila")
 - **Dónde:** el juego tiene una autovía al sureste de Zaragoza, sin dibujar en el mapa, que se corta en x = -50243, z = 45961, en el hueco del Bajo Aragón. Se alarga 200 m desde ese nodo.
@@ -143,7 +142,7 @@ El paso sin barco funciona: aviso, lista de destinos y llegada a la zona 1:1. El
 - **Resultado (capturas):** pasa el túnel y el punto donde estaban los muros, y llega al dinosaurio de Alcañiz. El GPS calculó la ruta entera: 86 km y 1 h 15 min al salir. Sin manchas en el cielo. El juego no se cerró solo.
 
 ## 10. Cierre de la etapa 0: lo que queda abierto
-- **`bre_tra1`:** único error de mapa del registro. Sale también con las pruebas B y C, y no menciona nada nuestro. Falta verlo con el juego sin nuestros mods para descartarlo del todo.
+- **`bre_tra1`: aclarado en la etapa 1, no es nuestro.** Sale igual con el juego sin ningún mod nuestro.
 - **Vuelta de Alcañiz a Zaragoza:** el muro de ese sentido está quitado en los datos, pero las capturas no muestran a nadie recorriéndolo.
 - **Sin probar:** ProMods, encargos y pagos, FPS, reloj dentro de Alcañiz, coche BMW.
 - **DLC:** solo se ha probado con todos los DLC instalados, no con juego base + Iberia.
