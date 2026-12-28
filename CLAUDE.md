@@ -3,9 +3,9 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 0 (viabilidad): terminada, pendiente del OK de Rubén.** Zaragoza-Alcañiz conducido de seguido en el juego (prueba E). Resultados y lo que queda abierto en [docs/viabilidad.md](docs/viabilidad.md). No pasar a la etapa 1 sin su OK. Antes hay que adaptar a la escala nueva lo que `docs/plan.md` da por hecho a 1:1.
+**Etapa 1 (repositorio y herramientas): en curso.** La etapa 0 está aprobada ([docs/viabilidad.md](docs/viabilidad.md)). Falta: repo en GitHub, comparar el registro con y sin el mod, y que Rubén lo active y cargue. No pasar a la etapa 2 sin su OK.
 
-Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md).
+Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Adaptación del plan a la escala del juego, pendiente de OK: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
 Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](docs/estandar-calidad.md).
 
@@ -22,7 +22,7 @@ Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](d
 Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).
 - Rubén puede ir a la zona a hacer fotos y medir.
-- **A la escala del juego (1:19,9), en su hueco real y unido por carretera, sin ferris ni pasos** (decisión 007, sustituye al 1:1 del plan). Conversión: `datos/escala_juego.json`. Entran todas sus carreteras reales ([docs/enlaces.md](docs/enlaces.md)).
+- **A la escala del juego (1:19,9), en su hueco real y unido por carretera, sin ferris ni pasos** (decisión 007, sustituye al 1:1 del plan). Conversión: `data/escala_juego.json`. Entran todas sus carreteras reales ([docs/enlaces.md](docs/enlaces.md)).
 - Radares fijos en su sitio real, con su sentido y su límite ([docs/radares.md](docs/radares.md)).
 - Misma escala en toda la zona. Edificios y anchos de carretera a tamaño real, como hace SCS.
 - Requisito único: juego base + DLC Iberia. Compatible con ProMods, sin incluir archivos suyos.
@@ -35,6 +35,25 @@ Además:
 - PC: Xeon E5-2697A v4 (16 núcleos, 2,6 GHz), 16 GB RAM, RTX 3050 6 GB, 1080p, Windows 10.
 - Coche: `BMW_3_Series_E46_1.52.scs`.
 - Referencia: `referencias/bajo_aragon.jpg` (con guion bajo; el plan dice `bajo-aragon.jpg`).
-- Herramientas: `source herramientas/net.sh`, luego `compilar` y `mapa <comando>`. Coordenadas: solo en `herramientas/geo.py`.
+- .NET 10 portátil en `C:/Users/Ruben/ets2-mcp/dotnet` (no está instalado en Windows). Rutas en `scripts/entorno.ps1`.
 - Mapa formato 901: TruckLib 0.1.7, no actualizar. No reescribir sectores de SCS con TruckLib (cambia elementos de borde).
 - Extraídos del juego: `C:/Users/Ruben/ets2-mcp/data/`. Copia de partidas: `C:/Users/Ruben/ets2-mcp/backup-2026-12-28`.
+
+## Comandos
+- `.\ba11`: compila, prueba, genera, valida, empaqueta e instala en `Documentos\...\mod\bajo_aragon.scs`. `-SinInstalar` lo deja en `salida/`. Unos 25 s.
+- `scripts/registro.ps1`: errores del juego con y sin el mod. **Abre el juego dos veces: avisar y esperar el OK de Rubén.**
+- `scripts/ver_juego.ps1 -Mapa europe` y `scripts/grabar.ps1`: jugar en la carpeta aislada y hacer capturas. También con aviso previo. El punto de salida se pone con `scripts/datos/salida_europa.py`.
+- Consultas del mapa: `source scripts/net.sh`, `compilar`, `ba11 <comando>` (lista en `src/generador/Program.cs`).
+- Pruebas: `dotnet test tests`. No necesitan el juego y también corren en GitHub Actions.
+
+## Repositorio
+- Una rama y un issue por etapa (`etapa-1-repositorio`). Commits pequeños en español.
+- La versión está solo en `mod/manifest.sii`. Cada versión se apunta en `CHANGELOG.md` y cada dato, textura o modelo en `CREDITOS.md` antes de usarlo.
+- Datos grandes: [docs/datos-grandes.md](docs/datos-grandes.md).
+
+## Aprendido
+- SCS cierra carreteras con `scheme30` ("direction blocker") y `scheme29` ("invisible wall"), y rellena los huecos con montañas `1143`. Al comprobar si un camino está libre hay que contar el tamaño de los objetos, no solo su centro.
+- Una ciudad necesita 8 `map_x_offsets` y 8 `map_y_offsets`; sin ellos el juego se cierra. El editor no lo detecta: probar siempre en el juego.
+- Todo nodo lleva país (España = 42).
+- Nunca distribuir `europe.mbd`.
+- Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.

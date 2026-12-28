@@ -97,6 +97,8 @@ Conexión de ferry entre el puerto de **Valencia**, que ya existe en Iberia, y u
 La versión para la 1.52 es la **2.72**, y Rubén ya la tiene. La página oficial rechazó la consulta automática (error 403), así que no se ha verificado si sigue descargable. **Conviene guardar una copia de los ficheros.**
 
 ## 6. Decisión recomendada
+> Los puntos 3 y 4 quedan anulados por la decisión 007: la zona va en su sitio y a la escala del juego.
+
 1. Seguir en **1.52** con TruckLib 0.1.7. No actualizar el juego: rompería la compatibilidad con ProMods 2.72 y con nuestras herramientas.
 2. Método mixto: carreteras, relieve y edificios por código; cruces, hitos y retoques en el editor oficial.
 3. Zona guardada en el Atlántico, con entradas por carretera desde su sitio real ([enlaces.md](enlaces.md)). Sin barco ni ferry de Valencia.

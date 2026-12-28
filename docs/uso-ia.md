@@ -8,3 +8,8 @@
 - **Rubén (segunda parte):** rechazó entrar por el océano, quitó el ferry, decidió pasar a la escala del juego con carreteras continuas (decisión 007) y pidió los radares en su sitio real. Condujo las pruebas D y E.
 - **Claude Code (segunda parte):** encontró la autovía cortada y los dos muros que la cerraban; hizo la inserción en sectores de SCS sin reescribirlos y las pruebas D y E.
 - **Errores de la IA (segunda parte):** no detectó que una montaña de fondo cruzaba la carretera, porque solo miraba el centro de los objetos; lo mostraron las capturas de Rubén.
+
+## 2026-12-28: etapa 1
+- **Rubén:** aprobó la etapa 0 y definió la estructura y los requisitos del repositorio.
+- **Claude Code (Opus 5.6):** ordenó las carpetas; escribió el comando único, el validador, el comparador de registros, las pruebas y los documentos del repositorio.
+- **Errores de la IA corregidos en la sesión:** la lectura de la tabla de nodos fallaba en sectores casi vacíos; lo detectó una prueba automática.
