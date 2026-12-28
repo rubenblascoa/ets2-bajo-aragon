@@ -1,0 +1,2698 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-28T20:01:34Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 247919545,
+  "lat": 41.2368318,
+  "lon": -0.0394842,
+  "tags": {
+    "capital": "7",
+    "ele": "139",
+    "idee:name": "Caspe",
+    "ine:municipio": "50074",
+    "name": "Caspe",
+    "name:an": "Casp",
+    "name:ar": "كاسبي",
+    "name:ca": "Casp",
+    "name:es": "Caspe",
+    "name:oc": "Casp",
+    "name:ru": "Каспе",
+    "official_name": "Caspe",
+    "official_name:an": "Caspe",
+    "official_name:es": "Caspe",
+    "old_name": "Casp",
+    "old_name:es": "Casp",
+    "place": "town",
+    "population": "9636",
+    "population:date": "2025",
+    "ref:ine": "50074000101",
+    "wikidata": "Q64010",
+    "wikipedia": "es:Caspe"
+  }
+},
+{
+  "type": "node",
+  "id": 248961092,
+  "lat": 41.0506674,
+  "lon": -0.1299694,
+  "tags": {
+    "alt_name:ar": "ألكانيث",
+    "capital": "7",
+    "ele": "329",
+    "name": "Alcañiz",
+    "name:ar": "الكنائس",
+    "name:ca": "Alcanyís",
+    "name:es": "Alcañiz",
+    "name:ru": "Альканьис",
+    "place": "town",
+    "population": "15819",
+    "population:date": "2025",
+    "ref:ine": "44013000101",
+    "wikidata": "Q572800",
+    "wikipedia": "es:Alcañiz"
+  }
+},
+{
+  "type": "node",
+  "id": 248964756,
+  "lat": 40.9753365,
+  "lon": -0.4442782,
+  "tags": {
+    "capital": "7",
+    "ele": "715",
+    "idee:name": "Andorra",
+    "ine:municipio": "44025",
+    "name": "Andorra",
+    "name:ar": "أندورا",
+    "name:es": "Andorra",
+    "name:ru": "Андорра",
+    "place": "town",
+    "population": "7184",
+    "population:date": "2025",
+    "ref:ine": "44025000101",
+    "wikidata": "Q492533",
+    "wikipedia": "es:Andorra (Teruel)"
+  }
+},
+{
+  "type": "node",
+  "id": 249133899,
+  "lat": 40.9403014,
+  "lon": -0.2314866,
+  "tags": {
+    "capital": "8",
+    "ele": "458",
+    "name": "Calanda",
+    "place": "village",
+    "population": "3772",
+    "population:date": "2025",
+    "ref:ine": "44051000101",
+    "wikidata": "Q24002252",
+    "wikipedia": "es:Calanda"
+  }
+},
+{
+  "type": "node",
+  "id": 249143330,
+  "lat": 40.8917054,
+  "lon": -0.3821184,
+  "tags": {
+    "capital": "8",
+    "ele": "621",
+    "name": "Alcorisa",
+    "place": "village",
+    "population": "3231",
+    "population:date": "2025",
+    "ref:ine": "44014000101",
+    "wikidata": "Q1553847",
+    "wikipedia": "es:Alcorisa"
+  }
+},
+{
+  "type": "node",
+  "id": 249149949,
+  "lat": 40.8127979,
+  "lon": -0.8438735,
+  "tags": {
+    "capital": "7",
+    "ele": "941",
+    "idee:name": "Utrillas",
+    "ine:municipio": "44238",
+    "name": "Utrillas",
+    "name:an": "Utriellas",
+    "name:es": "Utrillas",
+    "name:oc": "Utriellas",
+    "name:ru": "Утрильяс",
+    "name:uk": "Утрільяс",
+    "name:zh": "乌特里利亚斯",
+    "place": "town",
+    "population": "2866",
+    "population:date": "2025",
+    "ref:ine": "44238000301",
+    "wikidata": "Q1768489",
+    "wikipedia": "es:Utrillas"
+  }
+},
+{
+  "type": "node",
+  "id": 262805865,
+  "lat": 40.5867221,
+  "lon": -0.3424737,
+  "tags": {
+    "alt_name:ca": "Mirambell",
+    "capital": "8",
+    "ele": "912",
+    "name": "Mirambel",
+    "name:ca": "Mirambel",
+    "name:es": "Mirambel",
+    "place": "village",
+    "population": "92",
+    "population:date": "2025",
+    "ref:ine": "44149000101",
+    "wikidata": "Q1645435",
+    "wikipedia": "ca:Mirambell"
+  }
+},
+{
+  "type": "node",
+  "id": 262806387,
+  "lat": 40.5252721,
+  "lon": -0.4062131,
+  "tags": {
+    "capital": "7",
+    "ele": "1306",
+    "name": "Cantavieja",
+    "name:ca": "Cantavella",
+    "name:es": "Cantavieja",
+    "place": "town",
+    "population": "685",
+    "population:date": "2025",
+    "ref:ine": "44059000101",
+    "wikidata": "Q633345",
+    "wikipedia": "es:Cantavieja"
+  }
+},
+{
+  "type": "node",
+  "id": 308292705,
+  "lat": 40.5022457,
+  "lon": -0.1910962,
+  "tags": {
+    "capital": "8",
+    "ele": "1181",
+    "name": "Castellfort",
+    "name:ca": "Castellfort",
+    "place": "village",
+    "population": "173",
+    "population:date": "2025",
+    "ref:ine": "12038000101",
+    "wikidata": "Q1778143",
+    "wikipedia": "ca:Castellfort"
+  }
+},
+{
+  "type": "node",
+  "id": 308292708,
+  "lat": 40.5328003,
+  "lon": -0.2621835,
+  "tags": {
+    "capital": "8",
+    "ele": "1070",
+    "name": "Portell de Morella",
+    "name:ca": "Portell de Morella",
+    "place": "village",
+    "population": "141",
+    "population:date": "2025",
+    "ref:ine": "12091000401",
+    "wikidata": "Q1900715",
+    "wikipedia": "ca:Portell de Morella"
+  }
+},
+{
+  "type": "node",
+  "id": 308300636,
+  "lat": 40.6030803,
+  "lon": 0.0465541,
+  "tags": {
+    "capital": "8",
+    "ele": "672",
+    "name": "Vallibona",
+    "name:ca": "Vallibona",
+    "place": "village",
+    "population": "54",
+    "population:date": "2025",
+    "ref:ine": "12127000101",
+    "wikidata": "Q1767567",
+    "wikipedia": "ca:Vallibona"
+  }
+},
+{
+  "type": "node",
+  "id": 308300637,
+  "lat": 40.6591855,
+  "lon": -0.1258583,
+  "tags": {
+    "ele": "897",
+    "name": "Xiva de Morella",
+    "name:ca": "Xiva de Morella",
+    "name:es": "Chiva de Morella",
+    "place": "hamlet",
+    "population": "22",
+    "population:date": "2025",
+    "ref:ine": "12080000301"
+  }
+},
+{
+  "type": "node",
+  "id": 308301532,
+  "lat": 40.6623273,
+  "lon": -0.0194989,
+  "tags": {
+    "ele": "1105",
+    "name": "Herbeset",
+    "name:ca": "Herbeset",
+    "place": "hamlet",
+    "population": "9",
+    "population:date": "2025",
+    "ref:ine": "12080000601"
+  }
+},
+{
+  "type": "node",
+  "id": 308301535,
+  "lat": 40.6608092,
+  "lon": 0.0428379,
+  "tags": {
+    "capital": "8",
+    "ele": "1132",
+    "name": "Castell de Cabres",
+    "name:ca": "Castell de Cabres",
+    "place": "village",
+    "population": "17",
+    "population:date": "2025",
+    "ref:ine": "12037000101",
+    "wikidata": "Q1645962",
+    "wikipedia": "ca:Castell de Cabres"
+  }
+},
+{
+  "type": "node",
+  "id": 308302336,
+  "lat": 40.7207302,
+  "lon": -0.0043748,
+  "tags": {
+    "alt_name": "Herbés",
+    "capital": "8",
+    "ele": "783",
+    "name": "Herbers",
+    "name:ca": "Herbers",
+    "name:es": "Herbés",
+    "official_name": "Herbers",
+    "old_name": "Herbers Jussans",
+    "old_name:-2020": "Herbés",
+    "place": "village",
+    "population": "60",
+    "population:date": "2025",
+    "ref:ine": "12068000101",
+    "wikidata": "Q1769760",
+    "wikipedia": "ca:Herbers"
+  }
+},
+{
+  "type": "node",
+  "id": 308302337,
+  "lat": 40.7560869,
+  "lon": 0.0408641,
+  "tags": {
+    "capital": "8",
+    "ele": "781",
+    "name": "Peñarroya de Tastavins / Pena-roja de Tastavins",
+    "name:ca": "Pena-roja de Tastavins",
+    "name:es": "Peñarroya de Tastavins",
+    "place": "village",
+    "population": "449",
+    "population:date": "2025",
+    "ref:ine": "44179000101",
+    "wikidata": "Q539588",
+    "wikipedia": "ca:Pena-roja"
+  }
+},
+{
+  "type": "node",
+  "id": 308302747,
+  "lat": 40.7876583,
+  "lon": -0.0335234,
+  "tags": {
+    "alt_name": "Mont-roig de Tastavins",
+    "alt_name:ca": "Mont-roig de Tastavins",
+    "capital": "8",
+    "ele": "866",
+    "name": "Monroyo",
+    "name:an": "Mont-royo",
+    "name:ca": "Montroig",
+    "name:es": "Monroyo",
+    "place": "village",
+    "population": "318",
+    "population:date": "2025",
+    "ref:ine": "44154000101",
+    "source": "Instituto Geográfico Nacional;local knowledge;Ayuntamiento;Nomenclátor Aragón 2023",
+    "website": "https://www.monroyo.es/",
+    "wikidata": "Q1651239",
+    "wikipedia": "es:Monroyo",
+    "wikipedia:ca": "ca:Montroig"
+  }
+},
+{
+  "type": "node",
+  "id": 308302748,
+  "lat": 40.8070873,
+  "lon": 0.0657727,
+  "tags": {
+    "capital": "8",
+    "ele": "701",
+    "name": "Fuentespalda / Fontespala",
+    "name:ca": "Fontdespatla",
+    "name:es": "Fuentespalda",
+    "place": "village",
+    "population": "245",
+    "population:date": "2025",
+    "ref:ine": "44114000101",
+    "wikidata": "Q1653347",
+    "wikipedia": "es:Fuentespalda"
+  }
+},
+{
+  "type": "node",
+  "id": 308302749,
+  "lat": 40.8374196,
+  "lon": 0.0202265,
+  "tags": {
+    "capital": "8",
+    "ele": "627",
+    "name": "Ráfales / Ràfels",
+    "name:ca": "Ràfels",
+    "name:es": "Ráfales",
+    "place": "village",
+    "population": "145",
+    "population:date": "2025",
+    "ref:ine": "44194000101",
+    "source": "Ayuntamiento de Ráfales;Nomenclátor de Aragón 2022",
+    "website": "https://www.rafales.es/",
+    "wikidata": "Q1651261",
+    "wikipedia": "ca:Ràfels"
+  }
+},
+{
+  "type": "node",
+  "id": 308304439,
+  "lat": 40.5825853,
+  "lon": -0.2161136,
+  "tags": {
+    "capital": "8",
+    "ele": "912",
+    "name": "Cinctorres",
+    "name:ca": "Cinctorres",
+    "place": "village",
+    "population": "428",
+    "population:date": "2025",
+    "ref:ine": "12045000101",
+    "wikidata": "Q24011895"
+  }
+},
+{
+  "type": "node",
+  "id": 308304441,
+  "lat": 40.6164299,
+  "lon": -0.2795332,
+  "tags": {
+    "capital": "8",
+    "ele": "820",
+    "name": "la Mata de Morella",
+    "name:ca": "la Mata de Morella",
+    "name:es": "La Mata de Morella",
+    "old_name:-1916": "La Mata",
+    "place": "village",
+    "population": "188",
+    "population:date": "2025",
+    "ref:ine": "12075000101",
+    "short_name": "La Mata",
+    "wikidata": "Q1901661",
+    "wikipedia": "ca:La Mata de Morella"
+  }
+},
+{
+  "type": "node",
+  "id": 308304443,
+  "lat": 40.6212083,
+  "lon": -0.3985350,
+  "tags": {
+    "capital": "8",
+    "ele": "1102",
+    "name": "Tronchón",
+    "place": "village",
+    "population": "45",
+    "population:date": "2025",
+    "ref:ine": "44236000101",
+    "wikidata": "Q1768483",
+    "wikipedia": "en:Tronchón"
+  }
+},
+{
+  "type": "node",
+  "id": 308304445,
+  "lat": 40.6376304,
+  "lon": -0.3398792,
+  "tags": {
+    "capital": "8",
+    "ele": "1038",
+    "name": "Olocau del Rey",
+    "name:ca": "Olocau del Rei",
+    "name:es": "Olocau del Rey",
+    "place": "village",
+    "population": "112",
+    "population:date": "2025",
+    "ref:ine": "12083000301",
+    "wikidata": "Q1900158"
+  }
+},
+{
+  "type": "node",
+  "id": 308304446,
+  "lat": 40.6469756,
+  "lon": -0.2467637,
+  "tags": {
+    "alt_name:ca": "La Tolella",
+    "capital": "8",
+    "ele": "797",
+    "loc_name": "la Tolella",
+    "name": "Todolella",
+    "name:ca": "la Todolella",
+    "name:en": "La Todolella",
+    "name:es": "Todolella",
+    "place": "village",
+    "population": "107",
+    "population:date": "2025",
+    "ref:ine": "12112000101",
+    "wikidata": "Q1766256",
+    "wikipedia": "ca:La Todolella"
+  }
+},
+{
+  "type": "node",
+  "id": 308304447,
+  "lat": 40.6460917,
+  "lon": -0.1995650,
+  "tags": {
+    "capital": "8",
+    "ele": "707",
+    "name": "Forcall",
+    "name:ca": "el Forcall",
+    "name:en": "El Forcall",
+    "place": "village",
+    "population": "465",
+    "population:date": "2025",
+    "ref:ine": "12061000101",
+    "wikidata": "Q780945",
+    "wikipedia": "ca:El Forcall"
+  }
+},
+{
+  "type": "node",
+  "id": 308304448,
+  "lat": 40.6762953,
+  "lon": -0.2006783,
+  "tags": {
+    "capital": "8",
+    "ele": "749",
+    "name": "Villores",
+    "name:ca": "Villores",
+    "place": "village",
+    "population": "51",
+    "population:date": "2025",
+    "ref:ine": "12137000101",
+    "wikidata": "Q1767507",
+    "wikipedia": "ca:Villores"
+  }
+},
+{
+  "type": "node",
+  "id": 308304449,
+  "lat": 40.6913330,
+  "lon": -0.1764566,
+  "tags": {
+    "alt_name": "Ortells",
+    "ele": "665",
+    "name": "Hortells",
+    "name:ca": "Hortells",
+    "place": "hamlet",
+    "population": "36",
+    "population:date": "2025",
+    "ref:ine": "12080001301"
+  }
+},
+{
+  "type": "node",
+  "id": 308306622,
+  "lat": 40.7173669,
+  "lon": -0.1790528,
+  "tags": {
+    "capital": "8",
+    "ele": "664",
+    "name": "Palanques",
+    "name:ca": "Palanques",
+    "place": "village",
+    "population": "33",
+    "population:date": "2025",
+    "ref:ine": "12087000301",
+    "wikidata": "Q843223",
+    "wikipedia": "ca:Palanques"
+  }
+},
+{
+  "type": "node",
+  "id": 308306628,
+  "lat": 40.7287128,
+  "lon": -0.1662840,
+  "tags": {
+    "alt_name:ca": "Sorita de Morella",
+    "capital": "8",
+    "ele": "665",
+    "name": "Zorita del Maestrazgo",
+    "name:ca": "Sorita",
+    "name:es": "Zorita del Maestrazgo",
+    "name:ru": "Сорита-дель-Маэстрасго",
+    "official_name": "Zorita del Maestrazgo",
+    "old_name:-1916": "Zorita",
+    "place": "village",
+    "population": "100",
+    "population:date": "2025",
+    "ref:ine": "12141000101",
+    "wikidata": "Q1901668",
+    "wikipedia": "ca:Sorita"
+  }
+},
+{
+  "type": "node",
+  "id": 308306630,
+  "lat": 40.8226656,
+  "lon": -0.1975397,
+  "tags": {
+    "capital": "8",
+    "ele": "542",
+    "idee:name": "Aguaviva",
+    "ine:municipio": "44004",
+    "loc_name": "Aiguaiva",
+    "name": "Aguaviva",
+    "name:an": "Auguaviva",
+    "name:ca": "Aiguaviva de Bergantes",
+    "name:es": "Aguaviva",
+    "place": "village",
+    "population": "554",
+    "population:date": "2025",
+    "ref:ine": "44004000101",
+    "website": "https://www.aguaviva.es/",
+    "wikidata": "Q1770476",
+    "wikipedia": "es:Aguaviva (Teruel)",
+    "wikipedia:ca": "ca:Aiguaviva de Bergantes"
+  }
+},
+{
+  "type": "node",
+  "id": 308306631,
+  "lat": 40.8330591,
+  "lon": -0.2417955,
+  "tags": {
+    "capital": "8",
+    "ele": "494",
+    "name": "Mas de las Matas",
+    "name:es": "Mas de las Matas",
+    "name:ru": "Мас-де-лас-Матас",
+    "place": "village",
+    "population": "1216",
+    "population:date": "2025",
+    "ref:ine": "44145000101",
+    "wikidata": "Q1651220"
+  }
+},
+{
+  "type": "node",
+  "id": 308306633,
+  "lat": 40.8161800,
+  "lon": -0.2739509,
+  "tags": {
+    "ele": "531",
+    "name": "Abenfigo",
+    "name:es": "Abenfigo",
+    "name:ja": "アベンフィゴ",
+    "name:ru": "Абенфиго",
+    "name:zh-Hans": "阿本菲戈",
+    "place": "hamlet",
+    "population": "37",
+    "population:date": "2025",
+    "ref:ine": "44071000101"
+  }
+},
+{
+  "type": "node",
+  "id": 308306634,
+  "lat": 40.7754734,
+  "lon": -0.2439791,
+  "tags": {
+    "capital": "8",
+    "ele": "696",
+    "name": "Las Parras de Castellote",
+    "place": "village",
+    "population": "40",
+    "population:date": "2025",
+    "ref:ine": "44178000201",
+    "wikidata": "Q1651577",
+    "wikipedia": "es:Las Parras de Castellote"
+  }
+},
+{
+  "type": "node",
+  "id": 308306635,
+  "lat": 40.7819600,
+  "lon": -0.2690269,
+  "tags": {
+    "ele": "639",
+    "name": "Jaganta",
+    "place": "hamlet",
+    "population": "13",
+    "population:date": "2025",
+    "ref:ine": "44178000101"
+  }
+},
+{
+  "type": "node",
+  "id": 308306637,
+  "lat": 40.8126804,
+  "lon": -0.3377956,
+  "tags": {
+    "capital": "8",
+    "ele": "808",
+    "name": "Seno",
+    "place": "village",
+    "population": "39",
+    "population:date": "2025",
+    "ref:ine": "44212000101",
+    "wikidata": "Q1910912"
+  }
+},
+{
+  "type": "node",
+  "id": 308307662,
+  "lat": 40.7992317,
+  "lon": -0.3180374,
+  "tags": {
+    "capital": "8",
+    "ele": "737",
+    "name": "Castellote",
+    "name:ca": "Castellot",
+    "name:es": "Castellote",
+    "place": "village",
+    "population": "414",
+    "population:date": "2025",
+    "ref:ine": "44071000401",
+    "wikidata": "Q1653421"
+  }
+},
+{
+  "type": "node",
+  "id": 308307667,
+  "lat": 40.8198670,
+  "lon": -0.4504486,
+  "tags": {
+    "capital": "8",
+    "ele": "832",
+    "name": "Molinos",
+    "place": "village",
+    "population": "231",
+    "population:date": "2025",
+    "ref:ine": "44151000101",
+    "wikidata": "Q1768908",
+    "wikipedia": "es:Molinos (Teruel)"
+  }
+},
+{
+  "type": "node",
+  "id": 308307673,
+  "lat": 40.7624048,
+  "lon": -0.4288441,
+  "tags": {
+    "ele": "815",
+    "name": "Las Cuevas de Cañart",
+    "place": "hamlet",
+    "population": "76",
+    "population:date": "2025",
+    "ref:ine": "44071000601"
+  }
+},
+{
+  "type": "node",
+  "id": 308308978,
+  "lat": 40.7760147,
+  "lon": -0.3852434,
+  "tags": {
+    "ele": "794",
+    "name": "Dos Torres de Mercader",
+    "place": "hamlet",
+    "population": "29",
+    "population:date": "2025",
+    "ref:ine": "44071000701",
+    "wikidata": "Q13048904",
+    "wikipedia": "es:Dos Torres de Mercader"
+  }
+},
+{
+  "type": "node",
+  "id": 308308979,
+  "lat": 40.7415005,
+  "lon": -0.4009749,
+  "tags": {
+    "ele": "743",
+    "name": "Ladruñán",
+    "place": "hamlet",
+    "population": "26",
+    "population:date": "2025",
+    "ref:ine": "44071000801"
+  }
+},
+{
+  "type": "node",
+  "id": 308308982,
+  "lat": 40.7302957,
+  "lon": -0.3919804,
+  "tags": {
+    "ele": "633",
+    "name": "La Algecira",
+    "place": "hamlet",
+    "population": "3",
+    "population:date": "2025",
+    "ref:ine": "44071000301"
+  }
+},
+{
+  "type": "node",
+  "id": 308310956,
+  "lat": 40.6871025,
+  "lon": -0.3218359,
+  "tags": {
+    "capital": "8",
+    "ele": "828",
+    "name": "Bordón",
+    "name:ca": "Bordó",
+    "name:es": "Bordón",
+    "place": "village",
+    "population": "114",
+    "population:date": "2025",
+    "ref:ine": "44044000101",
+    "wikidata": "Q1652476",
+    "wikipedia": "en:Bordón"
+  }
+},
+{
+  "type": "node",
+  "id": 308310965,
+  "lat": 40.7009249,
+  "lon": -0.2940153,
+  "tags": {
+    "ele": "809",
+    "name": "Luco de Bordón",
+    "place": "hamlet",
+    "population": "14",
+    "population:date": "2025",
+    "ref:ine": "44071000901",
+    "wikidata": "Q9024753",
+    "wikipedia": "es:Luco de Bordón"
+  }
+},
+{
+  "type": "node",
+  "id": 308310978,
+  "lat": 40.7293106,
+  "lon": -0.3152699,
+  "tags": {
+    "ele": "678",
+    "name": "Las Planas",
+    "place": "hamlet",
+    "population": "9",
+    "population:date": "2025",
+    "ref:ine": "44071001001"
+  }
+},
+{
+  "type": "node",
+  "id": 308310986,
+  "lat": 40.7229723,
+  "lon": -0.3064977,
+  "tags": {
+    "ele": "768",
+    "name": "Los Alagones",
+    "place": "hamlet",
+    "population": "8",
+    "population:date": "2025",
+    "ref:ine": "44071000201"
+  }
+},
+{
+  "type": "node",
+  "id": 308310995,
+  "lat": 40.7236547,
+  "lon": -0.2580431,
+  "tags": {
+    "ele": "821",
+    "name": "Torremocha",
+    "place": "hamlet",
+    "population": "0",
+    "population:date": "2025",
+    "ref:ine": "44071001101",
+    "wikidata": "Q6150789",
+    "wikipedia": "es:Torremocha (Teruel)"
+  }
+},
+{
+  "type": "node",
+  "id": 355011370,
+  "lat": 41.2214331,
+  "lon": -0.4414506,
+  "tags": {
+    "capital": "8",
+    "ele": "250",
+    "name": "La Estación",
+    "place": "village",
+    "population": "349",
+    "population:date": "2025",
+    "ref:ine": "44191000101"
+  }
+},
+{
+  "type": "node",
+  "id": 366513279,
+  "lat": 40.5490913,
+  "lon": -0.8081778,
+  "tags": {
+    "capital": "8",
+    "ele": "1364",
+    "name": "Ababuj",
+    "place": "village",
+    "population": "68",
+    "population:date": "2025",
+    "ref:ine": "44001000101",
+    "wikidata": "Q594888",
+    "wikipedia": "es:Ababuj"
+  }
+},
+{
+  "type": "node",
+  "id": 366513280,
+  "lat": 40.5900281,
+  "lon": -0.7957918,
+  "tags": {
+    "capital": "8",
+    "ele": "1295",
+    "name": "Aguilar del Alfambra",
+    "place": "village",
+    "population": "74",
+    "population:date": "2025",
+    "ref:ine": "44005000101",
+    "wikidata": "Q1657022"
+  }
+},
+{
+  "type": "node",
+  "id": 366513281,
+  "lat": 40.6126449,
+  "lon": -0.7541341,
+  "tags": {
+    "capital": "8",
+    "ele": "1321",
+    "name": "Camarillas",
+    "place": "village",
+    "population": "97",
+    "population:date": "2025",
+    "ref:ine": "44055000101",
+    "wikidata": "Q1652442",
+    "wikipedia": "es:Camarillas"
+  }
+},
+{
+  "type": "node",
+  "id": 366513282,
+  "lat": 40.5770398,
+  "lon": -0.6941419,
+  "tags": {
+    "capital": "8",
+    "ele": "1221",
+    "name": "Miravete de la Sierra",
+    "place": "village",
+    "population": "29",
+    "population:date": "2025",
+    "ref:ine": "44150000101",
+    "wikidata": "Q549945",
+    "wikipedia": "ca:Miravet (Aragó)"
+  }
+},
+{
+  "type": "node",
+  "id": 366513283,
+  "lat": 40.5429271,
+  "lon": -0.7533525,
+  "tags": {
+    "capital": "8",
+    "ele": "1338",
+    "name": "Jorcas",
+    "place": "village",
+    "population": "42",
+    "population:date": "2025",
+    "ref:ine": "44130000101",
+    "wikidata": "Q1651571",
+    "wikipedia": "ca:Jorcas"
+  }
+},
+{
+  "type": "node",
+  "id": 373403747,
+  "lat": 40.5051134,
+  "lon": -0.5208053,
+  "tags": {
+    "capital": "8",
+    "ele": "1366",
+    "name": "Fortanete",
+    "name:ca": "Fortanet",
+    "name:de": "Fortanete",
+    "name:en": "Fortanete",
+    "name:es": "Fortanete",
+    "name:fr": "Fortanete",
+    "place": "village",
+    "population": "193",
+    "population:date": "2025",
+    "ref:ine": "44106000101",
+    "wikidata": "Q1768071",
+    "wikipedia": "es:Fortanete"
+  }
+},
+{
+  "type": "node",
+  "id": 373403753,
+  "lat": 40.5302594,
+  "lon": -0.6682932,
+  "tags": {
+    "capital": "8",
+    "ele": "1317",
+    "name": "Villarroya de los Pinares",
+    "place": "village",
+    "population": "155",
+    "population:date": "2025",
+    "ref:ine": "44262000101",
+    "wikidata": "Q1651050",
+    "wikipedia": "es:Villarroya de los Pinares"
+  }
+},
+{
+  "type": "node",
+  "id": 416340918,
+  "lat": 41.2038541,
+  "lon": -0.7105890,
+  "tags": {
+    "capital": "8",
+    "ele": "532",
+    "name": "Lécera",
+    "name:es": "Lécera",
+    "name:ru": "Лесера",
+    "name:uk": "Лесера",
+    "name:zh": "莱塞拉",
+    "place": "village",
+    "population": "571",
+    "population:date": "2025",
+    "ref:ine": "50136000101",
+    "wikidata": "Q976972",
+    "wikipedia": "es:Lécera"
+  }
+},
+{
+  "type": "node",
+  "id": 418816909,
+  "lat": 40.8360810,
+  "lon": -0.5837944,
+  "tags": {
+    "capital": "8",
+    "ele": "941",
+    "name": "Gargallo",
+    "place": "village",
+    "population": "87",
+    "population:date": "2025",
+    "ref:ine": "44116000101",
+    "wikidata": "Q1651564",
+    "wikipedia": "es:Gargallo"
+  }
+},
+{
+  "type": "node",
+  "id": 418860135,
+  "lat": 40.8577139,
+  "lon": -0.4271096,
+  "tags": {
+    "capital": "8",
+    "ele": "719",
+    "name": "Berge",
+    "place": "village",
+    "population": "220",
+    "population:date": "2025",
+    "ref:ine": "44040000101",
+    "wikidata": "Q1653427",
+    "wikipedia": "es:Berge"
+  }
+},
+{
+  "type": "node",
+  "id": 489511751,
+  "lat": 41.2660396,
+  "lon": -0.5793052,
+  "tags": {
+    "capital": "8",
+    "ele": "305",
+    "name": "Vinaceite",
+    "place": "village",
+    "population": "180",
+    "population:date": "2025",
+    "ref:ine": "44265000101",
+    "wikidata": "Q1641492",
+    "wikipedia": "es:Vinaceite"
+  }
+},
+{
+  "type": "node",
+  "id": 494348268,
+  "lat": 40.8659024,
+  "lon": -0.5212868,
+  "tags": {
+    "capital": "8",
+    "ele": "909",
+    "name": "La Mata de los Olmos",
+    "place": "village",
+    "population": "254",
+    "population:date": "2025",
+    "ref:ine": "44146000101",
+    "wikidata": "Q978004",
+    "wikipedia": "es:La Mata de los Olmos"
+  }
+},
+{
+  "type": "node",
+  "id": 539882809,
+  "lat": 40.5789413,
+  "lon": -0.5369292,
+  "tags": {
+    "capital": "8",
+    "ele": "1442",
+    "name": "Cañada de Benatanduz",
+    "place": "village",
+    "population": "35",
+    "population:date": "2025",
+    "ref:ine": "44060000101",
+    "wikidata": "Q378331",
+    "wikipedia": "es:Cañada de Benatanduz"
+  }
+},
+{
+  "type": "node",
+  "id": 539884261,
+  "lat": 40.6487546,
+  "lon": -0.5293047,
+  "tags": {
+    "capital": "8",
+    "ele": "1116",
+    "name": "Villarluengo",
+    "place": "village",
+    "population": "116",
+    "population:date": "2025",
+    "ref:ine": "44260000201",
+    "wikidata": "Q1651428"
+  }
+},
+{
+  "type": "node",
+  "id": 539886140,
+  "lat": 40.7756197,
+  "lon": -0.5543840,
+  "tags": {
+    "capital": "8",
+    "ele": "1111",
+    "name": "Ejulve",
+    "place": "village",
+    "population": "170",
+    "population:date": "2025",
+    "ref:ine": "44096000101",
+    "wikidata": "Q512992",
+    "wikipedia": "es:Ejulve"
+  }
+},
+{
+  "type": "node",
+  "id": 555106422,
+  "lat": 40.9199866,
+  "lon": -0.5709558,
+  "tags": {
+    "ele": "728",
+    "name": "Los Mases de Crivillén",
+    "place": "hamlet",
+    "population": "0",
+    "population:date": "2025",
+    "ref:ine": "44087000299",
+    "short_name": "Mases de Crivillén",
+    "wikidata": "Q110099885"
+  }
+},
+{
+  "type": "node",
+  "id": 566713174,
+  "lat": 40.8332985,
+  "lon": -0.7990373,
+  "tags": {
+    "capital": "8",
+    "ele": "864",
+    "name": "Montalbán",
+    "place": "village",
+    "population": "1140",
+    "population:date": "2025",
+    "ref:ine": "44155000101",
+    "wikidata": "Q1650927",
+    "wikipedia": "es:Montalbán"
+  }
+},
+{
+  "type": "node",
+  "id": 567472176,
+  "lat": 40.7843139,
+  "lon": -0.6195433,
+  "tags": {
+    "capital": "8",
+    "ele": "1146",
+    "name": "La Zoma",
+    "place": "village",
+    "population": "26",
+    "population:date": "2025",
+    "ref:ine": "44268000101",
+    "wikidata": "Q774593",
+    "wikipedia": "es:La Zoma"
+  }
+},
+{
+  "type": "node",
+  "id": 567491347,
+  "lat": 40.8025206,
+  "lon": -0.6942863,
+  "tags": {
+    "capital": "8",
+    "ele": "1080",
+    "name": "Castel de Cabra",
+    "place": "village",
+    "population": "79",
+    "population:date": "2025",
+    "ref:ine": "44066000101",
+    "wikidata": "Q24015146"
+  }
+},
+{
+  "type": "node",
+  "id": 567491643,
+  "lat": 40.7946466,
+  "lon": -0.8098411,
+  "tags": {
+    "capital": "8",
+    "ele": "1068",
+    "name": "Escucha",
+    "name:es": "Escucha",
+    "place": "village",
+    "population": "780",
+    "population:date": "2025",
+    "ref:ine": "44099000101",
+    "wikidata": "Q1651616"
+  }
+},
+{
+  "type": "node",
+  "id": 571460869,
+  "lat": 41.2550768,
+  "lon": -0.8026048,
+  "tags": {
+    "capital": "8",
+    "ele": "514",
+    "name": "Letux",
+    "name:es": "Letux",
+    "name:ru": "Летукс",
+    "name:uk": "Летукс",
+    "place": "village",
+    "population": "350",
+    "population:date": "2025",
+    "ref:ine": "50139000101",
+    "wikidata": "Q281208",
+    "wikipedia": "es:Letux"
+  }
+},
+{
+  "type": "node",
+  "id": 571466515,
+  "lat": 41.1282950,
+  "lon": -0.8341663,
+  "tags": {
+    "capital": "8",
+    "ele": "649",
+    "name": "Moneva",
+    "place": "village",
+    "population": "106",
+    "population:date": "2025",
+    "ref:ine": "50171000101",
+    "wikidata": "Q1639514",
+    "wikipedia": "es:Moneva"
+  }
+},
+{
+  "type": "node",
+  "id": 574870211,
+  "lat": 40.8548033,
+  "lon": -0.6321144,
+  "tags": {
+    "capital": "8",
+    "ele": "829",
+    "name": "Estercuel",
+    "place": "village",
+    "population": "194",
+    "population:date": "2025",
+    "ref:ine": "44100000101",
+    "website": "https://www.estercuel.es/ayuntamiento/",
+    "wikidata": "Q1651625",
+    "wikipedia": "es:Estercuel"
+  }
+},
+{
+  "type": "node",
+  "id": 587310316,
+  "lat": 40.9692882,
+  "lon": -0.5304939,
+  "tags": {
+    "capital": "8",
+    "ele": "672",
+    "name": "Alloza",
+    "place": "village",
+    "population": "542",
+    "population:date": "2025",
+    "ref:ine": "44022000101",
+    "wikidata": "Q1653327",
+    "wikipedia": "es:Alloza"
+  }
+},
+{
+  "type": "node",
+  "id": 598727028,
+  "lat": 40.8768277,
+  "lon": -0.4870377,
+  "tags": {
+    "capital": "8",
+    "ele": "878",
+    "name": "Los Olmos",
+    "place": "village",
+    "population": "113",
+    "population:date": "2025",
+    "ref:ine": "44173000101",
+    "wikidata": "Q1651475"
+  }
+},
+{
+  "type": "node",
+  "id": 603584670,
+  "lat": 41.1218738,
+  "lon": -0.5119111,
+  "tags": {
+    "capital": "8",
+    "ele": "352",
+    "name": "Albalate del Arzobispo",
+    "place": "village",
+    "population": "1828",
+    "population:date": "2025",
+    "ref:ine": "44008000101",
+    "wikidata": "Q956425",
+    "wikipedia": "es:Albalate del Arzobispo"
+  }
+},
+{
+  "type": "node",
+  "id": 698848064,
+  "lat": 41.1079961,
+  "lon": -0.2523342,
+  "tags": {
+    "alt_name": "Puig Moreno",
+    "ele": "316",
+    "name": "Puigmoreno",
+    "place": "hamlet",
+    "population": "268",
+    "population:date": "2025",
+    "ref:ine": "44013000201"
+  }
+},
+{
+  "type": "node",
+  "id": 698848259,
+  "lat": 41.1271235,
+  "lon": -0.2152244,
+  "tags": {
+    "ele": "270",
+    "name": "Valmuel",
+    "place": "hamlet",
+    "population": "158",
+    "population:date": "2025",
+    "ref:ine": "44013000301",
+    "wikidata": "Q11704980"
+  }
+},
+{
+  "type": "node",
+  "id": 703655161,
+  "lat": 40.9976521,
+  "lon": -0.6732831,
+  "tags": {
+    "capital": "8",
+    "ele": "541",
+    "name": "Oliete",
+    "place": "village",
+    "population": "336",
+    "population:date": "2025",
+    "ref:ine": "44172000101",
+    "wikidata": "Q675071",
+    "wikipedia": "es:Oliete"
+  }
+},
+{
+  "type": "node",
+  "id": 703655192,
+  "lat": 41.0227436,
+  "lon": -0.6977560,
+  "tags": {
+    "capital": "8",
+    "ele": "675",
+    "name": "Alacón",
+    "place": "village",
+    "population": "204",
+    "population:date": "2025",
+    "ref:ine": "44006000101",
+    "wikidata": "Q1653542"
+  }
+},
+{
+  "type": "node",
+  "id": 703655221,
+  "lat": 41.0305185,
+  "lon": -0.5917829,
+  "tags": {
+    "capital": "8",
+    "ele": "520",
+    "name": "Ariño",
+    "place": "village",
+    "population": "608",
+    "population:date": "2025",
+    "ref:ine": "44029000101",
+    "wikidata": "Q1772274",
+    "wikipedia": "es:Ariño"
+  }
+},
+{
+  "type": "node",
+  "id": 746790257,
+  "lat": 40.6478037,
+  "lon": -0.5936311,
+  "tags": {
+    "capital": "8",
+    "ele": "983",
+    "name": "Pitarque",
+    "name:ca": "Pitarc",
+    "name:es": "Pitarque",
+    "place": "village",
+    "population": "60",
+    "population:date": "2025",
+    "ref:ine": "44183000101",
+    "wikidata": "Q1767398",
+    "wikipedia": "es:Pitarque"
+  }
+},
+{
+  "type": "node",
+  "id": 793210842,
+  "lat": 40.8750106,
+  "lon": -0.0632236,
+  "tags": {
+    "capital": "8",
+    "ele": "658",
+    "idee:name": "Belmonte de San José",
+    "ine:municipio": "44038",
+    "name": "Belmonte de San José",
+    "name:an": "Belmont de Sant Chusé",
+    "name:ca": "Bellmunt de Mesquí",
+    "name:es": "Belmonte de San José",
+    "old_name": "Belmonte de Mezquín",
+    "old_name:es": "Belmonte de Mezquín",
+    "place": "village",
+    "population": "108",
+    "population:date": "2025",
+    "ref:ine": "44038000101",
+    "wikidata": "Q1652468",
+    "wikipedia": "es:Belmonte de San José"
+  }
+},
+{
+  "type": "node",
+  "id": 1028140767,
+  "lat": 41.1747377,
+  "lon": -0.4515985,
+  "tags": {
+    "capital": "7",
+    "ele": "280",
+    "name": "Híjar",
+    "place": "town",
+    "population": "1728",
+    "population:date": "2025",
+    "ref:ine": "44122000101",
+    "wikidata": "Q1228427",
+    "wikipedia": "es:Híjar"
+  }
+},
+{
+  "type": "node",
+  "id": 1242370354,
+  "lat": 41.0520753,
+  "lon": -0.1170190,
+  "tags": {
+    "name": "Torre de los Frailes",
+    "place": "hamlet",
+    "source": "Instituto Geográfico Nacional",
+    "source:date": "201011",
+    "source:name": "Nomenclator Geográfico Básico de España"
+  }
+},
+{
+  "type": "node",
+  "id": 1243018590,
+  "lat": 40.5662564,
+  "lon": -0.3323862,
+  "tags": {
+    "ele": "1172",
+    "name": "Masico del Cabezo",
+    "place": "hamlet",
+    "population": "2",
+    "population:date": "2025",
+    "ref:ine": "44149000299"
+  }
+},
+{
+  "type": "node",
+  "id": 1243233694,
+  "lat": 40.5011794,
+  "lon": -0.0550042,
+  "tags": {
+    "name": "la Llàcua",
+    "name:ca": "la Llàcua",
+    "place": "hamlet",
+    "wikidata": "Q128601753",
+    "wikipedia": "ca:La Llàcua"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993869,
+  "lat": 40.9531735,
+  "lon": -0.7054491,
+  "tags": {
+    "capital": "8",
+    "ele": "658",
+    "name": "Alcaine",
+    "place": "village",
+    "population": "38",
+    "population:date": "2025",
+    "ref:ine": "44011000101",
+    "wikidata": "Q1653335",
+    "wikipedia": "es:Alcaine"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993875,
+  "lat": 40.6735981,
+  "lon": -0.7033638,
+  "tags": {
+    "capital": "8",
+    "ele": "1110",
+    "name": "Aliaga",
+    "place": "village",
+    "population": "242",
+    "population:date": "2025",
+    "ref:ine": "44017000201",
+    "wikidata": "Q771314",
+    "wikipedia": "ca:Aliaga (província de Terol)"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993934,
+  "lat": 41.2283360,
+  "lon": -0.3646998,
+  "tags": {
+    "capital": "8",
+    "ele": "197",
+    "name": "Castelnou",
+    "place": "village",
+    "population": "84",
+    "population:date": "2025",
+    "ref:ine": "44067000101",
+    "wikidata": "Q1641444"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993935,
+  "lat": 40.9814929,
+  "lon": -0.1442085,
+  "tags": {
+    "capital": "8",
+    "ele": "381",
+    "name": "Castelserás",
+    "place": "village",
+    "population": "803",
+    "population:date": "2025",
+    "ref:ine": "44068000101",
+    "wikidata": "Q932738"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993938,
+  "lat": 40.8165916,
+  "lon": -0.6451058,
+  "tags": {
+    "capital": "8",
+    "ele": "954",
+    "name": "Cañizar del Olivar",
+    "name:ca": "Canyizar de l'Olivar",
+    "name:de": "Canizar del Olivar",
+    "name:en": "Canizar del Olivar",
+    "name:es": "Cañizar del Olivar",
+    "name:fr": "Canizar del Olivar",
+    "name:it": "Cannizar d'Oliveto",
+    "name:ru": "Каньисар-дель-Оливар",
+    "place": "village",
+    "population": "112",
+    "population:date": "2025",
+    "ref:ine": "44063000101",
+    "wikidata": "Q1651612",
+    "wikipedia": "es:Cañizar del Olivar"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993941,
+  "lat": 41.2623516,
+  "lon": -0.1272234,
+  "tags": {
+    "capital": "8",
+    "ele": "176",
+    "name": "Chiprana",
+    "place": "village",
+    "population": "503",
+    "population:date": "2025",
+    "ref:ine": "50092000101",
+    "wikidata": "Q24019982"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993947,
+  "lat": 40.9737275,
+  "lon": -0.8352589,
+  "tags": {
+    "capital": "8",
+    "ele": "927",
+    "name": "Cortes de Aragón",
+    "name:ru": "Кортес-де-Арагон",
+    "place": "village",
+    "population": "62",
+    "population:date": "2025",
+    "ref:ine": "44084000101",
+    "wikidata": "Q2047697",
+    "wikipedia": "es:Cortes de Aragón (Teruel)"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993951,
+  "lat": 40.7132549,
+  "lon": -0.8290206,
+  "tags": {
+    "capital": "8",
+    "ele": "1283",
+    "name": "Cuevas de Almudén",
+    "place": "village",
+    "population": "119",
+    "population:date": "2025",
+    "ref:ine": "44093000101",
+    "wikidata": "Q1652401",
+    "wikipedia": "ca:Cuevas de Almudén"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993965,
+  "lat": 40.9222310,
+  "lon": -0.2665925,
+  "tags": {
+    "capital": "8",
+    "ele": "490",
+    "name": "Foz-Calanda",
+    "place": "village",
+    "population": "280",
+    "population:date": "2025",
+    "ref:ine": "44107000101",
+    "wikidata": "Q1768500"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993972,
+  "lat": 40.8933257,
+  "lon": -0.0039691,
+  "tags": {
+    "capital": "8",
+    "ele": "720",
+    "name": "Fórnoles / Fórnols",
+    "name:ca": "Fórnols",
+    "name:es": "Fórnoles",
+    "place": "village",
+    "population": "75",
+    "population:date": "2025",
+    "ref:ine": "44105000101",
+    "website": "https://www.aragon.es/municipios/fornoles",
+    "wikidata": "Q2409408",
+    "wikipedia": "ca:Fórnols de Matarranya"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993977,
+  "lat": 40.6901845,
+  "lon": -0.7861129,
+  "tags": {
+    "capital": "8",
+    "ele": "1212",
+    "name": "Hinojosa de Jarque",
+    "place": "village",
+    "population": "85",
+    "population:date": "2025",
+    "ref:ine": "44123000201",
+    "wikidata": "Q1651546",
+    "wikipedia": "ca:Finollosa d'Exarc"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993984,
+  "lat": 40.7024937,
+  "lon": -0.8009751,
+  "tags": {
+    "capital": "8",
+    "ele": "1270",
+    "name": "Jarque de la Val",
+    "place": "village",
+    "population": "66",
+    "population:date": "2025",
+    "ref:ine": "44128000101",
+    "wikidata": "Q1651542",
+    "wikipedia": "ca:Jarque de la Val"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993985,
+  "lat": 41.2191924,
+  "lon": -0.3811707,
+  "tags": {
+    "capital": "8",
+    "ele": "209",
+    "name": "Jatiel",
+    "place": "village",
+    "population": "48",
+    "population:date": "2025",
+    "ref:ine": "44129000101",
+    "wikidata": "Q1632887",
+    "wikipedia": "es:Jatiel"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993986,
+  "lat": 40.9558045,
+  "lon": -0.7666248,
+  "tags": {
+    "capital": "8",
+    "ele": "768",
+    "name": "Josa",
+    "place": "village",
+    "population": "34",
+    "population:date": "2025",
+    "ref:ine": "44131000101",
+    "wikidata": "Q763945",
+    "wikipedia": "es:Josa"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993987,
+  "lat": 40.8659417,
+  "lon": -0.0990654,
+  "tags": {
+    "capital": "8",
+    "ele": "737",
+    "idee:name": "Cañada de Verich (La)",
+    "ine:municipio": "44061",
+    "name": "La Cañada de Verich",
+    "name:ca": "la Canyada de Beric",
+    "name:es": "La Cañada de Verich",
+    "place": "village",
+    "population": "72",
+    "population:date": "2025",
+    "ref:ine": "44061000101",
+    "source": "https://www.ign.es/web/rcc-nomenclator-nacional;Fuente propia -> No aparece ni en cartelería ni en documentos municipales;Nomenclátor Aragón 2023;Ayuntamiento",
+    "website": "https://la-canada-de-verich.sedelectronica.es/info.0",
+    "wikidata": "Q1553963",
+    "wikimedia_commons": "https://commons.wikimedia.org/wiki/File:La_Ca%C3%B1ada_de_Verich_IMG_20241202_140028.jpg",
+    "wikipedia": "ca:La Canyada de Beric"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993988,
+  "lat": 40.8399171,
+  "lon": -0.0550066,
+  "tags": {
+    "capital": "8",
+    "ele": "843",
+    "name": "La Cerollera / la Sorollera",
+    "name:ca": "la Sorollera",
+    "place": "village",
+    "population": "71",
+    "population:date": "2025",
+    "ref:ine": "44077000101",
+    "wikidata": "Q1651537",
+    "wikipedia": "ca:La Sorollera"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993989,
+  "lat": 40.9339628,
+  "lon": -0.0851932,
+  "tags": {
+    "capital": "8",
+    "ele": "490",
+    "idee:name": "Codoñera (La)",
+    "ine:municipio": "44080",
+    "name": "La Codoñera",
+    "name:an": "La Codonyera",
+    "name:ca": "la Codonyera",
+    "name:es": "La Codoñera",
+    "place": "village",
+    "population": "313",
+    "population:date": "2025",
+    "ref:ine": "44080000101",
+    "wikidata": "Q1651558",
+    "wikipedia": "es:La Codoñera",
+    "wikipedia:ca": "ca:La Codonyera"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993990,
+  "lat": 40.5916447,
+  "lon": -0.2981642,
+  "tags": {
+    "capital": "8",
+    "ele": "890",
+    "name": "La Cuba",
+    "place": "village",
+    "population": "51",
+    "population:date": "2025",
+    "ref:ine": "44088000101",
+    "wikidata": "Q164133"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993991,
+  "lat": 40.9286769,
+  "lon": 0.0745341,
+  "tags": {
+    "capital": "8",
+    "ele": "540",
+    "name": "La Fresneda",
+    "name:ca": "la Freixneda",
+    "name:es": "La Fresneda",
+    "place": "village",
+    "population": "422",
+    "population:date": "2025",
+    "ref:ine": "44108000201",
+    "wikidata": "Q11116589",
+    "wikipedia": "es:La Fresneda"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993993,
+  "lat": 40.9237957,
+  "lon": -0.8432540,
+  "tags": {
+    "capital": "8",
+    "ele": "929",
+    "name": "La Hoz de la Vieja",
+    "place": "village",
+    "population": "84",
+    "population:date": "2025",
+    "ref:ine": "44124000101",
+    "wikidata": "Q1651561"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993995,
+  "lat": 40.8819568,
+  "lon": 0.0562841,
+  "tags": {
+    "capital": "8",
+    "ele": "570",
+    "name": "La Portellada",
+    "name:ca": "la Portellada",
+    "place": "village",
+    "population": "230",
+    "population:date": "2025",
+    "ref:ine": "44187000101",
+    "wikidata": "Q1651470",
+    "wikipedia": "ca:La Portellada"
+  }
+},
+{
+  "type": "node",
+  "id": 1446993999,
+  "lat": 41.2399188,
+  "lon": -0.8045543,
+  "tags": {
+    "capital": "8",
+    "ele": "523",
+    "name": "Lagata",
+    "place": "village",
+    "population": "113",
+    "population:date": "2025",
+    "ref:ine": "50133000101",
+    "wikidata": "Q1641046"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994048,
+  "lat": 41.0498797,
+  "lon": 0.1045477,
+  "tags": {
+    "capital": "8",
+    "ele": "373",
+    "name": "Mazaleón / Massalió",
+    "name:ca": "Massalió",
+    "name:es": "Mazaleón",
+    "official_name": "Mazaleón",
+    "place": "village",
+    "population": "464",
+    "population:date": "2025",
+    "ref:ine": "44147000101",
+    "wikidata": "Q1651159",
+    "wikipedia": "ca:Massalió"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994063,
+  "lat": 41.0315677,
+  "lon": -0.8099565,
+  "tags": {
+    "capital": "8",
+    "ele": "787",
+    "name": "Muniesa",
+    "name:ru": "Муньеса",
+    "place": "village",
+    "population": "580",
+    "population:date": "2025",
+    "ref:ine": "44161000101",
+    "wikidata": "Q1651022"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994078,
+  "lat": 40.9047511,
+  "lon": -0.7232771,
+  "tags": {
+    "capital": "8",
+    "ele": "685",
+    "name": "Obón",
+    "place": "village",
+    "population": "33",
+    "population:date": "2025",
+    "ref:ine": "44167000101",
+    "wikidata": "Q580752",
+    "wikipedia": "es:Obón"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994088,
+  "lat": 40.7796665,
+  "lon": -0.7502131,
+  "tags": {
+    "capital": "8",
+    "ele": "1203",
+    "name": "Palomar de Arroyos",
+    "place": "village",
+    "population": "166",
+    "population:date": "2025",
+    "ref:ine": "44176000101",
+    "wikidata": "Q960386"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994117,
+  "lat": 41.1892077,
+  "lon": -0.3882399,
+  "tags": {
+    "capital": "8",
+    "ele": "259",
+    "name": "Samper de Calanda",
+    "place": "village",
+    "population": "731",
+    "population:date": "2025",
+    "ref:ine": "44205000201",
+    "wikidata": "Q1641141",
+    "wikipedia": "es:Samper de Calanda"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994118,
+  "lat": 41.2342619,
+  "lon": -0.8252060,
+  "tags": {
+    "capital": "8",
+    "ele": "535",
+    "name": "Samper del Salz",
+    "place": "village",
+    "population": "79",
+    "population:date": "2025",
+    "ref:ine": "50233000101",
+    "wikidata": "Q1640147",
+    "wikipedia": "es:Samper del Salz"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994144,
+  "lat": 40.7518062,
+  "lon": -0.0690015,
+  "tags": {
+    "capital": "8",
+    "ele": "751",
+    "name": "Torre de Arcas / Torredarques",
+    "name:ca": "Torredarques",
+    "name:es": "Torre de Arcas",
+    "place": "village",
+    "population": "58",
+    "population:date": "2025",
+    "ref:ine": "44223000101",
+    "wikidata": "Q1650917",
+    "wikipedia": "es:Torre de Arcas",
+    "wikipedia:ca": "ca:Torredarques"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994145,
+  "lat": 40.8419988,
+  "lon": -0.7182012,
+  "tags": {
+    "capital": "8",
+    "ele": "945",
+    "name": "Torre de las Arcas",
+    "place": "village",
+    "population": "18",
+    "population:date": "2025",
+    "ref:ine": "44224000101",
+    "wikidata": "Q1650799",
+    "wikipedia": "es:Torre de las Arcas"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994146,
+  "lat": 40.9366482,
+  "lon": 0.1098142,
+  "tags": {
+    "capital": "8",
+    "ele": "497",
+    "name": "Torre del Compte",
+    "name:ca": "la Torre del Comte",
+    "name:es": "Torre del Compte",
+    "place": "village",
+    "population": "115",
+    "population:date": "2025",
+    "ref:ine": "44225000101",
+    "website": "https://www.torredelcompte.es/",
+    "wikidata": "Q1641245",
+    "wikipedia": "es:Torre del Compte",
+    "wikipedia:ca": "ca:La Torre del Comte"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994149,
+  "lat": 40.9619835,
+  "lon": -0.0909037,
+  "tags": {
+    "capital": "8",
+    "ele": "447",
+    "name": "Torrecilla de Alcañiz",
+    "place": "village",
+    "population": "440",
+    "population:date": "2025",
+    "ref:ine": "44221000101",
+    "wikidata": "Q24015028"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994155,
+  "lat": 40.9025642,
+  "lon": -0.1089670,
+  "tags": {
+    "capital": "8",
+    "ele": "612",
+    "ine:municipio": "44230",
+    "name": "Torrevelilla",
+    "name:an": "La Torre de Viliella",
+    "name:ca": "la Torre de Vilella",
+    "name:es": "Torrevelilla",
+    "place": "village",
+    "population": "156",
+    "population:date": "2025",
+    "ref:ine": "44230000101",
+    "wikidata": "Q1553894",
+    "wikipedia": "es:Torrevelilla",
+    "wikipedia:ca": "ca:La Torre de Vilella"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994162,
+  "lat": 41.1586286,
+  "lon": -0.4700483,
+  "tags": {
+    "capital": "8",
+    "ele": "294",
+    "name": "Urrea de Gaén",
+    "place": "village",
+    "population": "451",
+    "population:date": "2025",
+    "ref:ine": "44237000101",
+    "website": "https://www.urreadegaen.com/",
+    "wikidata": "Q586120",
+    "wikipedia": "es:Urrea de Gaén"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994166,
+  "lat": 40.9902206,
+  "lon": -0.0338690,
+  "tags": {
+    "capital": "8",
+    "ele": "506",
+    "name": "Valdealgorfa",
+    "name:es": "Valdealgorfa",
+    "place": "village",
+    "population": "579",
+    "population:date": "2025",
+    "ref:ine": "44241000101",
+    "wikidata": "Q1651175",
+    "wikipedia": "es:Valdealgorfa"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994169,
+  "lat": 40.9869895,
+  "lon": 0.0839377,
+  "tags": {
+    "capital": "8",
+    "ele": "441",
+    "name": "Valdeltormo",
+    "name:ca": "la Vall del Tormo",
+    "name:es": "Valdeltormo",
+    "place": "village",
+    "population": "301",
+    "population:date": "2025",
+    "ref:ine": "44245000101",
+    "website": "https://valdeltormo.com/",
+    "wikidata": "Q1650770",
+    "wikipedia": "es:Valdeltormo",
+    "wikipedia:ca": "ca:La Vall de Tormo"
+  }
+},
+{
+  "type": "node",
+  "id": 1446994170,
+  "lat": 40.9526069,
+  "lon": 0.0255816,
+  "tags": {
+    "capital": "8",
+    "ele": "546",
+    "name": "Valjunquera",
+    "name:ca": "Valljunquera",
+    "name:es": "Valjunquera",
+    "place": "village",
+    "population": "327",
+    "population:date": "2025",
+    "ref:ine": "44247000101",
+    "website": "https://ayuntamientovaljunquera.es/",
+    "wikidata": "Q1651425",
+    "wikipedia": "es:Valjunquera",
+    "wikipedia:ca": "ca:Valljunquera"
+  }
+},
+{
+  "type": "node",
+  "id": 1455832930,
+  "lat": 40.8030809,
+  "lon": -0.8407615,
+  "tags": {
+    "ele": "991",
+    "name": "Barriada Obrera del Sur",
+    "place": "hamlet",
+    "population": "185",
+    "population:date": "2025",
+    "ref:ine": "44238000101",
+    "wikidata": "Q110100203"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833049,
+  "lat": 40.7167320,
+  "lon": -0.7254499,
+  "tags": {
+    "ele": "1307",
+    "name": "Campos",
+    "place": "hamlet",
+    "population": "10",
+    "population:date": "2025",
+    "ref:ine": "44017000301"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833062,
+  "lat": 40.5265916,
+  "lon": -0.3045637,
+  "tags": {
+    "ele": "1017",
+    "name": "Casas de San Juan",
+    "place": "hamlet",
+    "population": "2",
+    "population:date": "2025",
+    "ref:ine": "44059000299"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833111,
+  "lat": 40.7456300,
+  "lon": -0.6813751,
+  "tags": {
+    "ele": "1151",
+    "name": "Cirujeda",
+    "name:es": "Cirujeda",
+    "place": "hamlet",
+    "population": "9",
+    "population:date": "2025",
+    "ref:ine": "44017000501",
+    "wikidata": "Q5770351"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833118,
+  "lat": 40.6708468,
+  "lon": -0.7427544,
+  "tags": {
+    "ele": "1163",
+    "name": "Cobatillas",
+    "place": "hamlet",
+    "population": "19",
+    "population:date": "2025",
+    "ref:ine": "44123000101",
+    "wikidata": "Q20614119"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833359,
+  "lat": 40.7392718,
+  "lon": -0.6214917,
+  "tags": {
+    "ele": "1228",
+    "name": "La Cañadilla",
+    "place": "hamlet",
+    "population": "9",
+    "population:date": "2025",
+    "ref:ine": "44017000401"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833494,
+  "lat": 41.1895639,
+  "lon": 0.0251285,
+  "tags": {
+    "ele": "173",
+    "name": "Miraflores",
+    "place": "hamlet",
+    "population": "31",
+    "population:date": "2025",
+    "ref:ine": "50074000799"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833568,
+  "lat": 40.6912498,
+  "lon": -0.5953308,
+  "tags": {
+    "ele": "891",
+    "name": "Montoro de Mezquita",
+    "place": "hamlet",
+    "population": "7",
+    "population:date": "2025",
+    "ref:ine": "44260000101",
+    "wikidata": "Q13049647"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833831,
+  "lat": 40.8551986,
+  "lon": -0.7576229,
+  "tags": {
+    "ele": "776",
+    "name": "Peñas Royas",
+    "place": "hamlet",
+    "population": "11",
+    "population:date": "2025",
+    "ref:ine": "44155000201"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833868,
+  "lat": 41.2698508,
+  "lon": -0.0902403,
+  "tags": {
+    "ele": "130",
+    "name": "Playas de Chacón",
+    "place": "hamlet",
+    "population": "48",
+    "population:date": "2025",
+    "ref:ine": "50074000201"
+  }
+},
+{
+  "type": "node",
+  "id": 1455833874,
+  "lat": 41.2491574,
+  "lon": -0.0494827,
+  "tags": {
+    "ele": "137",
+    "name": "Poblado de Pescadores",
+    "place": "hamlet",
+    "population": "272",
+    "population:date": "2025",
+    "ref:ine": "50074000601"
+  }
+},
+{
+  "type": "node",
+  "id": 1455834521,
+  "lat": 41.1575853,
+  "lon": 0.0105564,
+  "tags": {
+    "ele": "202",
+    "name": "Zaragoceta",
+    "place": "hamlet",
+    "population": "2",
+    "population:date": "2025",
+    "ref:ine": "50074000899"
+  }
+},
+{
+  "type": "node",
+  "id": 1470838564,
+  "lat": 40.6188277,
+  "lon": -0.0998026,
+  "tags": {
+    "capital": "7",
+    "ele": "985",
+    "name": "Morella",
+    "name:ca": "Morella",
+    "place": "village",
+    "population": "2041",
+    "population:date": "2025",
+    "postal_code": "12300",
+    "ref:ine": "12080001101",
+    "wikidata": "Q732907",
+    "wikipedia": "ca:Morella"
+  }
+},
+{
+  "type": "node",
+  "id": 1474275708,
+  "lat": 41.2132393,
+  "lon": -0.4456249,
+  "tags": {
+    "capital": "8",
+    "ele": "253",
+    "name": "La Puebla de Híjar",
+    "place": "village",
+    "population": "581",
+    "population:date": "2025",
+    "ref:ine": "44191000201",
+    "wikidata": "Q1644852",
+    "wikipedia": "es:La Puebla de Híjar"
+  }
+},
+{
+  "type": "node",
+  "id": 1692446947,
+  "lat": 40.7257549,
+  "lon": -0.3486977,
+  "tags": {
+    "name": "Casas de Alconzal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 1760849965,
+  "lat": 40.8832100,
+  "lon": -0.5768456,
+  "tags": {
+    "capital": "8",
+    "ele": "778",
+    "name": "Crivillén",
+    "place": "village",
+    "population": "91",
+    "population:date": "2025",
+    "ref:ine": "44087000101",
+    "wikidata": "Q1653447"
+  }
+},
+{
+  "type": "node",
+  "id": 2062223585,
+  "lat": 40.5071572,
+  "lon": 0.0212315,
+  "tags": {
+    "ele": "701",
+    "name": "Mas d'en Torres",
+    "name:ca": "Mas d'en Torres",
+    "place": "hamlet",
+    "population": "4",
+    "population:date": "2025",
+    "ref:ine": "12042001499"
+  }
+},
+{
+  "type": "node",
+  "id": 2063695829,
+  "lat": 40.7269798,
+  "lon": -0.0818483,
+  "tags": {
+    "alt_name": "la Pobla d'Alcolea",
+    "alt_name:es": "La Puebla de Alcolea",
+    "ele": "979",
+    "loc_name": "la Pobleta",
+    "name": "la Pobleta d'Alcolea",
+    "name:ca": "la Pobleta d'Alcolea",
+    "name:es": "La Pobleta d'Alcolea",
+    "old_name:ca": "La Pobleta del Riu",
+    "old_name:es": "La Pobleta del Río",
+    "place": "hamlet",
+    "population": "10",
+    "population:date": "2025",
+    "ref:ine": "12080001401",
+    "website": "https://www.morella.net/lapobleta/coneix-nos/?lang=es",
+    "wikidata": "Q17584297",
+    "wikipedia": "ca:La Pobla d'Alcolea"
+  }
+},
+{
+  "type": "node",
+  "id": 2092844595,
+  "lat": 40.6901440,
+  "lon": 0.0845723,
+  "tags": {
+    "ele": "1216",
+    "name": "Coratxà",
+    "name:ca": "Coratxà",
+    "name:es": "Coratxà",
+    "old_name:es": "Corachar",
+    "place": "hamlet",
+    "population": "11",
+    "population:date": "2025",
+    "ref:ine": "12093000401",
+    "source:name": "INE, Nomenclátor Geográfico de Municipios y Entidades de Población",
+    "wikidata": "Q10994671",
+    "wikipedia": "ca:Coratxà"
+  }
+},
+{
+  "type": "node",
+  "id": 2598517650,
+  "lat": 40.5014310,
+  "lon": 0.0011638,
+  "tags": {
+    "ele": "906",
+    "name": "l'Avellà",
+    "name:ca": "l'Avellà",
+    "name:es": "L'Avellà",
+    "old_name:es": "La Avella",
+    "place": "hamlet",
+    "population": "12",
+    "population:date": "2025",
+    "ref:ine": "12042000101"
+  }
+},
+{
+  "type": "node",
+  "id": 3299611081,
+  "lat": 40.9779724,
+  "lon": 0.0546622,
+  "tags": {
+    "addr:postcode": "44595",
+    "name": "Mas del Labrador",
+    "name:ca": "Mas del Llaurador",
+    "name:es": "Mas del Labrador",
+    "place": "hamlet",
+    "population": "0",
+    "source": "http://lospueblosdeshabitados.blogspot.com.es/2015/01/mas-del-labrador-teruel.html"
+  }
+},
+{
+  "type": "node",
+  "id": 3717853177,
+  "lat": 40.8702690,
+  "lon": -0.1340690,
+  "tags": {
+    "capital": "8",
+    "ele": "702",
+    "name": "La Ginebrosa",
+    "name:ca": "la Ginebrosa",
+    "name:es": "La Ginebrosa",
+    "place": "village",
+    "population": "169",
+    "population:date": "2025",
+    "ref:ine": "44118000101",
+    "wikidata": "Q24015109",
+    "wikipedia": "es:La Ginebrosa"
+  }
+},
+{
+  "type": "node",
+  "id": 4066335752,
+  "lat": 40.7521126,
+  "lon": -0.2974953,
+  "tags": {
+    "name": "Mas de Blas",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4823857802,
+  "lat": 41.1100046,
+  "lon": -0.4978730,
+  "tags": {
+    "name": "San Antonio",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 4841059726,
+  "lat": 41.0550567,
+  "lon": -0.4447503,
+  "tags": {
+    "name": "El Cenallo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 9114698018,
+  "lat": 41.2658230,
+  "lon": -0.0960803,
+  "tags": {
+    "name": "Urbanización La Peninsula",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 11685100876,
+  "lat": 40.5896940,
+  "lon": -0.6160552,
+  "tags": {
+    "name": "Casetas del Manzano",
+    "place": "hamlet",
+    "source": "IGN"
+  }
+},
+{
+  "type": "node",
+  "id": 12409797971,
+  "lat": 40.7223520,
+  "lon": -0.1732390,
+  "tags": {
+    "ele": "626",
+    "name": "les Ventes",
+    "name:ca": "les Ventes",
+    "name:es": "Las Ventas",
+    "place": "hamlet",
+    "population": "19",
+    "population:date": "2025",
+    "ref:ine": "12141000299"
+  }
+},
+{
+  "type": "node",
+  "id": 12415875019,
+  "lat": 40.5839621,
+  "lon": -0.0742677,
+  "tags": {
+    "name": "Mas de Casa Gran",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13084918855,
+  "lat": 40.5840456,
+  "lon": -0.0746386,
+  "tags": {
+    "name": "Sant Pere del Moll",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13084974366,
+  "lat": 40.5634934,
+  "lon": -0.1139862,
+  "tags": {
+    "name": "els Llivis",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13758145232,
+  "lat": 40.7421110,
+  "lon": -0.0619445,
+  "tags": {
+    "name": "Más de Hostal",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13758154059,
+  "lat": 40.7481344,
+  "lon": -0.0670140,
+  "tags": {
+    "name": "Casas de San Bernardo",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 13825501732,
+  "lat": 40.6392424,
+  "lon": -0.1745236,
+  "tags": {
+    "ele": "839",
+    "name": "el Xorrador",
+    "place": "hamlet",
+    "population": "2",
+    "population:date": "2025",
+    "ref:ine": "12061001899",
+    "wikidata": "Q117781305"
+  }
+},
+{
+  "type": "node",
+  "id": 14492770358,
+  "lat": 40.8694148,
+  "lon": -0.2217958,
+  "tags": {
+    "name": "Masía de Camarón",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 14492771107,
+  "lat": 40.8745759,
+  "lon": -0.2161471,
+  "tags": {
+    "name": "Casas de Cantalar",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 14492855640,
+  "lat": 40.8640884,
+  "lon": -0.2221902,
+  "tags": {
+    "name": "Caserío del Cuadrante",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 14492879004,
+  "lat": 40.8631240,
+  "lon": -0.2244401,
+  "tags": {
+    "name": "Masía de Juan Aguilar",
+    "place": "hamlet"
+  }
+}
+
+  ]
+}

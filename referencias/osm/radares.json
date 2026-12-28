@@ -1,0 +1,261 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API via overpass-rust v.0.5.0",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-28T20:36:08Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 992002177,
+   "lat": 41.2112105,
+   "lon": -0.4671794,
+   "tags": {
+    "direction": "150",
+    "highway": "speed_camera",
+    "maxspeed": "90",
+    "note": "F100 NACI N-232 Km 169.82 Venta del Barro DIR Alcañiz CL"
+   }
+  },
+  {
+   "type": "node",
+   "id": 992002547,
+   "lat": 41.0196537,
+   "lon": -0.0944504,
+   "tags": {
+    "direction": "300",
+    "highway": "speed_camera",
+    "maxspeed": "90",
+    "note": "F100 NACI N-232 Km 128.95 P.I. Las Horcas DIR Alcañiz CL"
+   }
+  },
+  {
+   "type": "node",
+   "id": 992003009,
+   "lat": 41.0517995,
+   "lon": -0.1762246,
+   "tags": {
+    "direction": "110",
+    "highway": "speed_camera",
+    "maxspeed": "90",
+    "note": "F080 A300 N-232 Km 137.82 Cruce N-211 DIR Alcañiz CL"
+   }
+  },
+  {
+   "type": "node",
+   "id": 992005704,
+   "lat": 40.9532524,
+   "lon": -0.227873,
+   "tags": {
+    "direction": "180",
+    "highway": "speed_camera",
+    "maxspeed": "90",
+    "note": "F100 A300 N-211 Km 228.15 Entrada Calanda DIR Teruel CL\nXQ3C+8V6 Calanda (Plus CODE Google Maps)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 992007200,
+   "lat": 41.01711,
+   "lon": 0.1993,
+   "tags": {
+    "direction": "260",
+    "highway": "speed_camera",
+    "maxspeed": "80",
+    "note": "F100 DURO N-420 Km 776.98 Calaceite DIR Alcañiz CL"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11189023888,
+   "lat": 40.6762149,
+   "lon": -0.9634168,
+   "tags": {
+    "direction": "180",
+    "highway": "speed_camera",
+    "maxspeed": "80"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 20135727,
+   "center": {
+    "lat": 41.2121097,
+    "lon": -0.4674344
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 992002177,
+     "role": "device"
+    },
+    {
+     "type": "node",
+     "ref": 9984595351,
+     "role": "from"
+    },
+    {
+     "type": "node",
+     "ref": 9984595388,
+     "role": "to"
+    }
+   ],
+   "tags": {
+    "enforcement": "maxspeed",
+    "maxspeed": "90",
+    "type": "enforcement"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 20135745,
+   "center": {
+    "lat": 40.9584024,
+    "lon": -0.2263472
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 992005704,
+     "role": "device"
+    },
+    {
+     "type": "node",
+     "ref": 4270160068,
+     "role": "to"
+    },
+    {
+     "type": "node",
+     "ref": 10857873633,
+     "role": "from"
+    }
+   ],
+   "tags": {
+    "enforcement": "maxspeed",
+    "maxspeed": "90",
+    "type": "enforcement"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 20135757,
+   "center": {
+    "lat": 41.0533904,
+    "lon": -0.1820196
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 992003009,
+     "role": "device"
+    },
+    {
+     "type": "node",
+     "ref": 13483503878,
+     "role": "to"
+    },
+    {
+     "type": "node",
+     "ref": 922490534,
+     "role": "from"
+    }
+   ],
+   "tags": {
+    "enforcement": "maxspeed",
+    "maxspeed": "90",
+    "type": "enforcement"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 20135766,
+   "center": {
+    "lat": 41.0163774,
+    "lon": -0.091427
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 992002547,
+     "role": "device"
+    },
+    {
+     "type": "node",
+     "ref": 13483495808,
+     "role": "to"
+    },
+    {
+     "type": "node",
+     "ref": 248030282,
+     "role": "from"
+    }
+   ],
+   "tags": {
+    "enforcement": "maxspeed",
+    "maxspeed": "90",
+    "type": "enforcement"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 20135783,
+   "center": {
+    "lat": 41.0183239,
+    "lon": 0.2039423
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 992007200,
+     "role": "device"
+    },
+    {
+     "type": "node",
+     "ref": 8254257150,
+     "role": "to"
+    },
+    {
+     "type": "node",
+     "ref": 8254928614,
+     "role": "from"
+    }
+   ],
+   "tags": {
+    "enforcement": "maxspeed",
+    "maxspeed": "80",
+    "type": "enforcement"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 20201137,
+   "center": {
+    "lat": 40.6777477,
+    "lon": -0.9615133
+   },
+   "members": [
+    {
+     "type": "node",
+     "ref": 11189023888,
+     "role": "device"
+    },
+    {
+     "type": "node",
+     "ref": 567525555,
+     "role": "from"
+    },
+    {
+     "type": "node",
+     "ref": 567525550,
+     "role": "to"
+    }
+   ],
+   "tags": {
+    "enforcement": "maxspeed",
+    "maxspeed": "80",
+    "type": "enforcement"
+   }
+  }
+ ]
+}

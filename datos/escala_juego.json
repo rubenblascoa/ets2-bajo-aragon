@@ -1,0 +1,8 @@
+{
+ "descripcion": "km reales (x=lon*111.32*cos41, z=-lat*111.2) a coordenadas de juego: X=a*x-b*z+tx, Z=a*z+b*x+tz; ajuste aproximado a ciudades de SCS",
+ "a": 49.241484309915485,
+ "b": 10.460731073108036,
+ "tx": -96034.13237046103,
+ "tz": 273194.98394000786,
+ "escala": 19.864781092110963
+}

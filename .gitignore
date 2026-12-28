@@ -1,0 +1,9 @@
+# Archivos del juego o de otros mods: nunca a git
+*.scs
+_extraido/
+sectores_*.txt
+# Compilacion y salidas regenerables
+bin/
+obj/
+salida/
+__pycache__/

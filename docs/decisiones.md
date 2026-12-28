@@ -1,0 +1,45 @@
+# Decisiones
+
+## 001 - Alcance completo, sin recorte por plazo (2026-12-28)
+- **Decisión (Rubén):** se mantiene el objetivo de hacer el proyecto completo. No hay fecha límite cercana: la entrega es "el año que viene". Sustituye a las "2 semanas" del plan.
+- **Alternativas:** recortar a Alcañiz; Alcañiz básico y un tramo corto de la A-1702.
+- **Motivo:** el plazo de 2 semanas no era una fecha oficial.
+- **Pendiente:** concretar el mes de entrega cuando se sepa.
+
+## 002 - Un único territorio continuo (2026-12-28)
+- **Decisión (Rubén):** todo a 1:1 y continuo, como en la realidad. Las carreteras entre pueblos se construyen enteras y se conduce de uno a otro sin saltos. El único enlace es el que une la zona con el mapa base.
+- **Alternativa:** zonas separadas con enlaces.
+- **Motivo:** debe ser igual que la realidad.
+- **Consecuencia:** Alcañiz y la Ruta del Silencio quedan unidos por los 53 km hasta Gargallo.
+
+## 003 - El folleto solo orienta (2026-12-28)
+- **Decisión (Rubén):** el mapa aportado está incompleto y sirve para hacerse una idea. El ámbito real se saca de OSM e IGN: ver [ambito.md](ambito.md).
+- **Nota:** es un folleto turístico de la Comarca, no el mapa de 2003 a 1:275.000 que cita el plan.
+
+## 004 - Se construye a 1:1 y enlazado, como dice el plan (2026-12-28)
+- **Decisión (Rubén):** la zona se hace a 1:1 y según el plan: zona propia enlazada con el mapa base. Si hace falta, la escala de tiempo se ajusta más adelante.
+- **Alternativas:** mapa propio independiente a 1:1; mantener las dos versiones.
+- **Motivo:** es lo que pide el plan. Las carreteras y el terreno se construyen igual en todos los casos, así que no cierra la puerta a un mapa propio.
+- **Riesgo aceptado:** la escala de tiempo se guarda una vez por mapa (1:19 general, 1:3 en ciudades según los valores por defecto de TruckLib), así que el reloj puede ir acelerado en la zona. Sin documentar el efecto en GPS y pagos: se prueba en la etapa 0.
+
+## 005 - Propuestas de la etapa 0, pendientes del OK de Rubén (2026-12-28)
+- **Propuesta:** quedarse en 1.52 con TruckLib 0.1.7; zona en el Atlántico (Alcañiz en x = -132000, z = 36000); enlace por ferry con Valencia solo con definiciones; reloj sin decidir (ni áreas de ciudad ni `village_area` lo han frenado en las pruebas).
+- **Alternativas:** actualizar el juego; situar la zona al sur (fuera de los límites del mapa mundial, también con ProMods); mapa independiente a escala 1.
+- **Motivo:** ver [viabilidad.md](viabilidad.md).
+
+## 006 - Zona 1:1 unida al mapa por todas sus carreteras (2026-12-28, decidido por Rubén)
+- **Decisión:** se entra al Bajo Aragón desde su sitio real y por cada carretera real (N-232, N-211, N-420, A-226), como si fuera parte del mapa. Dentro todo sigue a 1:1 y continuo. Ver [enlaces.md](enlaces.md).
+- **Motivo:** no tiene sentido llegar a la comarca por el océano. A 1:1 no cabe en su hueco: mide unos 48 x 80 km y el hueco unos 3 x 4 km.
+- **Consecuencia:** el terreno se guarda lejos, en la zona libre de la 005, y se une con pasos. **El barco y el ferry de Valencia se quitan** (Rubén: no pintan nada). Se pierde la única entrada que no tocaba sectores: con ProMods hará falta el paquete de enlaces aparte.
+
+## 007 - A la escala del juego y en su sitio, sin pasos (2026-12-28, decidido por Rubén)
+- **Decisión:** el Bajo Aragón se adapta a la escala de ETS2 y se construye en su hueco real, con las carreteras unidas a las del juego. Sin ferris ni pasos. **Sustituye a la escala 1:1 de las decisiones 002, 004 y 006** y a la zona del Atlántico de la 005. Sigue en pie que sea un territorio único y continuo.
+- **Motivo:** que sea parte del mapa y se conduzca seguido. A 1:1 no cabe en su sitio.
+- **Escala:** 1:19,9 ajustada con siete ciudades de SCS (error de 25 a 1.352 m, así que es aproximada). Plano: [escala_juego.png](escala_juego.png).
+- **Qué se pierde:** distancias reales. Alcañiz-Híjar pasa de 31,9 a 1,6 km; Alcañiz-Gargallo de 53,3 a 2,7 km. En los pueblos hay que elegir qué calles e hitos entran, y las curvas cerradas se suavizan.
+- **Qué se gana:** el reloj, el GPS y el mapa mundial deberían funcionar como en el resto del juego (por probar).
+- **Pendiente:** el título y los objetivos del TFG hablan de 1:1 (docs/plan.md, sin tocar). ProMods necesita versión propia, porque se modifican sectores existentes.
+
+## 008 - Radares en su sitio real (2026-12-28, decidido por Rubén)
+- **Decisión:** los radares fijos se colocan donde están en la realidad, con su sentido y su límite. Lista en [radares.md](radares.md).
+- **Consecuencia:** con la escala 1:19,9 la posición se pasa sobre la carretera del juego. Dos radares separados 9 km quedan a unos 450 m.
