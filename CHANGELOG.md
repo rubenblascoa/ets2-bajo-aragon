@@ -2,7 +2,10 @@
 
 La versión está en `mod/manifest.sii`.
 
-## 0.0.2 (en curso)
+## 0.0.3 (2026-12-29)
+- La ciudad se llama "Alcañiz", sin "(prueba)".
+
+## 0.0.2 (2026-12-28)
 - Repositorio, comando único `ba11`, validador, comparador de registros y pruebas automáticas.
 - El mismo código genera siempre el mismo fichero.
 - Icono y descripción propios.

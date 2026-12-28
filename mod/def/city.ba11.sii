@@ -2,7 +2,7 @@ SiiNunit
 {
 city_data : city.ba11_alcaniz
 {
-	city_name: "Alcañiz (prueba)"
+	city_name: "Alcañiz"
 	country: spain
 	population: 16000
 
