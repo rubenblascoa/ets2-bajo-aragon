@@ -61,7 +61,7 @@ rot(ax, plano(41.0505, -.1326), "ALCAÑIZ", (14, 24), 21, True)
 for n, x, z, d in [("1  Zaragoza", -50243, 45961, (-86, 12)), ("2  Lleida", -46398, 46402, (12, 14)), ("3  Tarragona", -44570, 48636, (-30, 20)), ("4  Costa (Vinaròs)", -47271, 51794, (-40, -22)), ("5  Monreal", -53417, 48598, (-40, 20)), ("6  Teruel", -53035, 51331, (-40, -22))]:
     ax.scatter(x, z, s=230, c="#F2C230", edgecolors="#222", linewidths=1.8, zorder=11); rot(ax, (x, z), n, d, 14, True)
 for c, t in [(AZ, "Carreteras principales y seis entradas"), (NA, "Alcañiz y alrededores"), (MO, "Ruta del Silencio"), (VE, "Carreteras entre pueblos"), ("#C9C5BB", "Lo que ya trae el juego")]: ax.plot([], [], c=c, lw=5, label=t)
-ax.set_xlim(-54300, -43900); ax.set_ylim(52350, 45250); ax.legend(loc="lower right", fontsize=13, frameon=False); f.subplots_adjust(.01, .01, .99, .91); f.savefig(f"{SAL}/1 - General.png", dpi=110, facecolor=F); plt.close(f)
+ax.set_xlim(-54300, -43900); ax.set_ylim(52350, 45250); ax.legend(loc="lower right", fontsize=13, frameon=False); f.subplots_adjust(.01, .01, .99, .91); f.savefig(f"{SAL}/01 - General.png", dpi=110, facecolor=F); plt.close(f)
 # --- Alcañiz
 f, ax = lienzo(16, 14.5, "Alcañiz: todas las calles, a 1:2", "179 calles con nombre, con sus edificios de Catastro. En el juego, edificios y anchos de calle a tamaño real.")
 L = json.load(open("data/calles_alcaniz.json")); P = np.array([p for l in L for p in l]); U = np.array([utm(*p) for p in P]); m = U.mean(0); d = (U-m)/1000
@@ -84,7 +84,7 @@ for n, la, lo, k in [("Castillo", 41.0484, -.1327, (-150, -12)), ("Santa María 
     q = plano(la, lo); ax.scatter(*q, s=95, c="#C62828", edgecolors="white", linewidths=1.5, zorder=11); ax.annotate(n, q, xytext=k, textcoords="offset points", fontsize=13, weight="bold", path_effects=h(), zorder=12, va="center", arrowprops=dict(arrowstyle="-", color="#999", lw=1) if abs(k[0]) > 50 else None)
 for n, x, zz in [("a Zaragoza", -1140, -770), ("a Caspe y Lleida", 380, -930), ("a Calanda y Teruel", -1090, 640), ("a Castelserás", -480, 880), ("a Valdealgorfa y la costa", 480, 1000)]: ax.text(A[0]+x, A[1]+zz, n, fontsize=13, color=AZ, weight="bold", path_effects=h(4), zorder=13)
 ax.plot([A[0]-20, A[0]+180], [A[1]-900]*2, c="#222", lw=4); ax.text(A[0]+80, A[1]-915, "200 m de juego", ha="center", va="bottom", fontsize=11)
-ax.set_xlim(A[0]-1150, A[0]+1100); ax.set_ylim(A[1]+1020, A[1]-960); f.subplots_adjust(.01, .01, .99, .91); f.savefig(f"{SAL}/2 - Alcañiz.png", dpi=110, facecolor=F); plt.close(f)
+ax.set_xlim(A[0]-1150, A[0]+1100); ax.set_ylim(A[1]+1020, A[1]-960); f.subplots_adjust(.01, .01, .99, .91); f.savefig(f"{SAL}/02 - Alcañiz.png", dpi=110, facecolor=F); plt.close(f)
 # --- Ruta del Silencio
 f, ax = lienzo(15, 15, "Ruta del Silencio (A-1702)", "De Gargallo a Cantavieja: 68 km reales, 55,6 de ellos por la A-1702 (2,8 km de juego). Arriba el trazado; abajo, la altitud real."); ax.set_position([.02, .27, .96, .64]); rios(ax, 2.5)
 for r in R:
@@ -100,4 +100,4 @@ a2 = f.add_axes([.07, .05, .89, .17], facecolor=F); a2.fill_between(v, alt, 800,
 for n, la, lo, _, _ in H:
     u = np.array(utm(la, lo)); d = np.hypot(*(e-u).T); i = d.argmin()
     if d[i] < 700 and "Villarluengo (" not in n: y = float(np.interp(km[i], v, alt)); a2.plot([km[i]]*2, [y, y+60], c="#777", lw=1); a2.text(km[i], y+70, n.split(" (")[0].replace("Miradores de los ", "").replace("Puerto de ", ""), fontsize=10.5, ha="left" if km[i] < 2 else "right" if km[i] > v[-1]-3 else "center")
-f.savefig(f"{SAL}/3 - Ruta del Silencio.png", dpi=110, facecolor=F); print("km perfil", v[-1], "alt", alt.min(), alt.max(), len(pol), "edificios")
+f.savefig(f"{SAL}/03 - Ruta del Silencio.png", dpi=110, facecolor=F); print("km perfil", v[-1], "alt", alt.min(), alt.max(), len(pol), "edificios")

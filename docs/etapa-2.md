@@ -1,10 +1,10 @@
-# Etapa 2: documentación y plano (pendiente del OK de Rubén)
+# Etapa 2: documentación y plano (aprobada por Rubén el 2026-12-29)
 
 El mensaje de la etapa estaba escrito para 1:1. Se ha hecho con la escala vigente, 1:19,9 y en su sitio real (decisiones 007 y 010), con los requisitos nuevos de Rubén (011, 012 y 013). Los kilómetros se dan en real y en juego.
 
 ![Plano](plano.png)
 
-**Esquemas para verlo de un vistazo:** general, Alcañiz y Ruta del Silencio, en `docs/esquemas/`.
+**Esquemas para verlo de un vistazo:** quince planos en `docs/esquemas/`. Se rehacen con `scripts/datos/esquemas.py` (1 a 3) y `scripts/datos/esquemas2.py` (4 a 15).
 
 ## 1. Dónde va y dónde se une
 La zona ocupa el hueco entre Zaragoza, Lleida, Tarragona, Castellón y Teruel. Fuera de los enlaces, ninguna carretera nuestra queda a menos de 350 m de una del juego base con Iberia. **Sin comprobar:** montañas y decorado de SCS en cada trazado (en la N-232 hubo que mover tres montañas) y ProMods.
@@ -79,7 +79,7 @@ Son **179 calles con nombre y 43,1 km**, incluidos el paseo de Andrade, la aveni
 - Anchos de calle y edificios a tamaño real. Lo que encoge es el largo de la calle y el fondo de las manzanas: en el 41 %, una fila de casas sirve para dos calles.
 - El ensanche se nota hasta 2,4 km de juego del centro. Más allá, incluidos los seis enlaces, no cambia nada. Los kilómetros de carretera de la tabla están sin contar ese ensanche.
 - El tramo de la N-232 ya hecho habrá que rehacerlo en la etapa 3, porque Alcañiz crece.
-- Es una excepción a "misma escala en toda la zona": necesita tu OK.
+- Es una excepción a "misma escala en toda la zona": aprobada el 2026-12-29.
 - **Riesgo:** 21,5 km de calle con edificios es lo más pesado del mod. Se mide el rendimiento en la v0.2, antes de seguir.
 
 ![Alcañiz](plano_alcaniz.png)

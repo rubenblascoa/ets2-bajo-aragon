@@ -63,9 +63,9 @@
 
 ## 012 - Todas las calles de Alcañiz (2026-12-29, requisito obligatorio de Rubén)
 - **Decisión:** entran todas las calles de Alcañiz, también las secundarias. Lista: [calles_alcaniz.csv](calles_alcaniz.csv).
-- **Consecuencia (propuesta, pendiente de OK):** el casco va a 1:2 y el ensanche se reparte alrededor. Alternativas: 1:1 (se traga los pueblos vecinos) y 1:3 (no hay fondo para las casas).
+- **Consecuencia (aprobada el 2026-12-29):** el casco va a 1:2 y el ensanche se reparte alrededor. Alternativas: 1:1 (se traga los pueblos vecinos) y 1:3 (no hay fondo para las casas).
 - **Anula** la idea de no construir las calles que no caben ([plan-escala-juego.md](plan-escala-juego.md)).
 
 ## 013 - Todos los pueblos de paso, como son (2026-12-29, requisito mínimo de Rubén)
 - **Decisión:** entra todo pueblo que cruce una carretera del mod, parecido al real, también fuera de la comarca. Lista: [pueblos.csv](pueblos.csv).
-- **Límite:** el largo de la travesía se reduce, porque a 1:19,9 no hay sitio entre pueblos (propuesta, pendiente de OK).
+- **Límite:** el largo de la travesía se reduce, porque a 1:19,9 no hay sitio entre pueblos (aprobado el 2026-12-29).

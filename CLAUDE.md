@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 2 (documentación y plano): hecha, pendiente del OK de Rubén** al plano, los km por versión y los recortes ([docs/etapa-2.md](docs/etapa-2.md)). Etapas 0 y 1 cerradas. No empezar la 2B ni la 3 hasta que las mande.
+**Etapa 2 (documentación y plano): aprobada por Rubén el 2026-12-29** ([docs/etapa-2.md](docs/etapa-2.md)). Quedan pendientes las hojas LiDAR y las fotos. Etapas 0 y 1 cerradas. No empezar la 2B ni la 3 hasta que las mande.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
