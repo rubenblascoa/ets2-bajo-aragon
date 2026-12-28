@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 1 (repositorio y herramientas): en curso.** La etapa 0 está aprobada ([docs/viabilidad.md](docs/viabilidad.md)). Falta: repo en GitHub y que Rubén lo active y cargue. No pasar a la etapa 2 sin su OK.
+**Etapa 1 (repositorio y herramientas): en curso.** La etapa 0 está aprobada ([docs/viabilidad.md](docs/viabilidad.md)). Falta: que Rubén lo active en su juego y cargue, y su OK a `docs/datos-grandes.md` y `docs/plan-escala-juego.md`. No pasar a la etapa 2 sin su OK.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Adaptación del plan a la escala del juego, pendiente de OK: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -47,6 +47,7 @@ Además:
 - Pruebas: `dotnet test tests`. No necesitan el juego y también corren en GitHub Actions.
 
 ## Repositorio
+- GitHub: `rubenblascoa/ets2-bajo-aragon`, **privado**. `gh` está en `C:/Program Files/GitHub CLI`.
 - Una rama y un issue por etapa (`etapa-1-repositorio`). Commits pequeños en español.
 - La versión está solo en `mod/manifest.sii`. Cada versión se apunta en `CHANGELOG.md` y cada dato, textura o modelo en `CREDITOS.md` antes de usarlo.
 - Datos grandes: [docs/datos-grandes.md](docs/datos-grandes.md).
