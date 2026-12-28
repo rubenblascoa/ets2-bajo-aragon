@@ -104,12 +104,9 @@ La versión para la 1.52 es la **2.72**, y Rubén ya la tiene. La página oficia
 
 ## 7. Cómo repetirlo
 ```
-source herramientas/net.sh && compilar
-python herramientas/prueba_c.py
-mapa pruebaB <sectores de Iberia extraidos> salida
-mapa pruebaC datos/prueba_c.json <base.scs> salida
-powershell -File herramientas/ver_editor.ps1 -Mapa europe
+.\ba11 -SinInstalar
 ```
+Las pruebas B, C y D de la etapa 0 siguen en `src/generador/Etapa0`; se lanzan con `ba11 pruebaB`, `pruebaC` y `pruebaD`.
 
 ## 8. Prueba D: entrada por Zaragoza (preparada, solo "compila")
 - **Dónde:** el juego tiene una autovía al sureste de Zaragoza, sin dibujar en el mapa, que se corta en x = -50243, z = 45961, en el hueco del Bajo Aragón. Se alarga 200 m desde ese nodo.

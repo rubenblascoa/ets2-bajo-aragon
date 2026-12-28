@@ -2,7 +2,7 @@
 
 ## 2026-12-28: preparación y etapa 0
 - **Rubén:** definió objetivo, alcance, reglas y estándar de calidad; decidió hacer el proyecto completo, continuo y a 1:1; aportó el mapa de referencia. Condujo las pruebas B y C en el juego (ida, vuelta y ferry).
-- **Claude Code (Opus 5.6):** guardó los documentos; descargó y analizó OSM y el MDT del IGN; escribió las herramientas de `herramientas/`; hizo las pruebas A, B y C, las cargó en el editor en una carpeta aislada y redactó `ambito.md` y `viabilidad.md`.
+- **Claude Code (Opus 5.6):** guardó los documentos; descargó y analizó OSM y el MDT del IGN; escribió las herramientas de `src/` y `scripts/`; hizo las pruebas A, B y C, las cargó en el editor en una carpeta aislada y redactó `ambito.md` y `viabilidad.md`.
 - **Errores de la IA corregidos en la sesión:** rutas mal calculadas por no contar las rotondas; puerto orientado al revés, detectado al medir la longitud; primera ubicación de la zona fuera del mapa mundial.
 - **Otros errores de la IA, detectados al probar en el juego:** faltaban datos de la ciudad (el juego se cerraba) y el país de los nodos; dos hipótesis falsas sobre el reloj (`CityArea` y `village_area`).
 - **Rubén (segunda parte):** rechazó entrar por el océano, quitó el ferry, decidió pasar a la escala del juego con carreteras continuas (decisión 007) y pidió los radares en su sitio real. Condujo las pruebas D y E.

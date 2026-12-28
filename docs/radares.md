@@ -2,7 +2,7 @@
 
 Requisito de Rubén (2026-12-28): los radares del mod van donde están en la vida real, con su sentido y su límite.
 
-Fuente: OpenStreetMap (ODbL), descargado el 2026-12-28 con `herramientas/radares.py`. **Por contrastar** con la lista oficial de la DGT y, si se puede, en la zona.
+Fuente: OpenStreetMap (ODbL), descargado el 2026-12-28 con `scripts/datos/radares.py`. **Por contrastar** con la lista oficial de la DGT y, si se puede, en la zona.
 
 | Carretera | Punto km | Lugar | Vigila el sentido | Límite | Posición |
 |---|---|---|---|---|---|

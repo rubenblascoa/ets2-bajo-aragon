@@ -1,6 +1,6 @@
 # Ámbito real del proyecto
 
-Completa el folleto `referencias/bajo_aragon.jpg`, que solo orienta. Datos de OpenStreetMap descargados el 2026-12-28 (© colaboradores de OpenStreetMap, ODbL), en `referencias/osm/`.
+Completa el folleto `referencias/bajo_aragon.jpg`, que solo orienta. Datos de OpenStreetMap descargados el 2026-12-28 (© colaboradores de OpenStreetMap, ODbL), en `data/osm/`.
 Longitudes calculadas sobre el eje de OSM, por el camino más corto entre centros de población. Falta contrastarlas con el IGN. "a" minúscula: antigua nacional o travesía.
 
 ## Ejes principales
