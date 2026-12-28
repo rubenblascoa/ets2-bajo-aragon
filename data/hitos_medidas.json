@@ -1,0 +1,242 @@
+{
+ "Castillo de los Calatravos": {
+  "lat": 41.0484,
+  "lon": -0.1327,
+  "local_x": 77,
+  "local_y": -286,
+  "altitud": 384,
+  "planta_m": [
+   81.0,
+   51.5
+  ],
+  "area_m2": 1556,
+  "plantas_max": 4,
+  "ref_catastral": "1083205YL4418C",
+  "separacion_m": 9.8
+ },
+ "Santa María la Mayor": {
+  "lat": 41.0514,
+  "lon": -0.1326,
+  "local_x": 74,
+  "local_y": 47,
+  "altitud": 340,
+  "planta_m": [
+   85.2,
+   70.8
+  ],
+  "area_m2": 4119,
+  "plantas_max": 1,
+  "ref_catastral": "1086604YL4418E",
+  "separacion_m": 21.4
+ },
+ "Ayuntamiento de Alcañiz": {
+  "lat": 41.0505,
+  "lon": -0.1326,
+  "local_x": 77,
+  "local_y": -53,
+  "altitud": 334,
+  "planta_m": [
+   58.3,
+   36.6
+  ],
+  "area_m2": 1196,
+  "plantas_max": 5,
+  "ref_catastral": "1085503YL4418E",
+  "separacion_m": 8.1
+ },
+ "Lonja": {
+  "lat": 41.0506,
+  "lon": -0.1324,
+  "local_x": 94,
+  "local_y": -41,
+  "altitud": 332,
+  "planta_m": [
+   58.3,
+   36.6
+  ],
+  "area_m2": 1196,
+  "plantas_max": 5,
+  "ref_catastral": "1085503YL4418E",
+  "separacion_m": 2.7
+ },
+ "Iglesia de los Escolapios": {
+  "lat": 41.0502,
+  "lon": -0.1323,
+  "local_x": 104,
+  "local_y": -86,
+  "altitud": 341,
+  "planta_m": [
+   68.0,
+   44.7
+  ],
+  "area_m2": 2401,
+  "plantas_max": 5,
+  "ref_catastral": "1184201YL4418C",
+  "separacion_m": 10.0
+ },
+ "Iglesia de San Francisco": {
+  "lat": 41.045,
+  "lon": -0.1306,
+  "local_x": 266,
+  "local_y": -658,
+  "altitud": 338,
+  "planta_m": [
+   48.0,
+   26.0
+  ],
+  "area_m2": 1076,
+  "plantas_max": 1,
+  "ref_catastral": "1379801YL4417G",
+  "separacion_m": 14.8
+ },
+ "Santo Domingo": {
+  "lat": 41.0519,
+  "lon": -0.1382,
+  "local_x": -398,
+  "local_y": 87,
+  "altitud": 307,
+  "planta_m": [
+   47.9,
+   15.4
+  ],
+  "area_m2": 615,
+  "plantas_max": 1,
+  "ref_catastral": "0686904YL4408N",
+  "separacion_m": 3.3
+ },
+ "Ermita de Pueyos": {
+  "lat": 41.0662,
+  "lon": -0.148,
+  "local_x": -1274,
+  "local_y": 1648,
+  "altitud": 387,
+  "planta_m": [
+   63.7,
+   23.5
+  ],
+  "area_m2": 901,
+  "plantas_max": 2,
+  "ref_catastral": "002401100YL34E",
+  "separacion_m": 10.2
+ },
+ "Hospital nuevo": {
+  "lat": 41.0596,
+  "lon": -0.1333,
+  "local_x": -15,
+  "local_y": 955,
+  "altitud": 330,
+  "planta_m": [
+   9.6,
+   4.3
+  ],
+  "area_m2": 41,
+  "plantas_max": 1,
+  "ref_catastral": "44013A05400511",
+  "separacion_m": 94.1
+ },
+ "Hospital Comarcal": {
+  "lat": 41.0451,
+  "lon": -0.1299,
+  "local_x": 324,
+  "local_y": -645,
+  "altitud": 336,
+  "planta_m": [
+   101.3,
+   52.3
+  ],
+  "area_m2": 4126,
+  "plantas_max": 8,
+  "ref_catastral": "1379802YL4417G",
+  "separacion_m": 13.0
+ },
+ "Estación de autobuses": {
+  "lat": 41.0422,
+  "lon": -0.1279,
+  "local_x": 503,
+  "local_y": -962,
+  "altitud": 351,
+  "planta_m": [
+   33.5,
+   22.2
+  ],
+  "area_m2": 592,
+  "plantas_max": 6,
+  "ref_catastral": "1378842YL4417E",
+  "separacion_m": 32.3
+ },
+ "ITV": {
+  "lat": 41.0225,
+  "lon": -0.0973,
+  "local_x": 3148,
+  "local_y": -3064,
+  "altitud": 451,
+  "planta_m": [
+   115.0,
+   65.7
+  ],
+  "area_m2": 5105,
+  "plantas_max": 1,
+  "ref_catastral": "4353920YL4445S",
+  "separacion_m": 17.2
+ },
+ "Centro comercial oeste": {
+  "lat": 41.0505,
+  "lon": -0.1562,
+  "local_x": -1906,
+  "local_y": -118,
+  "altitud": 324,
+  "planta_m": [
+   80.0,
+   60.8
+  ],
+  "area_m2": 4207,
+  "plantas_max": 2,
+  "ref_catastral": "9386001YL3498N",
+  "separacion_m": 29.3
+ },
+ "Boxes del circuito": {
+  "lat": 41.0782,
+  "lon": -0.199,
+  "local_x": -5602,
+  "local_y": 2841,
+  "altitud": 372,
+  "planta_m": [
+   2040.6,
+   562.1
+  ],
+  "area_m2": 640697,
+  "plantas_max": 3,
+  "ref_catastral": "5511109YL3551B",
+  "separacion_m": 193.9
+ },
+ "Torre del Campamento": {
+  "lat": 41.0359,
+  "lon": -0.1226,
+  "local_x": 971,
+  "local_y": -1646,
+  "altitud": 432,
+  "planta_m": [
+   3.1,
+   2.9
+  ],
+  "area_m2": 9,
+  "plantas_max": 1,
+  "ref_catastral": "44013A03600066",
+  "separacion_m": 109.1
+ },
+ "Iglesia de Villarluengo": {
+  "lat": 40.6484,
+  "lon": -0.5302,
+  "local_x": -32081,
+  "local_y": -45718,
+  "altitud": 1113,
+  "planta_m": [
+   17.0,
+   10.5
+  ],
+  "area_m2": 169,
+  "plantas_max": 3,
+  "ref_catastral": "8918502YL0082N",
+  "separacion_m": 7.5
+ }
+}
