@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 1 (repositorio y herramientas): en curso.** La etapa 0 está aprobada ([docs/viabilidad.md](docs/viabilidad.md)). Falta: repo en GitHub, comparar el registro con y sin el mod, y que Rubén lo active y cargue. No pasar a la etapa 2 sin su OK.
+**Etapa 1 (repositorio y herramientas): en curso.** La etapa 0 está aprobada ([docs/viabilidad.md](docs/viabilidad.md)). Falta: repo en GitHub y que Rubén lo active y cargue. No pasar a la etapa 2 sin su OK.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Adaptación del plan a la escala del juego, pendiente de OK: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -56,4 +56,5 @@ Además:
 - Una ciudad necesita 8 `map_x_offsets` y 8 `map_y_offsets`; sin ellos el juego se cierra. El editor no lo detecta: probar siempre en el juego.
 - Todo nodo lleva país (España = 42).
 - Nunca distribuir `europe.mbd`.
+- El error `bre_tra1` del registro es del propio juego. Windows no deja llamar `con` a un archivo.
 - Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.

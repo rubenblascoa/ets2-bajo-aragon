@@ -18,8 +18,8 @@ foreach ($caso in 'sin', 'con') {
     if ((Test-Path $log) -and (Get-Item $log).LastWriteTime -gt $t -and (Select-String $log -Pattern 'save game loaded' -Quiet)) { Start-Sleep 8; break } }
   $solo = $p.HasExited
   if (-not $solo) { Stop-Process -Id $p.Id -Force; $p.WaitForExit() }
-  Start-Sleep 2; Copy-Item $log "$dir\$caso.txt" -Force
+  Start-Sleep 2; Copy-Item $log "$dir\${caso}_mod.txt" -Force   # "con.txt" es un nombre reservado de Windows
   "$caso el mod: $([int]((Get-Date) - $t).TotalSeconds) s$(if ($solo) { ' (EL JUEGO SE CERRO SOLO)' })"
 }
-& $Dotnet $Ba11 registro "$dir\sin.txt" "$dir\con.txt"
+& $Dotnet $Ba11 registro "$dir\sin_mod.txt" "$dir\con_mod.txt"
 exit $LASTEXITCODE

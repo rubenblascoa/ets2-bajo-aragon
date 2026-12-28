@@ -142,7 +142,7 @@ El paso sin barco funciona: aviso, lista de destinos y llegada a la zona 1:1. El
 - **Resultado (capturas):** pasa el túnel y el punto donde estaban los muros, y llega al dinosaurio de Alcañiz. El GPS calculó la ruta entera: 86 km y 1 h 15 min al salir. Sin manchas en el cielo. El juego no se cerró solo.
 
 ## 10. Cierre de la etapa 0: lo que queda abierto
-- **`bre_tra1`:** único error de mapa del registro. Sale también con las pruebas B y C, y no menciona nada nuestro. Falta verlo con el juego sin nuestros mods para descartarlo del todo.
+- **`bre_tra1`: aclarado en la etapa 1, no es nuestro.** Sale igual con el juego sin ningún mod nuestro.
 - **Vuelta de Alcañiz a Zaragoza:** el muro de ese sentido está quitado en los datos, pero las capturas no muestran a nadie recorriéndolo.
 - **Sin probar:** ProMods, encargos y pagos, FPS, reloj dentro de Alcañiz, coche BMW.
 - **DLC:** solo se ha probado con todos los DLC instalados, no con juego base + Iberia.
