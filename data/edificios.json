@@ -1,0 +1,635 @@
+{
+ "44004": {
+  "edificios": 956,
+  "usos": {
+   "1_residential": 640,
+   "3_industrial": 165,
+   "2_agriculture": 137,
+   "4_3_publicServices": 7,
+   "4_2_retail": 3
+  },
+  "plantas": {
+   "0": 3,
+   "1": 298,
+   "2": 197,
+   "3": 271,
+   "4": 182,
+   "5": 5
+  }
+ },
+ "44013": {
+  "edificios": 5114,
+  "usos": {
+   "1_residential": 3363,
+   "3_industrial": 345,
+   "4_1_office": 13,
+   "4_3_publicServices": 74,
+   "4_2_retail": 52,
+   "2_agriculture": 1222
+  },
+  "plantas": {
+   "0": 33,
+   "1": 1997,
+   "2": 1177,
+   "3": 589,
+   "4": 732,
+   "5": 423,
+   "6": 163
+  }
+ },
+ "44014": {
+  "edificios": 2242,
+  "usos": {
+   "1_residential": 1368,
+   "3_industrial": 514,
+   "4_3_publicServices": 42,
+   "4_2_retail": 13,
+   "4_1_office": 2,
+   "2_agriculture": 271
+  },
+  "plantas": {
+   "0": 20,
+   "1": 655,
+   "2": 430,
+   "3": 428,
+   "4": 592,
+   "5": 107,
+   "6": 10
+  }
+ },
+ "44025": {
+  "edificios": 3342,
+  "usos": {
+   "3_industrial": 479,
+   "1_residential": 2156,
+   "4_3_publicServices": 43,
+   "2_agriculture": 622,
+   "4_2_retail": 28,
+   "4_1_office": 5
+  },
+  "plantas": {
+   "0": 7,
+   "1": 1101,
+   "2": 714,
+   "3": 890,
+   "4": 581,
+   "5": 46,
+   "6": 3
+  }
+ },
+ "44031": {
+  "edificios": 360,
+  "usos": {
+   "4_2_retail": 2,
+   "3_industrial": 40,
+   "1_residential": 207,
+   "4_3_publicServices": 7,
+   "2_agriculture": 104
+  },
+  "plantas": {
+   "1": 166,
+   "2": 83,
+   "3": 107,
+   "4": 4
+  }
+ },
+ "44038": {
+  "edificios": 336,
+  "usos": {
+   "3_industrial": 38,
+   "1_residential": 239,
+   "4_3_publicServices": 7,
+   "2_agriculture": 52
+  },
+  "plantas": {
+   "1": 96,
+   "2": 66,
+   "3": 111,
+   "4": 61,
+   "5": 2
+  }
+ },
+ "44040": {
+  "edificios": 414,
+  "usos": {
+   "1_residential": 230,
+   "2_agriculture": 87,
+   "3_industrial": 86,
+   "4_3_publicServices": 5,
+   "4_2_retail": 4,
+   "4_1_office": 1
+  },
+  "plantas": {
+   "0": 2,
+   "1": 142,
+   "2": 73,
+   "3": 119,
+   "4": 78
+  }
+ },
+ "44051": {
+  "edificios": 2611,
+  "usos": {
+   "1_residential": 1717,
+   "3_industrial": 282,
+   "2_agriculture": 543,
+   "4_2_retail": 9,
+   "4_3_publicServices": 19,
+   "4_1_office": 3
+  },
+  "plantas": {
+   "0": 20,
+   "1": 1028,
+   "2": 449,
+   "3": 689,
+   "4": 389,
+   "5": 34,
+   "6": 2
+  }
+ },
+ "44059": {
+  "edificios": 926,
+  "usos": {
+   "1_residential": 422,
+   "4_3_publicServices": 10,
+   "3_industrial": 193,
+   "2_agriculture": 293,
+   "4_2_retail": 5
+  },
+  "plantas": {
+   "0": 4,
+   "1": 391,
+   "2": 176,
+   "3": 262,
+   "4": 85,
+   "5": 8
+  }
+ },
+ "44060": {
+  "edificios": 201,
+  "usos": {
+   "1_residential": 114,
+   "3_industrial": 52,
+   "4_3_publicServices": 4,
+   "2_agriculture": 28,
+   "4_2_retail": 1
+  },
+  "plantas": {
+   "1": 52,
+   "2": 40,
+   "3": 103,
+   "4": 6
+  }
+ },
+ "44061": {
+  "edificios": 165,
+  "usos": {
+   "4_3_publicServices": 5,
+   "1_residential": 85,
+   "3_industrial": 66,
+   "2_agriculture": 9
+  },
+  "plantas": {
+   "1": 59,
+   "2": 32,
+   "3": 46,
+   "4": 28
+  }
+ },
+ "44068": {
+  "edificios": 873,
+  "usos": {
+   "1_residential": 607,
+   "3_industrial": 138,
+   "4_3_publicServices": 9,
+   "4_2_retail": 7,
+   "2_agriculture": 108
+  },
+  "plantas": {
+   "0": 3,
+   "1": 200,
+   "2": 160,
+   "3": 266,
+   "4": 215,
+   "5": 28,
+   "6": 1
+  }
+ },
+ "44071": {
+  "edificios": 1845,
+  "usos": {
+   "3_industrial": 459,
+   "1_residential": 891,
+   "4_3_publicServices": 39,
+   "2_agriculture": 427,
+   "4_2_retail": 12
+  },
+  "plantas": {
+   "0": 6,
+   "1": 658,
+   "2": 380,
+   "3": 570,
+   "4": 218,
+   "5": 13
+  }
+ },
+ "44077": {
+  "edificios": 234,
+  "usos": {
+   "1_residential": 101,
+   "2_agriculture": 46,
+   "4_3_publicServices": 6,
+   "3_industrial": 59,
+   "4_2_retail": 1
+  },
+  "plantas": {
+   "1": 115,
+   "2": 40,
+   "3": 71,
+   "4": 8
+  }
+ },
+ "44081": {
+  "edificios": 520,
+  "usos": {
+   "4_3_publicServices": 6,
+   "2_agriculture": 37,
+   "3_industrial": 73,
+   "1_residential": 395,
+   "4_2_retail": 2
+  },
+  "plantas": {
+   "0": 1,
+   "1": 110,
+   "2": 119,
+   "3": 194,
+   "4": 95,
+   "5": 1
+  }
+ },
+ "44101": {
+  "edificios": 476,
+  "usos": {
+   "2_agriculture": 96,
+   "3_industrial": 134,
+   "1_residential": 232,
+   "4_3_publicServices": 4,
+   "4_2_retail": 2
+  },
+  "plantas": {
+   "0": 2,
+   "1": 155,
+   "2": 107,
+   "3": 148,
+   "4": 64
+  }
+ },
+ "44112": {
+  "edificios": 461,
+  "usos": {
+   "1_residential": 302,
+   "4_3_publicServices": 5,
+   "3_industrial": 43,
+   "2_agriculture": 108
+  },
+  "plantas": {
+   "0": 2,
+   "1": 181,
+   "2": 99,
+   "3": 127,
+   "4": 50,
+   "5": 2
+  }
+ },
+ "44121": {
+  "edificios": 218,
+  "usos": {
+   "3_industrial": 55,
+   "1_residential": 138,
+   "4_3_publicServices": 6,
+   "2_agriculture": 18,
+   "4_2_retail": 1
+  },
+  "plantas": {
+   "1": 45,
+   "2": 47,
+   "3": 88,
+   "4": 37,
+   "5": 1
+  }
+ },
+ "44123": {
+  "edificios": 685,
+  "usos": {
+   "1_residential": 322,
+   "3_industrial": 212,
+   "4_3_publicServices": 3,
+   "4_2_retail": 1,
+   "2_agriculture": 146
+  },
+  "plantas": {
+   "1": 181,
+   "2": 233,
+   "3": 192,
+   "4": 73,
+   "5": 6
+  }
+ },
+ "44128": {
+  "edificios": 1726,
+  "usos": {
+   "3_industrial": 76,
+   "1_residential": 1144,
+   "4_3_publicServices": 18,
+   "4_2_retail": 11,
+   "4_1_office": 4,
+   "2_agriculture": 458
+  },
+  "plantas": {
+   "0": 6,
+   "1": 675,
+   "2": 247,
+   "3": 518,
+   "4": 257,
+   "5": 20,
+   "6": 3
+  }
+ },
+ "44152": {
+  "edificios": 1334,
+  "usos": {
+   "3_industrial": 184,
+   "1_residential": 999,
+   "2_agriculture": 137,
+   "4_3_publicServices": 11,
+   "4_2_retail": 3
+  },
+  "plantas": {
+   "0": 5,
+   "1": 268,
+   "2": 344,
+   "3": 314,
+   "4": 389,
+   "5": 14
+  }
+ },
+ "44153": {
+  "edificios": 262,
+  "usos": {
+   "1_residential": 146,
+   "3_industrial": 81,
+   "2_agriculture": 29,
+   "4_3_publicServices": 6
+  },
+  "plantas": {
+   "1": 64,
+   "2": 75,
+   "3": 111,
+   "4": 12
+  }
+ },
+ "44159": {
+  "edificios": 579,
+  "usos": {
+   "1_residential": 306,
+   "3_industrial": 139,
+   "4_2_retail": 2,
+   "2_agriculture": 123,
+   "4_3_publicServices": 5
+  },
+  "plantas": {
+   "0": 2,
+   "1": 165,
+   "2": 99,
+   "3": 160,
+   "4": 141,
+   "5": 12
+  }
+ },
+ "44162": {
+  "edificios": 487,
+  "usos": {
+   "3_industrial": 87,
+   "1_residential": 260,
+   "4_3_publicServices": 6,
+   "4_2_retail": 7,
+   "2_agriculture": 97
+  },
+  "plantas": {
+   "1": 149,
+   "2": 96,
+   "3": 165,
+   "4": 72,
+   "5": 5
+  }
+ },
+ "44182": {
+  "edificios": 304,
+  "usos": {
+   "1_residential": 141,
+   "3_industrial": 108,
+   "4_3_publicServices": 4,
+   "2_agriculture": 47
+  },
+  "plantas": {
+   "0": 1,
+   "1": 107,
+   "2": 65,
+   "3": 107,
+   "4": 23,
+   "5": 1
+  }
+ },
+ "44187": {
+  "edificios": 382,
+  "usos": {
+   "1_residential": 202,
+   "3_industrial": 106,
+   "4_3_publicServices": 10,
+   "4_2_retail": 1,
+   "2_agriculture": 62
+  },
+  "plantas": {
+   "1": 104,
+   "2": 83,
+   "3": 173,
+   "4": 22
+  }
+ },
+ "44194": {
+  "edificios": 339,
+  "usos": {
+   "1_residential": 176,
+   "3_industrial": 71,
+   "4_2_retail": 2,
+   "4_3_publicServices": 2,
+   "2_agriculture": 84
+  },
+  "plantas": {
+   "1": 100,
+   "2": 38,
+   "3": 106,
+   "4": 92,
+   "5": 3
+  }
+ },
+ "44202": {
+  "edificios": 1240,
+  "usos": {
+   "1_residential": 851,
+   "3_industrial": 162,
+   "4_2_retail": 4,
+   "4_3_publicServices": 14,
+   "2_agriculture": 203
+  },
+  "plantas": {
+   "0": 8,
+   "1": 485,
+   "2": 273,
+   "3": 332,
+   "4": 136,
+   "5": 4,
+   "6": 2
+  }
+ },
+ "44217": {
+  "edificios": 1288,
+  "usos": {
+   "1_residential": 793,
+   "4_3_publicServices": 15,
+   "3_industrial": 78,
+   "2_agriculture": 393,
+   "4_2_retail": 1,
+   "4_1_office": 1
+  },
+  "plantas": {
+   "0": 8,
+   "1": 508,
+   "2": 154,
+   "3": 533,
+   "4": 85
+  }
+ },
+ "44225": {
+  "edificios": 180,
+  "usos": {
+   "1_residential": 83,
+   "3_industrial": 40,
+   "2_agriculture": 52,
+   "4_3_publicServices": 3
+  },
+  "plantas": {
+   "1": 70,
+   "2": 40,
+   "3": 54,
+   "4": 15,
+   "5": 1
+  }
+ },
+ "44234": {
+  "edificios": 533,
+  "usos": {
+   "2_agriculture": 69,
+   "3_industrial": 130,
+   "4_3_publicServices": 8,
+   "1_residential": 319,
+   "4_2_retail": 2
+  },
+  "plantas": {
+   "0": 1,
+   "1": 158,
+   "2": 98,
+   "3": 194,
+   "4": 81,
+   "5": 1
+  }
+ },
+ "44243": {
+  "edificios": 330,
+  "usos": {
+   "1_residential": 190,
+   "4_3_publicServices": 7,
+   "3_industrial": 68,
+   "4_2_retail": 1,
+   "2_agriculture": 60
+  },
+  "plantas": {
+   "1": 104,
+   "2": 78,
+   "3": 79,
+   "4": 65,
+   "5": 4
+  }
+ },
+ "44254": {
+  "edificios": 765,
+  "usos": {
+   "3_industrial": 241,
+   "1_residential": 437,
+   "2_agriculture": 74,
+   "4_3_publicServices": 7,
+   "4_2_retail": 1
+  },
+  "plantas": {
+   "0": 1,
+   "1": 202,
+   "2": 199,
+   "3": 233,
+   "4": 123,
+   "5": 7
+  }
+ },
+ "44274": {
+  "edificios": 442,
+  "usos": {
+   "1_residential": 231,
+   "4_3_publicServices": 9,
+   "3_industrial": 118,
+   "4_2_retail": 2,
+   "2_agriculture": 76
+  },
+  "plantas": {
+   "0": 3,
+   "1": 122,
+   "2": 92,
+   "3": 155,
+   "4": 66,
+   "5": 4
+  }
+ },
+ "44282": {
+  "edificios": 81,
+  "usos": {
+   "4_3_publicServices": 4,
+   "3_industrial": 40,
+   "1_residential": 31,
+   "2_agriculture": 6
+  },
+  "plantas": {
+   "0": 1,
+   "1": 23,
+   "2": 33,
+   "3": 24
+  }
+ },
+ "50074": {
+  "edificios": 5852,
+  "usos": {
+   "1_residential": 3531,
+   "3_industrial": 707,
+   "2_agriculture": 1468,
+   "4_3_publicServices": 78,
+   "4_2_retail": 32,
+   "4_1_office": 8
+  },
+  "plantas": {
+   "0": 15,
+   "1": 2575,
+   "2": 1129,
+   "3": 980,
+   "4": 957,
+   "5": 173,
+   "6": 23
+  }
+ }
+}

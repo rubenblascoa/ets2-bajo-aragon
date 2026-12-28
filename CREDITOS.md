@@ -8,6 +8,9 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/osm/*` | OpenStreetMap, descargado el 2026-12-28 | ODbL 1.0, © colaboradores de OpenStreetMap | sí: trazado de la N-232 |
 | `data/ruta_escala.json`, `data/prueba_c.json` | derivados de OpenStreetMap; el segundo también del MDT05 | ODbL 1.0 | el primero, sí |
 | `data/ign/mdt5_a1409.*` | MDT05 del IGN, recorte | CC BY 4.0, obra derivada de MDT05 CC-BY 4.0 scne.es | no: solo en la prueba C |
+| `data/ign/hitos_km.json`, `data/ign/vertices.json` | IGN, hitos kilométricos y vértices geodésicos, 2026-12-29 | CC BY 4.0 scne.es (comprobada en el servicio de elevaciones; por confirmar en estos dos) | no: comprobaciones |
+| `data/edificios.json`, `data/hitos_medidas.json` | cálculo propio sobre edificios INSPIRE de la Dirección General del Catastro y MDT25 del IGN | uso gratuito citando a la D. G. del Catastro; MDT25 CC BY 4.0 scne.es | todavía no |
+| `data/tramos.json`, `data/tramos_reales.json`, `data/calles_alcaniz.json`, `docs/tramos.csv`, `docs/calles_alcaniz.csv`, `docs/pueblos.csv` | derivados de OpenStreetMap | ODbL 1.0 | todavía no |
 | `data/escala_juego.json` | cálculo propio | GPL v2 | sí |
 | `referencias/bajo_aragon.jpg` | folleto turístico de la Comarca, aportado por Rubén | **derechos de terceros, sin licencia** | no: solo para mirar |
 

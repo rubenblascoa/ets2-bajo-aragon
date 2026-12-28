@@ -1,0 +1,85 @@
+pueblo,tipo,habitantes,version,carretera,metros_al_centro,metros_travesia,relacion,lat,lon
+Abenfigo,hamlet,37,v0.1,A-226,68,120,cruza,40.8162,-0.274
+Allepuz,village,93,v0.1,A-226,58,,cruza,40.4925,-0.7291
+Bordón,village,114,v0.1,A-226,75,,cruza,40.6871,-0.3218
+Calanda,village,3772,v0.1,A-226,250,1800,cruza,40.9403,-0.2315
+Cantavieja,town,685,v0.1,A-226,83,780,cruza,40.5253,-0.4062
+Casas de Cantalar,hamlet,,v0.1,A-226,46,,cruza,40.8746,-0.2161
+Caserío del Cuadrante,hamlet,,v0.1,A-226,192,0,cruza,40.8641,-0.2222
+Castellote,village,414,v0.1,A-226,22,600,cruza,40.7992,-0.318
+Cedrillas,village,641,v0.1,A-226,247,,cruza,40.436,-0.8529
+Corbalán,village,118,v0.1,A-226,840,,junto,40.4032,-0.9853
+Fortanete,village,193,v0.1,A-226,120,,cruza,40.5051,-0.5208
+Las Planas,hamlet,9,v0.1,A-226,97,80,cruza,40.7293,-0.3153
+Los Alagones,hamlet,8,v0.1,A-226,172,80,cruza,40.723,-0.3065
+Mas de Blas,hamlet,,v0.1,A-226,54,20,cruza,40.7521,-0.2975
+Masía de Camarón,hamlet,,v0.1,A-226,23,,cruza,40.8694,-0.2218
+Masía de Juan Aguilar,hamlet,,v0.1,A-226,196,0,cruza,40.8631,-0.2244
+Mirambel,village,92,v0.1,A-226,176,,cruza,40.5867,-0.3425
+Monteagudo del Castillo,village,40,v0.1,A-226,160,,cruza,40.4569,-0.8176
+Olocau del Rey,village,112,v0.1,A-226,2,,cruza,40.6376,-0.3399
+Villarroya de los Pinares,village,155,v0.1,A-226,50,,cruza,40.5303,-0.6683
+Caspe,town,9636,v0.1,N-211 este,248,20,cruza,41.2368,-0.0395
+Mequinenza,village,2177,v0.1,N-211 este,20,,cruza,41.3757,0.3042
+Poblado de Pescadores,hamlet,272,v0.1,N-211 este,521,0,junto,41.2492,-0.0495
+Torre de los Frailes,hamlet,,v0.1,N-211 este,90,0,cruza,41.0521,-0.117
+Torrente de Cinca,village,1028,v0.1,N-211 este,645,,junto,41.4731,0.3348
+la Granja d'Escarp,village,990,v0.1,N-211 este,907,,junto,41.4191,0.3524
+Castel de Cabra,village,79,v0.1,N-211 oeste,178,,cruza,40.8025,-0.6943
+Cosa,village,53,v0.1,N-211 oeste,249,,cruza,40.834,-1.1353
+La Mata de los Olmos,village,254,v0.1,N-211 oeste,148,380,cruza,40.8659,-0.5213
+Los Olmos,village,113,v0.1,N-211 oeste,308,0,junto,40.8768,-0.487
+Martín del Río,village,365,v0.1,N-211 oeste,95,,cruza,40.8445,-0.8956
+Montalbán,village,1140,v0.1,N-211 oeste,159,,cruza,40.8333,-0.799
+Vivel del Río Martín,village,57,v0.1,N-211 oeste,118,,cruza,40.8705,-0.9405
+Azaila,village,94,v0.1,N-232 norte,28,380,cruza,41.2912,-0.4943
+Híjar,town,1728,v0.1,N-232 norte,98,1340,cruza,41.1747,-0.4516
+Quinto,town,1885,v0.1,N-232 norte,76,,cruza,41.4249,-0.4976
+Casas de San Bernardo,hamlet,,v0.1,N-232 sur,757,,junto,40.7481,-0.067
+Enroig,hamlet,13,v0.1,N-232 sur,142,,cruza,40.5131,0.12
+Monroyo,village,318,v0.1,N-232 sur,155,120,cruza,40.7877,-0.0335
+Morella,village,2041,v0.1,N-232 sur,397,,junto,40.6188,-0.0998
+Más de Hostal,hamlet,,v0.1,N-232 sur,218,,cruza,40.7421,-0.0619
+Sant Jordi,village,597,v0.1,N-232 sur,503,,junto,40.5087,0.3314
+Traiguera,village,1276,v0.1,N-232 sur,353,,junto,40.5247,0.29
+Xert,village,651,v0.1,N-232 sur,857,,junto,40.5186,0.1586
+la Jana,village,672,v0.1,N-232 sur,283,,junto,40.5123,0.2525
+la Pobleta d'Alcolea,hamlet,10,v0.1,N-232 sur,351,,junto,40.727,-0.0818
+Calaceite,village,926,v0.1,N-420,112,,cruza,41.0167,0.1892
+Caseres,village,239,v0.1,N-420,659,,junto,41.0395,0.2512
+Corbera d'Ebre,village,996,v0.1,N-420,19,,cruza,41.0776,0.4777
+Falset,town,2680,v0.1,N-420,713,,junto,41.1451,0.8196
+Gandesa,town,3099,v0.1,N-420,222,,cruza,41.052,0.4389
+Mas del Labrador,hamlet,0,v0.1,N-420,185,,cruza,40.978,0.0547
+Móra d'Ebre,town,5570,v0.1,N-420,611,,junto,41.0893,0.6413
+Móra la Nova,village,3202,v0.1,N-420,573,,junto,41.1005,0.6517
+Pradell de la Teixeta,village,162,v0.1,N-420,977,,junto,41.1567,0.876
+Valdealgorfa,village,579,v0.1,N-420,157,460,cruza,40.9902,-0.0339
+Valdeltormo,village,301,v0.1,N-420,86,,cruza,40.987,0.0839
+les Comes,hamlet,68,v0.1,N-420,399,,junto,41.1351,0.82
+Castelserás,village,803,v0.4,A-1409,195,0,cruza,40.9815,-0.1442
+Puigmoreno,hamlet,268,v0.4,TE-V-7032,118,60,cruza,41.108,-0.2523
+Valmuel,hamlet,158,v0.4,TE-V-7032,146,40,cruza,41.1271,-0.2152
+Cañada de Benatanduz,village,35,v0.6,A-1702,44,240,cruza,40.5789,-0.5369
+Ejulve,village,170,v0.6,A-1702,43,440,cruza,40.7756,-0.5544
+Gargallo,village,87,v0.6,A-1702,55,180,cruza,40.8361,-0.5838
+Villarluengo,village,116,v0.6,A-1702,191,160,cruza,40.6488,-0.5293
+La Cañada de Verich,village,72,v0.7,A-1406/A-1409,36,420,cruza,40.8659,-0.0991
+La Codoñera,village,313,v0.7,A-1406/A-1409,9,200,cruza,40.934,-0.0852
+La Ginebrosa,village,169,v0.7,A-1406/A-1409,113,340,cruza,40.8703,-0.1341
+Torrevelilla,village,156,v0.7,A-1406/A-1409,96,420,cruza,40.9026,-0.109
+Belmonte de San José,village,108,v0.7,A-1409,107,200,cruza,40.875,-0.0632
+Torrecilla de Alcañiz,village,440,v0.7,A-1409,47,420,cruza,40.962,-0.0909
+Albalate del Arzobispo,village,1828,v0.7,A-223,218,,cruza,41.1219,-0.5119
+Alcorisa,village,3231,v0.7,A-223,46,2360,cruza,40.8917,-0.3821
+Andorra,town,7184,v0.7,A-223,168,860,cruza,40.9753,-0.4443
+San Antonio,hamlet,,v0.7,A-223,206,,cruza,41.11,-0.4979
+Urrea de Gaén,village,451,v0.7,A-223,246,,cruza,41.1586,-0.47
+Mas de las Matas,village,1216,v0.7,A-225,5,1180,cruza,40.8331,-0.2418
+Berge,village,220,v0.7,Alcorisa - Berge - Molinos - Ejulve,82,360,cruza,40.8577,-0.4271
+Foz-Calanda,village,280,v0.7,Foz-Calanda,84,100,cruza,40.9222,-0.2666
+La Cerollera,village,71,v0.7,La Cerollera - N-232,56,420,cruza,40.8399,-0.055
+Aguaviva,village,554,v0.7,Las Parras de Castellote,87,700,cruza,40.8227,-0.1975
+Las Parras de Castellote,village,40,v0.7,Las Parras de Castellote,39,120,cruza,40.7755,-0.244
+Molinos,village,231,v0.7,Seno - Castellote,124,100,cruza,40.8199,-0.4504
+Seno,village,39,v0.7,Seno - Castellote,132,40,cruza,40.8127,-0.3378
