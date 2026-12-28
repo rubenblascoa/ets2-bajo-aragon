@@ -1,0 +1,6 @@
+Bajo Aragón (Teruel) a la escala de ETS2. En desarrollo.
+
+De momento: carretera continua de Zaragoza a Alcañiz por la N-232, sin relieve ni pueblos.
+Requisitos: ETS2 1.52 y DLC Iberia. Todavía no es compatible con ProMods.
+
+Datos: (c) colaboradores de OpenStreetMap (ODbL).
