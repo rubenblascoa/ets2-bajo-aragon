@@ -37,6 +37,10 @@ def solapes(losetas, P, margen=.1):
             if hh > margen: yield float(hh), int(kk), paso
 
 if __name__ == "__main__":
+    from matorral import propias
+    O = propias(); T = sorted(solapes(leer(), O), reverse=True); n = len({k for _, k, _ in T})
+    print(f"nuestra red: {len(O)} puntos, tapados {n}", [(round(h, 1), O[k].round().tolist()) for h, k, _ in T[:4]])
+    if n: sys.exit(1)
     P, E = puntos_scs(); S = sorted(solapes(leer(), P), reverse=True)
     print(f"{len(P)} puntos de SCS; tapados por terreno propio: {len(S)}, en {len({E[k] for _, k, _ in S})} carreteras o cruces")
     for h, k, paso in S[:12]: print(f"  {h:5.1f} m por encima; loseta de paso {paso}; {P[k].round(1).tolist()} {E[k]}")

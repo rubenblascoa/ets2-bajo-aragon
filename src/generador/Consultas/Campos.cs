@@ -8,7 +8,7 @@ static class Campos
     {
         if (File.Exists(Path.Combine(dir, "base.scs"))) { using var juego = new Juego(dir); dir = Directory.CreateTempSubdirectory("ba11c").FullName; foreach (var s in sectores) juego.Sector(s, dir); }
         var m = Insercion.Abrir(dir, sectores); var cuenta = new SortedDictionary<string, Dictionary<string, int>>(); int n = 0;
-        foreach (var i in m.MapItems.Values.Where(i => i is Road r ? r.RoadType.ToString() == tipo : i is Prefab p && p.Model.ToString() == tipo).Take(60)) { n++; Anotar(i, "", 0); }
+        foreach (var i in m.MapItems.Values.Where(i => i is Road r ? r.RoadType.ToString() == tipo : i is Prefab p && p.Model.ToString() == tipo || i is Curve k && k.Model.ToString() == tipo).Take(60)) { n++; Anotar(i, "", 0); }
         Console.WriteLine($"{tipo}: {n}");
         foreach (var (c, v) in cuenta) Console.WriteLine($"  {c}: {string.Join(" | ", v.OrderByDescending(x => x.Value).Take(5).Select(x => $"{x.Key} x{x.Value}"))}");
 

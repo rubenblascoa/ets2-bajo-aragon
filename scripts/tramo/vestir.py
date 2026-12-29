@@ -7,23 +7,7 @@ sys.stdout.reconfigure(encoding="utf-8"); random.seed(11)
 R = json.load(open("data/red.json", encoding="utf-8")); PZ = {p["nombre"]: p for p in R["piezas"]}
 TRAMO = [("poligono_norte", "gasolinera"), ("gasolinera", "avda_zaragoza"), ("avda_zaragoza", "n232a_n211a")]
 EN = [next(e for e in R["enlaces"] if (e["de"], e["a"]) == t) for t in TRAMO]
-MED = {r["token"]: r for r in csv.DictReader(open("salida/medidas.csv", encoding="utf-8"), delimiter=";")}
-# cara: hacia donde mira la fachada en el modelo (visto en scripts/catalogo.sh). tipo: que edificios reales puede representar. plantas aproximadas
-C = [("ibe_4", "-z", "casa", 2, ["default", "v1"]), ("ibe_5", "-z", "casa", 2, ["default", "v1"]), ("ibe_1", "-z", "casa", 2, ["default", "v1"]), ("ibe_8", "-z", "casa", 2, ["default", "v1"]),
-     ("ibe_0", "-z", "casa", 2, ["default", "v1"]), ("ibe_3", "-z", "casa", 2, ["default", "v1"]), ("ibe_2", "-z", "casa", 2, ["default"]),
-     ("ibe_9", "+z", "casa", 2, ["base"]), ("ibe_1m006", "-z", "casa", 1, ["var1", "var2"]),
-     ("ibe_22", "+z", "piso", 3, ["orig_close"]), ("ibe_17", "+z", "piso", 4, ["base"]), ("ibe_12", "+z", "piso", 4, ["default"]), ("ibe_20001", "+z", "piso", 4, ["tiles", "brick"]), ("ibe_2r001", "+z", "piso", 3, ["plaster", "brick"]),
-     ("ibe_2g003", "+z", "piso", 4, ["win_ends"]), ("ibe_0900k", "+z", "piso", 3, ["default"]), ("ibe_27", "+z", "oficina", 3, ["v1"]), ("ibe_1l001", "-z", "piso", 5, ["default"]),
-     ("ibe_16", "+z", "nave", 1, ["base"]), ("ibe_24", "+z", "nave", 1, ["base"]), ("ibe_23", "+z", "nave", 1, ["garage"]), ("ibe_7", "+z", "nave", 1, ["back_full"]), ("ibe_13", "+z", "nave", 2, ["full_house"]), ("ibe_6", "+z", "nave", 2, ["base"]),
-     ("ibe_0z001", "-z", "nave", 2, ["shop", "garage"]), ("ibe_0u001", "-z", "tienda", 2, ["default"]), ("ibe_0w007", "-z", "tienda", 2, ["v0", "v1", "v2"]), ("ibe_0v003", "+z", "tienda", 1, ["var1", "var2", "var3"]), ("ibe_1r002", "+z", "tienda", 2, ["es_1", "es_2"]),
-     ("ibe_18", "+z", "bar", 1, ["full_house"]), ("ibe_11001", "-z", "hotel", 3, ["default"]), ("ibe_0900i", "-z", "tienda", 2, ["front"]), ("ibe_1l005", "-z", "oficina", 1, ["default"])]
-SIRVE = {"residential": {"casa", "piso"}, "industrial": {"nave", "tienda"}, "2_retail": {"tienda", "nave", "bar"}, "1_office": {"oficina", "nave"}, "3_publicServices": {"oficina", "piso"}, "?": {"casa"}}
-
-def caja(t, cara):
-    m = MED[t]; x0, z0, w, d = float(m["min_x"]), float(m["min_z"]), float(m["ancho_x"]), float(m["fondo_z"])
-    # fachada, fondo, centro a lo largo y distancia del origen a la linea de fachada
-    return (w, d, x0+w/2, -z0) if cara == "-z" else (w, d, -(x0+w/2), z0+d)
-
+from modelos import C, MED, SIRVE, caja
 ejes, base = [], 0.
 for e in EN:
     x = np.array(e["eje"]); s = np.r_[0, np.cumsum(np.hypot(*np.diff(x, axis=0).T))]; ejes.append((base, base+s[-1], x, s)); base += s[-1]
@@ -81,7 +65,8 @@ for lado in ("der", "izq"):
             if hecho: break
 for b in sal: b["vista"] = 900 if float(MED[b["modelo"]]["alto_y"]) > 14 else 600
 # castillo en su cerro, orientado como el real (eje largo de Catastro); modelo provisional de Iberia hasta la etapa del monumento
-CAS = np.array([-48832., 48445.]); a = math.radians(0); d = np.array([math.cos(a), math.sin(a)])
+CAS = np.array([-48823., 48445.])                                  # 9 m al este del sitio real: a 1:2 la ladera hasta la N-232a no cabia
+a = math.radians(0); d = np.array([math.cos(a), math.sin(a)])
 sal.append(dict(modelo="ibe_2000t", variante="default", aspecto="default", x=CAS[0], z=CAS[1], giro=0., planta=esquinas(CAS, d, 28, 42).round(2).tolist(), real="castillo", uso="monumento", s=-1, vista=1500))
 # farolas: cada 28 m, alternando lado, en el borde de la acera; postes y mobiliario van con la carretera
 far = []

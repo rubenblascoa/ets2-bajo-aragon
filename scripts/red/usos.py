@@ -8,7 +8,7 @@ sys.path[:0] = ["scripts/datos", "scripts/red"]
 from geo import utm
 PASTO, LABRADO, RASTROJO, OLIVAR, MATORRAL, PINAR, ROCA, URBANO, HIERBA, RIBERA, TIERRA, ASFALTO = range(12)
 #          suelo          vegetacion [(token, densidad)]      nombres comprobados en def/world/terrain_material.sii y vegetation.sii
-CLASES = [("dlc_it_31", [("10ibe", 90)]), ("ibe_26", []), ("dlc_it_32", []), ("ibe_09", [("5ibe", 260)]), ("ibe_01", [("3ibe", 220), ("11ibe", 60)]), ("ibe_12", [("pines_01_ibe", 260), ("pines_03_ibe", 120)]),
+CLASES = [("dlc_it_31", [("10ibe", 45)]), ("ibe_26", []), ("dlc_it_32", []), ("ibe_09", [("5ibe", 260)]), ("ibe_01", [("v2_61i", 110), ("3ibe", 45)]), ("ibe_12", [("pines_01_ibe", 260), ("pines_03_ibe", 120)]),
           ("ibe_19", [("1ibe", 70)]), ("ibe_07", []), ("dlc_fr_3", [("2ibe", 60)]), ("dlc_fr_4", [("v2_75", 260), ("12ibe", 60)]), ("ibe_09", []), ("ibe_42", [])]
 PASO = 10.; X0, X1, Y0, Y1 = 720000., 757000., 4533000., 4567000.      # UTM 30N, metros
 NX, NY = int((X1-X0)/PASO), int((Y1-Y0)/PASO)
@@ -41,13 +41,17 @@ def _capa(c, s):
     return _capas[c, s]
 _r = np.random.default_rng(7); _R = gaussian_filter(_r.standard_normal((1024, 1024)), 3, mode="wrap"); _R /= _R.std()
 def ruido(p, k): return map_coordinates(_R, [p[..., 1]/k % 1023, p[..., 0]/k % 1023], order=1)
+def parcela(p):
+    """Donde OSM no tiene dato: campos inventados pero verosimiles (secano del Bajo Aragon), de unos 100 x 65 m y con lindes algo torcidas."""
+    q = np.floor(np.stack([(p[..., 0]*.94+p[..., 1]*.34+7*ruido(p, 60.))/100, (p[..., 1]*.94-p[..., 0]*.34+7*ruido(p[..., ::-1], 60.))/65], -1)).astype(np.int64)
+    h = (q[..., 0]*73856093 ^ q[..., 1]*19349663) % 100
+    return np.select([h < 42, h < 60, h < 74, h < 86], [RASTROJO, LABRADO, PASTO, OLIVAR], MATORRAL)
 def pesos(U, p, dentro):
     """U: UTM; p: posicion en el juego; dentro: 1 en el casco (1:2), 0 fuera (1:20). -> peso de cada clase, sumando 1."""
     rc = [(Y1-U[..., 1])/PASO-.5, (U[..., 0]-X0)/PASO-.5]; W = np.zeros(p.shape[:-1]+(n,), np.float32)
     for c in range(10):
         W[..., c] = map_coordinates(_capa(c, 1.2), rc, order=1, cval=0)*dentro+map_coordinates(_capa(c, 5.), rc, order=1, cval=0)*(1-dentro)
-    f = 1-np.clip(W.sum(-1), 0, 1); a = ruido(p, 9.)                    # sin dato: secano con manchas de matorral
-    W[..., PASTO] += f*np.clip(.5+a, 0, 1); W[..., MATORRAL] += f*np.clip(.5-a, 0, 1); return W
+    f = 1-np.clip(W.sum(-1), 0, 1); np.put_along_axis(W, (c := parcela(p))[..., None], np.take_along_axis(W, c[..., None], -1)+f[..., None], -1); return W
 def cuadros(W):
     """Suelo principal, segundo suelo y opacidad 0-15 del juego: en el limite entre dos, mitad y mitad por los dos lados."""
     o = np.argsort(-W, -1); a, b = o[..., 0], o[..., 1]; wa, wb = np.take_along_axis(W, a[..., None], -1)[..., 0], np.take_along_axis(W, b[..., None], -1)[..., 0]

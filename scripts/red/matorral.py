@@ -12,13 +12,12 @@ def empalme():
     return np.array([[p[0]+d[0]*t-d[1]*l, p[1], p[2]+d[1]*t+d[0]*l] for t in np.arange(0, L+1, 6) for l in (-14, -7, 0, 7, 14)])
 
 def propias():
-    """Calzada de nuestra red: eje y 5 m a cada lado."""
-    P = []
+    """Calzada de nuestra red, por su curva real: eje y a los lados hasta el borde del arcen (6 m) o de la acera (8 m)."""
+    P = []; R = {(e["de"], e["a"], e["via"]): np.array(e["eje"], float) for e in json.load(open("data/red.json", encoding="utf-8"))["enlaces"]}; ac = {tuple(a) for a in json.load(open("data/tramo_vestido.json", encoding="utf-8"))["acera"]}
     for e in json.load(open("salida/relieve.json", encoding="utf-8"))["enlaces"]:
-        n = np.array(e["nodos"], float)
-        for a, b in zip(n, n[1:]):
-            d = (b-a)[[0, 2]]; d = d/np.hypot(*d); t = np.linspace(0, 1, 8)[:, None]
-            for l in (-5, 0, 5): P.append(a+(b-a)*t+np.array([-d[1]*l, 0, d[0]*l]))
+        x, n = R[e["de"], e["a"], e["via"]], np.array(e["nodos"], float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(x, axis=0).T))]
+        sn = np.array([s[np.hypot(*(x-q[[0, 2]]).T).argmin()] for q in n]); y = np.interp(s, sn, n[:, 1]); d = np.gradient(x, axis=0); d /= np.hypot(*d.T)[:, None]; m = 8. if (e["de"], e["a"]) in ac else 6.
+        for l in (-m, -m/2, 0, m/2, m): P.append(np.c_[x[:, 0]-d[:, 1]*l, y+(.15 if abs(l) == 8 else 0), x[:, 1]+d[:, 0]*l])      # la acera va 15 cm mas alta
     return np.vstack(P)
 
 def cuadros(ruta="salida/relieve.bin"):

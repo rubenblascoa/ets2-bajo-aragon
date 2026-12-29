@@ -2,6 +2,12 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.4 (2026-12-29)
+- N-232 y demás carreteras: líneas de borde, arcén asfaltado en las nacionales, línea continua en curva, quitamiedos e hitos de arista.
+- Paisaje de campos en vez de matorral seguido; tendidos, masías y pacas.
+- Casco de Alcañiz: unos 650 edificios más, según Catastro; aceras y farolas en las avenidas; el castillo se ve al llegar.
+- Corregido: explanadas que tapaban la N-232a y el paso inferior de la A-1409. `solapes.py` vigila ahora también nuestras carreteras.
+
 ## 0.2.3 (2026-12-29)
 - Corregido: matorrales que atravesaban la calzada en el empalme de Zaragoza con la N-232 y en puntos de nuestra red. La vegetación del terreno ahora respeta todas las carreteras.
 - Comprobación nueva y obligatoria: `scripts/red/matorral.py`. `solapes.py` sigue la curva real de cada carretera.

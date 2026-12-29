@@ -46,6 +46,8 @@ sealed class Zona(Map m, Juego juego, string red)
 
     readonly HashSet<(string, string)> Aceras = [.. JsonDocument.Parse(File.ReadAllText("data/tramo_vestido.json")).RootElement.GetProperty("acera").EnumerateArray().Select(a => (a[0].GetString(), a[1].GetString()))];
 
+    readonly HashSet<(string, string)> Farolas = [.. JsonDocument.Parse(File.ReadAllText("data/tramo_vestido.json")).RootElement.TryGetProperty("farolas_via", out var fv) ? fv.EnumerateArray().Select(a => (a[0].GetString(), a[1].GetString())) : []];
+
     void Piezas()
     {
         foreach (var e in j.GetProperty("piezas").EnumerateArray())
@@ -97,6 +99,7 @@ sealed class Zona(Map m, Juego juego, string red)
             for (int i = 0; i < l.Count; i++)
             {
                 var r = l[i]; r.Right.Look = acera ? "2_ibe" : "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera ? "ibe_sw_3m_a" : "ibe_sh_15";
+                if (de == "zaragoza" && Sin("muestra")) Muestra(r, i);
                 r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
                 foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })
                 {
@@ -108,13 +111,39 @@ sealed class Zona(Map m, Juego juego, string red)
                     { t.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(v[c][k]) }); t.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(nn[c][k]) }); }
                     Suelos(t.QuadData, [.. T[i].GetProperty("m" + lado).EnumerateArray().SelectMany(q => q.EnumerateArray().Select(b => b.GetByte()))]);
                     if (acera && (i + (lado == "der" ? 0 : 1)) % 2 == 0) { var ar = (lado == "der" ? r.Right : r.Left).Vegetation[0]; ar.Name = "v2_66i"; ar.Density = 800; ar.From = 1; ar.To = 2.2f; ar.Scale = VegetationScale.Percent50to80; }     // arbolado de calle: una carretera si y otra no, alternando lado
-                    if (!acera) Vegetacion((lado == "der" ? r.Right : r.Left).Vegetation, T[i].GetProperty("v" + lado).GetInt32(), 5, 16);
+                    if (!acera) Vegetacion((lado == "der" ? r.Right : r.Left).Vegetation, T[i].GetProperty("v" + lado).GetInt32(), 8, 17);
                 }
                 for (float t = 0; t < 1; t += .25f) Eje.Add(Vector3.Lerp(r.Node.Position, r.ForwardNode.Position, t));
             }
             Vias.Add((via, de, a, l));
         }
         Console.WriteLine($"red: {piezas.Count} piezas y {Vias.Sum(v => v.trozos.Count)} carreteras en {Vias.Count} tramos; rejillas distintas {distintas}");
+    }
+
+    // Tendidos, masias y pacas (salida/paisaje.json, lo calcula relieve.py)
+    public void Paisaje(string fichero)
+    {
+        var v = JsonDocument.Parse(File.ReadAllText(fichero)).RootElement; int postes = 0, objetos = 0;
+        foreach (var l in v.GetProperty("tendidos").EnumerateArray())
+        {
+            var P = l.EnumerateArray().Select(V).ToList(); Curve c = null;
+            for (int i = 1; i < P.Count; i++) { c = c == null ? Curve.Add(m, P[0], P[1], "ibe_0z001") : c.Append(P[i]); c.CenterPartVariation = "default"; c.Look = "default"; c.FirstPart = "start1"; c.LastPart = "end1"; c.FixedStep = 30; c.ViewDistance = 600; c.RandomSeed = 1; postes++; }
+        }
+        foreach (var o in v.GetProperty("objetos").EnumerateArray())
+        {
+            var q = Model.Add(m, new(o[1].GetSingle(), o[2].GetSingle(), o[3].GetSingle()), o[0].GetString(), o[0].GetString() is "ibe_1l013" or "ibe_1l015" ? "roofed" : "default", "default"); q.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, o[4].GetSingle()); q.ViewDistance = 500; objetos++;
+        }
+        Console.WriteLine($"paisaje: {postes} vanos de tendido y {objetos} objetos");
+    }
+
+    public void Arcenes() { if (!Sin("muestra") && !Sin("arcen")) Arcen.Poner(m, Vias, j.GetProperty("enlaces"), (de, a) => Aceras.Contains((de, a)), (de, a) => Farolas.Contains((de, a))); }
+
+    // Muestrario para elegir a la vista (BA11_SIN=muestra): cada carretera con otra linea, otro arcen, quitamiedos e hitos a otra distancia
+    static void Muestra(Road r, int i)
+    {
+        string[] V = ["broken", "single", "default", "warn", "city", "double"]; r.Right.Variant = V[i % 6]; r.Right.LeftEdge = r.Right.RightEdge = i / 6 % 2 == 0 ? "ibe_sh_asp" : "ibe_sh_15"; r.Right.Look = i < 12 ? "1_ibe" : i < 24 ? "2_ibe" : "3_ibe";
+        r.Right.Railings.Models[0].Model = "dlc_ibe_3"; r.Right.Railings.Models[0].Offset = i % 2 == 0 ? 5.5f : 6.25f;
+        r.Left.Models[0].Name = "ibe_143"; r.Left.Models[0].Distance = 15; r.Left.Models[0].Offset = i % 3 == 0 ? 0 : i % 3 == 1 ? 1 : 6;
     }
 
     // el orden de los nodos cambia con el origen: se busca por posicion

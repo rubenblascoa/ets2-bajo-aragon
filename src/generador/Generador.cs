@@ -38,7 +38,7 @@ static class Generador
         var autovia = pf.AppendRoad(0, p0, vieja.RoadType, 120, 120);
         foreach (var n in pf.Nodes) n.Rotation = Giro(d);
         autovia.Node.FreeRotation = true; autovia.Node.Rotation = fin.Rotation;
-        var zona = new Zona(m, juego, red); zona.Carreteras(pf); zona.Detalles(velocidades); zona.Terreno(vertices); if (!Zona.Sin("vestido")) zona.Vestir("data/tramo_vestido.json"); zona.QuitarMuros(); zona.Catalogo();
+        var zona = new Zona(m, juego, red); zona.Carreteras(pf); zona.Detalles(velocidades); zona.Arcenes(); if (!Zona.Sin("paisaje")) zona.Paisaje("salida/paisaje.json"); zona.Terreno(vertices); if (!Zona.Sin("vestido")) zona.Vestir("data/tramo_vestido.json"); zona.QuitarMuros(); zona.Catalogo();
 
         // ramal existente: sale en el mapa del jugador y con lineas pintadas
         var ficheros = Sectores.SelectMany(q => new[] { q + ".base", q + ".aux" }).ToDictionary(q => q, q => File.ReadAllBytes(Path.Combine(original, q)));

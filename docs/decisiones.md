@@ -105,3 +105,15 @@
 - **Sin comprobar:** una malla nueva, no copiada; el tráfico y el GPS por dentro de una pieza propia; y qué pasa con cientos de ellas en FPS.
 - **Camiones y coches:** cada carril de una pieza dice qué vehículos admite (`SmallVehicles`, `LargeVehicles`, `AllVehicles`), y SCS lo usa. Falta ver si el tráfico lo respeta en una calle entera.
 - **Alternativas:** 1) piezas de SCS en las calles principales y las demás como carretera sin cruce: se conducen, pero sin GPS ni tráfico; 2) subir la escala del casco: ocupa el sitio de los pueblos vecinos.
+
+## 021 - Paisaje donde no hay dato (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
+- **Decisión:** donde OpenStreetMap no dice qué hay, se ponen parcelas inventadas de rastrojo, labrado, pasto, olivar y matorral, en vez de matorral seguido. Tendidos, masías, ruinas y pacas están en sitios inventados: existen en la zona, pero no en ese punto.
+- **Motivo:** en la prueba de la v0.2, la N-232 era un pasillo de arbustos iguales.
+
+## 022 - Casas del casco de Alcañiz (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
+- **Decisión:** hileras de casas a los lados de las calles reales, con las plantas y el uso del edificio de Catastro de ese punto (`scripts/tramo/casco.py`). A 1:2 y con edificios a tamaño real cabe uno de cada cuatro.
+- **Casco viejo:** los callejones quedan más juntos que el fondo de una casa. Solo guardan sitio las calles largas. **Choca con la 012** (todas las calles) y habrá que resolverlo al abrirlas.
+- **Castillo:** 9 m más alto que a escala y 9 m al este de su sitio, para que se vea al llegar y quepa la ladera hasta la N-232a.
+
+## 023 - Etapa 5B, perfeccionar con imágenes reales (2026-12-29, pedida por Rubén)
+- **Decisión:** etapa nueva entre la 5 y la 6, sitio por sitio y empezando por la entrada de Alcañiz. Texto en [encargos.md](encargos.md).

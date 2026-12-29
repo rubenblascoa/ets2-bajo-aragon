@@ -103,6 +103,36 @@ cada empresa con remolque largo, y conducir de noche y con lluvia.
 HECHO CUANDO: pasan todas las pruebas y apruebo las comparativas.
 Con esto queda cubierto el mínimo del TFG.
 
+## ETAPA 5B: PERFECCIONAR SITIO POR SITIO CON IMÁGENES REALES
+Pedida por Rubén el 2026-12-29. Texto redactado por Claude a partir de su mensaje.
+Un sitio cada vez, empezando por la entrada de Alcañiz. No se pasa al
+siguiente hasta comparar imagen real y captura.
+DE DÓNDE SALEN LAS IMÁGENES
+- Fotos de Rubén: lo mejor. Valen para colores y para texturas. Van en
+ referencias/fotos/<sitio>/.
+- Vídeos de YouTube y fotos libres: para completar. Cada una, con su origen y
+ su licencia. Solo se hacen texturas con las que lo permitan.
+- Google Maps y Street View: solo para mirar dudas, sin copiar nada.
+ORDEN
+1. Entrada por la N-232a, de la rotonda oeste a la de la N-211a.
+2. Castillo y su cerro.
+3. Plaza de España, Lonja y Santa María.
+4. Puentes y río Guadalope.
+5. Avenida Aragón, Galán Bergua y Ronda Belchite.
+6. Variante de la N-232 y sus rotondas.
+7. El resto: polígonos, La Estanca, circuito, y después cada pueblo.
+EN CADA SITIO
+- Reunir imágenes y anotar qué lo hace reconocible: color, altura, tejado,
+ carteles, árboles, muros y farolas.
+- Cambiar los modelos y colores que no se parezcan. Modelo a medida solo para
+ los edificios que identifican el sitio.
+- Comparativa: imagen real y captura desde el mismo punto.
+- Comprobar FPS y conducirlo entero en los dos sentidos.
+LÍMITE: donde haya modelo a medida, o uno del juego que se pueda ajustar, colores
+y detalles se acercan mucho. En las casas normales es un parecido, no una copia.
+SIN FOTOS DE RUBÉN se avanza con lo demás y el sitio queda «pendiente de fotos».
+HECHO CUANDO: Rubén reconoce cada sitio y aprueba su comparativa.
+
 ## ETAPA 6: RUTA DEL SILENCIO, A-1702 (v0.6)
 Recorrido: cruce con la N-211 en Gargallo - Ejulve - Villarluengo -
 Cantavieja.

@@ -20,7 +20,7 @@ Paso 'Pruebas'    { & $Dotnet test tests -c Release -v q }
 $env:PYTHONIOENCODING = 'utf-8'
 Paso 'Red'        { python scripts\red\red.py > salida\red.txt }
 Paso 'Vecinos'    { & $Dotnet $Ba11 volcar $Juego salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012 > salida\volcar.txt }
-Paso 'Vestir'     { python scripts\tramo\vestir.py > salida\vestir.txt }
+Paso 'Vestir'     { python scripts\tramo\vestir.py > salida\vestir.txt; if (-not $LASTEXITCODE) { python scripts\tramo\casco.py > salida\casco.txt } }
 Paso 'Relieve'    { python scripts\red\relieve.py > salida\relieve.txt }
 Paso 'Solapes'    { python scripts\red\solapes.py }
 Paso 'Matorral'   { python scripts\red\matorral.py }
