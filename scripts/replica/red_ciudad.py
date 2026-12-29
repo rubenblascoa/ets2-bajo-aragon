@@ -20,7 +20,11 @@ def grafo():
         if t.get("junction") == "roundabout": [rot.setdefault(k, True) for k in K]; continue
         un = {"yes": 1, "-1": -1}.get(t.get("oneway"), 0); ca = int(float((t.get("lanes") or "0").split(";")[0])); w_ = 6. if "Andrade" in t.get("name", "") and not un else ca*3.5+.6 if ca else e.ANCHO[hw]*(.62 if un else 1)
         for a, b in zip(K, K[1:]):
-            if a != b and max(np.hypot(*P[a]), np.hypot(*P[b])) < R: d = dict(hw=hw, n=t.get("name", ""), w=w_, ca=ca); A[a].append((b, un, d)); A[b].append((a, -un, d))
+            fa, fb = np.hypot(*P[a]) >= R, np.hypot(*P[b]) >= R
+            if a != b and fa != fb:                                  # tramo que sale de la ciudad: se corta justo en el borde
+                i, o = (P[b], P[a]) if fa else (P[a], P[b]); v = o-i; q2, q1, q0 = v@v, i@v, i@i-R*R; c = ("borde", *(a if fa else b), *(b if fa else a)); P[c] = i+v*((-q1+np.sqrt(q1*q1-q2*q0))/q2)
+                a, b, fa, fb = (c, b, False, False) if fa else (a, c, False, False)
+            if a != b and not fa and not fb: d = dict(hw=hw, n=t.get("name", ""), w=w_, ca=ca); A[a].append((b, un, d)); A[b].append((a, -un, d))
     # cada rotonda, un solo nudo
     an = e.anillos(); de = {}
     for k in rot:
@@ -34,7 +38,7 @@ def grafo():
     return P, B, an
 def tramos(P, B):
     nudo = {k for k in B if len(B[k]) != 2 or k[0] == "rot" or B[k][0][3] != -B[k][1][3]}; E, visto = [], set()
-    for a in nudo:
+    for a in sorted(nudo, key=str):                                 # siempre en el mismo orden: si no, las calles cambian de sentido de una vez a otra
         for i, x in enumerate(B[a]):
             if (a, x[2], x[0]) in visto: continue
             q, un, d, m, ant, pto = [P[x[2]]], x[3], x[4], [x[4]["w"]], x[2], x; visto.add((a, x[2], x[0]))
@@ -212,4 +216,14 @@ def montar():
         vias.append(v)
     ent = sum(1 for z in pz for c in z["curvas"] if c["t"] == "e"); print(len(pz), "piezas;", collections.Counter(len(z["nodos"]) for z in pz), ";", sum(z["rot"] for z in pz), "rotondas;", len(vias), "calles,", round(sum(largo(np.array(v["p"])[:, :2]) for v in vias)/1000, 1), "km; giradas", giro, "; en contra del sentido", sum(v["un"] < 0 for v in vias), "; pegados sin juntar", aviso, "; entradas", ent)
     print("cruces por pieza: curvas max", max(len(z["curvas"]) for z in pz), "cortes max", max(len(z["cortes"]) for z in pz)); return dict(piezas=pz, vias=vias)
-if __name__ == "__main__": json.dump(montar(), open("salida/replica/red_ciudad.json", "w", encoding="utf-8"), ensure_ascii=False)
+# donde sigue cada carretera fuera de la ciudad (sitio aproximado en el juego); data/salidas_ciudad.json lo usa scripts/red
+SALIDAS = {"s_zaragoza": (-49951, 47897), "s_tev7032": (-49610, 47424), "s_caspe": (-47633, 47770), "s_morella": (-47482, 48231), "s_ronda_sur": (-48608, 49676), "s_n232_este": (-48806, 49684), "s_a1409": (-49240, 49593), "s_n232_oeste": (-50011, 48715)}
+def salidas(R):
+    c = json.load(open("data/ciudad_1a1.json", encoding="utf-8")); g = np.radians(c["giro"]); C, S = np.cos(g), np.sin(g); gira = lambda x, y: np.array([C*x+S*y, S*x-C*y]); O = {}
+    F = [(i, l, gira(*v["p"][l][:2])+[c["x"], c["z"]]) for i, v in enumerate(R["vias"]) for k, l in (("a", 0), ("b", -1)) if v[k] is None]
+    for n, q in SALIDAS.items():
+        i, l, p = min(F, key=lambda f: np.hypot(*(f[2]-q))); assert np.hypot(*(p-q)) < 25, (n, p.tolist()); v = R["vias"][i]; d = gira(*v["d"][l])*(1 if l == -1 else -1)
+        O[n] = dict(calle=i, punta="b" if l == -1 else "a", p=p.round(3).tolist(), fuera=d.round(6).tolist(), alt=round(v["p"][l][2], 3))
+    return O
+if __name__ == "__main__":
+    R = montar(); json.dump(R, open("salida/replica/red_ciudad.json", "w", encoding="utf-8"), ensure_ascii=False); json.dump(salidas(R), open("data/salidas_ciudad.json", "w", encoding="utf-8"), indent=1); print("salidas de la ciudad:", len(SALIDAS))

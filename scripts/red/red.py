@@ -2,9 +2,10 @@
 Uso: python scripts/red/red.py"""
 import heapq, itertools, json, math, sys
 import numpy as np
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter1d, maximum_filter1d
 sys.path[:0] = ["scripts/red"]
 from grafo import grafo
+from tramos_geo import de_v02
 sys.stdout.reconfigure(encoding="utf-8")
 # posicion de los nodos de cada pieza, leida de su .ppd (ba11 geometria)
 PIEZA = {"T": ("ibe87", [(-18, 0), (0, -18), (0, 18)]), "X": ("ibe85", [(-18, 0), (0, -18), (18, 0), (0, 18)]),
@@ -12,27 +13,29 @@ PIEZA = {"T": ("ibe87", [(-18, 0), (0, -18), (0, 18)]), "X": ("ibe85", [(-18, 0)
          "G": ("ibe276", [(60.1, -13.8), (-66.7, -13.8)]), "E": ("ibe250", [(11.3, 42.)])}
 SALE = {"G": [(1, 0), (-1, 0)], "E": [(0, 1)]}          # rumbo de salida de cada nodo; en los cruces es el del propio brazo
 # nombre: tipo, centro. En las T, el primer brazo de BRAZOS es el que acaba (la via que cede el paso)
+# Los de dentro de Alcañiz los pone la ciudad a tamano real (scripts/replica/red_ciudad.py); aqui, las afueras
 CRUCES = {
- "acceso_oeste": ("R4", -49785, 48110), "a1415": ("T", -50030, 47512), "te35": ("T", -49945, 47597), "tev7033": ("T", -49819, 47845),
- "te35_tev7033": ("T", -49713, 47413), "te35_tev7032": ("T", -49318, 47185), "a1415_tev1336": ("T", -50209, 47785),
- "poligono_norte": ("R3", -49635, 48053), "avda_zaragoza": ("R3", -49179, 48174), "n232a_n211a": ("R4", -48993, 48204),
- "camino_via": ("R4", -48450, 48195), "n211_n211a": ("T", -48250, 48130), "galan_bergua": ("R3", -48561, 48329), "avda_aragon_norte": ("T", -48708, 48305), "ronda_belchite": ("T", -48870, 48088),
- "a1409_n232a": ("R3", -48812, 48632), "avda_aragon_sur": ("R3", -48738, 48788), "n211a_avda_aragon": ("T", -48703, 48660), "ronda_sur": ("R3", -48698, 48925),
- "acceso_este": ("R3", -48450, 49125), "n232_n211": ("T", -48450, 49228), "a2407_n232": ("T", -48262, 49285), "valdealgorfa": ("R4", -48070, 49375),
- "gasolinera": ("G", -49485, 48081), "las_horcas": ("T", -48270, 49045), "almazara": ("E", -48199, 49108),
- "a2405": ("T", -49840, 48490), "a1408": ("X", -49868, 48690), "a2405_a1409": ("T", -49332, 49145), "castelseras": ("R4", -49165, 49380), "a2407_a1410": ("X", -48673, 49492)}
+ "acceso_oeste": ("R4", -50400, 48050), "a1415": ("T", -50450, 47215), "te35": ("T", -50375, 47335), "tev7033": ("T", -50317, 47616),
+ "te35_tev7033": ("T", -50090, 47033), "te35_tev7032": ("T", -49534, 46689), "a1415_tev1336": ("T", -50650, 47621),
+ "poligono_norte": ("R3", -50262, 47968), "gasolinera": ("G", -50105, 47935),
+ "acceso_este": ("R3", -48248, 49700), "n232_n211": ("T", -48248, 49865), "a2407_n232": ("T", -47990, 49860), "valdealgorfa": ("R4", -47760, 49890),
+ "las_horcas": ("T", -47960, 49470), "almazara": ("E", -47835, 49585),
+ "a2405": ("T", -50367, 48591), "a1408": ("X", -50381, 48885), "a2405_a1409": ("T", -49594, 49592), "castelseras": ("R4", -49325, 49905), "a2407_a1410": ("X", -48600, 50110)}
+SALIDAS = json.load(open("data/salidas_ciudad.json", encoding="utf-8"))          # donde empieza la ciudad: punto y rumbo fijos
+v2 = lambda *p: tuple(float(round(a, 1)) for a in de_v02(p))                     # extremos elegidos sobre el mapa de la v0.2
 # (via, desde, hasta, puntos de paso). Un punto (x, z) en vez de un cruce es un extremo cortado
-E_ = [("N-232", "zaragoza", "a1415", []), ("N-232", "a1415", "te35", []), ("N-232", "te35", "tev7033", []), ("N-232", "tev7033", "acceso_oeste", []),
- ("N-232", "acceso_oeste", "n232_n211", [(-49240, 48590)]), ("N-232", "n232_n211", "a2407_n232", []), ("N-232", "a2407_n232", "valdealgorfa", []), ("N-232", "valdealgorfa", (-48160, 49545), ((-48066, 49440), (-48095, 49500))), ("N-420", "valdealgorfa", (-47900, 49238), []),
- ("N-232a", "acceso_oeste", "poligono_norte", []), ("N-232a", "poligono_norte", "gasolinera", ()), ("N-232a", "gasolinera", "avda_zaragoza", []), ("N-232a", "avda_zaragoza", "n232a_n211a", []), ("N-232a", "n232a_n211a", "a1409_n232a", []), ("N-232a", "a1409_n232a", "avda_aragon_sur", []), ("N-232a", "avda_aragon_sur", "ronda_sur", []), ("N-232a", "ronda_sur", "acceso_este", ((-48718, 49040), (-48650, 49115))), ("enlace", "acceso_este", "n232_n211", []),
- ("N-211", "n211_n211a", "las_horcas", []), ("N-211", "las_horcas", "acceso_este", []), ("calle", "las_horcas", "almazara", []), ("N-211", "n211_n211a", (-48200, 46930), []), ("N-211a", "camino_via", "n211_n211a", []), ("N-211a", "n232a_n211a", "ronda_belchite", []), ("N-211a", "ronda_belchite", "camino_via", []), ("N-211a", "camino_via", "galan_bergua", []), ("N-211a", "galan_bergua", "n211a_avda_aragon", []),
- ("N-211", "acceso_oeste", "a2405", []), ("N-211", "a2405", "a1408", []), ("N-211", "a1408", (-49815, 49150), []),
- ("Avenida Aragón", "avda_aragon_sur", "n211a_avda_aragon", []), ("Avenida Aragón", "n211a_avda_aragon", "avda_aragon_norte", []), ("Avenida Galán Bergua", "avda_aragon_norte", "galan_bergua", []), ("Ronda Belchite", "avda_aragon_norte", "ronda_belchite", []),
- ("Camino de la Vía", "camino_via", (-48830, 47784), []), ("TE-V-7033", "tev7033", "te35_tev7033", []), ("TE-35", "te35", "te35_tev7033", []), ("TE-35", "te35_tev7033", "te35_tev7032", []), ("TE-V-7032", "te35_tev7032", "n232a_n211a", []), ("TE-V-7032", "te35_tev7032", (-49478, 46840), []),
- ("A-1415", "a1415", "a1415_tev1336", []), ("A-1415", "a1415_tev1336", (-50323, 47977), []), ("TE-V-1336", "a1415_tev1336", "a1408", []), ("A-2405", "a2405", "a2405_a1409", []), ("A-1409", "a1409_n232a", "a2405_a1409", []), ("A-1409", "a2405_a1409", "castelseras", []), ("A-1409", "castelseras", (-48900, 49519), []), ("A-1408", "a1408", "castelseras", []), ("A-1410", "castelseras", "a2407_a1410", []), ("A-1410", "a2407_a1410", "valdealgorfa", []), ("A-2407", "a2407_n232", "a2407_a1410", ((-48270, 49345), (-48400, 49345), (-48490, 49375), (-48570, 49440))), ("A-2407", "a2407_a1410", (-48689, 49560), []),
- # ramales de rotondas reales cuya calle llega en la v0.3
- ("calle", "poligono_norte", (-49625, 47960), []), ("calle", "avda_zaragoza", (-49160, 48270), []), ("calle", "ronda_sur", (-48590, 48930), [])]
-CEDE = {"a1415": "A-1415", "te35": "TE-35", "tev7033": "TE-V-7033", "te35_tev7033": "TE-V-7033", "te35_tev7032": "TE-35", "a1415_tev1336": "TE-V-1336", "n211_n211a": "N-211a", "avda_aragon_norte": "Avenida Aragón", "ronda_belchite": "Ronda Belchite", "n211a_avda_aragon": "N-211a", "n232_n211": "enlace", "las_horcas": "calle", "a2407_n232": "A-2407", "a2405": "A-2405", "a2405_a1409": "A-1409>a1409_n232a"}
+E_ = [("N-232", "zaragoza", "a1415", []), ("N-232", "a1415", "te35", []), ("N-232", "te35", "tev7033", []), ("N-232", "tev7033", "acceso_oeste", ((-50335, 47720), (-50385, 47850), (-50420, 47960))),
+ ("N-232", "s_n232_oeste", "acceso_oeste", ((-50110, 48650), (-50200, 48480), (-50250, 48300), (-50310, 48150))), ("N-232", "n232_n211", "s_n232_este", ((-48400, 49880), (-48560, 49880), (-48690, 49850), (-48765, 49780))), ("N-232", "n232_n211", "a2407_n232", ()), ("N-232", "a2407_n232", "valdealgorfa", ()), ("N-232", "valdealgorfa", (-47600, 50090), ((-47690, 49980),)), ("N-420", "valdealgorfa", v2(-47900, 49238), []),
+ ("N-232a", "acceso_oeste", "poligono_norte", ()), ("N-232a", "poligono_norte", "gasolinera", ()), ("N-232a", "gasolinera", "s_zaragoza", ()), ("N-232a", "acceso_este", "s_ronda_sur", ((-48380, 49740), (-48480, 49765), (-48560, 49760), (-48605, 49725))), ("enlace", "acceso_este", "n232_n211", []),
+ ("N-211", "s_morella", "las_horcas", []), ("N-211", "las_horcas", "acceso_este", ((-48060, 49545), (-48190, 49585), (-48240, 49630))), ("calle", "las_horcas", "almazara", []), ("N-211", (-48600, 46780), "s_caspe", ((-48400, 46840), (-48150, 46930), (-47900, 47100), (-47700, 47330), (-47590, 47540), (-47575, 47680))),
+ ("N-211", "acceso_oeste", "a2405", ((-50430, 48200), (-50400, 48420))), ("N-211", "a2405", "a1408", []), ("N-211", "a1408", v2(-49815, 49150), []),
+ ("TE-V-7033", "tev7033", "te35_tev7033", []), ("TE-35", "te35", "te35_tev7033", []), ("TE-35", "te35_tev7033", "te35_tev7032", []), ("TE-V-7032", "te35_tev7032", "s_tev7032", []), ("TE-V-7032", "te35_tev7032", (-49290, 46520), ((-49420, 46610),)),
+ ("A-1415", "a1415", "a1415_tev1336", []), ("A-1415", "a1415_tev1336", v2(-50323, 47977), []), ("TE-V-1336", "a1415_tev1336", "a1408", []), ("A-2405", "a2405", "a2405_a1409", []), ("A-1409", "a2405_a1409", "s_a1409", []), ("A-1409", "a2405_a1409", "castelseras", []), ("A-1409", "castelseras", v2(-48900, 49519), []), ("A-1408", "a1408", "castelseras", []), ("A-1410", "castelseras", "a2407_a1410", []), ("A-1410", "a2407_a1410", "valdealgorfa", ((-48400, 50120), (-48150, 50080), (-47920, 50000))), ("A-2407", "a2407_n232", "a2407_a1410", ((-47992, 49935), (-48060, 49975), (-48200, 49985), (-48450, 49985), (-48570, 50010))), ("A-2407", "a2407_a1410", (-48610, 50290), ()),
+ ("calle", "poligono_norte", (-50306, 47885), [])]
+def _sentido(e):                                  # donde la calle de la ciudad llega al borde, nuestra carretera sale; donde sale, llega
+    v, a, b, q = e; g = a in SALIDAS and SALIDAS[a]["punta"] == "a" or b in SALIDAS and SALIDAS[b]["punta"] == "b"; return (v, b, a, q[::-1]) if g else e
+E_ = [_sentido(e) for e in E_]
+CEDE = {"a1415": "A-1415", "te35": "TE-35", "tev7033": "TE-V-7033", "te35_tev7033": "TE-V-7033", "te35_tev7032": "TE-35", "a1415_tev1336": "TE-V-1336", "n232_n211": "enlace", "las_horcas": "calle", "a2407_n232": "A-2407", "a2405": "A-2405", "a2405_a1409": "A-1409>s_a1409"}
 RADIO = 60.                                       # m: por debajo, un trailer invade el otro carril
 u = lambda v: v/np.hypot(*v)
 
@@ -88,7 +91,7 @@ def _suavizar(q, a, da, b, db, k0):
         R = radio(s); m = R.min() if n > 2 else 1e9
         if mejor is None or m > mejor[1]: mejor = (s, m, vuelta)
         if m >= RADIO: break
-        mal = np.convolve(R < RADIO*1.05, np.ones(15), "same") > 0; peso[mal] = np.minimum(peso[mal]*1.6, 1e6); pega[1:-1][mal] = np.maximum(pega[1:-1][mal]*.8, 1e-5)
+        mal = maximum_filter1d((R < RADIO*1.05).astype(np.uint8), 15, mode="constant") > 0; peso[mal] = np.minimum(peso[mal]*1.6, 1e6); pega[1:-1][mal] = np.maximum(pega[1:-1][mal]*.8, 1e-5)
     return mejor
 
 def unir(P, A):
@@ -109,18 +112,27 @@ def orientar(piezas, enl):
     for i, p in enumerate(piezas):
         for j, e in enumerate(enl):
             if e["a"] == p["nombre"]: c[i, j] = 1
-            elif e["de"] == p["nombre"] and e["de"] != "zaragoza": c[i, j] = 2
+            elif e["de"] == p["nombre"] and e["a"] not in SALIDAS: c[i, j] = 2
     for i, j in zip(*linear_sum_assignment(c)):
         p, e = piezas[i], enl[j]
         if c[i, j] > 10: raise SystemExit(f"{p['nombre']}: ningun tramo puede llegar a su origen")
         if c[i, j] == 2: e["de"], e["a"], e["nodo_de"], e["nodo_a"], e["eje"] = e["a"], e["de"], e["nodo_a"], e["nodo_de"], e["eje"][::-1]
         p["origen"] = e["nodo_a"]
 
+def _grafo():
+    """El grafo de OSM ya unido. Se guarda: solo se rehace si cambian los datos o quien lo calcula."""
+    import glob, hashlib, os, pickle
+    k = hashlib.md5("".join(f"{f}{os.stat(f).st_size}{os.stat(f).st_mtime_ns}" for f in sorted([*glob.glob("data/osm/*.json"), "data/escala_juego.json", "scripts/red/grafo.py", "scripts/datos/tramos_geo.py"])).encode()).hexdigest(); c = f"salida/grafo_{k[:12]}.pkl"
+    if not os.path.exists(c):
+        P, A, rot = grafo(); unir(P, A)
+        for v in glob.glob("salida/grafo_*.pkl"): os.remove(v)
+        pickle.dump((P, dict(A), rot), open(c, "wb"))
+    return pickle.load(open(c, "rb"))
 def montar():
-    P, A, rot = grafo(); unir(P, A); Z = json.load(open("data/ruta_escala.json", encoding="utf-8")); z0, z1 = np.array(Z["nodos"][0]), np.array(Z["nodos"][1])
-    C = {k: np.array(v[1:], float) for k, v in CRUCES.items()}; T = []
+    P, A, rot = _grafo(); Z = json.load(open("data/ruta_escala.json", encoding="utf-8")); z0, z1 = np.array(Z["nodos"][0]), np.array(Z["nodos"][1])
+    C = {k: np.array(v[1:], float) for k, v in CRUCES.items()} | {k: np.array(v["p"]) for k, v in SALIDAS.items()}; T = []
     for via, a, b, paso in E_:
-        pa = z0 if a == "zaragoza" else C[a]; pb = C[b] if isinstance(b, str) else np.array(b, float)
+        pa = z0 if a == "zaragoza" else C[a] if isinstance(a, str) else np.array(a, float); pb = C[b] if isinstance(b, str) else np.array(b, float)
         T.append(np.array([pa, *paso, pb], float) if via in ("calle", "enlace") or isinstance(paso, tuple)   # tupla: trazado a mano
                   else camino(P, A, pa, pb, via, paso))
     brazos = {k: [] for k in CRUCES}
@@ -144,12 +156,15 @@ def montar():
         _, g, p, peor = mejor; G = np.array([[math.cos(g), -math.sin(g)], [math.sin(g), math.cos(g)]])
         for k in range(len(N)): o = G@np.array(N[k]); sitio[B[p[k]][0], B[p[k]][1]] = (C[n]+o, G@S[k], k)
         piezas.append(dict(nombre=n, tipo=t, pieza=tok, centro=C[n].tolist(), giro=g, entra=(-(G@S[0])).tolist(), desvio=round(float(peor), 1), nodos=[(C[n]+G@np.array(q)).round(3).tolist() for q in N]))
+    for i, (via, a, b, _) in enumerate(E_):                         # en las salidas de la ciudad mandan el punto y el rumbo de su calle
+        for lado, n in ((0, a), (1, b)):
+            if n in SALIDAS: sitio[i, lado] = (np.array(SALIDAS[n]["p"]), np.array(SALIDAS[n]["fuera"]), None); assert (lado == 0) == (SALIDAS[n]["punta"] == "b"), (n, "la carretera va al reves que la calle")
     enl = []
     for i, (via, a, b, _) in enumerate(E_):
         sa, sb = sitio.get((i, 0)), sitio.get((i, 1))
         da, pa = (sa[1], sa[0]) if sa else (u(z1-z0), z0) if a == "zaragoza" else (None, None)
         q, r, sig = suavizar(T[i], pa, da, sb[0] if sb else None, sb[1] if sb else None)
-        enl.append(dict(via=via, de=a, a=b if isinstance(b, str) else "corte", nodo_de=sa[2] if sa else None, nodo_a=sb[2] if sb else None, radio=round(float(r), 1), alisado=sig, largo=round(float(np.hypot(*np.diff(q, axis=0).T).sum()), 1), eje=q.round(3).tolist()))
+        enl.append(dict(via=via, de=a if isinstance(a, str) else "corte", a=b if isinstance(b, str) else "corte", nodo_de=sa[2] if sa else None, nodo_a=sb[2] if sb else None, radio=round(float(r), 1), alisado=sig, largo=round(float(np.hypot(*np.diff(q, axis=0).T).sum()), 1), eje=q.round(3).tolist()))
     orientar(piezas, enl)
     return dict(piezas=piezas, enlaces=enl)
 
@@ -175,8 +190,8 @@ if __name__ == "__main__":
             d = np.hypot(*(s-np.array(p["centro"])).T).min()
             if d < 60: print(f"pisa pieza: {R['enlaces'][i]['via']} {R['enlaces'][i]['de']}-{R['enlaces'][i]['a']} a {d:.0f} m de {p['nombre']}")
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-    P, A, _ = grafo(); fig, ax = plt.subplots(1, 2, figsize=(24, 17))
-    for x, lim in zip(ax, ((-50400, -47850, 49600, 45980), (-49950, -48200, 49320, 47950))):
+    P, A, _ = _grafo(); fig, ax = plt.subplots(1, 2, figsize=(24, 17))
+    for x, lim in zip(ax, ((-50950, -47000, 50300, 45980), (-50700, -49300, 48900, 46600))):
         for a in A:
             for b in A[a]: x.plot(*np.array([P[a], P[b]]).T, c="0.75", lw=.8)
         for e, s in zip(R["enlaces"], S): x.plot(*s.T, lw=2); x.text(*s[len(s)//2], e["via"], fontsize=7, clip_on=True)
