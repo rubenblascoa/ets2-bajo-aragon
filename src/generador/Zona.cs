@@ -187,6 +187,18 @@ sealed class Zona(Map m, Juego juego, string red)
     static readonly Dictionary<int, string> Limite = new() { [30] = "ibe_49", [40] = "ibe_51", [50] = "ibe_105", [60] = "ibe_52", [70] = "ibe_50", [80] = "ibe_106", [90] = "ibe_108" };
     static Vector3 Derecha(Vector3 d) => Vector3.Normalize(new(-d.Z, 0, d.X));
     // SCS gira la senal igual que el sentido de la marcha de quien la lee
+    // Entrada de poblacion para quien va de "de" hacia "a", y fin de poblacion enfrente para quien sale. Plantillas de Iberia; solo se cambia el nombre.
+    void Poblacion(string nombre, string de, string a, float fraccion)
+    {
+        var v = Vias.First(v => v.de == de && v.a == a); var r = v.trozos[(int)(fraccion * v.trozos.Count)]; Vector3 p = r.Node.Position, d = Vector3.Normalize((r.ForwardNode.Position - p) with { Y = 0 }), n = Derecha(d);
+        foreach (var (lado, modelo, plantilla) in new[] { (1, "ibe_2k008", "iberia_69"), (-1, "ibe_2k009", "iberia_68") })
+        {
+            var s = TruckLib.ScsMap.Sign.Add(m, p + n * 7.6f * lado, modelo, "sign_templ." + plantilla); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X * lado, -d.Z * lado)); s.ViewDistance = 500;
+            var o = new SignOverride { Id = 1139408896, AreaName = "ml1" };
+            foreach (var (i, t) in new[] { (0u, nombre), (1u, "/font/sign/es_sr.font") }) o.Attributes.Add(new SignOverrideAttribute<string> { Index = i, Value = t });
+            s.SignOverrides.Add(o);
+        }
+    }
     void Poste(Vector3 p, Vector3 d, string modelo) { var s = TruckLib.ScsMap.Sign.Add(m, p, modelo); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 400; }
 
     // Solo para mirar modelos: los deja flotando en cuadricula y se fotografian con scripts/catalogo.sh (BA11_CATALOGO = lista)
@@ -233,6 +245,7 @@ sealed class Zona(Map m, Juego juego, string red)
             var s = TruckLib.ScsMap.Sign.Add(m, new(F(c, "x"), Altura(F(c, "x"), F(c, "z")), F(c, "z")), "ibe_14004", "sign_templ." + c.GetProperty("plantilla").GetString()); var d = H(c);
             s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 500;
         }
+        foreach (var l in File.ReadAllLines("data/poblaciones.csv").Skip(1).Where(l => l.Length > 0)) { var c = l.Split(';'); Poblacion(c[0], c[1], c[2], float.Parse(c[3], System.Globalization.CultureInfo.InvariantCulture)); }
         Console.WriteLine($"tramo vestido: {i} edificios y {v.GetProperty("farolas").GetArrayLength()} farolas, {v.GetProperty("objetos").GetArrayLength()} objetos, {v.GetProperty("curvas").GetArrayLength()} curvas, {JsonDocument.Parse(File.ReadAllText("data/carteles.json")).RootElement.GetArrayLength()} carteles");
     }
 

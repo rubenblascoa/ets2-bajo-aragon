@@ -15,6 +15,9 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/videos/*` | señales vistas en siete vídeos de YouTube (títulos y enlaces en `videos.csv`) | solo anotaciones propias: no hay imágenes ni vídeo | no: comprobaciones |
 | `data/inventario.csv` | derivado de OSM, IGN, DGT y Catastro, más lo visto en vídeos | ODbL 1.0 | sí: un límite de velocidad visto en vídeo |
 | `data/red.json`, `data/velocidades.json`, `docs/velocidades.md` | derivados de OpenStreetMap; las velocidades, también del inventario y del Reglamento General de Circulación | ODbL 1.0 | sí: carreteras, cruces, señales y límites |
+| `data/grande/osm/suelo.json` (fuera de git) | usos del suelo de OpenStreetMap, bajados con `scripts/datos/descargar_osm.py` | ODbL 1.0 | sí: suelos y vegetación |
+| `data/fachadas_tramo.json`, `data/tramo_vestido.json` | cálculo propio sobre edificios INSPIRE de la Dirección General del Catastro y `data/inventario.csv` | uso gratuito citando a la D. G. del Catastro; ODbL 1.0 | sí: edificios y mobiliario del tramo |
+| `data/destinos.csv`, `data/carteles.json`, `data/poblaciones.csv`, `mod/def/sign/*` | propio; destinos según el inventario | GPL v2 | sí: carteles |
 | `data/grande/ign/mdt25.tif` (fuera de git) | MDT25 del IGN | CC BY 4.0, obra derivada de MDT25 CC-BY 4.0 scne.es | sí: relieve |
 | `data/senales_oficiales.csv` | BOE, Real Decreto 465/2025, anexo I | texto legal | no: consulta |
 | `data/senales_juego.csv` | cálculo propio: nombres de modelos del juego, sin los modelos | GPL v2 | todavía no |

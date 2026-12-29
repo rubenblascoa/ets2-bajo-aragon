@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 4 (tramo de muestra, v0.2): en curso**; notas en [docs/etapa-4-notas.md](docs/etapa-4-notas.md). La 3 (v0.1) está hecha y falta que Rubén la pruebe: [docs/etapa-3.md](docs/etapa-3.md). Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
+**Etapa 5: siguiente** (texto en [docs/encargos.md](docs/encargos.md)). Hechas y pendientes de que Rubén las pruebe: la 3 (v0.1, [docs/etapa-3.md](docs/etapa-3.md)) y la 4 (v0.2, [docs/etapa-4.md](docs/etapa-4.md)). Aspecto y densidades: [docs/guia-de-estilo.md](docs/guia-de-estilo.md). Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -64,4 +64,6 @@ Además:
 - Las fotos desde arriba no bastan: conducir con `scripts/rodar.sh` (juego aislado abierto con `scripts/probar_red.sh`).
 - **Nunca abrir el juego sin `-preview`:** carga la partida real de Rubén desde la nube de Steam, aunque lleve `-homedir`.
 - El error `bre_tra1` del registro es del propio juego. Windows no deja llamar `con` a un archivo.
+- Antes de crear una consulta nueva, mirar si ya existe en `src/generador/Consultas`.
+- Medir FPS: `scripts/fps.sh` con el juego aislado abierto. Ver sus límites en `docs/metricas.md`.
 - Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.
