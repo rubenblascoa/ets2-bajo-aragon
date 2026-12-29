@@ -13,7 +13,9 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/tramos.json`, `data/tramos_reales.json`, `data/calles_alcaniz.json`, `docs/tramos.csv`, `docs/calles_alcaniz.csv`, `docs/pueblos.csv` | derivados de OpenStreetMap | ODbL 1.0 | todavía no |
 | `data/dgt/radares.xml` | DGT, Punto de Acceso Nacional, publicado el 2025-12-18 | reutilización de información pública; **condiciones exactas por confirmar** | no: comprobaciones |
 | `data/videos/*` | señales vistas en siete vídeos de YouTube (títulos y enlaces en `videos.csv`) | solo anotaciones propias: no hay imágenes ni vídeo | no: comprobaciones |
-| `data/inventario.csv` | derivado de OSM, IGN, DGT y Catastro, más lo visto en vídeos | ODbL 1.0 | todavía no |
+| `data/inventario.csv` | derivado de OSM, IGN, DGT y Catastro, más lo visto en vídeos | ODbL 1.0 | sí: un límite de velocidad visto en vídeo |
+| `data/red.json`, `data/velocidades.json`, `docs/velocidades.md` | derivados de OpenStreetMap; las velocidades, también del inventario y del Reglamento General de Circulación | ODbL 1.0 | sí: carreteras, cruces, señales y límites |
+| `data/grande/ign/mdt25.tif` (fuera de git) | MDT25 del IGN | CC BY 4.0, obra derivada de MDT25 CC-BY 4.0 scne.es | sí: relieve |
 | `data/senales_oficiales.csv` | BOE, Real Decreto 465/2025, anexo I | texto legal | no: consulta |
 | `data/senales_juego.csv` | cálculo propio: nombres de modelos del juego, sin los modelos | GPL v2 | todavía no |
 | `data/escala_juego.json` | cálculo propio | GPL v2 | sí |

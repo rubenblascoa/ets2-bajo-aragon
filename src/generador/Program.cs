@@ -4,7 +4,7 @@ using TruckLib.HashFs;
 switch (args.FirstOrDefault())
 {
     // --- construccion del mod (los usa scripts/ba11.ps1)
-    case "generar": Generador.Ejecutar(args[1], args[2], args[3], args[4]); break;
+    case "generar": Generador.Ejecutar(args[1], args[2], args[3], args[4], args[5], args[6], args[7]); break;
     case "validar": return Validador.Ejecutar(args[1], args[2]);
     case "empaquetar": Comun.Empaquetar(args[1], args[2]); break;
     case "registro": return Registro.Comparar(args[1], args[2]);
@@ -35,12 +35,33 @@ switch (args.FirstOrDefault())
     case "caja3d": Caja3d.Ver(args[1], args[2]); break;
     case "arriba": Arriba.Ver(args[1], args[2], args[3]); break;
     case "montes": Montes.Ver(args[1]); break;
+    case "cruces": Cruces.Ver(args[1], args[2], args[3]); break;
+    case "geometria": Geometria.Ver(args[1], args[2]); break;
+    case "vertices": Vertices.Ver(args[1]); break;
+    case "volcar": Volcar.Ver(args[1], args[2], args[3..]); break;
+    case "suelos": Suelos.Ver(args[1], args[2..]); break;
+    case "bordes": Bordes.Ver(args[1], args[2..]); break;
+    case "campos": Campos.Ver(args[1], args[2], args[3..]); break;
+    case "esquinas": Esquinas.Ver(args[1], args[2], args[3..]); break;
+    case "junto": { float F(int i) => float.Parse(args[i], System.Globalization.CultureInfo.InvariantCulture); Junto.Ver(args[1], F(2), F(3), F(4), args[5..]); break; }
+    case "dobles": Dobles.Ver(args[1], args[2..]); break;
+    case "isletas": Isletas.Ver(args[1], args[2], float.Parse(args[3]), args[4..]); break;
+    case "cierres": Cierres.Ver(args[1], float.Parse(args[2]), args[3..]); break;
+    case "areas": Areas.Ver(args[1], args[2..]); break;
+    case "postes": Postes.Ver(args[1], args[2], args[3..]); break;
+    case "busca": Busca.Ver(args[1], args[2], args.Length > 3 ? args[3] : "dlc_iberia"); break;
+    case "radar": Junto.Radar(args[1], args[2], float.Parse(args[3]), args[4..]); break;
+    case "barandillas": Barandillas.Ver(args[1], args[2..]); break;
+    case "limites": return Limites.Comparar(args[1], args[2], args[3], args.Length > 4 ? args[4] : null) == 0 ? 0 : 1;
+    case "vestido": Vestido.Ver(args[1], args[2], args[3..]); break;
+    case "acciones": Junto.Acciones(args[1], args[2], args[3..]); break;
+    case "alta": Alta.Ver(args[1], args[2], args[3..]); break;
     case "ciudad": Ciudad.Ver(args[1]); break;
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;
     case "cabecera": Archivos.Cabecera(args[1]); break;
     case "sector": Consulta.Sector(args[1], args[2], args[3]); break;
     case "pruebaA": PruebaA.Ejecutar(args[1], args[2]); break;
-    default: Console.Error.WriteLine("ba11 generar <juego> <ruta.json> <plantilla> <mod> | validar <juego> <mod> | empaquetar <mod> <scs> | registro <sin> <con>; consultas: ver Program.cs"); return 1;
+    default: Console.Error.WriteLine("ba11 generar <juego> <ruta.json> <relieve.json> <relieve.bin> <plantilla> <mod> | validar <juego> <mod> | empaquetar <mod> <scs> | registro <sin> <con>; consultas: ver Program.cs"); return 1;
 }
 return 0;
 

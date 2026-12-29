@@ -1,0 +1,193 @@
+using System.Numerics;
+using System.Text.Json;
+using TruckLib.Models.Ppd;
+using TruckLib.ScsMap;
+
+// Coloca en el mapa la red calculada por scripts/red: piezas (cruces, gasolinera, empresa), carreteras y losetas de terreno.
+// Aqui no se decide nada: posiciones, rumbos y alturas vienen hechos de salida/relieve.json y salida/relieve.bin.
+sealed class Zona(Map m, Juego juego, string red)
+{
+    readonly JsonElement j = JsonDocument.Parse(File.ReadAllText(red)).RootElement;
+    readonly Dictionary<string, (Prefab p, Vector3[] nodos)> piezas = [];
+    public readonly List<Vector3> Eje = [];
+    public readonly List<(string via, string de, string a, List<Road> trozos)> Vias = [];
+    static readonly Dictionary<string, (string variante, string look)> Aspecto = new() { ["ibe276"] = ("mirosol_sp", "current"), ["ibe250"] = ("ib_casa_oliv", "default") };
+    // modelo de esquina de cada boca, por el orden de la definicion (corner0, corner1...); SCS usa estos mismos sea cual sea el origen
+    static readonly Dictionary<string, string[]> Esquinas = new() { ["ibe85"] = ["ibe233", "ibe233", "ibe233", "ibe233"], ["ibe86"] = ["ibe242", "ibe242", "ibe242", "ibe242"], ["ibe87"] = ["ibe233", "ibe233", "ibe236"], ["ibe88"] = ["ibe239", "ibe242", "ibe242"] };
+    static readonly string[] Suelo = ["dlc_it_32", "ibe_09"];         // hierba seca y, en las cuestas, tierra
+
+    // BA11_SIN=losetas,relieve,brocha: quita partes para buscar la causa de un cierre del juego (solo pruebas)
+    public static bool Sin(string que) => (Environment.GetEnvironmentVariable("BA11_SIN") ?? "").Split(',').Contains(que);
+
+    static Vector3 V(JsonElement e) => new(e[0].GetSingle(), e[1].GetSingle(), e[2].GetSingle());
+    static Quaternion Giro(Vector3 v) => Quaternion.CreateFromYawPitchRoll(MathF.Atan2(-v.X, -v.Z), MathF.Asin(v.Y / v.Length()), 0);
+
+    void Piezas()
+    {
+        foreach (var e in j.GetProperty("piezas").EnumerateArray())
+        {
+            string tok = e.GetProperty("pieza").GetString(), nombre = e.GetProperty("nombre").GetString(); if (Sin(nombre)) continue; float y = e.GetProperty("y").GetSingle();
+            var nodos = e.GetProperty("nodos").EnumerateArray().Select(n => new Vector3(n[0].GetSingle(), y, n[1].GetSingle())).ToArray();
+            var ruta = Juego.Campo(juego.Unidades["prefab_model prefab." + tok], "prefab_desc");
+            // TruckLib orienta la pieza por el rumbo de entrada de su nodo 0
+            var p = Prefab.Add(m, nodos[0], tok, PrefabDescriptor.Open(ruta, juego.Con(ruta)), Giro(new(e.GetProperty("entra")[0].GetSingle(), 0, e.GetProperty("entra")[1].GetSingle())));
+            for (int i = 0; i < nodos.Length; i++)
+                if (Vector3.Distance(p.Nodes[i].Position with { Y = y }, nodos[i]) > .3f) throw new InvalidDataException($"{nombre}: el nodo {i} queda en {p.Nodes[i].Position} y se esperaba {nodos[i]}");
+            if (e.GetProperty("origen").GetInt32() is var o and > 0) p.ChangeOrigin((ushort)o);
+            (p.Variant, p.Look) = Aspecto.TryGetValue(tok, out var a) ? a : ("default", "1_ibe");
+            foreach (var n in p.PrefabNodes) n.Terrain.Size = 0;
+            if (Esquinas.TryGetValue(tok, out var esq)) for (int k = 0; k < esq.Length; k++) (p.PrefabNodes[k].Model, p.PrefabNodes[k].Look, p.PrefabNodes[k].Variant) = (esq[k], "1_ibe", "default");
+            for (int k = 0; k < nodos.Length; k++)
+                if (Vector3.Distance(p.Nodes[k].Position, nodos[(p.Origin + k) % nodos.Length]) > .3f) throw new InvalidDataException($"{nombre}: orden de nodos equivocado con origen {p.Origin}");
+            foreach (var c in p.SlaveItems.OfType<Company>())
+            {
+                c.CompanyName = "casa_olivera"; c.CityName = "ba11_alcaniz";
+                // como SCS: primero los puntos de carga (LoadPoint), luego facil, medio y dificil, y sin limite de largo
+                var l = c.SpawnPoints.ToList(); foreach (var q in l) { if (q.Type == CompanySpawnPointType.Trailer) q.Type = CompanySpawnPointType.LoadPoint; q.TrailerLength = 0; }
+                l = [.. l.OrderBy(q => q.Type == CompanySpawnPointType.LoadPoint ? 0 : (int)q.Type)];
+                for (int k = 0; k < l.Count; k++) c.SpawnPoints[k] = l[k];
+            }
+            if (Sin("servicios")) foreach (var x in p.SlaveItems.ToList()) m.Delete((MapItem)x);
+            piezas[nombre] = (p, nodos);
+        }
+    }
+
+    public void Carreteras(Prefab salida)
+    {
+        Piezas(); var giros = new List<(INode n, Vector3 d)>(); int distintas = 0;
+        foreach (var e in j.GetProperty("enlaces").EnumerateArray())
+        {
+            string via = e.GetProperty("via").GetString(), de = e.GetProperty("de").GetString(), a = e.GetProperty("a").GetString();
+            if (Sin($"{de}-{a}")) continue;
+            var P = e.GetProperty("nodos").EnumerateArray().Select(V).ToList(); var D = e.GetProperty("rumbos").EnumerateArray().Select(V).ToList(); var T = e.GetProperty("trozos").EnumerateArray().ToList();
+            var l = new List<Road>();
+            if (de == "zaragoza") l.Add(salida.AppendRoad(1, P[1], "ibe14"));
+            else if (piezas.TryGetValue(de, out var q)) { var n = Nodo(q, e.GetProperty("nodo_de").GetInt32()); l.Add(q.p.AppendRoad((ushort)q.p.Nodes.IndexOf(n), P[1], "ibe14")); }
+            else l.Add(Road.Add(m, P[0], P[1], "ibe14"));
+            for (int i = 2; i < P.Count; i++) l.Add(l[^1].Append(P[i], "ibe14"));
+            if (piezas.TryGetValue(a, out var f)) Nodo(f, e.GetProperty("nodo_a").GetInt32()).Merge(l[^1].ForwardNode);
+            for (int i = 0; i < l.Count; i++) { giros.Add((l[i].Node, D[i])); if (i == l.Count - 1) giros.Add((l[i].ForwardNode, D[^1])); }
+            foreach (var (n, d) in giros) { n.FreeRotation = true; n.Rotation = Giro(d); }
+            giros.Clear();
+            for (int i = 0; i < l.Count; i++)
+            {
+                var r = l[i]; r.Right.Look = "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_15";
+                r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
+                foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })
+                {
+                    t.Noise = TerrainNoise.Percent0; t.QuadData.BrushMaterials = [new(Suelo[0])]; t.Size = aire && !Sin("aire") ? 0 : 17; t.CalculateQuadGrid(r.Resolution, r.Length);
+                    if (aire || Sin("relieve")) continue;
+                    var v = T[i].GetProperty(lado); var nn = T[i].GetProperty("n" + lado); int cols = v.GetArrayLength() - 1;
+                    if (t.QuadData.Cols != cols || t.QuadData.Rows != 6) { distintas++; Console.WriteLine($"rejilla distinta en {via} {de}-{a}: {t.QuadData.Cols}x{t.QuadData.Rows}, calculada {cols}x6, largo {r.Length}"); continue; }
+                    for (int c = 0; c <= cols; c++) for (int k = 0; k < 6; k++)
+                    { t.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(v[c][k]) }); t.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(nn[c][k]) }); }
+                }
+                for (float t = 0; t < 1; t += .25f) Eje.Add(Vector3.Lerp(r.Node.Position, r.ForwardNode.Position, t));
+            }
+            Vias.Add((via, de, a, l));
+        }
+        Console.WriteLine($"red: {piezas.Count} piezas y {Vias.Sum(v => v.trozos.Count)} carreteras en {Vias.Count} tramos; rejillas distintas {distintas}");
+    }
+
+    // el orden de los nodos cambia con el origen: se busca por posicion
+    static INode Nodo((Prefab p, Vector3[] nodos) q, int i) => q.p.Nodes.MinBy(n => Vector3.Distance(n.Position, q.nodos[i]));
+    public float Altura(float x, float z) => Eje.MinBy(e => Vector2.Distance(new(e.X, e.Z), new(x, z))).Y;
+
+    // Isletas, barandillas, cortes, limites de velocidad con sus senales y radares
+    public void Detalles(string velocidades)
+    {
+        foreach (var e in j.GetProperty("piezas").EnumerateArray().Where(e => e.GetProperty("tipo").GetString() is "R3" or "R4"))
+        {   // las rotondas de Iberia vienen sin isleta: SCS la pone aparte con este modelo
+            var c = e.GetProperty("centro"); Model.Add(m, new(c[0].GetSingle(), e.GetProperty("y").GetSingle(), c[1].GetSingle()), "ibe_14001", "large", "1_ibe").ViewDistance = 400;
+        }
+        var enlaces = j.GetProperty("enlaces").EnumerateArray().Select((e, i) => (via: e.GetProperty("via").GetString(), de: e.GetProperty("de").GetString(), a: e.GetProperty("a").GetString(), P: e.GetProperty("nodos").EnumerateArray().Select(V).ToList(), D: e.GetProperty("rumbos").EnumerateArray().Select(V).ToList(), T: e.GetProperty("trozos").EnumerateArray().Select(t => t.GetProperty("aire").GetBoolean()).ToList(), trozos: Vias[i].trozos)).ToList();
+        foreach (var e in enlaces) for (int i = 0; i < e.T.Count; i++) if (e.T[i])
+            foreach (var l in new[] { e.trozos[i].Left, e.trozos[i].Right }) { l.Railings.Models[0].Model = Pretil; l.Railings.Models[0].Offset = 6.25f; l.Railings.Models[1].Model = Tablero; l.Railings.DoubleSided = true; }       // separacion y doble cara, como SCS en ibe14
+        foreach (var e in enlaces.Where(e => e.a == "corte"))
+        {   // corte: bloques de hormigon a la vista, muro invisible detras y senal de prohibido en cada sentido de entrada
+            Vector3 f = e.P[^1], d = Vector3.Normalize(e.D[^1] with { Y = 0 }), n = Derecha(d);
+            Buildings.Add(m, f - d * 3 - n * 6, f - d * 3 + n * 6, "dlc_ibe_4"); Buildings.Add(m, f - d * 1.5f - n * 6.25f, f - d * 1.5f + n * 6.25f, "scheme29");
+            Poste(f - d * 5 + n * 5, d, "ibe_72");
+        }
+        int areas = 0, senales = 0; var v = JsonDocument.Parse(File.ReadAllText(velocidades)).RootElement; var tramos = v.GetProperty("tramos").EnumerateArray().ToList();
+        var distintos = new Dictionary<string, HashSet<int>>();        // limites que se juntan en cada cruce
+        foreach (var t in tramos) foreach (var q in new[] { "de", "a" }) { var k = t.GetProperty(q).GetString(); if (!distintos.TryGetValue(k, out var h)) distintos[k] = h = []; h.Add(t.GetProperty("real").GetInt32()); }
+        foreach (var t in tramos)
+        {
+            var e = enlaces.Single(e => e.via == t.GetProperty("via").GetString() && e.de == t.GetProperty("de").GetString() && e.a == t.GetProperty("a").GetString());
+            int a = t.GetProperty("i0").GetInt32(), b = t.GetProperty("i1").GetInt32(), real = t.GetProperty("real").GetInt32(); var sentido = t.GetProperty("sentido").GetString(); int fin = e.P.Count - 1;
+            if (t.GetProperty("regla").GetString() is { } regla)
+                for (int i = a; i < b; i += 5)
+                {   // pasillo de 7,5 m a cada lado del eje, en partes de 5 carreteras; en los extremos entra en la pieza del cruce
+                    int k = Math.Min(i + 5, b); var idx = Enumerable.Range(i, k - i + 1).ToList(); float dcha = sentido == "vuelta" ? 0 : 7.5f, izda = sentido == "ida" ? 0 : 7.5f;
+                    Vector3 Q(int x) => e.P[x] + (x == 0 && e.de != "zaragoza" ? -1 : x == fin && e.a != "corte" ? 1 : 0) * e.D[x] * 14 - (x == i ? e.D[x] * .5f : default);     // medio metro de solape: dos nodos en el mismo sitio darian el mismo identificador
+                    TrafficArea.Add(m, [.. idx.Select(x => Q(x) + Derecha(e.D[x]) * dcha), .. idx.AsEnumerable().Reverse().Select(x => Q(x) - Derecha(e.D[x]) * izda)], regla); areas++;
+                }
+            // la senal va en el mismo nodo donde cambia el limite; tras un cruce solo hace falta si se juntan limites distintos
+            var modelo = Limite[real];
+            if (sentido != "vuelta" && (a > 0 || distintos[e.de].Count > 1 || e.de == "zaragoza")) { Poste(e.P[a] + (a == 0 ? e.D[a] * 8 : default) + Derecha(e.D[a]) * 6.4f, e.D[a], modelo); senales++; }
+            // donde empieza un limite de un solo sentido, manda su senal y no la general
+            bool tapada = sentido == "ambos" && tramos.Any(o => o.GetProperty("sentido").GetString() == "vuelta" && o.GetProperty("i1").GetInt32() == b && o.GetProperty("de").GetString() == e.de && o.GetProperty("a").GetString() == e.a && o.GetProperty("via").GetString() == e.via);
+            if (!tapada && sentido != "ida" && e.a != "corte" | b < fin && (b < fin || distintos[e.a].Count > 1)) { Poste(e.P[b] - (b == fin ? e.D[b] * 8 : default) - Derecha(e.D[b]) * 6.4f, -e.D[b], modelo); senales++; }
+            // al acabar un limite de un solo sentido, vuelve el general
+            if (sentido == "vuelta" && a > 0) { Poste(e.P[a] - Derecha(e.D[a]) * 6.4f, -e.D[a], Limite[90]); senales++; }
+        }
+        foreach (var r in v.GetProperty("radares").EnumerateArray())
+        {
+            var e = enlaces.Single(e => e.via == r.GetProperty("via").GetString() && e.de == r.GetProperty("de").GetString() && e.a == r.GetProperty("a").GetString()); int i = r.GetProperty("nodo").GetInt32();
+            var d = r.GetProperty("sentido").GetString() == "vuelta" ? -e.D[i] : e.D[i]; Poste(e.P[i] + Derecha(d) * 7.2f, d, "ibe_2m002");
+            // la cabina no multa por si sola: lo hace un disparador en su carril. La condicion va en km/h y hace falta: sin ella multa tambien por debajo del limite. Infraccion 3 = "speeding (camera)" en def/police_data.sii
+            var multas = r.TryGetProperty("multas", out var mu) ? mu.EnumerateArray().Select(q => (q[0].GetString(), q[1].GetSingle(), q[2].GetSingle())).ToList() : [($"speed {Math.Min(r.GetProperty("limite").GetInt32(), 80) + 7} 500", 3f, 0f)];
+            foreach (var (condicion, infraccion, metros) in multas)
+            {
+                var o = e.P[i] + d * metros; var t = Trigger.Add(m, [o, o + Derecha(d) * 5.5f, o + Derecha(d) * 5.5f + d * 4, o + d * 4]);
+                t.Actions.Add(new TriggerAction { Name = "check_and", Type = ActionType.Condition, StringParams = [condicion] });
+                t.Actions.Add(new TriggerAction { Name = "offence", Type = ActionType.Default, NumParams = [infraccion] });
+            }
+        }
+        Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte")}");
+    }
+
+    const string Pretil = "dlc_ibe_1", Tablero = "dlc_ibe_11";      // railing_bridge_01_es_ibe e ibe_road_1_deep
+    static readonly Dictionary<int, string> Limite = new() { [30] = "ibe_49", [40] = "ibe_51", [50] = "ibe_105", [60] = "ibe_52", [70] = "ibe_50", [80] = "ibe_106", [90] = "ibe_108" };
+    static Vector3 Derecha(Vector3 d) => Vector3.Normalize(new(-d.Z, 0, d.X));
+    // SCS gira la senal igual que el sentido de la marcha de quien la lee
+    void Poste(Vector3 p, Vector3 d, string modelo) { var s = TruckLib.ScsMap.Sign.Add(m, p, modelo); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 400; }
+
+    public void QuitarMuros()
+    {
+        var L = Muros.Estorban([.. Vias.SelectMany(v => v.trozos), .. piezas.Values.Select(q => q.p)]).OfType<Road>().ToList(); foreach (var r in L) r.Boundary = false;
+        Console.WriteLine($"muros laterales quitados porque cortaban otra calzada: {L.Count} de {Vias.Sum(v => v.trozos.Count)} carreteras");
+    }
+
+    public void Terreno(string fichero)
+    {
+        if (Sin("losetas")) return;
+        using var b = new BinaryReader(File.OpenRead(fichero)); int n = b.ReadInt32();
+        for (int k = 0; k < n; k++)
+        {
+            float x = b.ReadSingle(), y = b.ReadSingle(), z = b.ReadSingle(); b.ReadSingle(); int largo = b.ReadInt32(), paso = b.ReadInt32(), filas = b.ReadInt32(), cols = b.ReadInt32();
+            // los dos nodos a la misma altura: el largo queda exacto y la rejilla tambien; la forma la dan los vertices
+            float ancho = filas == 9 ? 47 : 207; var t = Terrain.Add(m, new(x, y, z), new(x, y, z - largo), Suelo[0], ancho, ancho);
+            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ t.ViewDistance = (ushort)(paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
+            var lados = new[] { t.Right.Terrain, t.Left.Terrain }; Vector3 lo = new(1e9f), hi = new(-1e9f), o = t.Node.Position;
+            foreach (var s in lados)
+            {
+                s.Noise = TerrainNoise.Percent0; s.QuadData.BrushMaterials = [new(Suelo[0]), new(Suelo[1])];
+                if (s.QuadData.Cols != cols || s.QuadData.Rows != filas) throw new InvalidDataException($"loseta de {largo} m: rejilla {s.QuadData.Cols}x{s.QuadData.Rows}, calculada {cols}x{filas}");
+                for (int c = 0; c <= cols; c++) for (int f = 0; f <= filas; f++)
+                {
+                    Vector3 v = new(b.ReadSingle(), b.ReadSingle(), b.ReadSingle()), nn = new(b.ReadSingle(), b.ReadSingle(), b.ReadSingle());
+                    s.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)f, Data = v }); s.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)f, Data = nn });
+                    lo = Vector3.Min(lo, o + v); hi = Vector3.Max(hi, o + v);
+                }
+            }
+            foreach (var s in lados) for (int c = 0; c < cols; c++) for (int f = 0; f < filas; f++)
+            { b.ReadByte(); /* segundo suelo de las cuestas: sale a cuadros, queda para la etapa 4 */ var q = new TerrainQuad(); s.QuadData.Quads[f * cols + c] = q; }
+            if (Sin("vertices")) foreach (var s in lados) { s.QuadData.Offsets.Clear(); s.QuadData.Normals.Clear(); }
+            if (Sin("brocha")) foreach (var s in lados) for (int q = 0; q < s.QuadData.Quads.Count; q++) s.QuadData.Quads[q] = new TerrainQuad();
+            Comun.Caja(t, lo, hi);
+        }
+        Console.WriteLine($"terreno: {n} losetas");
+    }
+}

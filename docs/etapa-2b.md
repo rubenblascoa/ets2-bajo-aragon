@@ -10,17 +10,17 @@
 | radares, hitos kilométricos, cruces, puentes, rotondas, stops y cedas de incorporación; señales de los sentidos con vídeo | sitio exacto de cada señal, paradas, pasos de peatones, naves, pantallas acústicas | señales de la travesía, inicio y fin de pueblo, semáforos, quitamiedos y marcas viales tramo a tramo, límites de altura y peso |
 
 ## Señales sacadas de YouTube
-170 señales, 37 confirmadas por un vídeo de otro autor. Se vieron en el navegador, sin descargar ni guardar imágenes. Lista de vídeos: `data/videos/videos.csv`; en qué segundo sale cada señal: `data/videos/observaciones.csv`.
+191 señales, 37 confirmadas por un vídeo de otro autor. Se vieron en el navegador, sin descargar ni guardar imágenes. Lista de vídeos: `data/videos/videos.csv`; en qué segundo sale cada señal: `data/videos/observaciones.csv`.
 
 | Tramo | Hacia km crecientes | Hacia km decrecientes |
 |---|---|---|
-| N-232, de Valdealgorfa a la variante (km 127 a 136) | visto | **solo la variante** |
+| N-232, de Valdealgorfa a la variante (km 127 a 136) | visto | la variante y del km 131 al 127 (vídeo R) |
 | N-232, de Alcañiz hacia Híjar (km 136 a 149) | visto, con señales sin leer: el vídeo va muy acelerado | **sin vídeo** |
 | N-211, hacia Calanda (km 233 a 241) | visto | visto |
-| N-211, variante y hacia Caspe (km 241 a 254) | visto | **sin vídeo** |
-| Travesía de Alcañiz | **solo un vídeo antiguo de 320 píxeles, no sirve** | igual |
+| N-211, variante y hacia Caspe (km 241 a 254) | visto | visto desde el km 255 (vídeo R, 2026-12-08); la mitad de los triángulos no se leen |
+| Travesía de Alcañiz | vídeo de 2016 a 1080p ([docs/referencias.md](referencias.md)): vale para fachadas y muros, **no para dar por buenas las señales** | igual |
 
-- **Sitio aproximado:** sale de interpolar entre hitos, rotondas y viaductos. Quitando cada punto y calculándolo con los demás, el error mediano es de 81 m reales y el mayor de 297 m, es decir, 4 y 15 m en el juego. Para colocar vale; para medir, no.
+- **Sitio aproximado:** sale de interpolar entre hitos, rotondas y viaductos. Quitando cada punto y calculándolo con los demás, el error mediano es de 84 m reales y el mayor de 297 m, es decir, 4 y 15 m en el juego. Para colocar vale; para medir, no.
 - **Lo que no se leía está dicho en la nota**, no rellenado.
 - Había obras en la variante el día del vídeo A: son temporales y no se han apuntado.
 

@@ -14,8 +14,11 @@ static class Comun
     public static void Caja(MapItem item, float margen)
     {
         var p = ((IEnumerable<INode>)NodosDe.Invoke(item, null)).Where(n => n != null).Select(n => n.Position).ToList();
-        var a = p.Aggregate(Vector3.Min) - new Vector3(margen);
-        var b = p.Aggregate(Vector3.Max) + new Vector3(margen);
+        Caja(item, p.Aggregate(Vector3.Min) - new Vector3(margen), p.Aggregate(Vector3.Max) + new Vector3(margen));
+    }
+
+    public static void Caja(MapItem item, Vector3 a, Vector3 b)
+    {
         var k = (KdopBounds)Kdop.GetValue(item);
         float[] lo = [a.X, a.Y, a.Z, (a.X + a.Z) / 2, (a.X - b.Z) / 2], hi = [b.X, b.Y, b.Z, (b.X + b.Z) / 2, (b.X - a.Z) / 2];
         lo.CopyTo(k.Minimums, 0); hi.CopyTo(k.Maximums, 0);

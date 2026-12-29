@@ -83,3 +83,13 @@
 ## 016 - Vídeos de YouTube como fuente del inventario (2026-12-29, pedido por Rubén)
 - **Decisión:** las señales se sacan mirando vídeos de otras personas en vez de grabarlos Rubén.
 - **Condición:** solo se miran. No se descargan ni se usan sus imágenes. Solo cuenta como verificada la señal que sale en vídeos de dos autores distintos.
+
+## 017 - Carreteras de la v0.1 (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
+- **Decisión:** la v0.1 lleva la red de Alcañiz y Castelserás; el resto de la comarca entra en versiones siguientes. Lista y motivos en [carreteras.md](carreteras.md).
+- **Simplificado:** dos rotondas pasan a cruce, un enlace a distinto nivel pasa a T, y la gasolinera se mueve unos 200 m de juego. Motivo: las piezas del DLC no caben más juntas.
+- **Almazara en Las Horcas:** es la empresa del DLC Casa Olivera, ficticia. Motivo: el aceite es propio de la zona y ya tiene mercancías de entrada y salida.
+
+## 018 - Límites y radares (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
+- **Límites:** manda la señal vista; si no, OSM; si no, la norma. Donde OSM dice 100 se usa 90, que es el máximo legal desde 2019 sin separación física.
+- **Radares:** multan a partir de 87 km/h, 80 del juego más 7 de margen.
+- **Pruebas:** solo en modo `-preview`. El modo normal abre la partida real de Rubén desde la nube de Steam.

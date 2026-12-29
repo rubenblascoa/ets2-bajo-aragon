@@ -16,7 +16,7 @@ sealed class Validador
     public static string Nombre(MapItem i) => i switch
     {
         Road r => r.RoadType.ToString(), Prefab p => p.Model.ToString(), Model m => m.Name.ToString(), Buildings b => b.Name.ToString(),
-        Curve k => k.Model.ToString(), CityArea c => c.Name.ToString(), TrafficArea t => t.Rule.ToString(), Sign s => s.Model.ToString(),
+        Curve k => k.Model.ToString(), CityArea c => c.Name.ToString(), Company e => e.CompanyName.ToString(), TrafficArea t => t.Rule.ToString(), Sign s => s.Model.ToString(),
         Trigger t => string.Join("+", t.Actions.Select(a => a.Name)), Ferry f => f.Port.ToString(), _ => ""
     };
 
@@ -98,6 +98,8 @@ sealed class Validador
                         foreach (var (lado, campo) in new[] { (r.Right, "template_right"), (r.Left, "template_left") })
                         {
                             Aspecto(Juego.Campo(b, campo), lado.Look.ToString(), null, i);
+                            foreach (var q in lado.Railings.Models.Where(q => q.Model.Value != 0)) Def("railing_model", "railing." + q.Model, i);
+                            foreach (var q in lado.Terrain.QuadData.BrushMaterials) Def("material_def", "terrain_mat." + q.Name, i);
                             foreach (var e in new[] { lado.LeftEdge.ToString(), lado.RightEdge.ToString() }.Where(e => e != "").Distinct()) Def("road_edge", "road_edge." + e, i);
                         }
                     break;
@@ -113,6 +115,15 @@ sealed class Validador
                 case Trigger t: foreach (var a in t.Actions) Def("trigger_action", "trig_action." + a.Name, i); break;
                 case Curve k: if (Def("curve_model", "curve." + k.Model, i) is { } kb) Aspecto(Juego.Campo(kb, "model_desc"), k.Look.ToString(), null, i); break;
                 case Buildings e: Def("building_scheme", "bld_scheme." + e.Name, i); break;
+                case Terrain t: foreach (var lado in new[] { t.Left, t.Right }) foreach (var q in lado.Terrain.QuadData.BrushMaterials) Def("material_def", "terrain_mat." + q.Name, i); break;
+                case Company c:
+                    if (!juego.Unidades.ContainsKey("company_permanent company.permanent." + c.CompanyName)) Errores.Add($"empresa inexistente: {c.CompanyName}");
+                    if (!propias.ContainsKey("city_data city." + c.CityName)) Errores.Add($"la empresa {c.CompanyName} apunta a una ciudad que no es nuestra: {c.CityName}");
+                    if (c.SpawnPoints.Count == 0) Errores.Add($"la empresa {c.CompanyName} no tiene puntos de carga");
+                    break;
+                case Sign s: Def("sign_model", "sign." + s.Model, i); break;
+                case TrafficArea a: Def("traffic_rule_data", "traffic_rule." + a.Rule, i); break;
+                case Service or FuelPump or Garage: break;
                 default: Avisos.Add($"tipo sin comprobacion de tokens: {i.GetType().Name} {Donde(i)}"); break;
             }
     }
@@ -153,10 +164,13 @@ sealed class Validador
         var orig = Directory.CreateTempSubdirectory("ba11o").FullName;
         foreach (var s in sectores) try { juego.Sector(s, orig); } catch (FileNotFoundException) { }      // sector nuevo
         var a = Insercion.Abrir(orig, [.. sectores]); var b = Insercion.Abrir(dir, [.. sectores]);
+        if (Insercion.FueraDeLimites(dir, [.. sectores]).Count is var fl && fl > Insercion.FueraDeLimites(orig, [.. sectores]).Count) v.Errores.Add($"{fl} nodos fuera de los limites del .desc de su sector (el juego se cierra al acercarse)");
+        foreach (var i in Insercion.NodosFuera(dir, [.. sectores], b)) v.Errores.Add($"{i.ItemType} {i.Uid:x}: tiene nodos fuera de su fichero (el juego se cierra al cargarlo)");
         var (ns, es) = (a.Nodes.Keys.ToHashSet(), a.MapItems.Keys.ToHashSet());
         foreach (var u in es.Except(b.MapItems.Keys)) v.Errores.Add($"se ha perdido el elemento de SCS {u:x}");
         foreach (var u in ns.Except(b.Nodes.Keys)) v.Errores.Add($"se ha perdido el nodo de SCS {u:x}");
         v.Enlaces(b, ns, es); v.Duplicados(b, es); v.Tokens(b, es, juego, propias);
+        foreach (var i in Muros.Estorban(b.MapItems.Values.Where(i => !es.Contains(i.Uid)))) v.Errores.Add($"muro invisible en la calzada: {i.ItemType} {Donde(i)}");
         foreach (var x in v.Avisos) Console.WriteLine("  aviso: " + x);
         foreach (var x in v.Errores) Console.WriteLine("  ERROR: " + x);
         Console.WriteLine($"validados {b.MapItems.Count - es.Count} elementos nuestros en {sectores.Count} sectores: {v.Errores.Count} errores, {v.Avisos.Count} avisos");

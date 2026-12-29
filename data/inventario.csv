@@ -151,25 +151,31 @@ osm:n7279227728,ceda el paso,R-1,,N-211,242.695,creciente,calzada,41.034471,-0.1
 osm:w1478654712,nave,,,N-211,242.709,,derecha,41.035076,-0.116175,desconocido,OSM,2026-02-14,B,no,
 osm:dest486640508,orientación,,camino / punto limpio,N-211,242.713,incorporación,calzada,41.034815,-0.117535,desconocido,OSM,2026-02-16,A,no,"pista: destinos del ramal; falta el cartel, su código y las distancias"
 osm:n7279227719,ceda el paso,R-1,,N-211,242.713,incorporación,derecha,41.034843,-0.117487,desconocido,OSM,2026-02-16,A,no,
+yt:R1-685.8,orientación,S-300,Alcañiz,N-211,242.719,decreciente,izquierda,41.034896,-0.117632,en servicio,YouTube i6ufm8kR1hI s 685.8,,A,no,"otra flecha debajo, sin leer; sitio aproximado"
 osm:dest132641848,orientación,,Caspe / Lleida (N-211),N-211,242.723,creciente,calzada,41.034935,-0.117708,desconocido,OSM,2026-09-22,A,no,"pista: destinos del ramal; falta el cartel, su código y las distancias"
 osm:dest176702966,orientación,,Alcañiz 2 (N-232a),N-211,242.728,creciente,calzada,41.034872,-0.118268,desconocido,OSM,2026-02-16,A,no,"pista: destinos del ramal; falta el cartel, su código y las distancias"
 osm:n7279227713,ceda el paso,R-1,,N-211,242.730,decreciente,calzada,41.035012,-0.118,desconocido,OSM,2026-02-16,A,no,
 osm:uso-N-211-29475i,cultivo o terreno,,frutales u olivos,N-211,242.740,,izquierda,41.035247,-0.11784,desconocido,OSM,2025-06-06,C,no,50 m seguidos junto a la carretera
 osm:lim176702964c,límite de velocidad,R-301,90,N-211,242.757,creciente,derecha,41.035582,-0.117808,desconocido,OSM,2026-09-22,A,no,pista: deducida de que el límite pasa de 40 a 90
 osm:lim940530140d,límite de velocidad,R-301,40,N-211,242.757,decreciente,izquierda,41.035582,-0.117808,desconocido,OSM,2026-09-22,A,no,pista: deducida de que el límite pasa de 90 a 40
+yt:R1-685.1,ceda el paso,R-1,,N-211,242.767,decreciente,izquierda,41.035769,-0.117789,en servicio,YouTube i6ufm8kR1hI s 685.1,,B,no,entrada a la rotonda; sitio aproximado
 yt:B2-134.3,orientación,S-600,"N-211 Caspe, Lleida",N-211,242.797,creciente,derecha,41.036353,-0.117728,en servicio,YouTube 4By44JpzLww s 134.3,2026-12-06,A,no,distancias sin leer; sitio aproximado
 yt:B2-135,límite de velocidad,R-301,90,N-211,242.812,creciente,derecha,41.036639,-0.117696,en servicio,YouTube 4By44JpzLww s 135,2026-12-06,A,no,sitio aproximado
+yt:R1-683.7,peligro,,,N-211,242.863,decreciente,izquierda,41.037607,-0.117578,en servicio,YouTube i6ufm8kR1hI s 683.7,,A,no,"triángulo sin leer, antes de la rotonda; sitio aproximado"
 yt:B2-138.2,institucional,S-561,"Red de Carreteras del Estado, N-211",N-211,242.880,creciente,derecha,41.037942,-0.117534,en servicio,YouTube 4By44JpzLww s 138.2,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 80.5; sitio aproximado
 yt:B2-142,puente,S-520,viaducto Barranco del Ciego 228 m,N-211,242.961,creciente,derecha,41.039452,-0.117063,en servicio,YouTube 4By44JpzLww s 142,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 85.5; sitio aproximado
 osm:pue507369703,puente,,,N-211,242.993,ambos,calzada,41.040021,-0.116759,desconocido,OSM,2026-09-22,B,no,230 m; la carretera va por encima
 ign:VIAL_PK440130128026,hito kilométrico,S-572,N-211 243,N-211,243.000,ambos,izquierda,41.040167,-0.116724,desconocido,IGN,,B,no,punto oficial; falta ver la señal y su lado
+yt:R1-680.9,peligro,,,N-211,243.106,decreciente,izquierda,41.040976,-0.116066,en servicio,YouTube i6ufm8kR1hI s 680.9,,A,no,triángulo sin leer; sitio aproximado
 osm:n10860197758,torre eléctrica,,,N-211,243.266,,derecha,41.041768,-0.114203,desconocido,OSM,2023-05-01,B,no,
 yt:B2-151,curva peligrosa,P-13b,,N-211,243.518,creciente,derecha,41.044075,-0.113375,en servicio,YouTube 4By44JpzLww s 151,2026-12-06,A,no,visto en E 105.5; sitio aproximado
 yt:B2-153.5,panel de curva,,,N-211,243.696,creciente,derecha,41.04554,-0.112548,en servicio,YouTube 4By44JpzLww s 153.5,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 113; sitio aproximado
 yt:B2-157,panel de curva,,,N-211,243.946,creciente,derecha,41.047755,-0.112549,en servicio,YouTube 4By44JpzLww s 157,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 123; sitio aproximado
 ign:VIAL_PK440130128494,hito kilométrico,S-572,N-211 244,N-211,244.000,ambos,derecha,41.048218,-0.112744,desconocido,IGN,,B,no,punto oficial; falta ver la señal y su lado
 yt:B2-159.4,prohibición,R-502,,N-211,244.119,creciente,derecha,41.049163,-0.113344,en servicio,YouTube 4By44JpzLww s 159.4,2026-12-06,A,no,sitio aproximado
+yt:R1-673.2,orientación,S-600,"N-232 Zaragoza 107, Castellón / N-420 Teruel, Tarragona",N-211,244.147,decreciente,izquierda,41.049378,-0.113508,en servicio,YouTube i6ufm8kR1hI s 673.2,,A,no,"las otras tres distancias, sin leer; sitio aproximado"
 osm:pue892107135,paso inferior,,,N-211,244.390,ambos,calzada,41.05125,-0.114878,desconocido,OSM,2021-01-04,B,no,40 m; el camino cruza por debajo
+yt:R1-671.1,ceda el paso,R-1,,N-211,244.436,decreciente,izquierda,41.051534,-0.115295,en servicio,YouTube i6ufm8kR1hI s 671.1,,B,no,en la incorporación; sitio aproximado
 yt:B2-166.5,puente,S-520,viaducto río Guadalope 188 m,N-211,244.635,creciente,derecha,41.053007,-0.116542,en servicio,YouTube 4By44JpzLww s 166.5,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 148; sitio aproximado
 osm:pue132689430,puente,,,N-211,244.780,ambos,calzada,41.05396,-0.117665,desconocido,OSM,2026-09-22,B,no,189 m; la carretera va por encima
 osm:x132690167-N-211,cauce,,Río Guadalope,N-211,244.797,ambos,cruza,41.054048,-0.11782,desconocido,OSM,2026-10-22,B,no,river
@@ -191,12 +197,14 @@ osm:n1930646022,ceda el paso,R-1,,N-211,245.217,incorporación,izquierda,41.0552
 osm:pue182704588,puente,,,N-211,245.219,ambos,calzada,41.055341,-0.123284,desconocido,OSM,2026-09-22,B,no,53 m; la carretera va por encima
 osm:n10860197765,torre eléctrica,,,N-211,245.237,,derecha,41.055845,-0.12187,desconocido,OSM,2023-05-01,B,no,
 osm:cru176703489a,cruce,,,N-211,245.268,,,41.056131,-0.123445,desconocido,OSM,2025-07-31,B,no,sin stop ni ceda en OSM: mirar cuál hay
+yt:R1-666.2,orientación,S-341,"Alcañiz / N-232 Castellón, Zaragoza, N-420 Teruel, Tarragona",N-211,245.268,decreciente,izquierda,41.056065,-0.122232,en servicio,YouTube i6ufm8kR1hI s 666.2,,A,no,sitio aproximado
 osm:uso-N-211-32275i,cultivo o terreno,,monte bajo,N-211,245.271,,izquierda,41.056093,-0.122229,desconocido,OSM,2026-10-21,C,no,300 m seguidos junto a la carretera
 osm:lim940530207d,límite de velocidad,R-301,40,N-211,245.285,decreciente,izquierda,41.056278,-0.122592,desconocido,OSM,2026-09-22,A,no,pista: deducida de que el límite pasa de 70 a 40
 osm:x1167721378-N-211,línea eléctrica,,,N-211,245.300,ambos,cruza,41.056342,-0.122142,desconocido,OSM,2024-10-30,B,no,45000 V
 osm:cru507369706a,cruce,,,N-211,245.357,,,41.056807,-0.121884,desconocido,OSM,2025-07-31,B,no,sin stop ni ceda en OSM: mirar cuál hay
 osm:dest176703488,orientación,,Castellón / Tarragona / Teruel / Zaragoza (N-232),N-211,245.357,decreciente,calzada,41.056807,-0.121884,desconocido,OSM,2026-09-22,A,no,"pista: destinos del ramal; falta el cartel, su código y las distancias"
 osm:lim176703488d,límite de velocidad,R-301,70,N-211,245.357,decreciente,izquierda,41.056807,-0.121884,desconocido,OSM,2026-09-22,A,no,pista: deducida de que el límite pasa de 80 a 70
+yt:R1-665.5,carriles,,,N-211,245.410,decreciente,izquierda,41.057178,-0.121498,en servicio,YouTube i6ufm8kR1hI s 665.5,,A,no,"panel azul con placa naranja debajo, sin leer; sitio aproximado"
 osm:n8710556964,stop,R-2,,N-211,245.460,incorporación,izquierda,41.057594,-0.121248,desconocido,OSM,2023-11-20,A,no,
 osm:n8710556963,stop,R-2,,N-211,245.464,,derecha,41.05751,-0.121026,desconocido,OSM,2023-11-20,A,no,
 osm:cru1333729215b,cruce,,,N-211,245.466,,,41.057574,-0.121101,desconocido,OSM,2024-11-14,B,no,con stop o ceda en OSM
@@ -290,6 +298,7 @@ osm:uso-N-211-37125i,cultivo o terreno,,campo de labor,N-211,250.246,,izquierda,
 yt:B2-274.4,prohibición,R-502,,N-211,250.280,creciente,derecha,41.093237,-0.140697,en servicio,YouTube 4By44JpzLww s 274.4,2026-12-06,A,no,sitio aproximado
 osm:uso-N-211-37225d,cultivo o terreno,,campo de labor,N-211,250.345,,derecha,41.093767,-0.141047,desconocido,OSM,2026-10-06,C,no,150 m seguidos junto a la carretera
 osm:uso-N-211-37225i,cultivo o terreno,,monte bajo,N-211,250.345,,izquierda,41.093767,-0.141047,desconocido,OSM,2026-10-08,C,no,100 m seguidos junto a la carretera
+yt:R1-641,peligro,,,N-211,250.383,decreciente,izquierda,41.094079,-0.141253,en servicio,YouTube i6ufm8kR1hI s 641,,A,no,triángulo sin leer; sitio aproximado
 osm:uso-N-211-37325i,cultivo o terreno,,campo de labor,N-211,250.444,,izquierda,41.094572,-0.141578,desconocido,OSM,2026-10-08,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-37375d,cultivo o terreno,,monte bajo,N-211,250.493,,derecha,41.094975,-0.141844,desconocido,OSM,2026-10-06,C,no,150 m seguidos junto a la carretera
 osm:uso-N-211-37375i,cultivo o terreno,,monte bajo,N-211,250.493,,izquierda,41.094975,-0.141844,desconocido,OSM,2026-10-07,C,no,50 m seguidos junto a la carretera
@@ -313,6 +322,7 @@ osm:uso-N-211-38275i,cultivo o terreno,,frutales u olivos,N-211,251.381,,izquier
 osm:uso-N-211-38375d,cultivo o terreno,,monte bajo,N-211,251.480,,derecha,41.102908,-0.147421,desconocido,OSM,2026-04-27,C,no,150 m seguidos junto a la carretera
 osm:uso-N-211-38375i,cultivo o terreno,,monte bajo,N-211,251.480,,izquierda,41.102908,-0.147421,desconocido,OSM,2026-04-27,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-38425i,cultivo o terreno,,campo de labor,N-211,251.529,,izquierda,41.10326,-0.147792,desconocido,OSM,2026-04-27,C,no,350 m seguidos junto a la carretera
+yt:R1-634.7,prohibición,R-305,,N-211,251.534,decreciente,izquierda,41.103294,-0.147828,en servicio,YouTube i6ufm8kR1hI s 634.7,,A,no,sitio aproximado
 osm:uso-N-211-38525d,cultivo o terreno,,campo de labor,N-211,251.628,,derecha,41.103963,-0.148534,desconocido,OSM,2026-04-26,C,no,300 m seguidos junto a la carretera
 yt:B2-302.5,peligro,P-24,en 7 km,N-211,251.825,creciente,derecha,41.105369,-0.150016,en servicio,YouTube 4By44JpzLww s 302.5,2026-12-06,A,no,"leída en E 415.5, en B solo se ve la forma; sitio aproximado"
 osm:uso-N-211-38775i,cultivo o terreno,,monte bajo,N-211,251.874,,izquierda,41.105723,-0.150389,desconocido,OSM,2026-04-27,C,no,100 m seguidos junto a la carretera
@@ -334,6 +344,7 @@ osm:uso-N-211-39425d,cultivo o terreno,,frutales u olivos,N-211,252.518,,derecha
 yt:B2-315.3,curva peligrosa,P-13a,,N-211,252.531,creciente,derecha,41.11087,-0.153586,en servicio,YouTube 4By44JpzLww s 315.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 438; sitio aproximado
 osm:uso-N-211-39525d,cultivo o terreno,,monte bajo,N-211,252.617,,derecha,41.111652,-0.153486,desconocido,OSM,2026-03-16,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-39575d,cultivo o terreno,,pinar o bosque,N-211,252.667,,derecha,41.112099,-0.153428,desconocido,OSM,2026-10-28,C,no,50 m seguidos junto a la carretera
+yt:R1-628.4,panel de curva,,,N-211,252.688,decreciente,izquierda,41.112285,-0.153386,en servicio,YouTube i6ufm8kR1hI s 628.4,,A,no,doble; sitio aproximado
 osm:uso-N-211-39625d,cultivo o terreno,,frutales u olivos,N-211,252.716,,derecha,41.11254,-0.153312,desconocido,OSM,2026-04-26,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-39625i,cultivo o terreno,,frutales u olivos,N-211,252.716,,izquierda,41.11254,-0.153312,desconocido,OSM,2026-03-15,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-39675d,cultivo o terreno,,monte bajo,N-211,252.766,,derecha,41.112959,-0.153095,desconocido,OSM,2026-04-24,C,no,200 m seguidos junto a la carretera
@@ -345,12 +356,15 @@ osm:uso-N-211-39925d,cultivo o terreno,,monte bajo,N-211,253.014,,derecha,41.114
 osm:uso-N-211-39975i,cultivo o terreno,,monte bajo,N-211,253.063,,izquierda,41.115042,-0.150834,desconocido,OSM,2026-03-15,C,no,250 m seguidos junto a la carretera
 osm:uso-N-211-40025d,cultivo o terreno,,frutales u olivos,N-211,253.113,,derecha,41.115395,-0.150467,desconocido,OSM,2026-04-24,C,no,100 m seguidos junto a la carretera
 yt:B2-326.6,prohibición,R-502,,N-211,253.155,creciente,derecha,41.115726,-0.150222,en servicio,YouTube 4By44JpzLww s 326.6,2026-12-06,A,no,sitio aproximado
+yt:R1-625.7,prohibición,,,N-211,253.183,decreciente,izquierda,41.115965,-0.150103,en servicio,YouTube i6ufm8kR1hI s 625.7,,A,no,"redonda con borde rojo, sin leer; sitio aproximado"
 yt:B2-327.4,panel de curva,,,N-211,253.199,creciente,derecha,41.116105,-0.150048,en servicio,YouTube 4By44JpzLww s 327.4,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 458; sitio aproximado
 osm:uso-N-211-40125d,cultivo o terreno,,campo de labor,N-211,253.212,,derecha,41.116218,-0.150003,desconocido,OSM,2026-04-24,C,no,150 m seguidos junto a la carretera
 osm:uso-N-211-40225i,cultivo o terreno,,campo de labor,N-211,253.311,,izquierda,41.117094,-0.149734,desconocido,OSM,2026-03-15,C,no,150 m seguidos junto a la carretera
+yt:R1-625,velocidad aconsejada,S-7,80,N-211,253.312,decreciente,izquierda,41.117096,-0.149733,en servicio,YouTube i6ufm8kR1hI s 625,,B,no,sitio aproximado
 yt:B2-329.5,peligro,P-26,en 1 km,N-211,253.315,creciente,derecha,41.117128,-0.149724,en servicio,YouTube 4By44JpzLww s 329.5,2026-12-06,A,no,sitio aproximado
 osm:cru385746957a,cruce,,,N-211,253.330,,,41.117262,-0.149685,desconocido,OSM,2026-04-29,B,no,sin stop ni ceda en OSM: mirar cuál hay
 osm:cru385746958b,cruce,,,N-211,253.330,,,41.117262,-0.149685,desconocido,OSM,2015-12-13,B,no,sin stop ni ceda en OSM: mirar cuál hay
+yt:R1-624.9,peligro,,,N-211,253.330,decreciente,izquierda,41.117259,-0.149686,en servicio,YouTube i6ufm8kR1hI s 624.9,,A,no,triángulo sin leer; sitio aproximado
 osm:uso-N-211-40275d,cultivo o terreno,,monte bajo,N-211,253.361,,derecha,41.117534,-0.149606,desconocido,OSM,2026-04-24,C,no,200 m seguidos junto a la carretera
 osm:uso-N-211-40375i,cultivo o terreno,,monte bajo,N-211,253.460,,izquierda,41.118413,-0.149349,desconocido,OSM,2026-03-15,C,no,150 m seguidos junto a la carretera
 osm:uso-N-211-40475d,cultivo o terreno,,pinar o bosque,N-211,253.559,,derecha,41.119291,-0.149092,desconocido,OSM,2026-03-15,C,no,50 m seguidos junto a la carretera
@@ -362,6 +376,7 @@ osm:uso-N-211-40575i,cultivo o terreno,,campo de labor,N-211,253.658,,izquierda,
 osm:uso-N-211-40625i,cultivo o terreno,,monte bajo,N-211,253.708,,izquierda,41.12061,-0.148707,desconocido,OSM,2026-03-15,C,no,300 m seguidos junto a la carretera
 yt:B2-340.5,curva peligrosa,P-13b,,N-211,253.923,creciente,derecha,41.122515,-0.148151,en servicio,YouTube 4By44JpzLww s 340.5,2026-12-06,A,no,sitio aproximado
 osm:uso-N-211-40875d,cultivo o terreno,,monte bajo,N-211,253.956,,derecha,41.122808,-0.148066,desconocido,OSM,2026-04-13,C,no,50 m seguidos junto a la carretera
+yt:R1-621.4,peligro,,,N-211,253.972,decreciente,izquierda,41.122953,-0.148024,en servicio,YouTube i6ufm8kR1hI s 621.4,,A,no,"triángulo con placa, sin leer; sitio aproximado"
 osm:uso-N-211-40925d,cultivo o terreno,,pinar o bosque,N-211,254.005,,derecha,41.123247,-0.147938,desconocido,OSM,2026-04-13,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-40925i,cultivo o terreno,,pinar o bosque,N-211,254.005,,izquierda,41.123247,-0.147938,desconocido,OSM,2026-03-15,C,no,100 m seguidos junto a la carretera
 osm:uso-N-211-40975d,cultivo o terreno,,monte bajo,N-211,254.055,,derecha,41.123687,-0.14781,desconocido,OSM,2026-04-13,C,no,100 m seguidos junto a la carretera
@@ -376,6 +391,7 @@ osm:uso-N-211-41325i,cultivo o terreno,,frutales u olivos,N-211,254.402,,izquier
 osm:uso-N-211-41425d,cultivo o terreno,,monte bajo,N-211,254.501,,derecha,41.12747,-0.148889,desconocido,OSM,2026-04-13,C,no,100 m seguidos junto a la carretera
 yt:B2-351.3,prohibición,R-303,,N-211,254.519,creciente,derecha,41.127615,-0.148997,en servicio,YouTube 4By44JpzLww s 351.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 510.5; sitio aproximado
 osm:uso-N-211-41525d,cultivo o terreno,,pinar o bosque,N-211,254.600,,derecha,41.128301,-0.149335,desconocido,OSM,2026-10-28,C,no,100 m seguidos junto a la carretera
+yt:R1-617.9,peligro,,,N-211,254.615,decreciente,izquierda,41.128425,-0.149384,en servicio,YouTube i6ufm8kR1hI s 617.9,,A,no,"triángulo sin leer, antes de un cruce; sitio aproximado"
 osm:uso-N-211-41575i,cultivo o terreno,,monte bajo,N-211,254.650,,izquierda,41.128744,-0.149405,desconocido,OSM,2026-04-13,C,no,100 m seguidos junto a la carretera
 yt:B2-354.3,curva peligrosa,P-13a,,N-211,254.685,creciente,derecha,41.129064,-0.149405,en servicio,YouTube 4By44JpzLww s 354.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 515.5; sitio aproximado
 yt:B2-354.4,velocidad aconsejada,S-7,80,N-211,254.691,creciente,derecha,41.129114,-0.149405,en servicio,YouTube 4By44JpzLww s 354.4,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 515.5; sitio aproximado
@@ -384,12 +400,14 @@ osm:uso-N-211-41675i,cultivo o terreno,,campo de labor,N-211,254.749,,izquierda,
 osm:uso-N-211-41725i,cultivo o terreno,,viña,N-211,254.799,,izquierda,41.130095,-0.149405,desconocido,OSM,2026-03-18,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-41775d,cultivo o terreno,,monte bajo,N-211,254.848,,derecha,41.130545,-0.149405,desconocido,OSM,2026-03-18,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-41775i,cultivo o terreno,,monte bajo,N-211,254.848,,izquierda,41.130545,-0.149405,desconocido,OSM,2026-03-18,C,no,150 m seguidos junto a la carretera
+yt:R1-616.5,panel de curva,,,N-211,254.872,decreciente,izquierda,41.130757,-0.149405,en servicio,YouTube i6ufm8kR1hI s 616.5,,A,no,sitio aproximado
 osm:uso-N-211-41825d,cultivo o terreno,,campo de labor,N-211,254.898,,derecha,41.130995,-0.149405,desconocido,OSM,2026-04-13,C,no,250 m seguidos junto a la carretera
 osm:uso-N-211-41925i,cultivo o terreno,,campo de labor,N-211,254.997,,izquierda,41.131878,-0.149205,desconocido,OSM,2026-03-18,C,no,50 m seguidos junto a la carretera
 ign:VIAL_PK440130131564,hito kilométrico,S-572,N-211 255,N-211,255.000,ambos,izquierda,41.131912,-0.149218,desconocido,IGN,,B,no,punto oficial; falta ver la señal y su lado
 osm:uso-N-211-41975i,cultivo o terreno,,monte bajo,N-211,255.047,,izquierda,41.13228,-0.148943,desconocido,OSM,2026-04-12,C,no,50 m seguidos junto a la carretera
 osm:w1498794975,balsa o lago,,,N-211,255.072,,izquierda,41.133346,-0.150266,desconocido,OSM,2026-04-12,C,no,
 osm:uso-N-211-42025i,cultivo o terreno,,campo de labor,N-211,255.098,,izquierda,41.132641,-0.148588,desconocido,OSM,2026-03-18,C,no,100 m seguidos junto a la carretera
+yt:R1-615.1,curva peligrosa,P-13b,,N-211,255.131,decreciente,izquierda,41.132855,-0.148324,en servicio,YouTube i6ufm8kR1hI s 615.1,,A,no,sitio aproximado
 osm:uso-N-211-42075d,cultivo o terreno,,monte bajo,N-211,255.148,,derecha,41.132961,-0.148172,desconocido,OSM,2026-03-18,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-42125d,cultivo o terreno,,frutales u olivos,N-211,255.199,,derecha,41.133267,-0.147735,desconocido,OSM,2026-04-12,C,no,50 m seguidos junto a la carretera
 osm:uso-N-211-42125i,cultivo o terreno,,monte bajo,N-211,255.199,,izquierda,41.133267,-0.147735,desconocido,OSM,2026-04-12,C,no,100 m seguidos junto a la carretera
@@ -607,6 +625,7 @@ yt:A1-247.4,límite de velocidad,R-301,90,N-232,127.810,creciente,derecha,41.011
 yt:A1-248.6,orientación,S-600,Alcañiz / Zaragoza / Teruel,N-232,127.883,creciente,derecha,41.012091,-0.087785,en servicio,YouTube aLLAy9NP_SM s 248.6,2026-11-29,A,no,distancias sin leer; sitio aproximado
 ign:VIAL_PK440130127439,hito kilométrico,S-572,N-232 128,N-232,128.000,ambos,calzada,41.013083,-0.088139,desconocido,IGN,,B,no,punto oficial; falta ver la señal y su lado
 osm:w1418289199,nave,,,N-232,128.020,,derecha,41.013362,-0.087674,desconocido,OSM,2025-07-29,B,no,
+yt:R2-704.7,prohibición,R-305,,N-232,128.294,decreciente,izquierda,41.015601,-0.089054,en servicio,YouTube i6ufm8kR1hI s 704.7,,A,no,sitio aproximado
 yt:A1-255.6,servicios,S-261,"gasolinera de 0 a 24 h, ITV, restaurante, taller, Las Horcas",N-232,128.305,creciente,derecha,41.015695,-0.089098,en servicio,YouTube aLLAy9NP_SM s 255.6,2026-11-29,B,no,sitio aproximado
 yt:A1-256.6,límite de velocidad,R-301,70,N-232,128.365,creciente,derecha,41.016177,-0.089399,en servicio,YouTube aLLAy9NP_SM s 256.6,2026-11-29,A,no,con flecha: solo para la salida; sitio aproximado
 osm:cru427844325a,cruce,,,N-232,128.434,,,41.016679,-0.089864,desconocido,OSM,2022-08-30,B,no,con stop o ceda en OSM
@@ -629,6 +648,7 @@ osm:cru427844318a,cruce,,,N-232,129.456,,,41.02251,-0.099081,desconocido,OSM,202
 osm:w534298162,bar o restaurante,,Las Horcas,N-232,129.456,,derecha,41.022916,-0.098653,desconocido,OSM,2017-10-22,C,no,nombre real: en el mod va ficticio
 osm:cru427844317b,cruce,,,N-232,129.463,,,41.022497,-0.099198,desconocido,OSM,2022-08-30,B,no,con stop o ceda en OSM
 osm:n4270184189,ceda el paso,R-1,,N-232,129.466,incorporación,derecha,41.022538,-0.0992,desconocido,OSM,2022-08-30,A,no,
+yt:R2-699.1,orientación,S-300,Las Horcas,N-232,129.474,decreciente,izquierda,41.022559,-0.0993,en servicio,YouTube i6ufm8kR1hI s 699.1,,A,no,sitio aproximado
 osm:n9989376301,ceda el paso,R-1,,N-232,129.507,incorporación,derecha,41.022965,-0.099374,desconocido,OSM,2024-04-13,A,no,
 osm:n9989376302,ceda el paso,R-1,,N-232,129.516,incorporación,derecha,41.022984,-0.099498,desconocido,OSM,2024-04-13,A,no,
 osm:w1270233264,nave,,,N-232,129.518,,derecha,41.02349,-0.098979,desconocido,OSM,2024-04-05,B,no,
@@ -642,6 +662,7 @@ osm:n9989376295,ceda el paso,R-1,,N-232,129.543,incorporación,derecha,41.023201
 osm:cru427844315a,cruce,,,N-232,129.563,,,41.023061,-0.100125,desconocido,OSM,2022-08-30,B,no,con stop o ceda en OSM
 osm:n4270180185,ceda el paso,R-1,,N-232,129.563,incorporación,derecha,41.023137,-0.100038,desconocido,OSM,2022-08-30,A,no,
 osm:cru427844316b,cruce,,,N-232,129.566,,,41.02313,-0.100096,desconocido,OSM,2022-08-30,B,no,con stop o ceda en OSM
+yt:R2-698.4,servicios,S-261,"Las Horcas (250 m, a la izquierda)",N-232,129.621,decreciente,izquierda,41.023372,-0.100662,en servicio,YouTube i6ufm8kR1hI s 698.4,,B,no,sitio aproximado
 yt:A1-288.5,orientación,S-300,pol. industrial Las Horcas,N-232,129.815,creciente,derecha,41.024356,-0.102554,en servicio,YouTube aLLAy9NP_SM s 288.5,2026-11-29,A,no,sitio aproximado
 yt:A1-290.4,peligro,,incorporación por la derecha,N-232,129.898,creciente,derecha,41.024771,-0.103372,en servicio,YouTube aLLAy9NP_SM s 290.4,2026-11-29,A,no,código sin confirmar; sitio aproximado
 ign:VIAL_PK440130132617,hito kilométrico,S-574,N-232 130,N-232,130.000,ambos,calzada,41.025272,-0.104372,desconocido,IGN,,B,no,punto oficial; falta ver la señal y su lado
