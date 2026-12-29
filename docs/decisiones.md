@@ -137,4 +137,15 @@
 - **Orden:** 1.º Plaza Constitución y paseo Andrade; 2.º casco antiguo; 3.º avenida Aragón y ensanche; 4.º entrada de Zaragoza y hospital nuevo. Láminas: `docs/esquemas/16` a `22`.
 - **Hospital nuevo:** su avenida de doble calzada sí está en OSM. El edificio no está en el Catastro: planta de OSM, altura por comprobar.
 - **Por comprobar:** `0589811YL4408N` sale con 22 plantas en 36 m² (errata probable); alturas de Santa María, plaza de toros y mástil de la bandera.
+- **Visto bueno de Rubén a las láminas 16 a 22 (2026-12-29):** «está muy bien así». Es sobre la simulación, no sobre el juego.
 - **Pendiente:** probar un modelo propio en el juego y medir FPS.
+
+## 028 - Cómo se calca la ciudad (2026-12-29, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+- **Edificios:** un modelo propio por manzana (519 modelos, 2.629 edificios del Catastro). De cerca, ventanas hundidas y balcones; a partir de 160 m, versión sencilla. `scripts/replica/fabrica.py`.
+- **Suelo:** malla propia con el ancho real de cada calle, bordillo, acera, césped y pintura. `scripts/replica/calles.py`. Sustituye a los cruces por piezas de la 020 en lo que se ve.
+- **GPS y tráfico:** carreteras invisibles del propio juego (`blke40` y otras) debajo del suelo propio. SCS las usa más de mil veces en su mapa.
+- **Ruedas:** las sostiene el terreno del juego, con la misma forma que la malla.
+- **Comprobado (carga sin errores nuevos en game.log.txt):** la ciudad entera, flotando sobre su sitio en el juego aislado. FPS medios: plaza Constitución 60, ciudad desde el aire 60, avenida Aragón 55, casco desde el aire 51. Sin tráfico, árboles ni señales. La calle Mayor quedó sin medir.
+- **Sin comprobar:** conducir por ella, el GPS y el tráfico; de noche; y Rubén no la ha visto.
+- **Se ve mal:** agujeros donde falta terreno (de momento flota) y césped donde no toca en calles del casco.
+- **Límites:** ventanas, puertas y colores son reales solo en las fachadas miradas una a una (unas 20); en las demás son verosímiles, no copiados. Solo hay 32 stops y 128 pasos en OpenStreetMap: faltan muchos.

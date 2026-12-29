@@ -1,0 +1,159 @@
+"""El suelo real de Alcañiz como malla: asfalto con su ancho, bordillo, acera, cesped, adoquin y pintura. -> salida/replica/suelo.bin y suelo.json
+Cada material sale de un campo de distancias (negativo dentro) medido cada metro; los triangulos se cortan por la linea de cero.
+La altura es la del terreno que sostiene las ruedas (cuadros de 4 m), con el mismo corte en diagonal: asi nunca se cruzan.
+Uso: python scripts/replica/calles.py x y radio"""
+import sys, json, struct, numpy as np, numba as nb
+from scipy import ndimage as nd
+sys.path[:0] = ["scripts/replica"]; import escena as e
+MAT = ["asfalto", "acera", "cesped", "adoquin", "enlucido"]; AS, AC, CE, AD, EN = range(5)
+N = 3000; ALZA, BORDE = .03, .11                                    # sobre el terreno, y alto del bordillo
+@nb.njit(cache=True)
+def tramos(D, Q, W, x0, y0, tope):
+    """D = min(D, distancia al tramo - medio ancho)."""
+    n = D.shape[0]
+    for i in range(len(Q)-1):
+        ax, ay, bx, by = Q[i, 0]-x0, Q[i, 1]-y0, Q[i+1, 0]-x0, Q[i+1, 1]-y0; r = max(W[i], W[i+1])+tope; dx, dy = bx-ax, by-ay; L = dx*dx+dy*dy+1e-9
+        for y in range(max(0, int(min(ay, by)-r)), min(n, int(max(ay, by)+r)+2)):
+            for x in range(max(0, int(min(ax, bx)-r)), min(n, int(max(ax, bx)+r)+2)):
+                t = ((x-ax)*dx+(y-ay)*dy)/L; t = 0. if t < 0 else 1. if t > 1 else t; d = np.hypot(x-ax-t*dx, y-ay-t*dy)-(W[i]+t*(W[i+1]-W[i]))
+                if d < D[y, x]: D[y, x] = d
+def campos():
+    g = lambda: np.full((N+1, N+1), 9., np.float32); A, S, P = g(), g(), g()
+    for v in e.VIAS:
+        if v["hw"] == "track" or len(v["q"]) < 2: continue
+        if v["hw"] == "pedestrian": tramos(P, v["q"], np.minimum(np.full(len(v["q"]), 3.), 3.), *e.X0, 4.); continue
+        tramos(A, v["q"], v["m"], *e.X0, 4.)
+        if v["hw"] != "service": tramos(S, v["q"], v["m"]+2.2, *e.X0, 4.)
+    y, x = np.mgrid[0:N+1, 0:N+1].astype(np.float32); m = lambda a, r: nd.map_coordinates(a, [y/r-.5, x/r-.5], order=1, mode="nearest", output=np.float32)
+    S = np.minimum(S, (.5-m(e._urb, .5))*6); verde = nd.gaussian_filter((e.F1[..., 1] > e.F1[..., 0]*1.02) & (e.F1.mean(2) < .55), 3., output=np.float32); G = (.5-m(verde, 1.))*8; K = g(); W = g()
+    for ce, ra in e.anillos():
+        d = np.hypot(x+e.X0[0]-ce[0], y+e.X0[1]-ce[1]); z = d < ra; tipo = next((t for q, t in e.CENTROS if np.hypot(*(q-ce)) < 12), None)
+        G[z] = 9.
+        if tipo == "fuente": K = np.minimum(K, d-6.8); W = np.minimum(W, d-5.5)
+        elif tipo == "ladrillo": K = np.minimum(K, d-6.); W = W
+        else: G = np.where(z, d-(ra-4.6), G)
+        S = np.where(z, np.minimum(S, d-ra), S)
+    G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
+    return np.stack([A, W, K, P, G, S]).astype(np.float32)
+@nb.njit(cache=True)
+def corta(P, n, k, dentro, Q):
+    """Deja en Q la parte del poligono con el campo k negativo (o positivo)."""
+    m = 0; s = 1. if dentro else -1.
+    for i in range(n):
+        j = (i+1) % n; a, b = P[i, 3+k]*s, P[j, 3+k]*s
+        if a <= 0:
+            Q[m] = P[i]; m += 1
+        if (a < 0 and b > 0) or (a > 0 and b < 0): Q[m] = P[i]+(P[j]-P[i])*(a/(a-b)); Q[m, 3+k] = 0.; m += 1
+    return m
+@nb.njit(cache=True)
+def basta(F, y, x, p, tol):
+    """Vale un cuadro de p metros sin partir: cada borde que se ve dentro es casi recto."""
+    if p == 1: return True
+    for k in range(F.shape[0]):
+        a, b, c, d = F[k, y, x], F[k, y, x+p], F[k, y+p, x+p], F[k, y+p, x]; lo = 1e9; hi = -1e9; err = 0.
+        for v in range(p+1):
+            for u in range(p+1):
+                f = F[k, y+v, x+u]; lo = min(lo, f); hi = max(hi, f); U, W = u/p, v/p; g = a+U*(b-a)+W*(c-b) if U >= W else a+W*(d-a)+U*(c-d); err = max(err, abs(f-g))
+        if hi < 0: return True                                      # todo de este material: lo que mande menos no se ve
+        if lo < 0 and err > tol: return False
+    return True
+@nb.njit(cache=True)
+def loseta(F, Z, cx, cy, n):
+    """Triangulos (material, 3 puntos) y bordes (material de arriba, 2 puntos) de n x n cuadros de 4 m."""
+    T = np.empty((90000, 10)); B = np.empty((30000, 7)); nt = nb_ = 0; nk = F.shape[0]; V = np.empty((3, 3+nk)); R = np.empty((24, 3+nk)); I = np.empty((24, 3+nk))
+    for j in range(cy, cy+n):
+        for i in range(cx, cx+n):
+            z = (Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]); C = F[:, j*4:j*4+5, i*4:i*4+5]
+            if C[0].min() >= 0 and C[nk-1].min() >= 0 and C[3].min() >= 0: continue
+            L = [(0, 0, 4)]
+            while len(L):
+                a, b, p = L.pop()
+                if not basta(C, b, a, p, .05 if p > 2 else .08):
+                    p //= 2
+                    for db in (0, p):
+                        for da in (0, p): L.append((a+da, b+db, p))
+                    continue
+                for _ in range(1):
+                    for h in range(2):
+                        E = ((0, 0), (p, 0), (p, p)) if h == 0 else ((0, 0), (p, p), (0, p))
+                        for q in range(3):
+                            u, v = a+E[q][0], b+E[q][1]; U, W = u/4., v/4.
+                            V[q, 0] = i*4+u; V[q, 1] = j*4+v; V[q, 2] = z[0]+U*(z[1]-z[0])+W*(z[2]-z[1]) if U >= W else z[0]+W*(z[3]-z[0])+U*(z[2]-z[3])
+                            for k in range(nk): V[q, 3+k] = C[k, v, u]
+                        m = 3; R[:3] = V
+                        for k in range(nk):                         # por orden de mando: lo que cae dentro del campo k es del material k; el resto sigue
+                            w = corta(R, m, k, True, I)
+                            for t in range(1, w-1):
+                                T[nt, 0] = k
+                                for q, s in enumerate((0, t, t+1)): T[nt, 1+3*q:4+3*q] = I[s, :3]
+                                nt += 1
+                            r = corta(R, m, k, False, I); m = r
+                            if m < 3: break
+                            R[:m] = I[:m]
+                            if k == 0:                              # borde del asfalto: bordillo, si lo de al lado es de la malla
+                                for q in range(m):
+                                    s = (q+1) % m
+                                    if R[q, 3] == 0. and R[s, 3] == 0. and (R[q, 2+nk] < 0 or R[s, 2+nk] < 0 or R[q, 6] < 0): B[nb_, 0] = 0; B[nb_, 1:4] = R[q, :3]; B[nb_, 4:7] = R[s, :3]; nb_ += 1
+    return T[:nt], B[:nb_]
+def rayas():
+    """Pintura: ejes, bordes, pasos, stops y cedas. Cuadrilateros en planta."""
+    o = []; r = lambda a, b, w: o.append([a+(q := np.array([-(b-a)[1], (b-a)[0]])/max(1e-6, np.hypot(*(b-a)))*w/2), a-q, b-q, b+q]); C = np.array([q for q, _ in e.NOD]); cuenta = dict(crossing=0, stop=0, give_way=0)
+    for v in e.VIAS:
+        if v["hw"] not in ("trunk", "secondary", "tertiary", "trunk_link") or v["rot"]: continue
+        q, nn, w = v["q"], v["nn"], v["m"]
+        for k in range(len(q)-1):
+            if np.hypot(*(C-q[k]).T).min() < 5: continue
+            if w[k] > 2.7 and not v["un"] and k % 4 < 2: r(q[k], q[k+1], .13)
+            if v["ref"] and w[k] > 2.5: [r(q[k]+nn[k]*s*(w[k]-.35), q[k+1]+nn[k+1]*s*(w[k+1]-.35), .13) for s in (1, -1) if np.abs(q[k]).max() < 1450]
+    V = [v for v in e.VIAS if v["hw"] not in ("pedestrian", "track")]
+    for p, t in e.NOD:
+        d, i = min((np.hypot(*(v["q"]-p).T).min(), i) for i, v in enumerate(V))
+        if d > 6: continue
+        v = V[i]; k = int(np.hypot(*(v["q"]-p).T).argmin()); g, nn, w, m = v["g"][k], v["nn"][k], v["m"][k], v["q"][k]; cuenta[t["highway"]] += 1
+        if t["highway"] == "crossing": [r(m+nn*(u+.25)-g*2, m+nn*(u+.25)+g*2, .5) for u in np.arange(-w+.25, w-.4, 1.)]
+        elif t["highway"] == "stop": r(m-nn*w, m, .45)
+        else: [r(m+nn*u, m+nn*(u+.45), .4) for u in np.arange(-w+.2, 0, .8)]
+    return np.array(o), cuenta
+def altura(Z, p):
+    """Altura de la malla (dos triangulos por cuadro), no la del modelo del IGN."""
+    q = (np.asarray(p)-e.X0)/4; i, j = np.floor(q).astype(int).T; u, w = (q-np.floor(q)).T; a, b, c, d = Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]; return np.where(u >= w, a+u*(b-a)+w*(c-b), a+w*(d-a)+u*(c-d))
+def pieza(T, B, Q, Z, o):
+    """Vertices del juego: posicion, normal, uv y color."""
+    P = []; add = lambda m, X, uv, n, c: P.append((m, X, uv, n, c)); UV = lambda X, k: X[..., :2]/k
+    est = {0: (AS, .0, 4., (1, 1, 1)), 1: (EN, .02, 2., (.10, .19, .20)), 2: (EN, .30, 1., (.55, .25, .18)), 3: (AD, BORDE, 3., (1, 1, 1)), 4: (CE, BORDE, 5., (1, 1, 1)), 5: (AC, BORDE, 2.4, (1, 1, 1))}
+    for k, (m, h, s, c) in est.items():
+        X = T[T[:, 0] == k][:, 1:].reshape(-1, 3, 3).copy()
+        if len(X): X[..., 2] += h+ALZA; X[..., :2] += e.X0; n = np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]); g = np.linalg.norm(n, axis=1) > 1e-5; X, n = X[g], n[g]; add(m, X, UV(X, s), n/np.linalg.norm(n, axis=1)[:, None], c)
+    if len(B):
+        a, b = B[:, 1:4].copy(), B[:, 4:7].copy(); a[:, :2] += e.X0; b[:, :2] += e.X0; g = np.hypot(*(b-a)[:, :2].T) > .01; a, b = a[g], b[g]; d = (b-a)[:, :2]; d /= np.hypot(*d.T)[:, None]; up = np.array([0, 0, 1.]); f = np.column_stack([d[:, 1], -d[:, 0], np.zeros(len(d))])
+        for p, q, h0, h1, fn, cl in ((a, b, ALZA-.05, ALZA+BORDE+.005, f, (.80, .79, .75)),):       # cara del bordillo y su tapa de 15 cm
+            A0, B0, A1, B1 = p+up*h0, q+up*h0, p+up*h1, q+up*h1; X = np.concatenate([np.stack([A0, B0, B1], 1), np.stack([A0, B1, A1], 1)]); add(EN, X, np.stack([X[..., 0]+X[..., 1], X[..., 2]], -1)/2, np.concatenate([fn, fn]), cl)
+            A2, B2 = A1-fn*.15, B1-fn*.15; X = np.concatenate([np.stack([A1, B1, B2], 1), np.stack([A1, B2, A2], 1)]); add(EN, X, UV(X, 2.), np.tile(up, (len(X), 1)), cl)
+    if len(Q):
+        X = np.dstack([Q, altura(Z, Q.reshape(-1, 2)).reshape(-1, 4)+ALZA+.02]); X = np.concatenate([X[:, [0, 1, 2]], X[:, [0, 2, 3]]]); n = np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]); X[n[:, 2] < 0] = X[n[:, 2] < 0][:, ::-1]; add(EN, X, UV(X, 2.), np.tile([0, 0, 1.], (len(X), 1)), (1.05, 1.05, 1.03))
+    b, n_, t = b"", 0, 0
+    for m, X, uv, n, c in P:
+        if not len(X): continue
+        uv = uv-np.floor(uv.reshape(-1, 2).min(0)); llano = abs(n[:, 2]) > .8                      # en llano, la normal del terreno: se comparten vertices y no se ven los triangulos
+        for i in range(0, len(X), 21000):
+            x = X[i:i+21000].reshape(-1, 3); N_ = np.repeat(n[i:i+21000], 3, 0); l = np.repeat(llano[i:i+21000], 3); N_[l] = normal(x[l, :2]); x = x-o
+            V, I = np.unique(np.column_stack([x[:, 0], x[:, 2], -x[:, 1], N_[:, 0], N_[:, 2], -N_[:, 1], uv[i:i+21000].reshape(-1, 2)*(1, -1)]).astype("<f4").round(3), axis=0, return_inverse=True); I = I.reshape(-1, 3); I = I[(I[:, 0] != I[:, 1]) & (I[:, 1] != I[:, 2]) & (I[:, 0] != I[:, 2])]
+            if not len(I): continue
+            b += struct.pack("<3i", m, len(V), len(I))+V.astype("<f4").tobytes()+np.tile(np.append(np.clip(np.array(c)*128, 0, 255), 255), (len(V), 1)).astype(np.uint8).tobytes()+I.astype("<u2").tobytes(); n_ += 1; t += len(I)
+    return struct.pack("<i", n_)+b, t
+def normal(p):
+    """Normal suave del terreno, de una rejilla de 4 m."""
+    q = ((np.asarray(p)-e.X0)/4).T[::-1]; gy, gx = GR; a = np.column_stack([-nd.map_coordinates(gx, q, order=1, mode="nearest"), -nd.map_coordinates(gy, q, order=1, mode="nearest"), np.ones(q.shape[1])]); return a/np.linalg.norm(a, axis=1)[:, None]
+if __name__ == "__main__":
+    x, y, R = map(float, sys.argv[1:4]); F = campos(); g = np.arange(0, N+1, 4.); Z = e.alt(np.dstack(np.meshgrid(g+e.X0[0], g+e.X0[1]))); np.save("salida/replica/alturas.npy", Z); GR = np.gradient(Z, 4.)
+    Q, cuenta = rayas(); cq = np.floor((Q.mean(1)-e.X0)/128).astype(int); out, col = [], []
+    for j in range(N//128):
+        for i in range(N//128):
+            c = e.X0+(np.array([i, j])+.5)*128
+            if np.hypot(*(c-(x, y))) > R+90: continue
+            T, B = loseta(F, Z, i*32, j*32, 32)
+            if not len(T): continue
+            assert len(T) < 89000 and len(B) < 29000; o = np.array([*c, float(Z[j*32+16, i*32+16])]); b, t = pieza(T, B, Q[(cq == (i, j)).all(1)], Z, o); nom = f"als_{i:02d}{j:02d}"
+            out.append(struct.pack("<i", len(nom))+nom.encode()+struct.pack("<i", 1)+b); col.append(dict(t=nom, x=float(o[0]), y=float(o[2]), z=float(-o[1]), r=95., tri=t))
+    open("salida/replica/suelo.bin", "wb").write(struct.pack("<i", len(MAT))+b"".join(struct.pack("<i", len(m))+m.encode() for m in MAT)+struct.pack("<i", len(out))+b"".join(out)); json.dump(col, open("salida/replica/suelo.json", "w"), indent=0)
+    print(len(out), "losetas;", sum(c["tri"] for c in col), "triangulos; la mayor", max(c["tri"] for c in col), ";", len(Q), "rayas", cuenta, "; MB", round(sum(map(len, out))/1e6))

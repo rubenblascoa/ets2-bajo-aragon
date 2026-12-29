@@ -319,6 +319,14 @@ sealed class Zona(Map m, Juego juego, string red)
         foreach (var l in File.ReadAllLines(f)) { var c = l.Split(';'); Model.Add(m, new(-50900 + i % 10 * 120, 300, 44300 + i / 10 * 200), c[0], c[1], c[2]).ViewDistance = 1200; i++; }
     }
 
+    // Prueba de los modelos propios de la replica: los posa en el sitio que diga la lista (BA11_REPLICA = token;x;y;z;radio por linea)
+    public void Replica()
+    {
+        if (Environment.GetEnvironmentVariable("BA11_REPLICA") is not { Length: > 0 } f) return; int n = 0; float F(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
+        foreach (var l in File.ReadAllLines(f)) { var c = l.Split(';'); var p = new Vector3(F(c[1]), F(c[2]), F(c[3])); var o = Model.Add(m, p, c[0], "default", "default"); o.ViewDistance = 1400; Comun.Caja(o, F(c[4]) + 10); n++; }
+        Console.WriteLine($"replica: {n} modelos propios");
+    }
+
     public void QuitarMuros()
     {
         var L = Muros.Estorban([.. Vias.SelectMany(v => v.trozos), .. piezas.Values.Select(q => q.p)]).OfType<Road>().ToList(); foreach (var r in L) r.Boundary = false;
