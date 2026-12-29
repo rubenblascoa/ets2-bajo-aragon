@@ -1,0 +1,308 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba11.0400 {
+ board_name: "ba11 04"
+ width: &4051eb85
+ height: &40847ae1
+ model_name: ibe_16008
+ items: 15
+ items[0]: _nameless.ba11.0401
+ items[1]: _nameless.ba11.0402
+ items[2]: _nameless.ba11.0403
+ items[3]: _nameless.ba11.0404
+ items[4]: _nameless.ba11.0405
+ items[5]: _nameless.ba11.0406
+ items[6]: _nameless.ba11.0407
+ items[7]: _nameless.ba11.0408
+ items[8]: _nameless.ba11.0409
+ items[9]: _nameless.ba11.040a
+ items[10]: _nameless.ba11.040b
+ items[11]: _nameless.ba11.040c
+ items[12]: _nameless.ba11.040d
+ items[13]: _nameless.ba11.040e
+ items[14]: _nameless.ba11.040f
+ dynamic_attributes: 0
+}
+
+sign_template_frame : _nameless.ba11.0401 {
+ frame_path: "/def/sign/frame/frame_white1_round_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1001
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ca3d70a
+ coords_r: &404eb852
+ coords_t: &4083851f
+ coords_b: &3cf5c28f
+ z_order: 1
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0402 {
+ atlas_path: "/def/sign/atlas/roundabout_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1002
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f99999a
+ coords_r: &40028f5c
+ coords_t: &400ccccd
+ coords_b: &3fae147b
+ z_order: 2
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0403 {
+ atlas_path: "/def/sign/atlas/arrow_tail_vertical_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb1eb85
+ coords_r: &3feccccd
+ coords_t: &3fb5c28f
+ coords_b: &3f547ae1
+ z_order: 3
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0404 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: true
+ vflip: false
+ image_overridable: false
+ id: 1004
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f23d70a
+ coords_r: &3f9eb852
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
+ z_order: 4
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.0405 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1005
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e828f5c
+ coords_r: &3f928f5c
+ coords_t: &3fae147b
+ coords_b: &3f866666
+ z_order: 5
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0406 {
+ text: "N-232"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e8a3d71
+ text_halign: center
+ text_valign: center
+ font_color: 16777215
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1006
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e828f5c
+ coords_r: &3f928f5c
+ coords_t: &3fae147b
+ coords_b: &3f866666
+ z_order: 6
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0407 {
+ text: "Zaragoza"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e892492
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1007
+ area_name: ""
+ area_idx: nil
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
+ coords_t: &3f7d70a4
+ coords_b: &3f23d70a
+ z_order: 7
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0408 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1008
+ area_name: ""
+ area_idx: nil
+ coords_l: &40000000
+ coords_r: &40266666
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
+ z_order: 8
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.0409 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1009
+ area_name: ""
+ area_idx: nil
+ coords_l: &40080000
+ coords_r: &4040f5c3
+ coords_t: &3fae147b
+ coords_b: &3f866666
+ z_order: 9
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.040a {
+ text: "N-211"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e8a3d71
+ text_halign: center
+ text_valign: center
+ font_color: 16777215
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1010
+ area_name: ""
+ area_idx: nil
+ coords_l: &40080000
+ coords_r: &4040f5c3
+ coords_t: &3fae147b
+ coords_b: &3f866666
+ z_order: 10
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.040b {
+ text: "Caspe"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1011
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
+ coords_t: &3f7d70a4
+ coords_b: &3f23d70a
+ z_order: 11
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.040c {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1012
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
+ z_order: 12
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.040d {
+ frame_path: "/def/sign/frame/frame_yellow_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1013
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f628f5c
+ coords_r: &40180000
+ coords_t: &4071eb85
+ coords_b: &405e147b
+ z_order: 13
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.040e {
+ text: "TE-V-7032"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e8a3d71
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1014
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f628f5c
+ coords_r: &40180000
+ coords_t: &4071eb85
+ coords_b: &405e147b
+ z_order: 14
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.040f {
+ text: "Valmuel"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1015
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &405a3d71
+ coords_b: &4043d70a
+ z_order: 15
+ tag: ""
+}
+
+}

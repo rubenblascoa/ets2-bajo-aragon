@@ -139,3 +139,24 @@
 | Pruebas automáticas | 17 de .NET y 9 de Python |
 | Tamaño del mod | 24,4 MB |
 | `.\ba11` completo | 1 min 34 s |
+
+## Rendimiento de la v0.2 (tramo de muestra), 2026-12-29
+
+PC de Rubén: Xeon E5-2697A v4, 16 GB, RTX 3050 6 GB, 1920x1080 a 60 Hz. Juego aislado: escala 2x2, SSAO 3, texturas al máximo, a las 12:00, cámara parada a 2,6 m, 8 s por punto y 4 puntos por sitio. Se mide con `scripts/fps.sh`; datos en `data/metricas/`.
+
+| Sitio | FPS medios |
+|---|---|
+| Lleida | 48,5 |
+| Zaragoza | 57,3 |
+| Teruel | 52,6 |
+| **Media de referencia** | **52,8** |
+| Tramo de Alcañiz, antes del arbolado de calle | 50,2 (-5,0 %) |
+| **Tramo de Alcañiz, versión actual** | **50,5 (-4,5 %)** |
+
+El límite del estándar es un 10 % menos que la referencia: la media cumple. Lo que estas medidas **no** demuestran:
+
+- **1 % bajo: sin conclusión.** Casi todos los puntos dan 29,5–29,9, que es la mitad de los 60 Hz del monitor. El contador ve la pantalla, no el motor, y ahí todo se amontona. Hace falta otra herramienta.
+- **La media también tiene techo en 60**, y Zaragoza lo roza: la diferencia real puede ser mayor.
+- Son 4 puntos por ciudad y una sola pasada. Dos medidas del mismo punto variaron hasta 1,5 FPS.
+- La memoria de vídeo depende de lo visitado antes (la misma zona dio unos 3,7 GB y luego 3,2 GB): no sirve para comparar.
+- Falta el tiempo de carga. La primera tanda (todo a unos 41 FPS) se descartó: las órdenes no entraban y la cámara no se movía.

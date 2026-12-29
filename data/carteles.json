@@ -1,0 +1,79 @@
+[
+{
+"plantilla": "ba11_00",
+"cruce": "poligono_norte",
+"viene": "acceso_oeste",
+"x": -49714.47,
+"z": 48073.99,
+"rumbo": [
+0.8223,
+-0.5691
+]
+},
+{
+"plantilla": "ba11_01",
+"cruce": "avda_zaragoza",
+"viene": "gasolinera",
+"x": -49277.7,
+"z": 48158.95,
+"rumbo": [
+0.8671,
+0.4981
+]
+},
+{
+"plantilla": "ba11_02",
+"cruce": "avda_zaragoza",
+"viene": "n232a_n211a",
+"x": -49083.94,
+"z": 48201.0,
+"rumbo": [
+-0.7044,
+-0.7098
+]
+},
+{
+"plantilla": "ba11_03",
+"cruce": "n232a_n211a",
+"viene": "avda_zaragoza",
+"x": -49085.3,
+"z": 48226.8,
+"rumbo": [
+0.7225,
+0.6914
+]
+},
+{
+"plantilla": "ba11_04",
+"cruce": "n232a_n211a",
+"viene": "a1409_n232a",
+"x": -48926.13,
+"z": 48278.23,
+"rumbo": [
+-0.4614,
+-0.8872
+]
+},
+{
+"plantilla": "ba11_05",
+"cruce": "n232a_n211a",
+"viene": "ronda_belchite",
+"x": -48939.21,
+"z": 48128.11,
+"rumbo": [
+-0.4225,
+0.9064
+]
+},
+{
+"plantilla": "ba11_06",
+"cruce": "n232a_n211a",
+"viene": "te35_tev7032",
+"x": -49040.95,
+"z": 48117.26,
+"rumbo": [
+0.165,
+0.9863
+]
+}
+]

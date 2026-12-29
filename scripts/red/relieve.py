@@ -9,6 +9,7 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
 sys.path[:0] = ["scripts/datos", "scripts/red"]
 from geo import utm
+import usos as US
 from tramos_geo import ALC, J, K, R0, R1, RF
 sys.stdout.reconfigure(encoding="utf-8")
 ENLACE = np.array([-50126.4, 45997.4]); Y0 = 1.0       # donde acaba la autovia cortada de SCS y su altura; se corrige con la red
@@ -85,6 +86,17 @@ def resolver(R):
 # --- losetas de terreno -----------------------------------------------------------------------------------------
 MEDIA = 6.25                                                       # del eje al borde de ibe14 con su arcen de 1,5 m
 FILAS = [0, 1, 2, 3, 5, 11, 17, 27, 37, 47, 67, 107, 157, 207]     # como reparte el editor el ancho de una franja
+def mezcla(p, inc, d0, tr=None):
+    """Suelos de un punto: uso real + tierra en las cuestas + grava irregular junto al asfalto + suelo de ciudad en las parcelas edificadas."""
+    U, n = a_real(p); W = US.pesos(U, p, 1-suave((n-R1*.8)/(R1*.5))); r = US.ruido(p, 3.1)
+    c = np.clip((.965-inc)/.06, 0, 1)*.9; g = np.clip(1.1-(d0-MEDIA)/5+.35*r, 0, 1)*.75; u = 0*c
+    if PLANTAS is not None: u = suave(1.45-PLANTAS.query(p.reshape(-1, 2))[0].reshape(d0.shape)/22+.15*r)
+    k = (1-c)*(1-g)*(1-u); W = W*k[..., None]; W[..., US.TIERRA] += c*(1-u); fr = suave((25-d0)/7+.2*r)                                       # delante de las fachadas, asfalto; detras, grava
+    W[..., US.URBANO] += g*(1-c)*(1-u)+u*(1-fr); W[..., US.ASFALTO] += u*fr; return W
+VES = json.load(open("data/tramo_vestido.json", encoding="utf-8")); ACERA = {tuple(t) for t in VES["acera"]}
+def _puntos(q): a, b, c, d = np.array(q); return np.array([a+(b-a)*u+(d-a)*v for u in np.linspace(0, 1, 7) for v in np.linspace(0, 1, 7)])
+CASTILLO = np.array([[b["x"], b["z"]] for b in VES["edificios"] if b["s"] < 0][0])
+PL = [_puntos(b["planta"]) for b in VES["edificios"]]; PLANTAS = cKDTree(np.vstack([q for q, b in zip(PL, VES["edificios"]) if b["s"] >= 0]))
 class Suelo:
     """Altura del terreno en cualquier punto: cerca de la carretera va a su cota y se funde con el relieve."""
     def __init__(s, X, Y, R, paso):
@@ -101,6 +113,11 @@ class Suelo:
                 q = np.vstack([c+(np.array(n)-c)*t for n in p["nodos"] for t in np.linspace(0, 1, 13)[:, None]])
                 if p["tipo"][0] == "R": a = np.linspace(0, 2*math.pi, 73)[:-1]; q = np.vstack([q, *[c+k*np.c_[np.cos(a), np.sin(a)] for k in (8, 14, 20, 26)]])
             P.append(q); Hh.append(np.full(len(q), y)); An.append(np.full(len(q), 1.))
+        R["alt_ed"] = []
+        ej, yj = np.vstack(X), np.concatenate(Y); arb = cKDTree(ej)
+        for q, b in zip(PL, VES["edificios"]):                        # cada edificio, a la cota de su calle; el castillo, a la de su cerro
+            y = float(yj[arb.query(q)[1][arb.query(q)[0].argmin()]]) if b["s"] >= 0 else float(np.percentile(campo(q), 60))
+            R["alt_ed"].append(y); P.append(q); Hh.append(np.full(len(q), y+.14)); An.append(np.full(len(q), 1.))
         s.P, s.H, s.pz = np.vstack(P), np.concatenate(Hh), np.concatenate(An); s.t = cKDTree(s.P)
     def __call__(s, p, hundir=True):
         p = np.asarray(p, float); f = p.reshape(-1, 2); g = campo(f); d, k = s.t.query(f, k=20, distance_upper_bound=260)
@@ -117,6 +134,7 @@ def trocear(X, Y, R, H, paso):
     """Cada tramo en carreteras de 32 a 43 m (el juego pone una columna de terreno cada 15 m) con su franja de cuneta."""
     sal = []
     for i, (x, y) in enumerate(zip(X, Y)):
+        e = R["enlaces"][i]; ac = (e["de"], e["a"]) in ACERA; media = 8.25 if ac else MEDIA
         s = np.r_[0, np.cumsum(np.sqrt((np.diff(x, axis=0)**2).sum(1)+np.diff(y)**2))]; L = s[-1]; cortes = [0, L]
         if i == paso["variante"]: j = s[paso["jv"]]; cortes = [0, j-24, j+24, L]
         t = [0.]
@@ -132,9 +150,11 @@ def trocear(X, Y, R, H, paso):
             if not aire:
                 for lado, sg in (("der", 1), ("izq", -1)):
                     lat = np.stack([-d[:, 2], d[:, 0]], -1)*sg/np.hypot(d[:, 0], d[:, 2])[:, None]; w = np.array(FILAS[1:7])
-                    p = c[:, None, [0, 2]]+lat[:, None]*(MEDIA+w)[None, :, None]; h, _ = H(p, False); borde = c[:, None, 1]-.06-.05*w[None]
+                    p = c[:, None, [0, 2]]+lat[:, None]*(media+w)[None, :, None]; h, _ = H(p, False); borde = c[:, None, 1]+(.07 if ac else -.06-.05*w[None])
                     m = np.array([1, .9, .75, .4, 0, 0])[None]; z = borde*m+h*(1-m); z[:, 4] += .03; z[:, 5] -= .9
-                    v = np.stack([p[..., 0], z, p[..., 1]], -1)-c[0]; f[lado] = v.round(3).tolist(); f["n"+lado] = normales(H, p, False).round(3).tolist()
+                    v = np.stack([p[..., 0], z, p[..., 1]], -1)-c[0]; f[lado] = v.round(3).tolist(); nn = normales(H, p, False); f["n"+lado] = nn.round(3).tolist()
+                    wm = media+(w+np.r_[0, w[:-1]])/2; pm = (c[:-1, None, [0, 2]]+c[1:, None, [0, 2]])/2+(lat[:-1, None]+lat[1:, None])/2*wm[None, :, None]; W = mezcla(pm, (nn[:-1, :, 1]+nn[1:, :, 1])/2, np.broadcast_to(wm-media+MEDIA, pm.shape[:2]))
+                    f["m"+lado] = np.stack(US.cuadros(W), -1).transpose(1, 0, 2).reshape(-1, 3).tolist(); f["v"+lado] = int(W[..., :10].sum((0, 1)).argmax())
             tr.append(dict(largo=float(b-a), aire=bool(aire), **f))
         sal.append(dict(nodos=N.round(4).tolist(), rumbos=D.round(6).tolist(), trozos=tr))
     return sal
@@ -160,8 +180,12 @@ def losetas(H, scs, x0, x1, z0, z1):
         v = np.concatenate([np.stack([p[..., 0], h, p[..., 1]], -1)-o, n], -1).astype("<f4")
         out.write(struct.pack("<4f4i", x, h[0, nf], z, h[-1, nf], int(L), paso, nf, nc))
         for lado in (v[:, nf:], v[:, nf::-1]): out.write(lado.tobytes())
-        ic = (inc[:-1, :-1]+inc[1:, 1:]+inc[1:, :-1]+inc[:-1, 1:])/4; mat = (ic < .93).astype("u1")
-        for lado in (mat[:, nf:], mat[:, nf-1::-1]): out.write(lado.tobytes())
+        ic = (inc[:-1, :-1]+inc[1:, 1:]+inc[1:, :-1]+inc[:-1, 1:])/4; m4 = lambda q: (q[:-1, :-1]+q[1:, 1:]+q[1:, :-1]+q[:-1, 1:])/4
+        W = mezcla(m4(p), ic, m4(dd0)); a, b, op = US.cuadros(W); mm = m4(dd0); cl = W[..., :10].argmax(-1)
+        for f0 in (0, 1):                                              # vegetacion: la de la clase que mas ocupa en cada mitad; en el resto de cuadros, ninguna
+            k = slice(nf, None) if f0 == 0 else slice(nf-1, None, -1); c = cl[:, k]; cu = np.bincount(c.ravel(), minlength=12)*np.array([bool(v) for _, v in US.CLASES]); cv = int(cu.argmax())
+            no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+5) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3)
+            out.write(np.stack([a[:, k], b[:, k], op[:, k] | (no.astype("u1") << 7)], -1).tobytes()); out.write(struct.pack("<B", cv if cu[cv] else 255))
         nv += v.shape[0]*v.shape[1]
     out.close(); print(f"losetas: {sum(g[3] == 4 for g in G)} finas, {sum(g[3] == 16 for g in G)} medias, {sum(g[3] == 32 for g in G)} grandes; {nv} vertices")
 
@@ -171,5 +195,5 @@ if __name__ == "__main__":
     print("pendiente maxima:", sorted(((e["pendiente"], e["via"], e["de"], e["a"]) for e in R["enlaces"]), reverse=True)[:4]); print("paso a distinto nivel: libre", round(paso["libre"], 2), "m")
     H = Suelo(X, Y, R, paso); T_ = trocear(X, Y, R, H, paso)
     scs = [np.linspace(a["nodos"][0], a["nodos"][-1], 12)[:, [0, 2]] for a in json.load(open("salida/scs.json")) if a["tipo"] == "Road" and a["ancho"] and max(a["ancho"]) > 100 and a["nodos"]]; scs = cKDTree(np.vstack(scs))
-    json.dump(dict(piezas=[dict(p, y=h[p["nombre"]]) for p in R["piezas"]], enlaces=[dict(via=e["via"], de=e["de"], a=e["a"], nodo_de=e["nodo_de"], nodo_a=e["nodo_a"], **t) for e, t in zip(R["enlaces"], T_)]), open("salida/relieve.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(dict(clases=US.CLASES, alturas_edificios=R['alt_ed'], piezas=[dict(p, y=h[p["nombre"]]) for p in R["piezas"]], enlaces=[dict(via=e["via"], de=e["de"], a=e["a"], nodo_de=e["nodo_de"], nodo_a=e["nodo_a"], **t) for e, t in zip(R["enlaces"], T_)]), open("salida/relieve.json", "w", encoding="utf-8"), ensure_ascii=False)
     print(sum(len(t["trozos"]) for t in T_), "carreteras"); A = np.vstack(X); losetas(H, scs, round(A[:, 0].min())-470, A[:, 0].max()+470, A[:, 1].min()-200, round(A[:, 1].max())+450)

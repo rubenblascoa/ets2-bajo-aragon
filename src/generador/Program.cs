@@ -55,6 +55,14 @@ switch (args.FirstOrDefault())
     case "limites": return Limites.Comparar(args[1], args[2], args[3], args.Length > 4 ? args[4] : null) == 0 ? 0 : 1;
     case "vestido": Vestido.Ver(args[1], args[2], args[3..]); break;
     case "acciones": Junto.Acciones(args[1], args[2], args[3..]); break;
+    case "mezcla": Mezcla.Ver(args[1], args[2], args[3..]); break;
+    case "carteles": Carteles.Ver(args[1], args[2], args[3..]); break;
+    case "aspectos": Aspectos.Ver(args[1], args[2..]); break;
+    case "existe": { using var jx = new Juego(args[1]); foreach (var r in args[2..]) Console.WriteLine($"{r}: {(jx.Existe(r) ? "si" : "no")}"); break; }
+    case "fps": Fps.Medir(double.Parse(args[1]), args.Length > 2 ? args[2] : ""); break;
+    case "puntos": Puntos.Ver(args[1], args[2..]); break;
+    case "nodos": CercaNodos.Ver(args[1], float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture), float.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture), float.Parse(args[4], System.Globalization.CultureInfo.InvariantCulture), args[5..]); break;
+    case "medidas": Medidas.Ver(args[1], args[2], args[3]); break;
     case "alta": Alta.Ver(args[1], args[2], args[3..]); break;
     case "ciudad": Ciudad.Ver(args[1]); break;
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;

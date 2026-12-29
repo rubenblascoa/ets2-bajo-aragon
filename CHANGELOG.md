@@ -2,6 +2,12 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.0 (2026-12-29)
+- Tramo de muestra en la entrada de Alcañiz por la N-232a: 46 edificios situados con Catastro, aceras, farolas, pasos de cebra, mobiliario, muros y arbolado ([docs/etapa-4.md](docs/etapa-4.md)).
+- Suelos y vegetación según el uso real del terreno, sin los cortes cuadrados de la 0.1.
+- Carteles de rotonda propios y señales de entrada y fin de «ALCAÑIZ».
+- Medidor de FPS y guía de estilo ([docs/guia-de-estilo.md](docs/guia-de-estilo.md)).
+
 ## 0.1.0 (2026-12-29)
 - Red de 22,6 km de juego alrededor de Alcañiz: N-232, N-211, N-420, sus travesías y 13 vías más ([docs/carreteras.md](docs/carreteras.md)).
 - 31 cruces, rotondas y accesos; un paso a distinto nivel; 12 finales cerrados.
