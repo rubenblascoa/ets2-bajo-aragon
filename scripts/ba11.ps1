@@ -43,6 +43,7 @@ Paso 'Rotulos'    { python scripts\red\rotulos.py > salida\rotulos.txt }
 Paso 'Relieve'    { python scripts\red\relieve.py > salida\relieve.txt }
 Juntos @(
   @{ Nombre = 'Solapes'; Con = 'python'; Arg = 'scripts\red\solapes.py' }
+  @{ Nombre = 'Huecos'; Con = 'python'; Arg = 'scripts\red\huecos.py' }
   @{ Nombre = 'Matorral'; Con = 'python'; Arg = 'scripts\red\matorral.py' }
   @{ Nombre = 'Rio'; Con = 'python'; Arg = 'scripts\red\fondo.py' }
   @{ Nombre = 'Velocidad'; Con = 'python'; Arg = 'scripts\red\velocidad.py'; Salida = 'velocidad.txt' }

@@ -35,10 +35,12 @@ static class Generador
         pf.ChangeOrigin(1); pf.Variant = "default"; pf.Look = "1_ibe";
         pf.Nodes[0].Position = a; pf.Nodes[1].Position = b;
 
-        var autovia = pf.AppendRoad(0, p0, vieja.RoadType, 120, 120);
+        (pf.PrefabNodes[0].Model, pf.PrefabNodes[1].Model) = ("ibe85", "ibe86"); foreach (var n in pf.PrefabNodes) (n.Look, n.Variant) = ("1_ibe", "default");      // arcenes de la bifurcacion, como SCS
+        var zona = new Zona(m, juego, red); var enlace = zona.Autovia(pf, vieja); var autovia = enlace[0];
+        foreach (var r in enlace) { r.Node.FreeRotation = true; r.Node.Rotation = Giro(d); }
         foreach (var n in pf.Nodes) n.Rotation = Giro(d);
         autovia.Node.FreeRotation = true; autovia.Node.Rotation = fin.Rotation;
-        var zona = new Zona(m, juego, red); zona.Carreteras(pf); zona.Detalles(velocidades); zona.Arcenes(); zona.Nombres("data/rotulos.json"); if (!Zona.Sin("paisaje")) zona.Paisaje("salida/paisaje.json"); zona.Terreno(vertices); if (!Zona.Sin("vestido")) zona.Vestir("data/tramo_vestido.json"); zona.QuitarMuros(); zona.Catalogo();
+        zona.Carreteras(pf); zona.Detalles(velocidades); zona.Arcenes(); zona.Nombres("data/rotulos.json"); if (!Zona.Sin("paisaje")) zona.Paisaje("salida/paisaje.json"); zona.Terreno(vertices); if (!Zona.Sin("vestido")) zona.Vestir("data/tramo_vestido.json"); zona.QuitarMuros(); zona.Catalogo();
 
         // ramal existente: sale en el mapa del jugador y con lineas pintadas
         var ficheros = Sectores.SelectMany(q => new[] { q + ".base", q + ".aux" }).ToDictionary(q => q, q => File.ReadAllBytes(Path.Combine(original, q)));
@@ -50,7 +52,7 @@ static class Generador
                     if (o is Road { ShowInUiMap: false } or Prefab { ShowInUiMap: false } && !ramal.Contains((MapItem)o)) ramal.Add((MapItem)o);
         if (ramal.Count > 40) throw new InvalidDataException($"ramal demasiado grande: {ramal.Count}");
         foreach (var i in ramal)
-            if (i is Road q) { Retoques.Cambiar(Donde(q), q, () => { q.ShowInUiMap = true; if (q.RoadType == "ibe6") q.Left.Variant = q.Right.Variant = "broken"; }); rv++; }
+            if (i is Road q) { Retoques.Cambiar(Donde(q), q, () => { q.ShowInUiMap = true; if (q.RoadType == "ibe6") Zona.VestirAutovia(q); }); rv++; }
             else { Retoques.Cambiar(Donde(i), i, () => ((Prefab)i).ShowInUiMap = true); rp++; }
         Console.WriteLine($"ramal: {rv} carreteras y {rp} prefabs visibles en el mapa");
         foreach (var u in Muros) { var w = (Buildings)antes.MapItems[u]; Retoques.Hundir(Donde(w), [w.Node, w.ForwardNode], u); }
@@ -69,9 +71,7 @@ static class Generador
         }
         var otros = antes.MapItems.Values.OfType<Model>().Where(x => x.Name != "1143").Select(x => (x, d: eje.Min(e => Vector3.Distance(e, x.Node.Position)))).Where(t => t.d < 500).ToList();
         Console.WriteLine($"otros modelos a menos de 500 m de la red: {otros.Count} {string.Join(" ", otros.Take(8).Select(t => $"{t.x.Name}@{t.d:F0}"))}");
-        foreach (var (n, v) in new[] { (autovia.Left, vieja.Left), (autovia.Right, vieja.Right) })
-        { n.Look = v.Look; n.Variant = v.Variant; n.LeftEdge = v.LeftEdge; n.RightEdge = v.RightEdge; }
-        autovia.Recalculate(); autovia.Left.Terrain.Size = autovia.Right.Terrain.Size = 17;
+        zona.LineasAutovia([.. ramal.OfType<Road>().Where(r => r.RoadType == "ibe6"), .. enlace]);
 
         var ci = CityArea.Add(m, new(-48760, zona.Altura(-48760, 48500), 48500), "ba11_alcaniz", 900, 1000); ci.ShowInUi = ci.TriggerVisit = true;
 

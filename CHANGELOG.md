@@ -2,6 +2,11 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.9 (2026-12-29)
+- Enlace con la autovía rehecho: 553 m que SCS dejó sin rematar y los 180 m propios llevan ahora líneas de borde, quitamiedos, farolas y arcenes en la bifurcación.
+- Suelo sin huecos: de 57 bordes abiertos a 0. Comprobación nueva `huecos.py`, dentro de `ba11`.
+- Cruces: las esquinas llevan acera donde la llevan sus calles.
+
 ## 0.2.8 (2026-12-29)
 - Ficha del mod y documentación: proyecto personal (decisión 026). El mapa no cambia.
 

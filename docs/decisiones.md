@@ -127,3 +127,9 @@
 ## 026 - Proyecto personal (2026-12-29, decisión de Rubén)
 - **Decisión:** es un proyecto personal, sin fecha límite ni entrega académica. Se quitan del plan y de los encargos las tareas que dependían de ella.
 - **No cambia:** el alcance, las etapas ni el estándar de calidad.
+
+## 027 - Alcañiz, réplica real (2026-12-29)
+- **Decisión (Rubén):** la ciudad se calca de la realidad, con un mínimo del 95 % de parecido.
+- **Propuesta, pendiente de su OK:** casco a tamaño real (1:1) en vez de 1:2. Cabe: unos 1.200 m de radio y lo más cercano de SCS está a 2.180 m. A 1:2 solo entra una de cada dos o tres casas.
+- **Cómo:** un modelo propio por edificio, con la planta y las plantas del Catastro y el color y los huecos vistos en su foto oficial de fachada. Calles, pasos, stops y monumentos, de OpenStreetMap. Google, solo para mirar.
+- **Pendiente:** leer la licencia de las fotos de fachada antes de usarlas como textura; hasta entonces, solo de referencia. Probar un modelo propio en el juego y medir FPS.

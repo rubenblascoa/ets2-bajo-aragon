@@ -46,6 +46,11 @@ switch (args.FirstOrDefault())
     case "agua2": Agua2.Ver(args[1], args[2]); break;
     case "plantas": Plantas.Ver(args[1], args[2].Split(','), args[3..]); break;
     case "campos": Campos.Ver(args[1], args[2], args[3..]); break;
+    case "ficha": Ficha.Ver(args[1], args[2..]); break;
+    case "tipo": Tipo.Ver(args[1]); break;
+    case "costados": Costados.Ver(args[1], args[2], args[3]); break;
+    case "uso": Uso.Ver(args[1], args[2], args[3..]); break;
+    case "remates": Remates.Ver(args[1], args[2], args[3..]); break;
     case "esquinas": Esquinas.Ver(args[1], args[2], args[3..]); break;
     case "junto": { float F(int i) => float.Parse(args[i], System.Globalization.CultureInfo.InvariantCulture); Junto.Ver(args[1], F(2), F(3), F(4), args[5..]); break; }
     case "dobles": Dobles.Ver(args[1], args[2..]); break;

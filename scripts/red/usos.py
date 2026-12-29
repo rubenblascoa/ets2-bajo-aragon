@@ -1,5 +1,6 @@
 """Uso real del suelo (OpenStreetMap, ODbL) en cualquier punto del juego, con transiciones suaves entre parcelas.
 Cada clase tiene su suelo y su vegetacion en CLASES; el generador lee los mismos indices."""
+import hashlib, os
 import json, sys
 import numpy as np
 from PIL import Image, ImageDraw
@@ -35,11 +36,17 @@ def _raster():
     for e in json.load(open("data/osm/agua.json", encoding="utf-8"))["elements"]:
         if e.get("tags", {}).get("waterway") == "river" and "geometry" in e: d.line(q(e), fill=RIBERA, width=11)
     return np.array(im)
-M = _raster(); n = len(CLASES)
-_capas = {}
-def _capa(c, s):
-    if (c, s) not in _capas: _capas[c, s] = gaussian_filter((M == c).astype(np.float32), s)
-    return _capas[c, s]
+n = len(CLASES)
+def _capas():
+    """Las 10 capas de uso suavizadas a 12 y 50 m. Es lo que mas tarda: se guardan y se rehacen si cambian los datos o este archivo."""
+    h = hashlib.sha1()
+    for f in (__file__, "data/grande/osm/suelo.json", "data/osm/agua.json"): h.update(open(f, "rb").read())
+    c = f"salida/usos_{h.hexdigest()[:12]}.npy"
+    if not os.path.exists(c):
+        M = _raster(); t = f"{c}.{os.getpid()}.npy"; np.save(t, np.stack([gaussian_filter((M == k).astype(np.float32), s) for s in (1.2, 5.) for k in range(10)])); os.replace(t, c)
+    return np.load(c, mmap_mode="r")
+CAPAS = _capas()
+def _capa(c, s): return CAPAS[c+(10 if s == 5. else 0)]
 _r = np.random.default_rng(7); _R = gaussian_filter(_r.standard_normal((1024, 1024)), 3, mode="wrap"); _R /= _R.std()
 def ruido(p, k): return map_coordinates(_R, [p[..., 1]/k % 1023, p[..., 0]/k % 1023], order=1)
 def parcela(p):

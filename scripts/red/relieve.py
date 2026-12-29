@@ -1,7 +1,9 @@
 """Alturas de la v0.1: campo de relieve, rasante de cada carretera y losetas de terreno.
 Lee data/red.json y data/grande/ign/mdt25.tif. -> salida/relieve.json (nodos y piezas) y salida/relieve.bin (vertices)
 Uso: python scripts/red/relieve.py"""
-import json, math, struct, sys
+import io, json, math, os, struct, sys
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                # si no, cada proceso abre 32 hilos y se estorban
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np, tifffile
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import cKDTree
@@ -12,7 +14,10 @@ from geo import utm
 import usos as US, rio as RI
 from tramos_geo import ALC, J, K, R0, R1, RF
 sys.stdout.reconfigure(encoding="utf-8")
-ENLACE = np.array([-50126.4, 45997.4]); Y0 = 1.0       # donde acaba la autovia cortada de SCS y su altura; se corrige con la red
+ENLACE = np.array([-50126.4, 45997.4])                  # punto de referencia del desnivel general
+P0, Y0 = np.array([-50243.39, 45960.73]), 1.3007812     # donde acaba la autovia cortada de SCS y su altura
+DIR0 = np.array([-50108.162, 46079.53])-P0; DIR0 = DIR0/np.hypot(*DIR0); LLANO = P0+DIR0*90; AUTOVIA, BIFURCA = 120., 60.      # rumbo y largo del empalme: autovia ibe6 y bifurcacion ibe13
+MEDIA6 = 16.                                            # del eje al borde de ibe6 (14,5 m, medido en la pieza) con su arcen de 1,5 m
 GENERAL, FDENTRO, FFUERA = .06, .5, .13                 # escala vertical: desnivel general 1:17 (como la horizontal); cerros 1:2 en el casco y 1:8 fuera
 PEND, GALIBO = .06, 6.8                                # pendiente maxima y altura libre + tablero en el paso a distinto nivel
 suave = lambda t: (lambda c: c*c*(3-2*c))(np.clip(t, 0, 1))
@@ -32,9 +37,14 @@ def a_real(p):
     a, b = J["a"], J["b"]; X, Z = q[..., 0]-J["tx"], q[..., 1]-J["tz"]; D = a*a+b*b
     x, z = (a*X+b*Z)/D, (a*Z-b*X)/D
     return _pol(-z/111.2, x/(111.32*K))@CU, n
-T = tifffile.imread("data/grande/ign/mdt25.tif").astype(np.float32); T[T < -100] = 200
-TF, TG = gaussian_filter(T, 1.), gaussian_filter(T, 5.)            # dentro 25 m; fuera 125 m reales, unos 6 de juego
-TL = gaussian_filter(T, 60.)                                      # desnivel general: 1,5 km reales
+def _filtros():
+    """Modelo del terreno filtrado: dentro 25 m; fuera 125 m reales, unos 6 de juego; desnivel general 1,5 km. Se guarda porque tarda, y se rehace si cambia el original."""
+    f = "data/grande/ign/mdt25.tif"; e = os.stat(f); c = f"salida/mdt_{e.st_size}_{int(e.st_mtime)}.npy"
+    if not os.path.exists(c):
+        T = tifffile.imread(f).astype(np.float32); T[T < -100] = 200; t = f"{c}.{os.getpid()}.npy"
+        np.save(t, np.stack([gaussian_filter(T, s) for s in (1., 5., 60.)])); os.replace(t, c)
+    return np.load(c, mmap_mode="r")
+TF, TG, TL = _filtros()
 def campo(p):
     p = np.asarray(p, float)
     if p.ndim == 1: return campo(p[None])[0]
@@ -42,7 +52,7 @@ def campo(p):
     f = suave((n-R1)/(RF-R1)); s = suave((n-R1*.8)/(R1*.5))
     h = map_coordinates(TF, rc, order=1, mode="nearest")*(1-s)+map_coordinates(TG, rc, order=1, mode="nearest")*s
     g = map_coordinates(TL, rc, order=1, mode="nearest"); y = (g-GENLACE)*GENERAL+(h-g)*(FDENTRO+(FFUERA-FDENTRO)*f)
-    return Y0+y*suave((np.hypot(*(p-ENLACE).T).T-190)/500)        # junto al enlace, llano y a la altura de SCS
+    return Y0+y*suave((np.hypot(*(p-LLANO).T).T-190)/500)        # junto al enlace, llano y a la altura de SCS
 _u, _n = a_real(ENLACE[None]); GENLACE = float(map_coordinates(TL, [(4570000-_u[:, 1])/25, (_u[:, 0]-700000)/25], order=1)[0])
 
 # --- rasantes ---------------------------------------------------------------------------------------------------
@@ -130,6 +140,10 @@ class Suelo:
                 q = np.vstack([c+(np.array(n)-c)*t for n in p["nodos"] for t in np.linspace(0, 1, 13)[:, None]])
                 if p["tipo"][0] == "R": a = np.linspace(0, 2*math.pi, 73)[:-1]; q = np.vstack([q, *[c+k*np.c_[np.cos(a), np.sin(a)] for k in (8, 14, 20, 26)]])
             P.append(q); Hh.append(np.full(len(q), y)); An.append(np.full(len(q), 1.))
+        for t in np.arange(0, AUTOVIA+BIFURCA+.1, 2.):                # empalme de Zaragoza: puntos a 6,25 m del borde, que se va estrechando
+            b = MEDIA6-MEDIA-(MEDIA6-MEDIA)*max(0, t-AUTOVIA)/BIFURCA; q = P0+DIR0*t+np.array([-DIR0[1], DIR0[0]])*np.linspace(-b, b, 5)[:, None]
+            P.append(q); Hh.append(np.full(5, Y0)); An.append(np.full(5, 1. if t > AUTOVIA-6 else 0.))
+        s.ct = cKDTree(np.vstack([q for q, a in zip(P, An) if a[0] == 1]))      # solo cruces
         R["alt_ed"] = []
         ej, yj = np.vstack(X), np.concatenate(Y); arb = cKDTree(ej)
         for q, b in zip(PL, VES["edificios"]):                        # cada edificio, a la cota de su calle; el castillo, a la de su cerro
@@ -142,24 +156,25 @@ class Suelo:
         p = np.asarray(p, float); f = p.reshape(-1, 2); g = campo(f); d, k = s.t.query(f, k=20, distance_upper_bound=260)
         ok = np.isfinite(d); w = np.where(ok, 1/np.maximum(d, .5)**4, 0); k = np.where(ok, k, 0); S = w.sum(1)
         y = np.where(S > 0, (w*s.H[k]).sum(1)/np.maximum(S, 1e-30), g); z = (w*s.pz[k]).sum(1)/np.maximum(S, 1e-30); d0 = np.where(ok[:, 0], d[:, 0], 1e9)
-        an = np.clip(3.2*np.abs(y-g), 22, 200); h = y+(g-y)*suave((d0-MEDIA-4)/an)
+        an = np.clip(3.2*np.abs(y-g), 22, 200); h = y+(g-y)*suave((d0-MEDIA-4-8*z)/an)
         dv, kv = s.vt.query(f, k=6); h = np.minimum(h, (s.vh[kv]+.02+np.maximum(dv-MEDIA-9, 0)*(3.2-1.2*suave((np.hypot(*(f-CASTILLO).T)-60)/30))[:, None]).min(1))      # ninguna explanada ni ladera pasa de este talud junto a una calzada
-        dr, kr = RIO["t"].query(f); orilla = RIO["y"][kr]-1.6+np.maximum(dr-CAUCE, 0)*.55; cw = suave((dv[:, 0]-7)/6)
+        dr, kr = RIO["t"].query(f); orilla = RIO["y"][kr]-1.6+np.maximum(dr-CAUCE, 0)*.55; cw = suave((np.minimum(dv[:, 0], s.ct.query(f)[0]-5)-7)/6)      # la orilla no se come ni la calzada ni el borde de un cruce
         h = np.where(dr < 60, np.minimum(h, orilla)*cw+h*(1-cw), h)
-        if hundir: h = h-(.75*(1-z)+.14*z)*(1-suave((d0-(MEDIA+5.5))/5))
+        if hundir: z = np.where(s.ct.query(f)[0] < 16, np.clip(3*z, 0, 1), z); h = h-(.75*(1-z)+.14*z)*(1-suave((d0-(MEDIA+5.5))/5))
         return h.reshape(p.shape[:-1]), d0.reshape(p.shape[:-1])
 def normales(H, p, hundir=True):
     e = 1.5; a = lambda dx, dz: H(p+np.array([dx, dz]), hundir)[0]
     n = np.stack([a(-e, 0)-a(e, 0), np.full(p.shape[:-1], 2*e), a(0, -e)-a(0, e)], -1); return n/np.linalg.norm(n, axis=-1, keepdims=True)
 
-def trocear(X, Y, R, H, paso):
+def trocear(X, Y, R, H, paso, borde_=None, puentes=None, solo=None):
     """Cada tramo en carreteras de 32 a 43 m (el juego pone una columna de terreno cada 15 m) con su franja de cuneta."""
-    sal = []
+    sal = []; puentes = RIO["puentes"] if puentes is None else puentes
     for i, (x, y) in enumerate(zip(X, Y)):
-        e = R["enlaces"][i]; ac = (e["de"], e["a"]) in ACERA; media = 8.25 if ac else MEDIA
+        if solo is not None and i != solo: continue
+        e = R["enlaces"][i]; ac = (e["de"], e["a"]) in ACERA; media = borde_ or (8.25 if ac else MEDIA)
         s = np.r_[0, np.cumsum(np.sqrt((np.diff(x, axis=0)**2).sum(1)+np.diff(y)**2))]; L = s[-1]; cortes = [0, L]
         if i == paso["variante"]: j = s[paso["jv"]]; cortes = [0, j-24, j+24, L]
-        for ii, jj in RIO["puentes"]:
+        for ii, jj in puentes:
             if ii == i: cortes = sorted(cortes+[max(s[jj]-PUENTE, 0), min(s[jj]+PUENTE, L)])
         cortes = [c for k, c in enumerate(cortes) if k == 0 or c-cortes[k-1] > 9 or c == L]; t = [0.]
         for a, b in zip(cortes, cortes[1:]):
@@ -170,7 +185,7 @@ def trocear(X, Y, R, H, paso):
         T3 = np.gradient(np.c_[x[:, 0], y, x[:, 1]], s, axis=0); ta = lambda q: (lambda v: v/np.linalg.norm(v, axis=-1, keepdims=True))(np.stack([np.interp(q, s, T3[:, k]) for k in range(3)], -1))
         N = en(np.array(t)); D = ta(np.array(t)); tr = []
         for a, b in zip(t, t[1:]):
-            aire = i == paso["variante"] and abs((a+b)/2-s[paso["jv"]]) < 24 or any(ii == i and abs((a+b)/2-s[jj]) < PUENTE for ii, jj in RIO["puentes"]); q = np.linspace(a, b, int((b-a)/15)+2); c, d = en(q), ta(q); f = {}
+            aire = i == paso["variante"] and abs((a+b)/2-s[paso["jv"]]) < 24 or any(ii == i and abs((a+b)/2-s[jj]) < PUENTE for ii, jj in puentes); q = np.linspace(a, b, int((b-a)/15)+2); c, d = en(q), ta(q); f = {}
             if not aire:
                 for lado, sg in (("der", 1), ("izq", -1)):
                     lat = np.stack([-d[:, 2], d[:, 0]], -1)*sg/np.hypot(d[:, 0], d[:, 2])[:, None]; w = np.array(FILAS[1:7])
@@ -209,7 +224,58 @@ def paisaje(H, X, R):
             m = g.choice(masia) if g.random() < .45 else g.choice(["381", "382"]); obj.append([str(m), round(float(p[0, 0]), 2), round(float(hz.min()), 2), round(float(p[0, 1]), 2), round(float(g.uniform(0, 6.28)), 2)])
     json.dump(dict(tendidos=lin, objetos=obj, agua=[[round(float(v), 2) for v in (a[0], y, a[1])] for a, y in zip(RIO["eje"][::4], RIO["y"][::4])]), open("salida/paisaje.json", "w")); print("paisaje:", len(lin), "tendidos y", len(obj), "objetos")
 
-def losetas(H, scs, x0, x1, z0, z1):
+CTX = {}
+def preparar(ctx, glob):
+    """En cada proceso: lo calculado por el principal."""
+    CTX.update(ctx); globals().update(glob)
+def un_tramo(i): return trocear(*CTX["red"], solo=i)[0]
+def altura_malla(P, trozos):
+    """Altura de la malla de losetas (la mas alta) en cada punto."""
+    y = np.full(len(P), -1000.)
+    for x, z, L, paso, lat, h in trozos:
+        k = np.flatnonzero((P[:, 0] >= x+lat[0]) & (P[:, 0] <= x+lat[-1]) & (P[:, 1] <= z) & (P[:, 1] >= z-L))
+        if not len(k): continue
+        f = (z-P[k, 1])/paso; i = np.minimum(f.astype(int), h.shape[0]-2); f = f-i; u = P[k, 0]-x; j = np.clip(np.searchsorted(lat, u)-1, 0, len(lat)-2); g = (u-lat[j])/(lat[j+1]-lat[j])
+        y[k] = np.maximum(y[k], (h[i, j]*(1-g)+h[i, j+1]*g)*(1-f)+(h[i+1, j]*(1-g)+h[i+1, j+1]*g)*f)
+    return y
+def coser(tramos, trozos):
+    """El borde de fuera de cada cuneta baja hasta quedar 5 cm por debajo de la malla: sin escalon abierto."""
+    n = 0
+    for t in tramos:
+        for r, o in zip(t["trozos"], np.array(t["nodos"])):
+            for l in ("der", "izq"):
+                if r["aire"]: continue
+                q = np.array([c[5] for c in r[l]])+o; y = altura_malla(q[:, [0, 2]], trozos)-.05
+                for c, v, a in zip(r[l], y, q[:, 1]):
+                    if -900 < v < a: c[5][1] = round(float(v-o[1]), 3); n += a-v > .1
+    print("cunetas bajadas hasta el terreno:", n, "vertices")
+
+def una(g):
+    """Vertices, normales, suelos y plantas de una loseta. H, scs, corte, cerca y medio llegan por CTX."""
+    H, scs, corte, cerca, medio = (CTX[k] for k in ("H", "scs", "corte", "cerca", "medio"))
+    x, z, L, paso, nf, i, j, hund = g; out = io.BytesIO()
+    lat = np.array([-v for v in FILAS[nf:0:-1]]+FILAS[:nf+1], float); nc = int(L/paso); al = np.arange(nc+1)*paso
+    p = np.stack(np.broadcast_arrays(x+lat[None], z-al[:, None]), -1); h, dd0 = H(p); n = normales(H, p)
+    ds = np.full(h.shape, 1e9)
+    if hund:
+        techo, ds = bajo_scs(p); h = np.minimum(h-hund*(1-suave((dd0-380)/160)), techo)
+    elif paso == 4:                                            # al lado de una loseta gruesa, el borde sigue su recta
+        for col, di in ((0, -1), (-1, 1)):
+            if 0 <= i+di < cerca.shape[0] and medio[i+di, j] and not cerca[i+di, j]: h[:, col] = np.interp(al, al[::4], h[::4, col])
+    s0 = (p-P0)@DIR0; h = h-1.2*(1-suave((scs.query(p)[0]-250)/60))      # por debajo del terreno ancho de SCS...
+    dc = corte.query(p)[0]; h = np.minimum(h, Y0+np.maximum(0, dc-257)*.35+np.maximum(0, s0)*.35); h = h-(1-suave((dc-250)/60))*(.1*suave((12-s0)/8)+1.1*suave((-s0-4)/16)); inc = n[..., 1]; o = np.array([x, h[0, nf], z])
+    v = np.concatenate([np.stack([p[..., 0], h, p[..., 1]], -1)-o, n], -1).astype("<f4")
+    out.write(struct.pack("<4f4i", x, h[0, nf], z, h[-1, nf], int(L), paso, nf, nc))
+    for lado in (v[:, nf:], v[:, nf::-1]): out.write(lado.tobytes())
+    ic = (inc[:-1, :-1]+inc[1:, 1:]+inc[1:, :-1]+inc[:-1, 1:])/4; m4 = lambda q: (q[:-1, :-1]+q[1:, 1:]+q[1:, :-1]+q[:-1, 1:])/4
+    W = mezcla(m4(p), ic, m4(dd0)); a, b, op = US.cuadros(W); mm = m4(dd0); media_diag = np.hypot(paso, np.abs(np.diff(lat)))[None]/2; via = VIAS.query(m4(p))[0] < media_diag+7; cl = W[..., :10].argmax(-1)
+    for f0 in (0, 1):                                              # vegetacion: la de la clase que mas ocupa en cada mitad; en el resto de cuadros, ninguna
+        k = slice(nf, None) if f0 == 0 else slice(nf-1, None, -1); c = cl[:, k]; cu = np.bincount(c.ravel(), minlength=12)*np.array([bool(v) for _, v in US.CLASES]); cv = int(cu.argmax())
+        no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+8) | (PLANTAS.query(m4(p))[0][:, k] < 30) | (RIO["t"].query(m4(p))[0][:, k] < CAUCE+1.5) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3) | (m4(ds)[:, k] < 150) | ((paso == 32) & (mm[:, k] < 470)) | via[:, k]
+        out.write(np.stack([a[:, k], b[:, k], op[:, k] | (no.astype("u1") << 7)], -1).tobytes()); out.write(struct.pack("<B", cv if cu[cv] else 255))
+    return out.getvalue(), v.shape[0]*v.shape[1]
+
+def losetas(H, scs, corte, x0, x1, z0, z1):
     """Cuadricula de losetas de 94 x 64 m: vertices cada 4 m junto a la carretera y cada 16 mas lejos; alrededor, grandes de 414 x 256."""
     r = FILAS[:10]; lat = np.array([-v for v in r[:0:-1]]+r, float); G = []; X, Z = np.meshgrid(np.arange(x0, x1, 94.), np.arange(z1, z0, -64.), indexing="ij")
     c = np.stack([X, Z-32], -1); q = np.stack(np.meshgrid([-47, -23, 0, 23, 47], [-32, -16, 0, 16, 32], indexing="ij"), -1).reshape(-1, 2); d = H.t.query(c[:, :, None]+q)[0].min(2)
@@ -221,37 +287,23 @@ def losetas(H, scs, x0, x1, z0, z1):
     lejos = lambda g: g[3] != 32 or OCUPA.query(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
     n0 = len(G); G = [g for g in G if lejos(g)]; print("losetas grandes quitadas por estar dentro de lo de SCS:", n0-len(G))
     out = open("salida/relieve.bin", "wb"); out.write(struct.pack("<i", len(G))); nv = 0
-    for x, z, L, paso, nf, i, j, hund in G:
-        lat = np.array([-v for v in FILAS[nf:0:-1]]+FILAS[:nf+1], float); nc = int(L/paso); al = np.arange(nc+1)*paso
-        p = np.stack(np.broadcast_arrays(x+lat[None], z-al[:, None]), -1); h, dd0 = H(p); n = normales(H, p)
-        ds = np.full(h.shape, 1e9)
-        if hund:
-            techo, ds = bajo_scs(p); h = np.minimum(h-hund*(1-suave((dd0-380)/160)), techo)
-        elif paso == 4:                                            # al lado de una loseta gruesa, el borde sigue su recta
-            for col, di in ((0, -1), (-1, 1)):
-                if 0 <= i+di < cerca.shape[0] and medio[i+di, j] and not cerca[i+di, j]: h[:, col] = np.interp(al, al[::4], h[::4, col])
-        sc = scs.query(p)[0]; h = h-1.2*(1-suave((sc-250)/60)); inc = n[..., 1]; o = np.array([x, h[0, nf], z])
-        v = np.concatenate([np.stack([p[..., 0], h, p[..., 1]], -1)-o, n], -1).astype("<f4")
-        out.write(struct.pack("<4f4i", x, h[0, nf], z, h[-1, nf], int(L), paso, nf, nc))
-        for lado in (v[:, nf:], v[:, nf::-1]): out.write(lado.tobytes())
-        ic = (inc[:-1, :-1]+inc[1:, 1:]+inc[1:, :-1]+inc[:-1, 1:])/4; m4 = lambda q: (q[:-1, :-1]+q[1:, 1:]+q[1:, :-1]+q[:-1, 1:])/4
-        W = mezcla(m4(p), ic, m4(dd0)); a, b, op = US.cuadros(W); mm = m4(dd0); media_diag = np.hypot(paso, np.abs(np.diff(lat)))[None]/2; via = VIAS.query(m4(p))[0] < media_diag+7; cl = W[..., :10].argmax(-1)
-        for f0 in (0, 1):                                              # vegetacion: la de la clase que mas ocupa en cada mitad; en el resto de cuadros, ninguna
-            k = slice(nf, None) if f0 == 0 else slice(nf-1, None, -1); c = cl[:, k]; cu = np.bincount(c.ravel(), minlength=12)*np.array([bool(v) for _, v in US.CLASES]); cv = int(cu.argmax())
-            no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+8) | (PLANTAS.query(m4(p))[0][:, k] < 30) | (RIO["t"].query(m4(p))[0][:, k] < CAUCE+1.5) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3) | (m4(ds)[:, k] < 150) | ((paso == 32) & (mm[:, k] < 470)) | via[:, k]
-            out.write(np.stack([a[:, k], b[:, k], op[:, k] | (no.astype("u1") << 7)], -1).tobytes()); out.write(struct.pack("<B", cv if cu[cv] else 255))
-        nv += v.shape[0]*v.shape[1]
+    with ProcessPoolExecutor(5, initializer=preparar, initargs=(dict(H=H, scs=scs, corte=corte, cerca=cerca, medio=medio), dict(RIO=RIO, OCUPA=OCUPA, OCUPA_Y=OCUPA_Y, VIAS=VIAS))) as h_:      # no dependen unas de otras; se escriben en su orden
+        for trozo, k in h_.map(una, G, chunksize=24): out.write(trozo); nv += k
     out.close(); print(f"losetas: {sum(g[3] == 4 for g in G)} finas, {sum(g[3] == 16 for g in G)} medias, {sum(g[3] == 32 for g in G)} grandes; {nv} vertices")
 
 if __name__ == "__main__":
     R = json.load(open("data/red.json", encoding="utf-8")); X, Y, h, h0, paso = resolver(R); R["alturas"] = h
     print("cruces movidos mas de 3 m respecto al relieve:", {k: round(h[k]-h0[k], 1) for k in h if abs(h[k]-h0[k]) > 3})
     print("pendiente maxima:", sorted(((e["pendiente"], e["via"], e["de"], e["a"]) for e in R["enlaces"]), reverse=True)[:4]); print("paso a distinto nivel: libre", round(paso["libre"], 2), "m")
-    H = Suelo(X, Y, R, paso); T_ = trocear(X, Y, R, H, paso)
-    scs = [np.linspace(a["nodos"][0], a["nodos"][-1], 12)[:, [0, 2]] for a in json.load(open("salida/scs.json")) if a["tipo"] == "Road" and a["ancho"] and max(a["ancho"]) > 100 and a["nodos"]]; scs = cKDTree(np.vstack(scs))
+    H = Suelo(X, Y, R, paso)
+    with ProcessPoolExecutor(5, initializer=preparar, initargs=(dict(red=(X, Y, R, H, paso)), dict(RIO=RIO))) as h_: T_ = list(h_.map(un_tramo, range(len(X))))
+    anchas = [a for a in json.load(open("salida/scs.json")) if a["tipo"] == "Road" and a["ancho"] and max(a["ancho"]) > 100 and a["nodos"]]; pt = lambda a: np.linspace(a["nodos"][0], a["nodos"][-1], 12)[:, [0, 2]]
+    COSIDAS = ("35358868340f0001", "353583508c0f0001"); scs = cKDTree(np.vstack([pt(a) for a in anchas if a["uid"] not in COSIDAS])); corte = cKDTree(np.vstack([pt(a) for a in anchas if a["uid"] in COSIDAS]))      # ...menos donde acaba la autovia cortada: alli se cose a ras
+    xe = P0+DIR0*np.arange(0, AUTOVIA+.1, 2.)[:, None]; EMP = trocear([xe], [np.full(len(xe), Y0)], dict(enlaces=[dict(de="", a="")]), H, dict(variante=-1), MEDIA6, [])[0]
     from solapes import puntos_scs; from matorral import empalme
     VIAS = cKDTree(np.vstack([np.vstack([puntos_scs()[0], empalme()])[:, [0, 2]], *X]))              # todas las calzadas, puentes incluidos: debajo no crece nada
     oc = np.vstack([puntos_scs()[0][::3], *[np.array(a["nodos"], float) for a in json.load(open("salida/scs.json")) if a["tipo"] in ("Buildings", "Curve", "Company", "Service") and a["nodos"]]]); OCUPA, OCUPA_Y = cKDTree(oc[:, [0, 2]]), oc[:, 1]
-    json.dump(dict(clases=US.CLASES, alturas_edificios=R['alt_ed'], piezas=[dict(p, y=h[p["nombre"]]) for p in R["piezas"]], enlaces=[dict(via=e["via"], de=e["de"], a=e["a"], nodo_de=e["nodo_de"], nodo_a=e["nodo_a"], **t) for e, t in zip(R["enlaces"], T_)]), open("salida/relieve.json", "w", encoding="utf-8"), ensure_ascii=False)
     paisaje(H, X, R)
-    print(sum(len(t["trozos"]) for t in T_), "carreteras"); A = np.vstack(X); losetas(H, scs, round(A[:, 0].min())-470, A[:, 0].max()+470, A[:, 1].min()-200, round(A[:, 1].max())+450)
+    print(sum(len(t["trozos"]) for t in T_), "carreteras"); A = np.vstack(X); losetas(H, scs, corte, round(A[:, 0].min())-470, A[:, 0].max()+470, min(A[:, 1].min()-200, P0[1]-330), round(A[:, 1].max())+450)
+    from solapes import leer; M = list(leer()); coser(T_, M); coser([EMP], M)
+    json.dump(dict(clases=US.CLASES, empalme=EMP, alturas_edificios=R['alt_ed'], piezas=[dict(p, y=h[p["nombre"]]) for p in R["piezas"]], enlaces=[dict(via=e["via"], de=e["de"], a=e["a"], nodo_de=e["nodo_de"], nodo_a=e["nodo_a"], **t) for e, t in zip(R["enlaces"], T_)]), open("salida/relieve.json", "w", encoding="utf-8"), ensure_ascii=False)

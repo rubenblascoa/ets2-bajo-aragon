@@ -14,6 +14,8 @@ sealed class Zona(Map m, Juego juego, string red)
     static readonly Dictionary<string, (string variante, string look)> Aspecto = new() { ["ibe276"] = ("mirosol_sp", "current"), ["ibe250"] = ("ib_casa_oliv", "default") };
     // modelo de esquina de cada boca, por el orden de la definicion (corner0, corner1...); SCS usa estos mismos sea cual sea el origen
     static readonly Dictionary<string, string[]> Esquinas = new() { ["ibe85"] = ["ibe233", "ibe233", "ibe233", "ibe233"], ["ibe86"] = ["ibe242", "ibe242", "ibe242", "ibe242"], ["ibe87"] = ["ibe233", "ibe233", "ibe236"], ["ibe88"] = ["ibe239", "ibe242", "ibe242"] };
+    static readonly Dictionary<string, string[]> EsquinasAcera = new() { ["ibe85"] = ["ibe235", "ibe235", "ibe235", "ibe235"], ["ibe86"] = ["ibe244", "ibe244", "ibe244", "ibe244"], ["ibe87"] = ["ibe235", "ibe235", "ibe238"], ["ibe88"] = ["ibe241", "ibe244", "ibe247"] };
+    bool ConAcera(string pieza, int boca) => j.GetProperty("enlaces").EnumerateArray().Any(e => (e.GetProperty("de").GetString() == pieza && e.GetProperty("nodo_de").GetInt32() == boca || e.GetProperty("a").GetString() == pieza && e.GetProperty("nodo_a").GetInt32() == boca) && Aceras.Contains((e.GetProperty("de").GetString(), e.GetProperty("a").GetString())));
     // suelo y vegetacion de cada clase de uso (scripts/red/usos.py); los indices de los vertices apuntan aqui
     (string suelo, (string tok, float dens)[] veg)[] Clases => clases ??= [.. j.GetProperty("clases").EnumerateArray().Select(c => (c[0].GetString(), c[1].EnumerateArray().Select(v => (v[0].GetString(), v[1].GetSingle())).ToArray()))];
     (string, (string, float)[])[] clases;
@@ -63,7 +65,11 @@ sealed class Zona(Map m, Juego juego, string red)
             if (Environment.GetEnvironmentVariable("BA11_CLON")?.Split('=') is [var cual, var clon] && cual == nombre) p.Model = clon;       // experimento de piezas propias (ba11 clon)
             (p.Variant, p.Look) = Aspecto.TryGetValue(tok, out var a) ? a : ("default", "1_ibe");
             foreach (var n in p.PrefabNodes) n.Terrain.Size = 0;
-            if (Esquinas.TryGetValue(tok, out var esq)) for (int k = 0; k < esq.Length; k++) (p.PrefabNodes[k].Model, p.PrefabNodes[k].Look, p.PrefabNodes[k].Variant) = (esq[k], "1_ibe", "default");
+            if (Esquinas.TryGetValue(tok, out var esq)) for (int k = 0; k < esq.Length; k++)
+            {   // visto en los cruces de SCS (ba11 remates): la esquina k toca el lado izquierdo de la boca k y el derecho de la k-1
+                bool acera = ConAcera(nombre, k) || ConAcera(nombre, (k + esq.Length - 1) % esq.Length);
+                (p.PrefabNodes[k].Model, p.PrefabNodes[k].Look, p.PrefabNodes[k].Variant) = acera ? (EsquinasAcera[tok][k], "1_ibe", "sw_a") : (esq[k], "1_ibe", "default");
+            }
             for (int k = 0; k < nodos.Length; k++)
                 if (Vector3.Distance(p.Nodes[k].Position, nodos[(p.Origin + k) % nodos.Length]) > .3f) throw new InvalidDataException($"{nombre}: orden de nodos equivocado con origen {p.Origin}");
             foreach (var c in p.SlaveItems.OfType<Company>())
@@ -77,6 +83,57 @@ sealed class Zona(Map m, Juego juego, string red)
             if (Sin("servicios")) foreach (var x in p.SlaveItems.ToList()) m.Delete((MapItem)x);
             piezas[nombre] = (p, nodos);
         }
+    }
+
+    // Cuneta de 17 m a un lado de una carretera, con las alturas y los suelos de relieve.py
+    bool Franja(Road r, RoadTerrain t, string lado, JsonElement T)
+    {
+        bool aire = T.GetProperty("aire").GetBoolean(); t.Noise = TerrainNoise.Percent0; t.QuadData.BrushMaterials = [new(Clases[0].suelo)]; t.Size = aire && !Sin("aire") ? 0 : 17; t.CalculateQuadGrid(r.Resolution, r.Length);
+        if (aire || Sin("relieve")) return false;
+        var v = T.GetProperty(lado); var nn = T.GetProperty("n" + lado); int cols = v.GetArrayLength() - 1;
+        if (t.QuadData.Cols != cols || t.QuadData.Rows != 6) { Console.WriteLine($"rejilla distinta en {r.RoadType}: {t.QuadData.Cols}x{t.QuadData.Rows}, calculada {cols}x6, largo {r.Length}"); return false; }
+        for (int c = 0; c <= cols; c++) for (int k = 0; k < 6; k++)
+        { t.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(v[c][k]) }); t.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(nn[c][k]) }); }
+        Suelos(t.QuadData, [.. T.GetProperty("m" + lado).EnumerateArray().SelectMany(q => q.EnumerateArray().Select(b => b.GetByte()))]);
+        return true;
+    }
+
+    // Vestido de una autovia ibe6, con los valores mas usados por SCS: quitamiedos, farolas y lineas
+    public static void VestirAutovia(Road r)
+    {
+        foreach (var l in new[] { r.Right, r.Left })
+        { l.Variant = "broken"; l.Railings.Models[0].Model = "dlc_ibe_3"; l.Railings.Models[0].Offset = 8; l.Models[0].Name = "ibe_0u004"; l.Models[0].Offset = 16; l.Models[0].Distance = 40; }
+    }
+
+    // Lineas de borde de las dos calzadas, a 2,9 y 10,9 m del eje como en las autovias de SCS
+    public void LineasAutovia(IEnumerable<Road> vias)
+    {
+        int n = 0;
+        foreach (var r in vias) foreach (float lado in new[] { -10.9f, -2.9f, 2.9f, 10.9f })
+        {
+            int k = Math.Max(1, (int)MathF.Round(r.Length / 25)); Curve c = null;
+            (Vector3 p, Vector3 d) En(int i) { var q = r.InterpolateCurve((float)i / k); var d = Vector3.Normalize(Vector3.Transform(-Vector3.UnitZ, q.Rotation)); return (q.Position + Vector3.Normalize(new(-d.Z, 0, d.X)) * lado + Vector3.UnitY * .015f, d); }
+            for (int i = 1; i <= k; i++)
+            {
+                c = c == null ? Curve.Add(m, En(0).p, En(1).p, "ibe_14013") : c.Append(En(i).p); c.CenterPartVariation = "single"; c.Look = "default"; c.ViewDistance = 300; c.RandomSeed = 1; n++;
+                foreach (var (nodo, d) in new[] { (c.Node, En(i - 1).d), (c.ForwardNode, En(i).d) }) { nodo.FreeRotation = true; nodo.Rotation = Giro(d); }
+            }
+        }
+        Console.WriteLine($"autovia de enlace: {n} trozos de linea de borde");
+    }
+
+    // Autovia que une la de SCS con la bifurcacion: trozos de 40 m con su cuneta, cosidos al terreno
+    public List<Road> Autovia(Prefab bifurcacion, Road modelo)
+    {
+        var e = j.GetProperty("empalme"); var P = e.GetProperty("nodos").EnumerateArray().Select(V).ToList(); var T = e.GetProperty("trozos").EnumerateArray().ToList(); var L = new List<Road>();
+        for (int i = P.Count - 2; i >= 0; i--) L.Insert(0, L.Count == 0 ? bifurcacion.AppendRoad(0, P[i], modelo.RoadType) : L[0].Prepend(P[i]));
+        foreach (var (r, t) in L.Zip(T))
+        {
+            foreach (var (n, v) in new[] { (r.Left, modelo.Left), (r.Right, modelo.Right) }) { n.Look = v.Look; n.LeftEdge = v.LeftEdge; n.RightEdge = v.RightEdge; }
+            r.CenterMaterial = modelo.CenterMaterial; r.Resolution = RoadResolution.Normal; r.Recalculate(); VestirAutovia(r);
+            if (!Franja(r, r.Right.Terrain, "der", t) | !Franja(r, r.Left.Terrain, "izq", t)) throw new InvalidDataException("cuneta de la autovia de enlace");
+        }
+        return L;
     }
 
     public void Carreteras(Prefab salida)
@@ -103,13 +160,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
                 foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })
                 {
-                    t.Noise = TerrainNoise.Percent0; t.QuadData.BrushMaterials = [new(Clases[0].suelo)]; t.Size = aire && !Sin("aire") ? 0 : 17; t.CalculateQuadGrid(r.Resolution, r.Length);
-                    if (aire || Sin("relieve")) continue;
-                    var v = T[i].GetProperty(lado); var nn = T[i].GetProperty("n" + lado); int cols = v.GetArrayLength() - 1;
-                    if (t.QuadData.Cols != cols || t.QuadData.Rows != 6) { distintas++; Console.WriteLine($"rejilla distinta en {via} {de}-{a}: {t.QuadData.Cols}x{t.QuadData.Rows}, calculada {cols}x6, largo {r.Length}"); continue; }
-                    for (int c = 0; c <= cols; c++) for (int k = 0; k < 6; k++)
-                    { t.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(v[c][k]) }); t.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(nn[c][k]) }); }
-                    Suelos(t.QuadData, [.. T[i].GetProperty("m" + lado).EnumerateArray().SelectMany(q => q.EnumerateArray().Select(b => b.GetByte()))]);
+                    if (!Franja(r, t, lado, T[i])) { if (!aire && !Sin("relieve")) distintas++; continue; }
                     if (acera && (i + (lado == "der" ? 0 : 1)) % 2 == 0) { var ar = (lado == "der" ? r.Right : r.Left).Vegetation[0]; ar.Name = "v2_66i"; ar.Density = 800; ar.From = 1; ar.To = 2.2f; ar.Scale = VegetationScale.Percent50to80; }     // arbolado de calle: una carretera si y otra no, alternando lado
                     if (!acera) Vegetacion((lado == "der" ? r.Right : r.Left).Vegetation, T[i].GetProperty("v" + lado).GetInt32(), 8, 17);
                 }
