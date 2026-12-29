@@ -9,8 +9,9 @@ using TruckLib.ScsMap;
 static class Generador
 {
     const ulong Cortada = 0x35358868340f0001;
-    // lo unico que cierra el ramal de Zaragoza: "direction blocker" (scheme30) e "invisible wall" (scheme29)
-    static readonly ulong[] Muros = [0x32f0667c91cf0001, 0x3959e794f54b0001];
+    // Lo que cierra el enlace de Zaragoza con la N-232: "direction blocker" (scheme30) e "invisible wall" (scheme29).
+    // Por orden: rampa desde la Z-40 (2), rampa de la ciudad a la glorieta, glorieta a la N-232 y N-232 a la glorieta (vuelta)
+    static readonly ulong[] Muros = [0x32f0667c91cf0001, 0x3959e794f54b0001, 0x3989317430cb0000, 0x395482b8510b0000, 0x32f066cc610f0001];
     public static readonly string[] Sectores = ["sec-0013+0011", "sec-0013+0012", "sec-0012+0011", "sec-0012+0012"];
 
     public static void Ejecutar(string carpetaJuego, string json, string red, string vertices, string velocidades, string plantilla, string mod)

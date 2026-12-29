@@ -2,6 +2,9 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.2 (2026-12-29)
+- Corregido: quitados tres bloqueos de SCS (flechas y muro) en las rampas entre Zaragoza y la N-232, dos de ida y uno de vuelta. Solo estaba abierta la rampa de la Z-40. Lo encontró Rubén saliendo desde la ciudad.
+
 ## 0.2.1 (2026-12-29)
 - Corregido: las losetas grandes de terreno pasaban por encima de 293 carreteras y cruces de SCS alrededor de la red, también en Zaragoza. Una cortaba la carretera y dejaba el coche parado; en otras se veían matorrales en el aire. Lo encontró Rubén conduciendo desde Zaragoza.
 - Comprobación nueva y obligatoria (`scripts/red/solapes.py`): ningún terreno propio por encima de lo de SCS.
