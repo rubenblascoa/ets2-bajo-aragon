@@ -81,11 +81,11 @@ def hilera(x, retiro, sep_calle, cerca, vista, calle=tc):
                 s += w; break
             else: s += 3
 for e, x in zip(R["enlaces"], red):
-    if np.hypot(*(x-ALC).T).min() < LIM: hilera(x, 10.4, 4.8, 80, 600)
+    if np.hypot(*(x-ALC).T).min() < LIM: hilera(x, 10.4, 4.8, 80, 450)
 n1 = len(sal)
-for x in calles: hilera(x, 5.4, 4.8, 45, 450)
+for x in calles: hilera(x, 5.4, 4.8, 45, 320)
 n2 = len(sal)                                                      # casco viejo: los callejones quedan a menos distancia que el fondo de una casa; solo guardan hueco las calles largas
-for x in calles: hilera(x, 4.6, 4.2, 30, 600, tl)
+for x in calles: hilera(x, 4.6, 4.2, 30, 380, tl)
 URBANAS = [("n232a_n211a", "a1409_n232a"), ("a1409_n232a", "avda_aragon_sur"), ("avda_aragon_sur", "ronda_sur"), ("n232a_n211a", "ronda_belchite"), ("ronda_belchite", "camino_via"), ("galan_bergua", "n211a_avda_aragon"),
            ("avda_aragon_sur", "n211a_avda_aragon"), ("n211a_avda_aragon", "avda_aragon_norte"), ("avda_aragon_norte", "galan_bergua"), ("avda_aragon_norte", "ronda_belchite"), ("poligono_norte", "gasolinera")]
 assert all(any((e["de"], e["a"]) == u for e in R["enlaces"]) for u in URBANAS); V["farolas_via"] = [list(u) for u in URBANAS]; V["acera"] = [a for a in V["acera"] if tuple(a) not in URBANAS]+[list(u) for u in URBANAS[:-1]]

@@ -160,3 +160,18 @@ El límite del estándar es un 10 % menos que la referencia: la media cumple. Lo
 - Son 4 puntos por ciudad y una sola pasada. Dos medidas del mismo punto variaron hasta 1,5 FPS.
 - La memoria de vídeo depende de lo visitado antes (la misma zona dio unos 3,7 GB y luego 3,2 GB): no sirve para comparar.
 - Falta el tiempo de carga. La primera tanda (todo a unos 41 FPS) se descartó: las órdenes no entraban y la cámara no se movía.
+
+## Rendimiento del casco (v0.2.6), 2026-12-29
+
+Mismo método y mismo PC; 6 s por punto, cámara a la altura del camión. Datos: `data/metricas/fps_v0.2.6.csv`.
+
+| Sitio | FPS medios |
+|---|---|
+| Referencia (2 puntos de Lleida y 2 de Teruel) | 55,7 |
+| Casco, con la vegetación de la 0.2.5 y sin ajustar (6 puntos) | 47,6 (-14 %) |
+| **Casco, v0.2.6 (6 puntos)** | **57,9 (+4 %)** |
+| Peor punto (N-232a bajo el castillo): antes / ahora | 33,4 / 54,8 |
+
+- Causa: la vegetación, no los edificios. El valor de densidad de la librería es la superficie por planta y se había usado al revés.
+- La media tiene techo en 60, así que el casco puede no ser más rápido que Lleida, solo igual de fluido. Zaragoza no se midió en esta tanda.
+- Medido de día y con la cámara parada. Faltan la noche y la conducción.

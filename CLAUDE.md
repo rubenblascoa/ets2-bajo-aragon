@@ -66,6 +66,7 @@ Además:
 - El error `bre_tra1` del registro es del propio juego. Windows no deja llamar `con` a un archivo.
 - Antes de crear una consulta nueva, mirar si ya existe en `src/generador/Consultas`.
 - TruckLib no calcula la caja de visibilidad: sin `Comun.Caja` el elemento existe pero el juego no lo dibuja. Lo vigila el validador.
+- **`Density` de la vegetación va al revés:** es la superficie por planta, más alto = menos plantas. Valores de SCS: `ba11 plantas`. Al tocarla, medir FPS.
 - El juego admite 3 alturas de agua a la vez. Rótulos del mapa (`MapOverlay`): cuadrado fijo; los bits 17 a 24 los esconden en los zooms 0 a 7.
 - En Git Bash, las rutas del juego (`/model/...`) necesitan `export MSYS_NO_PATHCONV=1`.
 - Medir FPS: `scripts/fps.sh` con el juego aislado abierto. Ver sus límites en `docs/metricas.md`.

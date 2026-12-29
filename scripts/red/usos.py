@@ -8,8 +8,9 @@ sys.path[:0] = ["scripts/datos", "scripts/red"]
 from geo import utm
 PASTO, LABRADO, RASTROJO, OLIVAR, MATORRAL, PINAR, ROCA, URBANO, HIERBA, RIBERA, TIERRA, ASFALTO = range(12)
 #          suelo          vegetacion [(token, densidad)]      nombres comprobados en def/world/terrain_material.sii y vegetation.sii
-CLASES = [("dlc_it_31", [("10ibe", 45)]), ("ibe_26", []), ("dlc_it_32", []), ("ibe_09", [("5ibe", 260)]), ("ibe_01", [("v2_61i", 110), ("3ibe", 45)]), ("ibe_12", [("pines_01_ibe", 260), ("pines_03_ibe", 120)]),
-          ("ibe_19", [("1ibe", 70)]), ("ibe_07", []), ("dlc_fr_3", [("2ibe", 60)]), ("dlc_fr_4", [("v2_75", 130), ("v2_62i", 22)]), ("ibe_09", []), ("ibe_42", [])]
+# el numero es la superficie por planta: MAS ALTO = MENOS PLANTAS. Son las medianas de SCS en Iberia (ba11 plantas)
+CLASES = [("dlc_it_31", [("10ibe", 300)]), ("ibe_26", []), ("dlc_it_32", []), ("ibe_09", [("5ibe", 80)]), ("ibe_01", [("v2_61i", 300), ("3ibe", 160)]), ("ibe_12", [("pines_01_ibe", 400), ("pines_03_ibe", 300)]),
+          ("ibe_19", [("1ibe", 100)]), ("ibe_07", []), ("dlc_fr_3", [("2ibe", 350)]), ("dlc_fr_4", [("12ibe", 260), ("v2_75", 600)]), ("ibe_09", []), ("ibe_42", [])]
 PASO = 10.; X0, X1, Y0, Y1 = 720000., 757000., 4533000., 4567000.      # UTM 30N, metros
 NX, NY = int((X1-X0)/PASO), int((Y1-Y0)/PASO)
 

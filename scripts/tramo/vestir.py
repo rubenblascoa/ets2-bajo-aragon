@@ -63,11 +63,11 @@ for lado in ("der", "izq"):
                 sal.append(dict(modelo=t, variante=v, aspecto=MED[t]["aspectos"].split(",")[0], x=round(float(pos[0]), 2), z=round(float(pos[1]), 2), giro=round(yaw, 4), planta=P.round(2).tolist(), real=b["ref"], uso=b["uso"], s=round(float(s)), lado=lado, ini=float(s-w/2), fin=float(s+w/2), r=float(r)))
                 break
             if hecho: break
-for b in sal: b["vista"] = 900 if float(MED[b["modelo"]]["alto_y"]) > 14 else 600
+for b in sal: b["vista"] = 900 if float(MED[b["modelo"]]["alto_y"]) > 14 else 500
 # castillo en su cerro, orientado como el real (eje largo de Catastro); modelo provisional de Iberia hasta la etapa del monumento
 CAS = np.array([-48823., 48445.])                                  # 9 m al este del sitio real: a 1:2 la ladera hasta la N-232a no cabia
-a = math.radians(0); d = np.array([math.cos(a), math.sin(a)])
-sal.append(dict(modelo="ibe_2000t", variante="default", aspecto="default", x=CAS[0], z=CAS[1], giro=0., planta=esquinas(CAS, d, 28, 42).round(2).tolist(), real="castillo", uso="monumento", s=-1, vista=1500))
+a = math.radians(-25); d = np.array([math.cos(a), math.sin(a)])
+sal.append(dict(modelo="ibe_2000t", variante="default", aspecto="default", x=CAS[0], z=CAS[1], giro=round(-a, 4), planta=esquinas(CAS, d, 28, 42).round(2).tolist(), real="castillo", uso="monumento", s=-1, vista=1500))
 # farolas: cada 28 m, alternando lado, en el borde de la acera; postes y mobiliario van con la carretera
 far = []
 for i, (a, b, x, s) in enumerate(ejes):

@@ -2,6 +2,11 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.6 (2026-12-29)
+- Vegetación con la separación que usa SCS en Iberia. Desde la 0.2.4 el matorral estaba más apretado de lo previsto y la ribera de la 0.2.5 bajaba a 33 FPS bajo el castillo; ahora ese punto da 55.
+- El castillo, girado 25° para que apoye entero en su cerro: una esquina quedaba en el aire sobre la N-232a.
+- Las casas bajas de segunda fila se dibujan desde menos lejos.
+
 ## 0.2.5 (2026-12-29)
 - Río Guadalope alrededor de Alcañiz, con sus cinco puentes, el azud y chopos en las orillas.
 - Mapa del juego: 25 nombres de calles, polígonos y entradas de Alcañiz, visibles al acercar el zoom y en el navegador (pedido por Rubén).

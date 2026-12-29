@@ -32,7 +32,7 @@
 "ini": -4.0,
 "fin": 20.0,
 "r": 24.0,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_17",
@@ -134,7 +134,7 @@
 "ini": 63.20756779110163,
 "fin": 76.90756779110163,
 "r": 22.8,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_1m006",
@@ -168,7 +168,7 @@
 "ini": 59.10692773612838,
 "fin": 72.40692773612838,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_6",
@@ -236,7 +236,7 @@
 "ini": 111.74487956021396,
 "fin": 131.44487956021396,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_2",
@@ -372,7 +372,7 @@
 "ini": 147.8834714392728,
 "fin": 167.58347143927278,
 "r": 21.4,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0",
@@ -406,7 +406,7 @@
 "ini": 167.98283138429954,
 "fin": 174.88283138429952,
 "r": 21.1,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0z001",
@@ -440,7 +440,7 @@
 "ini": 163.35180729634234,
 "fin": 187.35180729634234,
 "r": 11.6,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_16",
@@ -474,7 +474,7 @@
 "ini": 192.33155127435302,
 "fin": 205.33155127435302,
 "r": 11.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_1",
@@ -542,7 +542,7 @@
 "ini": 216.54988713142257,
 "fin": 232.34988713142258,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_3",
@@ -576,7 +576,7 @@
 "ini": 232.3998871314226,
 "fin": 238.9998871314226,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_1m006",
@@ -610,7 +610,7 @@
 "ini": 239.04988713142262,
 "fin": 252.34988713142263,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_1m006",
@@ -644,7 +644,7 @@
 "ini": 252.39988713142262,
 "fin": 265.6998871314226,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_2",
@@ -712,7 +712,7 @@
 "ini": 288.22707088954024,
 "fin": 301.22707088954024,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_7",
@@ -746,7 +746,7 @@
 "ini": 345.8529745377114,
 "fin": 382.95297453771144,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0900i",
@@ -780,7 +780,7 @@
 "ini": 375.09284652671676,
 "fin": 395.1928465267168,
 "r": 19.6,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0z001",
@@ -814,7 +814,7 @@
 "ini": 386.8422064717435,
 "fin": 410.8422064717435,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_13",
@@ -848,7 +848,7 @@
 "ini": 403.9814384057756,
 "fin": 426.5814384057756,
 "r": 18.3,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_6",
@@ -950,7 +950,7 @@
 "ini": 2.1500000000000004,
 "fin": 21.85,
 "r": 18.9,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0u001",
@@ -984,7 +984,7 @@
 "ini": 23.768975912042798,
 "fin": 56.068975912042795,
 "r": 14.0,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_16",
@@ -1018,7 +1018,7 @@
 "ini": 45.337951824085586,
 "fin": 58.337951824085586,
 "r": 24.0,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_1",
@@ -1222,7 +1222,7 @@
 "ini": 175.2821913293263,
 "fin": 194.9821913293263,
 "r": 10.8,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_22",
@@ -1256,7 +1256,7 @@
 "ini": 197.85052718639582,
 "fin": 223.65052718639583,
 "r": 10.2,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0v003",
@@ -1290,7 +1290,7 @@
 "ini": 225.55937508744398,
 "fin": 245.25937508744397,
 "r": 14.9,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_8",
@@ -1358,7 +1358,7 @@
 "ini": 261.49796696650276,
 "fin": 277.5979669665028,
 "r": 21.7,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_1m006",
@@ -1392,7 +1392,7 @@
 "ini": 277.6479669665028,
 "fin": 290.94796696650275,
 "r": 21.7,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_12",
@@ -1528,7 +1528,7 @@
 "ini": 350.89412663666326,
 "fin": 364.5941266366633,
 "r": 12.9,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_0z001",
@@ -1562,7 +1562,7 @@
 "ini": 401.7206703398077,
 "fin": 425.7206703398077,
 "r": 15.9,
-"vista": 600
+"vista": 500
 },
 {
 "modelo": "ibe_2000t",
@@ -1570,23 +1570,23 @@
 "aspecto": "default",
 "x": -48823.0,
 "z": 48445.0,
-"giro": 0.0,
+"giro": 0.4363,
 "planta": [
 [
--48795.0,
-48487.0
+-48779.87,
+48471.23
 ],
 [
--48795.0,
-48403.0
+-48815.37,
+48395.1
 ],
 [
--48851.0,
-48403.0
+-48866.13,
+48418.77
 ],
 [
--48851.0,
-48487.0
+-48830.63,
+48494.9
 ]
 ],
 "real": "castillo",
@@ -1623,7 +1623,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -1654,7 +1654,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -1685,7 +1685,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -1716,7 +1716,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -1778,7 +1778,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2",
@@ -1840,7 +1840,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -1902,7 +1902,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_22",
@@ -1933,7 +1933,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -1964,7 +1964,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -2026,7 +2026,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -2088,7 +2088,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_13",
@@ -2119,7 +2119,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1l005",
@@ -2150,7 +2150,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -2181,7 +2181,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0v003",
@@ -2212,7 +2212,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -2243,7 +2243,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -2274,7 +2274,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -2305,7 +2305,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_17",
@@ -2491,7 +2491,7 @@
 "uso": "1_office",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0900i",
@@ -2522,7 +2522,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -2553,7 +2553,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1l005",
@@ -2584,7 +2584,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2g003",
@@ -2646,7 +2646,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -2677,7 +2677,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_23",
@@ -2708,7 +2708,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_24",
@@ -2739,7 +2739,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0v003",
@@ -2770,7 +2770,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -2801,7 +2801,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -2832,7 +2832,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_5",
@@ -2894,7 +2894,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_4",
@@ -2925,7 +2925,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1",
@@ -3018,7 +3018,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0v003",
@@ -3049,7 +3049,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -3080,7 +3080,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -3111,7 +3111,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -3142,7 +3142,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_4",
@@ -3173,7 +3173,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_4",
@@ -3204,7 +3204,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_16",
@@ -3235,7 +3235,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_12",
@@ -3328,7 +3328,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1",
@@ -3390,7 +3390,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -3452,7 +3452,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1l005",
@@ -3483,7 +3483,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0w007",
@@ -3514,7 +3514,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_23",
@@ -3545,7 +3545,7 @@
 "uso": "2_retail",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -3576,7 +3576,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_17",
@@ -3731,7 +3731,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -3762,7 +3762,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0",
@@ -3793,7 +3793,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1l005",
@@ -3824,7 +3824,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1",
@@ -3886,7 +3886,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -3917,7 +3917,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_5",
@@ -4072,7 +4072,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_4",
@@ -4103,7 +4103,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_3",
@@ -4134,7 +4134,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_12",
@@ -4196,7 +4196,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0",
@@ -4227,7 +4227,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -4258,7 +4258,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2r001",
@@ -4413,7 +4413,7 @@
 "uso": "\r\n      ",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_17",
@@ -4599,7 +4599,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_12",
@@ -4692,7 +4692,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -4723,7 +4723,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_5",
@@ -4785,7 +4785,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -4940,7 +4940,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_7",
@@ -4971,7 +4971,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1l005",
@@ -5002,7 +5002,7 @@
 "uso": "1_office",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -5033,7 +5033,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2",
@@ -5095,7 +5095,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0",
@@ -5126,7 +5126,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2g003",
@@ -5219,7 +5219,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -5250,7 +5250,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0",
@@ -5281,7 +5281,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_6",
@@ -5374,7 +5374,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1l005",
@@ -5405,7 +5405,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1",
@@ -5498,7 +5498,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2r001",
@@ -5560,7 +5560,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_23",
@@ -5591,7 +5591,7 @@
 "uso": "2_retail",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_20001",
@@ -5653,7 +5653,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -5684,7 +5684,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -5715,7 +5715,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -5746,7 +5746,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -5777,7 +5777,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_4",
@@ -5808,7 +5808,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -5839,7 +5839,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_5",
@@ -5901,7 +5901,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -5932,7 +5932,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_2",
@@ -5994,7 +5994,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1",
@@ -6087,7 +6087,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_1m006",
@@ -6118,7 +6118,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_3",
@@ -6149,7 +6149,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0",
@@ -6180,7 +6180,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_3",
@@ -6211,7 +6211,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_9",
@@ -6242,7 +6242,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -6335,7 +6335,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_5",
@@ -6397,7 +6397,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -6521,7 +6521,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_5",
@@ -6583,7 +6583,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_22",
@@ -6614,7 +6614,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_6",
@@ -6676,7 +6676,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_16",
@@ -6707,7 +6707,7 @@
 "uso": "2_retail",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_24",
@@ -6738,7 +6738,7 @@
 "uso": "2_retail",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0v003",
@@ -6769,7 +6769,7 @@
 "uso": "2_retail",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_0v003",
@@ -6800,7 +6800,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 450
 },
 {
 "modelo": "ibe_8",
@@ -6924,7 +6924,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_22",
@@ -6955,7 +6955,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -7141,7 +7141,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -7203,7 +7203,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -7234,7 +7234,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -7296,7 +7296,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_22",
@@ -7327,7 +7327,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -7358,7 +7358,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -7513,7 +7513,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -7606,7 +7606,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -7699,7 +7699,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -7730,7 +7730,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2r001",
@@ -7792,7 +7792,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -7885,7 +7885,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -7916,7 +7916,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1l001",
@@ -7978,7 +7978,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -8009,7 +8009,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -8071,7 +8071,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -8102,7 +8102,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -8164,7 +8164,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -8195,7 +8195,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -8257,7 +8257,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -8288,7 +8288,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -8319,7 +8319,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_17",
@@ -8381,7 +8381,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0900k",
@@ -8412,7 +8412,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2r001",
@@ -8474,7 +8474,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -8505,7 +8505,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -8536,7 +8536,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -8598,7 +8598,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -8629,7 +8629,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -8691,7 +8691,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -8753,7 +8753,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0900k",
@@ -8784,7 +8784,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_17",
@@ -8908,7 +8908,7 @@
 "uso": "2_retail",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_7",
@@ -8939,7 +8939,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -8970,7 +8970,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -9001,7 +9001,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -9094,7 +9094,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -9125,7 +9125,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -9156,7 +9156,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -9218,7 +9218,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -9280,7 +9280,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -9311,7 +9311,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_20001",
@@ -9373,7 +9373,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -9404,7 +9404,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -9435,7 +9435,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -9466,7 +9466,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -9497,7 +9497,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -9559,7 +9559,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -9590,7 +9590,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -9652,7 +9652,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -9714,7 +9714,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -9745,7 +9745,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -9869,7 +9869,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -9900,7 +9900,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -9931,7 +9931,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -9993,7 +9993,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -10055,7 +10055,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -10086,7 +10086,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -10117,7 +10117,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -10148,7 +10148,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -10179,7 +10179,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -10210,7 +10210,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -10241,7 +10241,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -10272,7 +10272,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -10334,7 +10334,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -10520,7 +10520,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -10551,7 +10551,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -10582,7 +10582,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -10613,7 +10613,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -10675,7 +10675,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2g003",
@@ -10799,7 +10799,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -10923,7 +10923,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_20001",
@@ -11047,7 +11047,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_6",
@@ -11109,7 +11109,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0z001",
@@ -11140,7 +11140,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0v003",
@@ -11171,7 +11171,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -11264,7 +11264,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -11295,7 +11295,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -11326,7 +11326,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -11388,7 +11388,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -11512,7 +11512,7 @@
 "uso": "\r\n      ",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -11543,7 +11543,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -11574,7 +11574,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -11636,7 +11636,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -11667,7 +11667,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -11760,7 +11760,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_22",
@@ -11791,7 +11791,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -11853,7 +11853,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_20001",
@@ -11915,7 +11915,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -11946,7 +11946,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -12039,7 +12039,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0900k",
@@ -12070,7 +12070,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -12101,7 +12101,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -12163,7 +12163,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -12194,7 +12194,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -12225,7 +12225,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -12287,7 +12287,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2g003",
@@ -12349,7 +12349,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_17",
@@ -12442,7 +12442,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -12504,7 +12504,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -12535,7 +12535,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -12628,7 +12628,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -12690,7 +12690,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -12721,7 +12721,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -12752,7 +12752,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -12814,7 +12814,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -12845,7 +12845,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -12876,7 +12876,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -12907,7 +12907,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -12938,7 +12938,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -13000,7 +13000,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -13062,7 +13062,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -13093,7 +13093,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -13217,7 +13217,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_20001",
@@ -13310,7 +13310,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_17",
@@ -13434,7 +13434,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_17",
@@ -13527,7 +13527,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -13558,7 +13558,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -13620,7 +13620,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -13651,7 +13651,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -13744,7 +13744,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -13775,7 +13775,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -13868,7 +13868,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -13899,7 +13899,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -13992,7 +13992,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -14054,7 +14054,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -14178,7 +14178,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -14209,7 +14209,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_22",
@@ -14240,7 +14240,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -14364,7 +14364,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1l001",
@@ -14457,7 +14457,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_22",
@@ -14488,7 +14488,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -14550,7 +14550,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -14581,7 +14581,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -14612,7 +14612,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -14643,7 +14643,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_4",
@@ -14674,7 +14674,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -14705,7 +14705,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_22",
@@ -14736,7 +14736,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1",
@@ -14798,7 +14798,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -14829,7 +14829,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -15108,7 +15108,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1l005",
@@ -15139,7 +15139,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1l005",
@@ -15170,7 +15170,7 @@
 "uso": "3_publicServices",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_20001",
@@ -15263,7 +15263,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_3",
@@ -15294,7 +15294,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -15356,7 +15356,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2g003",
@@ -15449,7 +15449,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_5",
@@ -15511,7 +15511,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_12",
@@ -15604,7 +15604,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_1m006",
@@ -15635,7 +15635,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -15666,7 +15666,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -15728,7 +15728,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_9",
@@ -15759,7 +15759,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_2",
@@ -15945,7 +15945,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -16007,7 +16007,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -16100,7 +16100,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -16193,7 +16193,7 @@
 "uso": "\r\n      ",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0v003",
@@ -16224,7 +16224,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_20001",
@@ -16441,7 +16441,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_0",
@@ -16472,7 +16472,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_24",
@@ -16503,7 +16503,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 450
+"vista": 320
 },
 {
 "modelo": "ibe_8",
@@ -16844,7 +16844,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_20001",
@@ -16906,7 +16906,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_9",
@@ -16937,7 +16937,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_17",
@@ -17216,7 +17216,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_3",
@@ -17247,7 +17247,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_20001",
@@ -17340,7 +17340,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_4",
@@ -17371,7 +17371,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_4",
@@ -17402,7 +17402,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_12",
@@ -17650,7 +17650,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_8",
@@ -17836,7 +17836,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_1",
@@ -18022,7 +18022,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_0w007",
@@ -18053,7 +18053,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_12",
@@ -18363,7 +18363,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_5",
@@ -18456,7 +18456,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_1",
@@ -18580,7 +18580,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_5",
@@ -18797,7 +18797,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_1",
@@ -18859,7 +18859,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_22",
@@ -18890,7 +18890,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_2r001",
@@ -19200,7 +19200,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_0",
@@ -19231,7 +19231,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_0",
@@ -19262,7 +19262,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_4",
@@ -19293,7 +19293,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_20001",
@@ -19479,7 +19479,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_17",
@@ -19603,7 +19603,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_20001",
@@ -19789,7 +19789,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_2r001",
@@ -19882,7 +19882,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_3",
@@ -19913,7 +19913,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_5",
@@ -20037,7 +20037,7 @@
 "uso": "industrial",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_17",
@@ -20099,7 +20099,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_1",
@@ -20161,7 +20161,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_17",
@@ -20285,7 +20285,7 @@
 "uso": "\r\n      ",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_2g003",
@@ -20409,7 +20409,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_1m006",
@@ -20440,7 +20440,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_0",
@@ -20471,7 +20471,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_12",
@@ -20595,7 +20595,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_17",
@@ -21029,7 +21029,7 @@
 "uso": "residential",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_1m006",
@@ -21060,7 +21060,7 @@
 "uso": "agriculture",
 "s": 1,
 "casco": 1,
-"vista": 600
+"vista": 380
 },
 {
 "modelo": "ibe_12",

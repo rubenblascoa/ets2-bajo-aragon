@@ -16,16 +16,16 @@ Lo aprendido en el tramo de muestra (N-232a, de la gasolinera a la rotonda de la
 ## Suelos
 Dos suelos por cuadro y una opacidad de 0 a 15. La opacidad es por cuadro, no se difumina sola: la transición tiene que ocupar varios cuadros. El uso del suelo sale de OSM (`scripts/red/usos.py`).
 
-| Uso | Suelo | Vegetación (densidad) |
+| Uso | Suelo | Vegetación (superficie por planta: más alto = menos plantas; medianas de SCS) |
 |---|---|---|
-| Pasto | `dlc_it_31` | `10ibe` (90) |
+| Pasto | `dlc_it_31` | `10ibe` (300) |
 | Labrado / rastrojo | `ibe_26` / `dlc_it_32` | ninguna |
-| Olivar | `ibe_09` | `5ibe` (260) |
-| Matorral | `ibe_01` | `3ibe` (220), `11ibe` (60) |
-| Pinar | `ibe_12` | `pines_01_ibe`, `pines_03_ibe` |
-| Roca | `ibe_19` | `1ibe` (70) |
-| Regadío y parques | `dlc_fr_3` | `2ibe` (60) |
-| Ribera | `dlc_fr_4` | `v2_75` (260), `12ibe` (60) |
+| Olivar | `ibe_09` | `5ibe` (80) |
+| Matorral | `ibe_01` | `v2_61i` (300), `3ibe` (160) |
+| Pinar | `ibe_12` | `pines_01_ibe` (400), `pines_03_ibe` (300) |
+| Roca | `ibe_19` | `1ibe` (100) |
+| Regadío y parques | `dlc_fr_3` | `2ibe` (350) |
+| Ribera | `dlc_fr_4` | `12ibe` (260), `v2_75` (600) |
 | Casco urbano | `ibe_07` | arbolado de calle `v2_66i` (800), un tramo de carretera sí y otro no, alternando lado |
 
 OSM no dice en qué fase está cada campo: dos de cada cinco van labrados y el resto en rastrojo. Es una suposición.
@@ -34,7 +34,7 @@ OSM no dice en qué fase está cada campo: dos de cada cinco van labrados y el r
 - Posición, fachada, fondo y plantas: Catastro. El modelo es el de Iberia que más se acerca; no son réplicas.
 - El mismo modelo con la misma variante no se repite a menos de 100 m.
 - Las casas entre medianeras se pegan a la anterior.
-- Se ven a 600 m, o a 900 m si pasan de 14 m de alto. El castillo, a 1500 m.
+- Se ven a 500 m, o a 900 m si pasan de 14 m de alto; en el casco, a 320–450 m, y a 700 m las altas. El castillo, a 1500 m.
 - Sin vegetación alta a menos de 75 m del castillo, para que no lo tape.
 
 ## Mobiliario y señales

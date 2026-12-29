@@ -113,7 +113,7 @@
 ## 022 - Casas del casco de Alcañiz (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
 - **Decisión:** hileras de casas a los lados de las calles reales, con las plantas y el uso del edificio de Catastro de ese punto (`scripts/tramo/casco.py`). A 1:2 y con edificios a tamaño real cabe uno de cada cuatro.
 - **Casco viejo:** los callejones quedan más juntos que el fondo de una casa. Solo guardan sitio las calles largas. **Choca con la 012** (todas las calles) y habrá que resolverlo al abrirlas.
-- **Castillo:** 9 m más alto que a escala y 9 m al este de su sitio, para que se vea al llegar y quepa la ladera hasta la N-232a.
+- **Castillo:** 9 m más alto que a escala y 9 m al este de su sitio, para que se vea al llegar y quepa la ladera hasta la N-232a. Desde la 0.2.6 va además girado 25°, para que apoye entero en el cerro.
 
 ## 023 - Etapa 5B, perfeccionar con imágenes reales (2026-12-29, pedida por Rubén)
 - **Decisión:** etapa nueva entre la 5 y la 6, sitio por sitio y empezando por la entrada de Alcañiz. Texto en [encargos.md](encargos.md).

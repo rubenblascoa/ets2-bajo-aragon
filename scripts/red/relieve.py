@@ -101,7 +101,7 @@ def mezcla(p, inc, d0, tr=None):
     if PLANTAS is not None: u = (1-c)*suave(1.45-PLANTAS.query(p.reshape(-1, 2))[0].reshape(d0.shape)/22+.15*r)
     k = (1-c)*(1-g)*(1-u); W = W*k[..., None]; W[..., US.TIERRA] += c*(1-u); fr = suave((25-d0)/7+.2*r)                                       # delante de las fachadas, asfalto; detras, grava
     W[..., US.URBANO] += g*(1-c)*(1-u)+u*(1-fr); W[..., US.ASFALTO] += u*fr
-    dr = RIO["t"].query(p.reshape(-1, 2))[0].reshape(d0.shape); o = suave((26-dr)/6)*(d0 > 9); W *= (1-o)[..., None]; W[..., US.RIBERA] += o     # orillas con cañas
+    dr = RIO["t"].query(p.reshape(-1, 2))[0].reshape(d0.shape); o = suave((20-dr)/5)*(d0 > 9); W *= (1-o)[..., None]; W[..., US.RIBERA] += o     # orillas con cañas
     lejos = suave((d0-15)/4)*(1-c); h = (np.floor(p[..., 0]/17).astype(np.int64)*73856093 ^ np.floor(p[..., 1]/13).astype(np.int64)*19349663) % 100      # detras de las casas: patios, huertos y solares
     for cl, m in ((US.TIERRA, h < 34), (US.HIERBA, (h >= 34) & (h < 52)), (US.PASTO, (h >= 52) & (h < 70))):
         q = (W[..., US.URBANO]+W[..., US.ASFALTO])*lejos*m; W[..., US.URBANO] *= 1-lejos*m; W[..., US.ASFALTO] *= 1-lejos*m; W[..., cl] += q
@@ -143,7 +143,7 @@ class Suelo:
         ok = np.isfinite(d); w = np.where(ok, 1/np.maximum(d, .5)**4, 0); k = np.where(ok, k, 0); S = w.sum(1)
         y = np.where(S > 0, (w*s.H[k]).sum(1)/np.maximum(S, 1e-30), g); z = (w*s.pz[k]).sum(1)/np.maximum(S, 1e-30); d0 = np.where(ok[:, 0], d[:, 0], 1e9)
         an = np.clip(3.2*np.abs(y-g), 22, 200); h = y+(g-y)*suave((d0-MEDIA-4)/an)
-        dv, kv = s.vt.query(f, k=6); h = np.minimum(h, (s.vh[kv]+.02+np.maximum(dv-MEDIA-9, 0)*2).min(1))      # ninguna explanada ni ladera pasa de este talud junto a una calzada
+        dv, kv = s.vt.query(f, k=6); h = np.minimum(h, (s.vh[kv]+.02+np.maximum(dv-MEDIA-9, 0)*(3.2-1.2*suave((np.hypot(*(f-CASTILLO).T)-60)/30))[:, None]).min(1))      # ninguna explanada ni ladera pasa de este talud junto a una calzada
         dr, kr = RIO["t"].query(f); orilla = RIO["y"][kr]-1.6+np.maximum(dr-CAUCE, 0)*.55; cw = suave((dv[:, 0]-7)/6)
         h = np.where(dr < 60, np.minimum(h, orilla)*cw+h*(1-cw), h)
         if hundir: h = h-(.75*(1-z)+.14*z)*(1-suave((d0-(MEDIA+5.5))/5))
