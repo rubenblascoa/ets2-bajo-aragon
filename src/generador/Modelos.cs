@@ -36,7 +36,13 @@ static class Modelos
         Directory.CreateDirectory(Path.Combine(mod, "def", "world")); File.WriteAllText(Path.Combine(mod, "def", "world", $"model.ba11_{Path.GetFileNameWithoutExtension(entrada)}.sii"), def.Append("}\n").ToString(), new UTF8Encoding(false));
         Console.WriteLine($"{n} modelos escritos en {carpeta}; caras en el orden contrario a SCS: {fuera / vistas:P1}");
     }
-    static Model Leer(BinaryReader r, List<string> mats, int tipo)
+    // Modelo de un triangulo de 1 cm bajo tierra, para los cruces: lo que se ve es la malla del suelo
+    public static void Vacio(string juegoDir, string carpeta, string nombre)
+    {
+        using var m = new MemoryStream(); using var w = new BinaryWriter(m); w.Write(1); w.Write(0); w.Write(3); w.Write(1); foreach (var (x, z) in new[] { (0f, 0f), (.01f, 0f), (0f, .01f) }) foreach (var f in new[] { x, -6f, z, 0, 1, 0, 0, 0 }) w.Write(f); w.Write(Enumerable.Repeat((byte)128, 12).ToArray()); foreach (ushort i in new ushort[] { 0, 2, 1 }) w.Write(i);
+        using var j = new Juego(juegoDir); const string muestra = "/model2/building/village_close/village_es/village_close_01_es_ibe.pmd"; var tipo = Model.Open(muestra, j.Con(muestra)).Variants[0].Attributes[0].Type; m.Position = 0; Leer(new BinaryReader(m), ["enlucido"], tipo, 0).Save(carpeta, nombre);
+    }
+    static Model Leer(BinaryReader r, List<string> mats, int tipo, double minimo = 1e-5)
     {
         var m = new Model(); m.Parts.Clear(); m.Looks.Clear(); m.Variants.Clear(); var parte = new Part { Name = "cuerpo" }; m.Parts.Add(parte); Vector3 lo = new(1e9f), hi = new(-1e9f); int n = r.ReadInt32();
         for (int k = 0; k < n; k++)
@@ -48,7 +54,7 @@ static class Modelos
                 var pos = new Vector3(F[v * 8], F[v * 8 + 1], F[v * 8 + 2]); a = Vector3.Min(a, pos); b = Vector3.Max(b, pos);
                 p.Vertices.Add(new Vertex(pos, new(F[v * 8 + 3], F[v * 8 + 4], F[v * 8 + 5])) { Color = Color.FromArgb(C[v * 4 + 3], C[v * 4], C[v * 4 + 1], C[v * 4 + 2]), TextureCoordinates = [new(F[v * 8 + 6], F[v * 8 + 7])] });
             }
-            for (int t = 0; t < nt; t++) { ushort x = r.ReadUInt16(), y = r.ReadUInt16(), z = r.ReadUInt16(); if (Vector3.Cross(p.Vertices[y].Position - p.Vertices[x].Position, p.Vertices[z].Position - p.Vertices[x].Position).Length() > 1e-5f) p.Triangles.Add(new Triangle(x, z, y)); }      // SCS ordena las caras al reves que nosotros
+            for (int t = 0; t < nt; t++) { ushort x = r.ReadUInt16(), y = r.ReadUInt16(), z = r.ReadUInt16(); if (Vector3.Cross(p.Vertices[y].Position - p.Vertices[x].Position, p.Vertices[z].Position - p.Vertices[x].Position).Length() > minimo) p.Triangles.Add(new Triangle(x, z, y)); }      // SCS ordena las caras al reves que nosotros
             (p.BoundingBox, p.BoundingBoxCenter, p.BoundingBoxDiagonalSize) = Caja(a, b); lo = Vector3.Min(lo, a); hi = Vector3.Max(hi, b); parte.Pieces.Add(p);
         }
         (m.BoundingBox, m.BoundingBoxCenter, m.BoundingBoxDiagonalSize) = Caja(lo, hi);

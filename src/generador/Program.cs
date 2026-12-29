@@ -46,7 +46,11 @@ switch (args.FirstOrDefault())
     case "agua2": Agua2.Ver(args[1], args[2]); break;
     case "plantas": Plantas.Ver(args[1], args[2].Split(','), args[3..]); break;
     case "campos": Campos.Ver(args[1], args[2], args[3..]); break;
+    case "nudos": CiudadReal.Comprobar(args[1]); break;
+    case "ciudadreal": new CiudadReal(args[2]).Ficheros(args[1], args[3]); break;
     case "ficha": Ficha.Ver(args[1], args[2..]); break;
+    case "invisibles": Invisibles.Ver(args[1], args[2], args[3..]); break;
+    case "navega": Navega.Ver(args[1], args[2]); break;
     case "modelos": Modelos.Hacer(args[1], args[2], args[3]); break;
     case "texturas": Texturas.Ver(args[1], args[2], args[3..]); break;
     case "lista": Lista.Ver(args[1], args[2], args.Length > 3 ? args[3] : "."); break;

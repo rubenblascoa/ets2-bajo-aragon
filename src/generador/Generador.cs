@@ -78,7 +78,7 @@ static class Generador
         foreach (var n in m.Nodes.Values) n.ForwardCountry = n.BackwardCountry = 42;
         ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0;
         foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 510, Model mm when mm.Name == "1143" => 700, _ => 40 });
-        zona.Replica();
+        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m);
 
         var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false); Insercion.RepartirNodos(Path.Combine(tmp, "t"), m);
         var fijos = Identificador.Tabla(m);
@@ -109,7 +109,13 @@ static class Generador
         int nuestras = luego.MapItems.Values.Count(i => i is Road or Prefab && !antes.MapItems.ContainsKey(i.Uid));
         Console.WriteLine($"elementos {antes.MapItems.Count} -> {luego.MapItems.Count} (+{m.MapItems.Count}), nodos {antes.Nodes.Count} -> {luego.Nodes.Count}, perdidos {perdidos}");
         Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"se llega desde Zaragoza a {visto.Count - 1} de {nuestras} carreteras y piezas; {luego.MapItems.Values.OfType<Road>().Where(r => visto.Contains(r.Uid)).Sum(r => r.Length) / 1000:F1} km"));
-        if (perdidos != 0 || luego.MapItems.Count != antes.MapItems.Count + m.MapItems.Count || visto.Count - 1 != nuestras && Environment.GetEnvironmentVariable("BA11_SIN") == null) throw new InvalidDataException("la red no queda unida o falta algo");
+        if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 })
+        {   // prueba con la ciudad aun suelta: que este unida entre si
+            var grupos = new List<int>(); var ya = new HashSet<ulong>(visto);
+            foreach (var i0 in luego.MapItems.Values.Where(i => i is Road or Prefab && !antes.MapItems.ContainsKey(i.Uid))) { if (!ya.Add(i0.Uid)) continue; int n0 = ya.Count; var c = new Queue<ulong>([i0.Uid]); while (c.TryDequeue(out var u)) foreach (var n in luego.MapItems[u] is Road r ? [r.Node, r.ForwardNode] : ((Prefab)luego.MapItems[u]).Nodes) foreach (var o in new[] { n.ForwardItem, n.BackwardItem }) if (o is Road or Prefab && !antes.MapItems.ContainsKey(o.Uid) && ya.Add(o.Uid)) c.Enqueue(o.Uid); grupos.Add(ya.Count - n0 + 1); }
+            Console.WriteLine($"ciudad: trozos de red sin unir entre si: {grupos.Count} ({string.Join(", ", grupos.OrderDescending().Take(8))})");
+        }
+        if (perdidos != 0 || luego.MapItems.Count != antes.MapItems.Count + m.MapItems.Count || visto.Count - 1 != nuestras && Environment.GetEnvironmentVariable("BA11_SIN") == null && Environment.GetEnvironmentVariable("BA11_CIUDAD") == null) throw new InvalidDataException("la red no queda unida o falta algo");
 
         // lo escrito a mano: manifest, definiciones, icono y descripcion
         foreach (var f in Directory.GetFiles(plantilla, "*", SearchOption.AllDirectories))

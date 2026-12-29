@@ -1,7 +1,7 @@
 """El suelo real de Alcañiz como malla: asfalto con su ancho, bordillo, acera, cesped, adoquin y pintura. -> salida/replica/suelo.bin y suelo.json
 Cada material sale de un campo de distancias (negativo dentro) medido cada metro; los triangulos se cortan por la linea de cero.
 La altura es la del terreno que sostiene las ruedas (cuadros de 4 m), con el mismo corte en diagonal: asi nunca se cruzan.
-Uso: python scripts/replica/calles.py x y radio"""
+Uso: python scripts/replica/suelo_real.py x y radio"""
 import sys, json, struct, numpy as np, numba as nb
 from scipy import ndimage as nd
 sys.path[:0] = ["scripts/replica"]; import escena as e
@@ -33,6 +33,14 @@ def campos():
         elif tipo == "ladrillo": K = np.minimum(K, d-6.); W = W
         else: G = np.where(z, d-(ra-4.6), G)
         S = np.where(z, np.minimum(S, d-ra), S)
+    from PIL import Image, ImageDraw
+    im = Image.new("1", (N, N)); dr = ImageDraw.Draw(im)
+    for z in e._g2(json.load(open("data/grande/osm/inv_zonas.json", encoding="utf-8"))):
+        t = z.get("tags", {})
+        if (t.get("leisure") in ("park", "garden") or t.get("landuse") in ("grass", "village_green")) and len(z.get("geometry") or []) > 3: dr.polygon([tuple(e.ll(g["lat"], g["lon"])-e.X0) for g in z["geometry"]], fill=1)
+    parque = np.zeros((N+1, N+1), bool); parque[:N, :N] = np.array(im); lejos = m(e.DE.astype(np.float32), .5) > 5.; isla = np.zeros_like(parque)
+    for ce, ra in e.anillos(): isla |= np.hypot(x+e.X0[0]-ce[0], y+e.X0[1]-ce[1]) < ra
+    G = np.where(parque | lejos | isla, G, np.maximum(G, .5))
     G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
     return np.stack([A, W, K, P, G, S]).astype(np.float32)
 @nb.njit(cache=True)
@@ -146,6 +154,8 @@ def normal(p):
     q = ((np.asarray(p)-e.X0)/4).T[::-1]; gy, gx = GR; a = np.column_stack([-nd.map_coordinates(gx, q, order=1, mode="nearest"), -nd.map_coordinates(gy, q, order=1, mode="nearest"), np.ones(q.shape[1])]); return a/np.linalg.norm(a, axis=1)[:, None]
 if __name__ == "__main__":
     x, y, R = map(float, sys.argv[1:4]); F = campos(); g = np.arange(0, N+1, 4.); Z = e.alt(np.dstack(np.meshgrid(g+e.X0[0], g+e.X0[1]))); np.save("salida/replica/alturas.npy", Z); GR = np.gradient(Z, 4.)
+    # losetas de terreno de 72 x 64 m para sostener las ruedas, dentro del radio de la ciudad
+    G = [(j, i) for j in range(0, len(Z)-16, 16) for i in range(9, len(Z)-9, 18) if np.hypot(*(e.X0+(i*4, j*4+32)-(x, y))) < min(R, 1330)]; open("salida/replica/terreno.bin", "wb").write(struct.pack("<3i2f", len(G), *Z.shape, *e.X0)+Z.astype("<f4").tobytes()+np.array(G, "<i4").tobytes())
     Q, cuenta = rayas(); cq = np.floor((Q.mean(1)-e.X0)/128).astype(int); out, col = [], []
     for j in range(N//128):
         for i in range(N//128):

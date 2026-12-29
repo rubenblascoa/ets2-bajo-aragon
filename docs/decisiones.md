@@ -142,7 +142,7 @@
 
 ## 028 - Cómo se calca la ciudad (2026-12-29, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
 - **Edificios:** un modelo propio por manzana (519 modelos, 2.629 edificios del Catastro). De cerca, ventanas hundidas y balcones; a partir de 160 m, versión sencilla. `scripts/replica/fabrica.py`.
-- **Suelo:** malla propia con el ancho real de cada calle, bordillo, acera, césped y pintura. `scripts/replica/calles.py`. Sustituye a los cruces por piezas de la 020 en lo que se ve.
+- **Suelo:** malla propia con el ancho real de cada calle, bordillo, acera, césped y pintura. `scripts/replica/suelo_real.py`. Sustituye a los cruces por piezas de la 020 en lo que se ve.
 - **GPS y tráfico:** carreteras invisibles del propio juego (`blke40` y otras) debajo del suelo propio. SCS las usa más de mil veces en su mapa.
 - **Ruedas:** las sostiene el terreno del juego, con la misma forma que la malla.
 - **Comprobado (carga sin errores nuevos en game.log.txt):** la ciudad entera, flotando sobre su sitio en el juego aislado. FPS medios: plaza Constitución 60, ciudad desde el aire 60, avenida Aragón 55, casco desde el aire 51. Sin tráfico, árboles ni señales. La calle Mayor quedó sin medir.

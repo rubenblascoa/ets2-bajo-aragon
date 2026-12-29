@@ -1,0 +1,7 @@
+{
+ "descripcion": "Alcañiz 1:1 en el juego. X = cos*este + sen*norte + x; Z = sen*este - cos*norte + z; Y = altitud - baja. Origen de este y norte: Plaza de España",
+ "giro": 13.881,
+ "x": -48761.121,
+ "z": 48395.097,
+ "baja": 100.0
+}

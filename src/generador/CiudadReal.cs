@@ -1,0 +1,157 @@
+using BlinkerType = TruckLib.Models.Ppd.BlinkerType;
+using System.Globalization;
+using System.Numerics;
+using System.Text;
+using System.Text.Json;
+using TruckLib;
+using TruckLib.Models.Ppd;
+using TruckLib.ScsMap;
+
+// Alcañiz a tamaño real: cruces propios (GPS y trafico), carreteras invisibles, suelo que sostiene las ruedas y modelos.
+// Datos: data/ciudad_1a1.json (donde y con que giro va) y salida/replica (scripts/replica). Las piezas se ven por la malla del suelo, no por el cruce.
+class CiudadReal
+{
+    readonly JsonElement red; readonly float cos, sin, tx, tz, baja; readonly Quaternion giro; readonly string dir;
+    static float N(JsonElement e) => e.GetSingle();
+    public CiudadReal(string dir)
+    {
+        this.dir = dir; red = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "red_ciudad.json"))).RootElement; var c = JsonDocument.Parse(File.ReadAllText("data/ciudad_1a1.json")).RootElement;
+        double g = c.GetProperty("giro").GetDouble() * Math.PI / 180; cos = (float)Math.Cos(g); sin = (float)Math.Sin(g); tx = N(c.GetProperty("x")); tz = N(c.GetProperty("z")); baja = N(c.GetProperty("baja")); giro = Quaternion.CreateFromAxisAngle(Vector3.UnitY, (float)-g);
+    }
+    // de metros reales (este, norte) a la direccion y al punto del juego
+    Vector3 Dir(float e, float n) => new(cos * e + sin * n, 0, sin * e - cos * n);
+    Vector3 Dir(JsonElement d) => Dir(N(d[0]), N(d[1]));
+    Vector3 Pun(JsonElement p) => Dir(N(p[0]), N(p[1])) + new Vector3(tx, N(p[2]) - baja, tz);
+    static Quaternion Rumbo(Vector3 d) => Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z));
+    static int[] Ocho(IEnumerable<int> v, int n) { var a = v.ToList(); if (a.Count > n) throw new InvalidDataException($"{a.Count} lineas donde caben {n}"); while (a.Count < n) a.Add(-1); return [.. a]; }
+
+    public PrefabDescriptor Pieza(JsonElement z)
+    {
+        var o = Pun(z.GetProperty("centro")); var d = new PrefabDescriptor(); var C = z.GetProperty("curvas").EnumerateArray().ToList(); var B = z.GetProperty("nodos").EnumerateArray().ToList();
+        int[] L(JsonElement c, string k) => [.. c.GetProperty(k).EnumerateArray().Select(x => x.GetInt32())]; string T(int i) => C[i].GetProperty("t").GetString(); int K(int i) => C[i].GetProperty("k") is { ValueKind: JsonValueKind.Number } k ? k.GetInt32() : -1;
+        for (int i = 0; i < B.Count; i++)
+        {
+            var n = new ControlNode { Position = Pun(B[i].GetProperty("p")) - o, Direction = Dir(B[i].GetProperty("d")), TerrainPoints = [] };
+            n.InputLines = Ocho(Enumerable.Range(0, C.Count).Where(c => T(c) == "e" && K(c) == i), 8); n.OutputLines = Ocho(Enumerable.Range(0, C.Count).Where(c => T(c) == "s" && K(c) == i), 8); d.Nodes.Add(n);
+        }
+        for (int i = 0; i < C.Count; i++)
+        {
+            var c = C[i]; int[] sig = L(c, "sig"), ant = L(c, "ant"); int luz = c.GetProperty("luz").GetInt32();
+            var v = new NavCurve { Name = $"l{i}", StartPosition = Pun(c.GetProperty("p")) - o, EndPosition = Pun(c.GetProperty("q")) - o, StartRotation = Rumbo(Dir(c.GetProperty("dp"))), EndRotation = Rumbo(Dir(c.GetProperty("dq"))), Length = N(c.GetProperty("L")), NextLines = Ocho(sig, 4), PreviousLines = Ocho(ant, 4),
+                CountNext = (uint)sig.Length, CountPrevious = (uint)ant.Length, SemaphoreId = -1, NewData1Id = (uint)(T(i) == "e" ? B.Count + K(i) : Math.Max(0, K(i))), AllowedVehicles = AllowedVehicles.AllVehicles, Blinker = luz == 3 ? BlinkerType.RightBlinker : luz == 4 ? BlinkerType.LeftBlinker : BlinkerType.NoBlinker, PriorityModifier = (Nibble)(byte)c.GetProperty("prio").GetInt32() };
+            v.LeadsToNodes = ((byte)c.GetProperty("a").GetInt32(), 1, (byte)c.GetProperty("de").GetInt32(), 1); d.NavCurves.Add(v);
+        }
+        foreach (var x in z.GetProperty("cortes").EnumerateArray()) d.Intersections.Add(new Intersection { CurveId = x[0].GetUInt32(), Position = N(x[1]), Radius = N(x[2]), Flags = new FlagField(x[3].GetUInt32()) });
+        // dibujo en el mapa: cada boca unida al centro; un punto admite 6 vecinos
+        int nb = B.Count, centros = (nb + 3) / 5; int[] Seis(IEnumerable<int> v) { var a = v.ToList(); while (a.Count < 6) a.Add(0); return [.. a]; }
+        for (int i = 0; i < nb; i++) d.MapPoints.Add(new MapPoint { Position = d.Nodes[i].Position, Neighbours = Seis([nb + Math.Min(i / 5, centros - 1)]), RoadSize = RoadSize.OneLane, Outline = true });
+        for (int k = 0; k < centros; k++) d.MapPoints.Add(new MapPoint { Position = new(k * .5f, 0, 0), Neighbours = Seis(Enumerable.Range(0, nb).Where(i => Math.Min(i / 5, centros - 1) == k).Concat(k > 0 ? [nb + k - 1] : []).Concat(k < centros - 1 ? [nb + k + 1] : [])), RoadSize = RoadSize.OneLane, Outline = true, ExtValue = 255 });
+        d.Unknown.AddRange(Nudos(d)); return d;
+    }
+
+    // Tabla del GPS: un nudo por boca y otro por cada linea que se bifurca. Cada enlace: destino, metros y lineas que recorre (8 como mucho)
+    public static List<uint[]> Nudos(PrefabDescriptor d)
+    {
+        int nb = d.Nodes.Count; var C = d.NavCurves; int S(int c) => C[c].NextLines.Count(x => x >= 0); 
+        var sale = new Dictionary<int, int>(); for (int i = 0; i < nb; i++) foreach (var x in d.Nodes[i].OutputLines) if (x >= 0) sale[x] = i;
+        var ia = Enumerable.Range(0, C.Count).Where(c => S(c) > 1).ToList(); var R = new List<uint[]>();
+        (int a, float l, List<int> c) Sigue(int c)
+        {
+            var v = new List<int>(); float l = 0;
+            while (true) { v.Add(c); l += C[c].Length; if (sale.TryGetValue(c, out var b)) return (b, l, v); if (ia.IndexOf(c) is var k and >= 0) return (nb + k, l, v); if (v.Count == 8) { ia.Add(c); return (nb + ia.Count - 1, l, v); } if (S(c) == 0) return (-1, l, v); c = C[c].NextLines.First(x => x >= 0); }
+        }
+        for (int n = 0; n < nb + ia.Count; n++)
+        {
+            var E = (n < nb ? d.Nodes[n].InputLines.Where(x => x >= 0) : C[ia[n - nb]].NextLines.Where(x => x >= 0))
+                .Select(Sigue).Where(x => x.a >= 0).ToList(); if (E.Count > 8) throw new InvalidDataException("mas de 8 enlaces en un nudo del GPS");
+            using var m = new MemoryStream(); using var w = new BinaryWriter(m); w.Write((byte)(n < nb ? 0 : 1)); w.Write((ushort)(n < nb ? n : ia[n - nb])); w.Write((byte)E.Count);
+            for (int k = 0; k < 8; k++) { var (a, l, c) = k < E.Count ? E[k] : (65535, float.MaxValue, []); w.Write((ushort)a); w.Write(l); w.Write((byte)c.Count); for (int q = 0; q < 8; q++) w.Write((ushort)(q < c.Count ? c[q] : 65535)); }
+            w.Flush(); var b = m.ToArray(); R.Add([.. Enumerable.Range(0, b.Length / 4).Select(i => BitConverter.ToUInt32(b, i * 4))]);
+        }
+        return R;
+    }
+
+    // Mi tabla del GPS contra la que trae cada pieza del juego. Uso: ba11 nudos <juego>
+    public static void Comprobar(string juegoDir)
+    {
+        using var j = new Juego(juegoDir); int bien = 0, total = 0, fallo = 0; var mal = new List<string>();
+        static string Ver(List<uint[]> L, int nb) => string.Join("\n", L.Select(u => { var r = new BinaryReader(new MemoryStream([.. u.SelectMany(BitConverter.GetBytes)])); int t = r.ReadByte(), e = r.ReadUInt16(), n = r.ReadByte(); return $"{t}/{e}:" + string.Join(" ", Enumerable.Range(0, n).Select(_ => { int a = r.ReadUInt16(); r.ReadSingle(); int c = r.ReadByte(); return (a < nb ? $"boca{a}" : $"linea{BitConverter.ToUInt16([.. BitConverter.GetBytes(L[a][0]).Skip(1).Take(2)])}") + "[" + string.Join(",", Enumerable.Range(0, 8).Select(_ => r.ReadUInt16()).ToArray().Take(c)) + "]"; }).Order()); }).Order());
+        foreach (var ppd in j.Unidades.Where(u => u.Key.StartsWith("prefab_model ")).Select(u => Juego.Campo(u.Value, "prefab_desc")).Where(r => r != null && r.Contains("/cross") && j.Existe(r)).Distinct())
+        {
+            PrefabDescriptor d; try { d = PrefabDescriptor.Open(ppd, j.Con(ppd)); } catch { continue; } if (d.Version != 24 || d.Unknown.Count == 0) continue; total++;
+            try { if (Ver(Nudos(d), d.Nodes.Count) == Ver(d.Unknown, d.Nodes.Count)) bien++; else mal.Add(ppd); } catch (Exception x) { fallo++; if (fallo < 3) Console.WriteLine($"{ppd}: {x.GetType().Name} {x.Message} {x.StackTrace.Split((char)10)[0]}"); }
+        }
+        Console.WriteLine($"tabla del GPS en cruces del juego: {bien} iguales de {total}; {fallo} sin calcular; distintas p. ej. {string.Join(" ", mal.Take(3))}");
+    }
+
+    // Ficheros del mod: descriptores, un modelo minimo escondido bajo el suelo y las definiciones de cruces y carreteras
+    public void Ficheros(string juegoDir, string mod)
+    {
+        var p2 = Directory.CreateDirectory(Path.Combine(mod, "prefab2", "ba11")).FullName; var def = new StringBuilder("SiiNunit\n{\n"); int n = 0;
+        foreach (var z in red.GetProperty("piezas").EnumerateArray())
+        {
+            var t = z.GetProperty("t").GetString(); var d = Pieza(z); File.WriteAllBytes(Path.Combine(p2, t + ".ppd"), Descriptor.Escribir(d)); n++;
+            var v = PrefabDescriptor.Load(File.ReadAllBytes(Path.Combine(p2, t + ".ppd"))); if (v.NavCurves.Count != d.NavCurves.Count || v.Nodes.Count != d.Nodes.Count || v.Unknown.Count != d.Unknown.Count) throw new InvalidDataException($"{t}: al releer no coincide");
+            def.Append($"prefab_model : prefab.{t}\n{{\n\tname: \"{t}\"\n\tmodel_desc: \"/prefab2/ba11/vacio.pmd\"\n\tprefab_desc: \"/prefab2/ba11/{t}.ppd\"\n\tcategory: \"\"\n}}\n\n");
+        }
+        Modelos.Vacio(juegoDir, p2, "vacio"); var w = Directory.CreateDirectory(Path.Combine(mod, "def", "world")).FullName; var u8 = new UTF8Encoding(false); File.WriteAllText(Path.Combine(w, "prefab.ba11.sii"), def.Append("}\n").ToString(), u8);
+        // carreteras invisibles con el carril donde toca: el del juego va a 2,25 m del eje
+        def = new("SiiNunit\n{\n"); foreach (var (t, o, dos) in new[] { ("ba11_v0", 1.35f, true), ("ba11_v1", 1.7f, true), ("ba11_v2", 0f, false) })
+            def.Append(string.Create(CultureInfo.InvariantCulture, $"road_look : road.{t}\n{{\n\tname: \"{t}\"\n\ttemplate_right: \"/road_template/blke/invis_road.pmd\"\n\tshoulder_space_left: -1.0\n\tshoulder_space_right: -1.0\n{(dos ? $"\tlanes_left[]: traffic_lane.slow_road\n\tlane_offsets_left[]: ({o - 2.25f:F2}, 0.0)\n" : "")}\tlanes_right[]: traffic_lane.slow_road\n\tlane_offsets_right[]: ({o - 2.25f:F2}, 0.0)\n\tinvisible: true\n}}\n\n"));
+        File.WriteAllText(Path.Combine(w, "road_look.ba11.sii"), def.Append("}\n").ToString(), u8); Console.WriteLine($"ciudad: {n} cruces propios escritos y releidos");
+    }
+
+    public void Poner(Map m)
+    {
+        var P = new Dictionary<string, Prefab>(); int nr = 0; float peor = 0;
+        foreach (var z in red.GetProperty("piezas").EnumerateArray())
+        {
+            var t = z.GetProperty("t").GetString(); var d = Pieza(z); var o = Pun(z.GetProperty("centro")); var p = Prefab.Add(m, o + d.Nodes[0].Position, t, d, Rumbo(d.Nodes[0].Direction)); p.Variant = "default"; p.Look = "default"; p.Boundary = false;
+            // TruckLib solo gira bien las piezas cuya primera boca mira al este: aqui se pone cada boca en su punto y su rumbo
+            for (int i = 0; i < d.Nodes.Count; i++) { p.Nodes[i].Position = o + d.Nodes[i].Position; p.Nodes[i].FreeRotation = true; p.Nodes[i].Rotation = Rumbo(d.Nodes[i].Direction); }
+            for (int i = 0; i < d.Nodes.Count; i++) peor = Math.Max(peor, Vector3.Distance(p.Nodes[i].Position, o + d.Nodes[i].Position)); foreach (var n in p.PrefabNodes) n.Terrain.Size = 0; P[t] = p;
+        }
+        foreach (var v in red.GetProperty("vias").EnumerateArray())
+        {
+            var Q = v.GetProperty("p").EnumerateArray().Select(Pun).ToList(); var D = v.GetProperty("d").EnumerateArray().Select(Dir).ToList(); string a = v.GetProperty("a").GetString(), b = v.GetProperty("b").GetString(); int un = v.GetProperty("un").GetInt32();
+            if (un < 0) throw new InvalidDataException("calle de sentido unico puesta al reves"); var tipo = un > 0 ? "ba11_v2" : N(v.GetProperty("o")) < 1.5f ? "ba11_v0" : "ba11_v1"; var l = new List<Road>();
+            l.Add(a != null ? P[a].AppendRoad(v.GetProperty("na").GetUInt16(), Q[1], tipo) : Road.Add(m, Q[0], Q[1], tipo)); for (int i = 2; i < Q.Count; i++) l.Add(l[^1].Append(Q[i], tipo));
+            foreach (var (c, q) in new[] { (a, Q[0]), (b, Q[^1]) }) if (c != null) peor = Math.Max(peor, P[c].Nodes.Min(n => Vector3.Distance(n.Position, q)));
+            if (b != null) P[b].Nodes[v.GetProperty("nb").GetInt32()].Merge(l[^1].ForwardNode);
+            for (int i = 0; i < Q.Count; i++)
+            {
+                var n = i < l.Count ? l[i].Node : l[^1].ForwardNode; bool boca = i == 0 && a != null || i == Q.Count - 1 && b != null; var s = Q[Math.Min(i + 1, Q.Count - 1)] - Q[Math.Max(i - 1, 0)]; float cuesta = boca ? 0 : MathF.Atan2(s.Y, new Vector2(s.X, s.Z).Length());
+                n.FreeRotation = true; n.Rotation = Quaternion.CreateFromYawPitchRoll(MathF.Atan2(-D[i].X, -D[i].Z), cuesta, 0);
+            }
+            foreach (var r in l) { r.Right.Look = "default"; r.Right.Variant = "no_lanes"; r.Boundary = false; r.ShowInUiMap = true; r.Resolution = RoadResolution.Normal; r.Recalculate(); r.Left.Terrain.Size = r.Right.Terrain.Size = 0; nr++; }
+        }
+        if (peor > .05f) throw new InvalidDataException($"una boca de cruce queda a {peor:F2} m de su sitio");
+        int nm = 0; foreach (var f in new[] { "colocacion.json", "suelo.json" }) foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, f))).RootElement.EnumerateArray())
+        {
+            var o = Model.Add(m, Dir(N(q.GetProperty("x")), -N(q.GetProperty("z"))) + new Vector3(tx, N(q.GetProperty("y")) - baja, tz), q.GetProperty("t").GetString(), "default", "default"); o.Node.Rotation = giro; o.ViewDistance = 1400; Comun.Caja(o, N(q.GetProperty("r")) + 10); nm++;
+        }
+        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras invisibles y {nm} modelos"); Terreno(m);
+    }
+
+    // Terreno que sostiene las ruedas: mismos vertices que la malla del suelo, en losetas de 72 x 64 m giradas con la ciudad
+    void Terreno(Map m)
+    {
+        using var r = new BinaryReader(File.OpenRead(Path.Combine(dir, "terreno.bin"))); int nl = r.ReadInt32(), ny = r.ReadInt32(), nx = r.ReadInt32(); float x0 = r.ReadSingle(), y0 = r.ReadSingle(); var Z = new float[ny, nx]; for (int j = 0; j < ny; j++) for (int i = 0; i < nx; i++) Z[j, i] = r.ReadSingle(); const int F = 9, K = 16;
+        float A(int j, int i) => Z[Math.Clamp(j, 0, ny - 1), Math.Clamp(i, 0, nx - 1)]; Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
+        for (int k = 0; k < nl; k++)
+        {
+            int j0 = r.ReadInt32(), i0 = r.ReadInt32(); var o = V(j0, i0); var t = TruckLib.ScsMap.Terrain.Add(m, o, o + Dir(0, 63.99f), "ibe_19", 47, 47); t.StepSize = StepSize.Meters4; t.AdaptiveTessellation = false; t.Boundary = false; t.ViewDistance = 950; t.Recalculate(); Vector3 lo = new(1e9f), hi = new(-1e9f);
+            foreach (var (s, l) in new[] { (t.Right.Terrain, 1), (t.Left.Terrain, -1) })
+            {
+                s.Noise = TerrainNoise.Percent0; if (s.QuadData.Cols != K || s.QuadData.Rows != F) throw new InvalidDataException($"rejilla {s.QuadData.Cols}x{s.QuadData.Rows}"); 
+                for (int c = 0; c <= K; c++) for (int f = 0; f <= F; f++)
+                {
+                    int j = j0 + c, i = i0 + l * f; var p = V(j, i); var g = Dir(A(j, i + 1) - A(j, i - 1), A(j + 1, i) - A(j - 1, i)) / 8; var n = Vector3.Normalize(new(-g.X, 1, -g.Z));
+                    s.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)f, Data = p - o }); s.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)f, Data = n }); lo = Vector3.Min(lo, p); hi = Vector3.Max(hi, p);
+                }
+            }
+            Comun.Caja(t, lo, hi);
+        }
+        Console.WriteLine($"ciudad: {nl} losetas de terreno");
+    }
+}
