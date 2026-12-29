@@ -4,199 +4,199 @@
 "nombre": "Las Horcas",
 "marcas": 30408704,
 "letra": 15,
-"x": -48270.0,
-"z": 49045.0
+"x": -47961.0,
+"z": 49469.0
 },
 {
 "look": "ba11_01",
 "nombre": "La Estación",
 "marcas": 30408704,
 "letra": 12,
-"x": -49635.0,
-"z": 48053.0
+"x": -50350.0,
+"z": 47860.0
 },
 {
 "look": "ba11_02",
 "nombre": "Entrada oeste",
 "marcas": 30408704,
 "letra": 13,
-"x": -49785.0,
-"z": 48110.0
+"x": -50480.0,
+"z": 47940.0
 },
 {
 "look": "ba11_03",
 "nombre": "Entrada este",
 "marcas": 30408704,
 "letra": 13,
-"x": -48450.0,
-"z": 49125.0
+"x": -48258.0,
+"z": 49704.0
 },
 {
 "look": "ba11_04",
 "nombre": "Entrada norte",
 "marcas": 30408704,
 "letra": 13,
-"x": -48250.0,
-"z": 48130.0
+"x": -47695.3,
+"z": 47668.8
 },
 {
 "look": "ba11_05",
 "nombre": "Entrada sur",
 "marcas": 30408704,
 "letra": 13,
-"x": -49332.0,
-"z": 49145.0
+"x": -49318.5,
+"z": 49506.6
 },
 {
 "look": "ba11_06",
 "nombre": "Castillo",
 "marcas": 30408704,
 "letra": 14,
-"x": -48831.7,
-"z": 48445.0
+"x": -48898.6,
+"z": 48499.9
 },
 {
 "look": "ba11_07",
 "nombre": "Avenida Aragón",
 "marcas": 30932992,
 "letra": 14,
-"x": -48721.2,
-"z": 48598.8
+"x": -48677.6,
+"z": 48807.4
 },
 {
 "look": "ba11_08",
 "nombre": "Paseo de Andrade",
 "marcas": 30932992,
 "letra": 12,
-"x": -48791.0,
-"z": 48084.3
+"x": -48817.2,
+"z": 47778.4
 },
 {
 "look": "ba11_09",
 "nombre": "Calle Mayor",
 "marcas": 30932992,
 "letra": 17,
-"x": -48847.0,
-"z": 48281.0
+"x": -48929.2,
+"z": 48171.8
 },
 {
 "look": "ba11_10",
 "nombre": "Plaza de España",
 "marcas": 30932992,
 "letra": 14,
-"x": -48794.8,
-"z": 48329.9
+"x": -48824.9,
+"z": 48269.7
 },
 {
 "look": "ba11_11",
 "nombre": "Avenida de Zaragoza",
 "marcas": 30932992,
 "letra": 11,
-"x": -49690.9,
-"z": 48060.0
+"x": -50164.7,
+"z": 47877.9
 },
 {
 "look": "ba11_12",
 "nombre": "Avenida Galán Bergua",
 "marcas": 30932992,
 "letra": 14,
-"x": -48567.8,
-"z": 48327.1
+"x": -48370.7,
+"z": 48264.1
 },
 {
 "look": "ba11_13",
 "nombre": "Avenida Maestrazgo",
 "marcas": 30932992,
 "letra": 16,
-"x": -48721.7,
-"z": 48818.2
+"x": -48678.6,
+"z": 49246.3
 },
 {
 "look": "ba11_14",
 "nombre": "Avenida Bartolomé Esteban",
 "marcas": 30932992,
 "letra": 13,
-"x": -49202.4,
-"z": 47896.4
+"x": -49614.9,
+"z": 47435.5
 },
 {
 "look": "ba11_15",
 "nombre": "Ronda Teruel",
 "marcas": 30932992,
 "letra": 16,
-"x": -48832.5,
-"z": 48565.9
+"x": -48900.1,
+"z": 48741.7
 },
 {
 "look": "ba11_16",
 "nombre": "Ronda Belchite",
 "marcas": 30932992,
 "letra": 13,
-"x": -48809.0,
-"z": 48230.5
+"x": -48853.2,
+"z": 48070.9
 },
 {
 "look": "ba11_17",
 "nombre": "Ronda de Caspe",
 "marcas": 30932992,
 "letra": 16,
-"x": -48569.3,
-"z": 48544.1
+"x": -48373.7,
+"z": 48698.0
 },
 {
 "look": "ba11_18",
 "nombre": "Ronda de Castelserás",
 "marcas": 30932992,
 "letra": 15,
-"x": -49089.1,
-"z": 49009.6
+"x": -49201.3,
+"z": 49422.0
 },
 {
 "look": "ba11_19",
 "nombre": "Camino de la Vía",
 "marcas": 30932992,
 "letra": 13,
-"x": -48696.9,
-"z": 47915.3
+"x": -48534.0,
+"z": 47527.5
 },
 {
 "look": "ba11_20",
 "nombre": "Avenida de Huesca",
 "marcas": 30932992,
 "letra": 14,
-"x": -48644.0,
-"z": 48554.7
+"x": -48523.3,
+"z": 48719.2
 },
 {
 "look": "ba11_21",
 "nombre": "Avenida de Tortosa",
 "marcas": 30932992,
 "letra": 13,
-"x": -48466.3,
-"z": 48155.0
+"x": -48167.8,
+"z": 47919.9
 },
 {
 "look": "ba11_22",
 "nombre": "Calle Muro de Santiago",
 "marcas": 30932992,
 "letra": 11,
-"x": -48921.4,
-"z": 48281.3
+"x": -49077.9,
+"z": 48172.5
 },
 {
 "look": "ba11_23",
 "nombre": "Calle Barrio del Pueyo",
 "marcas": 30932992,
 "letra": 17,
-"x": -48798.3,
-"z": 48602.4
+"x": -48844.8,
+"z": 48775.4
 },
 {
 "look": "ba11_24",
 "nombre": "Río Guadalope",
 "marcas": 30932992,
 "letra": 14,
-"x": -48449.8,
-"z": 48472.5
+"x": -48223.1,
+"z": 48684.9
 }
 ]

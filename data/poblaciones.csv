@@ -1,2 +1,5 @@
 nombre;de;a;fraccion;nota
-ALCAÑIZ;poligono_norte;gasolinera;0.25;donde empieza el limite de 50 de OSM; sitio exacto por confirmar en campo
+ALCAÑIZ;gasolinera;s_zaragoza;0.5;borde de la ciudad a tamaño real; sitio exacto por confirmar en campo
+ALCAÑIZ;acceso_este;s_ronda_sur;0.85;borde de la ciudad a tamaño real; sitio exacto por confirmar en campo
+ALCAÑIZ;a2405_a1409;s_a1409;0.75;borde de la ciudad a tamaño real; sitio exacto por confirmar en campo
+ALCAÑIZ;te35_tev7032;s_tev7032;0.85;borde de la ciudad a tamaño real; sitio exacto por confirmar en campo

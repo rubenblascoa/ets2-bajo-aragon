@@ -36,7 +36,12 @@ def tramos():
             for d, h, lim, f, s_ in fijas.get((e["via"], e["de"], e["a"]), []):
                 if s_ == "ambos" and d <= (i+.5)/n < h: r = (lim, f)
             if r[0] > 90: r = (90, r[1]+f"; OSM dice {r[0]}, pero desde 2019 el maximo sin separacion fisica es 90")
+            if e["de"] == "zaragoza" and r[0] <= 60: r = (90, "norma: aqui la real cruza un pueblo que aun no esta hecho; su limite se pondra con el pueblo")
             v.append(r)
+        for i in range(1, n):                                          # un cambio que dura menos de 150 m de juego seria una senal detras de otra: sigue el anterior
+            if v[i][0] != v[i-1][0]:
+                k = next((j for j in range(i, n) if v[j][0] != v[i][0]), None)
+                if k and sum(np.hypot(*(N[j+1]-N[j])) for j in range(i, k)) < 150: v[i:k] = [v[i-1]]*(k-i)
         i = 0; T = []
         for (lim, f), g in groupby(v): m = len(list(g)); T.append([i, i+m, lim, f]); i += m
         # un trozo suelto de menos de 60 m del juego no da tiempo a leer la senal: se une al vecino mas lento
@@ -55,8 +60,9 @@ def tramos():
 if __name__ == "__main__":
     S = tramos()
     # radares fijos que caen en la red (docs/radares.md); nodo mas cercano del tramo real y sentido que vigilan
-    RAD = [dict(via="N-232", pk=137.82, de="tev7033", a="acceso_oeste", nodo=4, sentido="ida", limite=90), dict(via="N-232", pk=128.95, de="n232_n211", a="a2407_n232", nodo=2, sentido="vuelta", limite=90)]
-    json.dump(dict(tramos=S, radares=RAD), open("data/velocidades.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    RAD = [dict(via="N-232", pk=137.82, de="tev7033", a="acceso_oeste", nodo=4, sentido="ida", limite=90), dict(via="N-232", pk=128.95, de="a2407_n232", a="n232_n211", nodo=2, sentido="ida", limite=90)]
+    CIUDAD = json.load(open("data/salidas_ciudad.json", encoding="utf-8")); CALLES = json.load(open("salida/replica/red_ciudad.json", encoding="utf-8"))["vias"]
+    json.dump(dict(tramos=S, radares=RAD, ciudad={k: 90 if CALLES[s["calle"]]["hw"] == "trunk" else 50 for k, s in CIUDAD.items()}), open("data/velocidades.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     for s in S: print(f"{s['via']:20} {s['de']:16} {s['a']:16} {s['i0']:3}-{s['i1']:3} {s['metros']:5} m  {s['real']:3}  {s['fuente'][:60]}")
     F = {}
     for t in S: F.setdefault((t["via"], t["real"], t["coche"], t["camion"], t["sentido"], t["fuente"]), []).append(t)

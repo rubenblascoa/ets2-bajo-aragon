@@ -22,14 +22,14 @@ def dds(im):
     an, al = im.size; a = np.asarray(im)[..., [2, 1, 0, 3]].tobytes()             # A8R8G8B8 sin comprimir, sin mipmaps
     return b"DDS "+struct.pack("<7I44x", 124, 0x100F, al, an, an*4, 0, 0)+struct.pack("<8I", 32, 0x41, 0, 32, 0xFF0000, 0xFF00, 0xFF, 0xFF000000)+struct.pack("<5I", 0x1000, 0, 0, 0, 0)+a
 def tobj(ruta): r = ruta.encode(); return bytes.fromhex("010ab17000000000000000000000000000000000010000000200030302000202"+"0000000000010000")+struct.pack("<II", len(r), 0)+r     # igual que los de road_es_*
-calles = {}
+calles = {}; SAL = json.load(open("data/salidas_ciudad.json", encoding="utf-8"))
 for e in json.load(open("data/osm/alcaniz_vias.json", encoding="utf-8"))["elements"]:
     n = e.get("tags", {}).get("name")
     if n and "geometry" in e: calles.setdefault(n, []).extend((p["lat"], p["lon"]) for p in e["geometry"])
 PZ = {p["nombre"]: p["centro"] for p in json.load(open("data/red.json", encoding="utf-8"))["piezas"]}; S = []; hoja = []; puestos = []; EJE = np.array(rio(json.load(open("data/red.json", encoding="utf-8"))))
 for i, r in enumerate(csv.DictReader(open("data/nombres_mapa.csv", encoding="utf-8"), delimiter=";")):
     s = r["sitio"]
-    q = EJE if s == "rio" else np.array([PZ[s[6:]]]) if s.startswith("pieza:") else np.array([_g(*map(float, s.split(",")))]) if s else np.array([_g(*c) for c in calles[r["nombre"]]])
+    q = EJE if s == "rio" else np.array([SAL[s[7:]]["p"]]) if s.startswith("salida:") else np.array([PZ[s[6:]]]) if s.startswith("pieza:") else np.array([_g(*map(float, s.split(",")))]) if s else np.array([_g(*c) for c in calles[r["nombre"]]])
     libre = np.array([all(np.hypot(*(p-o)) > SEP for o in puestos) for p in q]); nombre = r["rotulo"].replace("-|", "").replace("|", " ")
     if not libre.any(): print("no cabe:", nombre); continue                      # manda el orden del csv
     p = q[np.where(libre, np.hypot(*(q-q.mean(0)).T), 1e9).argmin()]; puestos.append(p)      # el punto libre de la calle mas cercano a su centro

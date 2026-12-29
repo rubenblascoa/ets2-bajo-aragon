@@ -227,6 +227,13 @@ sealed class Zona(Map m, Juego juego, string red)
         return y;
     }
 
+    // Carretera normal del juego con barandilla y tablero, para los puentes de la ciudad
+    public static void Puente(Road r)
+    {
+        r.RoadType = "ibe14"; r.Right.Look = "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_asp";
+        foreach (var l in new[] { r.Left, r.Right }) { l.Railings.Models[0].Model = Pretil; l.Railings.Models[0].Offset = 6.25f; l.Railings.Models[1].Model = Tablero; l.Railings.DoubleSided = true; }
+    }
+
     // Isletas, barandillas, cortes, limites de velocidad con sus senales y radares
     public void Detalles(string velocidades)
     {
@@ -258,6 +265,7 @@ sealed class Zona(Map m, Juego juego, string red)
         int areas = 0, senales = 0; var v = JsonDocument.Parse(File.ReadAllText(velocidades)).RootElement; var tramos = v.GetProperty("tramos").EnumerateArray().ToList();
         var distintos = new Dictionary<string, HashSet<int>>();        // limites que se juntan en cada cruce
         foreach (var t in tramos) foreach (var q in new[] { "de", "a" }) { var k = t.GetProperty(q).GetString(); if (!distintos.TryGetValue(k, out var h)) distintos[k] = h = []; h.Add(t.GetProperty("real").GetInt32()); }
+        foreach (var q in v.GetProperty("ciudad").EnumerateObject()) if (distintos.TryGetValue(q.Name, out var h)) h.Add(q.Value.GetInt32());       // al salir de la ciudad se deja su limite
         foreach (var t in tramos)
         {
             var e = enlaces.Single(e => e.via == t.GetProperty("via").GetString() && e.de == t.GetProperty("de").GetString() && e.a == t.GetProperty("a").GetString());
@@ -271,11 +279,13 @@ sealed class Zona(Map m, Juego juego, string red)
                 }
             // la senal va en el mismo nodo donde cambia el limite; tras un cruce solo hace falta si se juntan limites distintos
             var modelo = Limite[real];
-            if (sentido != "vuelta" && (a > 0 || distintos[e.de].Count > 1 || e.de == "zaragoza")) { Poste(e.P[a] + (a == 0 ? e.D[a] * 8 : default) + Derecha(e.D[a]) * 6.4f, e.D[a], modelo); senales++; }
+            bool deIda = sentido == "ambos" && tramos.Any(o => o.GetProperty("sentido").GetString() == "ida" && o.GetProperty("i0").GetInt32() == a && o.GetProperty("de").GetString() == e.de && o.GetProperty("a").GetString() == e.a && o.GetProperty("via").GetString() == e.via);
+            if (!deIda && sentido != "vuelta" && (a > 0 || distintos[e.de].Count > 1 || e.de == "zaragoza")) { Poste(e.P[a] + (a == 0 ? e.D[a] * 8 : default) + Derecha(e.D[a]) * 6.4f, e.D[a], modelo); senales++; }
             // donde empieza un limite de un solo sentido, manda su senal y no la general
             bool tapada = sentido == "ambos" && tramos.Any(o => o.GetProperty("sentido").GetString() == "vuelta" && o.GetProperty("i1").GetInt32() == b && o.GetProperty("de").GetString() == e.de && o.GetProperty("a").GetString() == e.a && o.GetProperty("via").GetString() == e.via);
             if (!tapada && sentido != "ida" && e.a != "corte" | b < fin && (b < fin || distintos[e.a].Count > 1)) { Poste(e.P[b] - (b == fin ? e.D[b] * 8 : default) - Derecha(e.D[b]) * 6.4f, -e.D[b], modelo); senales++; }
             // al acabar un limite de un solo sentido, vuelve el general
+            if (sentido == "ida" && b < fin) { Poste(e.P[b] + Derecha(e.D[b]) * 6.4f, e.D[b], Limite[90]); senales++; }
             if (sentido == "vuelta" && a > 0) { Poste(e.P[a] - Derecha(e.D[a]) * 6.4f, -e.D[a], Limite[90]); senales++; }
         }
         foreach (var r in v.GetProperty("radares").EnumerateArray())
@@ -310,6 +320,7 @@ sealed class Zona(Map m, Juego juego, string red)
             s.SignOverrides.Add(o);
         }
     }
+    public static void Limitar(Map m, Vector3 p, Vector3 d, int limite) { var s = TruckLib.ScsMap.Sign.Add(m, p, Limite[limite]); s.Node.Rotation = Giro(d); s.ViewDistance = 400; Comun.Caja(s, 40); }
     void Poste(Vector3 p, Vector3 d, string modelo) { var s = TruckLib.ScsMap.Sign.Add(m, p, modelo); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 400; }
 
     // Solo para mirar modelos: los deja flotando en cuadricula y se fotografian con scripts/catalogo.sh (BA11_CATALOGO = lista)

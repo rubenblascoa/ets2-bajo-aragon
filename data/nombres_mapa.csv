@@ -3,8 +3,8 @@ Las Horcas;Pol.|Las|Horcas;zona;pieza:las_horcas
 La Estación;Pol. La|Estación;zona;pieza:poligono_norte
 Entrada oeste;Entrada|OESTE;entrada;pieza:acceso_oeste
 Entrada este;Entrada|ESTE;entrada;pieza:acceso_este
-Entrada norte;Entrada|NORTE;entrada;pieza:n211_n211a
-Entrada sur;Entrada|SUR;entrada;pieza:a2405_a1409
+Entrada norte;Entrada|NORTE;entrada;salida:s_caspe
+Entrada sur;Entrada|SUR;entrada;salida:s_a1409
 Castillo;Castillo;zona;41.0484,-0.1327
 Avenida Aragón;Avda.|Aragón;avenida;
 Paseo de Andrade;Paseo|Andrade;avenida;

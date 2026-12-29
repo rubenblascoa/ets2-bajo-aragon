@@ -11,14 +11,14 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
 sys.path[:0] = ["scripts/datos", "scripts/red"]
 from geo import utm
-import usos as US, rio as RI
-from tramos_geo import ALC, J, K, R0, R1, RF
+import usos as US, rio as RI, ciudad as CI
+from tramos_geo import ALC, C1, J, K, RF, encoge
 sys.stdout.reconfigure(encoding="utf-8")
 ENLACE = np.array([-50126.4, 45997.4])                  # punto de referencia del desnivel general
 P0, Y0 = np.array([-50243.39, 45960.73]), 1.3007812     # donde acaba la autovia cortada de SCS y su altura
 DIR0 = np.array([-50108.162, 46079.53])-P0; DIR0 = DIR0/np.hypot(*DIR0); LLANO = P0+DIR0*90; AUTOVIA, BIFURCA = 120., 60.      # rumbo y largo del empalme: autovia ibe6 y bifurcacion ibe13
 MEDIA6 = 16.                                            # del eje al borde de ibe6 (14,5 m, medido en la pieza) con su arcen de 1,5 m
-GENERAL, FDENTRO, FFUERA = .06, .5, .13                 # escala vertical: desnivel general 1:17 (como la horizontal); cerros 1:2 en el casco y 1:8 fuera
+GENERAL, FFUERA = .06, .13                              # escala vertical fuera: desnivel general 1:17 (como la horizontal) y cerros 1:8. La ciudad, 1:1
 PEND, GALIBO = .06, 6.8                                # pendiente maxima y altura libre + tablero en el paso a distinto nivel
 suave = lambda t: (lambda c: c*c*(3-2*c))(np.clip(t, 0, 1))
 
@@ -33,7 +33,7 @@ CU = _ajuste()
 def a_real(p):
     """Posicion en el juego -> UTM y metros reales por metro de juego."""
     d = p-ALC; n = np.hypot(d[..., 0], d[..., 1])+1e-9
-    r = np.where(n >= RF, n, np.where(n < R1, n*R0/R1, R0+(n-R1)*(RF-R0)/(RF-R1))); q = ALC+d*(r/n)[..., None]
+    r = encoge(n); q = ALC+d*(r/n)[..., None]
     a, b = J["a"], J["b"]; X, Z = q[..., 0]-J["tx"], q[..., 1]-J["tz"]; D = a*a+b*b
     x, z = (a*X+b*Z)/D, (a*Z-b*X)/D
     return _pol(-z/111.2, x/(111.32*K))@CU, n
@@ -45,15 +45,17 @@ def _filtros():
         np.save(t, np.stack([gaussian_filter(T, s) for s in (1., 5., 60.)])); os.replace(t, c)
     return np.load(c, mmap_mode="r")
 TF, TG, TL = _filtros()
-def campo(p):
+def campo(p, ciudad=True):
     p = np.asarray(p, float)
-    if p.ndim == 1: return campo(p[None])[0]
+    if p.ndim == 1: return campo(p[None], ciudad)[0]
     U, n = a_real(p); rc = [(4570000-U[..., 1])/25-.5, (U[..., 0]-700000)/25-.5]
-    f = suave((n-R1)/(RF-R1)); s = suave((n-R1*.8)/(R1*.5))
-    h = map_coordinates(TF, rc, order=1, mode="nearest")*(1-s)+map_coordinates(TG, rc, order=1, mode="nearest")*s
-    g = map_coordinates(TL, rc, order=1, mode="nearest"); y = (g-GENLACE)*GENERAL+(h-g)*(FDENTRO+(FFUERA-FDENTRO)*f)
-    return Y0+y*suave((np.hypot(*(p-LLANO).T).T-190)/500)        # junto al enlace, llano y a la altura de SCS
+    h = map_coordinates(TG, rc, order=1, mode="nearest"); g = map_coordinates(TL, rc, order=1, mode="nearest")
+    y = Y0+((g-GENLACE)*GENERAL+(h-g)*FFUERA)*suave((np.hypot(*(p-LLANO).T).T-190)/500)        # junto al enlace, llano y a la altura de SCS
+    if not ciudad: return y
+    y = y+CI.en_borde(p, SALTO)*(1-suave((n-C1)/(RF-C1)))       # en el borde de la ciudad, su altura real; la diferencia se reparte hacia fuera
+    return np.where(n < C1, CI.alt(p)-CI.BAJA, y)
 _u, _n = a_real(ENLACE[None]); GENLACE = float(map_coordinates(TL, [(4570000-_u[:, 1])/25, (_u[:, 0]-700000)/25], order=1)[0])
+SALTO = CI.alt(CI.BORDE)-CI.BAJA-campo(CI.BORDE, False)
 
 # --- rasantes ---------------------------------------------------------------------------------------------------
 def rasante(eje, ya, yb, fijo):
@@ -72,10 +74,8 @@ def rasante(eje, ya, yb, fijo):
 
 def resolver(R):
     E = R["enlaces"]; X = [np.array(e["eje"]) for e in E]; C = {p["nombre"]: p for p in R["piezas"]}
-    h = {k: float(campo(np.array([p["centro"], *p["nodos"]])).mean()) for k, p in C.items()}; h0 = dict(h)
-    cruce = [None, None]                                           # la variante pasa por encima de la A-1409
-    iv = next(i for i, e in enumerate(E) if {e["de"], e["a"]} == {"acceso_oeste", "n232_n211"}); ia = next(i for i, e in enumerate(E) if {e["de"], e["a"]} == {"a1409_n232a", "a2405_a1409"})
-    d, k = cKDTree(X[ia]).query(X[iv]); jv = int(d.argmin()); ja = int(k[jv]); medio = float(campo(X[iv][jv]))
+    h = {k: float(campo(np.array([p["centro"], *p["nodos"]])).mean()) for k, p in C.items()}; h0 = dict(h); FIJA = {k: v["y"] for k, v in CI.SALIDAS.items()}; h.update(FIJA)
+    iv = ia = -1; jv = ja = 0                                      # el paso de la variante sobre la A-1409 queda dentro de la ciudad
     for _ in range(400):                                           # desniveles entre cruces que no caben en la pendiente: se reparten
         peor = 0
         for e in E:
@@ -83,30 +83,31 @@ def resolver(R):
             if a is None or b is None: continue
             x = abs(b-a)-.036*max(e["largo"]-24, 1)
             if x > .01:
-                peor = max(peor, x); v = math.copysign(x/2, b-a)
-                if e["de"] in h: h[e["de"]] += v
-                if e["a"] in h: h[e["a"]] -= v
+                peor = max(peor, x); q = (e["de"] in h and e["de"] not in FIJA)+(e["a"] in h and e["a"] not in FIJA); v = math.copysign(x/max(q, 1), b-a)      # las salidas de la ciudad no se mueven
+                if e["de"] in h and e["de"] not in FIJA: h[e["de"]] += v
+                if e["a"] in h and e["a"] not in FIJA: h[e["a"]] -= v
         if peor < .02: break
     Y = []
     for i, e in enumerate(E):
-        f = [(j, medio+GALIBO*.6) for j in range(jv-9, jv+10)] if i == iv else [(j, medio-GALIBO*.4) for j in range(ja-9, ja+10)] if i == ia else []
+        f = []
         y, m = rasante(X[i], Y0 if e["de"] == "zaragoza" else h.get(e["de"]), h.get(e["a"]), f); Y.append(y); e["pendiente"] = round(float(m), 4)
     G = RI.rio(R); puentes = []                                    # rio: el agua baja siempre hacia el este y pasa 5 m por debajo de cada puente
-    d = np.gradient(G, axis=0); d /= np.hypot(*d.T)[:, None]; n = np.c_[-d[:, 1], d[:, 0]]; w = np.min([campo(G+n*l) for l in (-24, -12, 0, 12, 24)], 0)-2.2
+    w = CI.niveles(G); d = np.hypot(*(G-ALC).T)                    # el agua: los escalones reales dentro de la ciudad, y sus dos extremos hacia fuera
     for i, x in enumerate(X):
-        for j, k in RI.corte(x, G): puentes.append((i, j)); w[max(k-5, 0):k+6] = np.minimum(w[max(k-5, 0):k+6], Y[i][j]-5.2)
-    w = np.minimum.accumulate(w); azud = min(range(25, len(w)-20, 8), key=lambda k: (w[:k]-w[k-1]).sum()+(w[k:]-w[-1]).sum())
-    w[:azud], w[azud:] = w[azud-1], w[-1]; print("rio: dos remansos a", round(float(w[0]), 1), "y", round(float(w[-1]), 1), "m; azud en", G[azud].round())      # el juego solo admite 3 alturas de agua a la vez
+        for j, k in RI.corte(x, G): puentes.append((i, j))
+        if "s_morella" in (E[i]["de"], E[i]["a"]):                 # el puente de la N-211 sobre el rio empieza en la ciudad: sigue 100 m fuera
+            m = [15, 25, 35]; puentes += [(i, j if E[i]["de"] == "s_morella" else len(x)-1-j) for j in m]
+    print("rio:", len(np.unique(w)), "niveles, de", round(float(w[0]), 1), "a", round(float(w[-1]), 1), "m;", len(puentes), "puentes fuera")
     global RIO
     RIO = dict(eje=G, t=cKDTree(G), y=w, puentes=puentes)
-    return X, Y, h, h0, dict(variante=iv, a1409=ia, jv=jv, ja=ja, libre=float(Y[iv][jv]-Y[ia][ja]))
+    return X, Y, h, h0, dict(variante=iv, a1409=ia, jv=jv, ja=ja, libre=0.)
 
 # --- losetas de terreno -----------------------------------------------------------------------------------------
 MEDIA = 6.25                                                       # del eje al borde de ibe14 con su arcen de 1,5 m
 FILAS = [0, 1, 2, 3, 5, 11, 17, 27, 37, 47, 67, 107, 157, 207]     # como reparte el editor el ancho de una franja
 def mezcla(p, inc, d0, tr=None):
     """Suelos de un punto: uso real + tierra en las cuestas + grava irregular junto al asfalto + suelo de ciudad en las parcelas edificadas."""
-    U, n = a_real(p); W = US.pesos(U, p, 1-suave((n-R1*.8)/(R1*.5))); r = US.ruido(p, 3.1)
+    U, n = a_real(p); W = US.pesos(U, p, 0*n); r = US.ruido(p, 3.1)
     c = np.clip((.965-inc)/.06, 0, 1)*.9; g = np.clip(1.1-(d0-MEDIA)/5+.35*r, 0, 1)*.75; u = 0*c
     if PLANTAS is not None: u = (1-c)*suave(1.45-PLANTAS.query(p.reshape(-1, 2))[0].reshape(d0.shape)/22+.15*r)
     k = (1-c)*(1-g)*(1-u); W = W*k[..., None]; W[..., US.TIERRA] += c*(1-u); fr = suave((25-d0)/7+.2*r)                                       # delante de las fachadas, asfalto; detras, grava
@@ -118,8 +119,8 @@ def mezcla(p, inc, d0, tr=None):
     return W
 VES = json.load(open("data/tramo_vestido.json", encoding="utf-8")); ACERA = {tuple(t) for t in VES["acera"]}
 def _puntos(q): a, b, c, d = np.array(q); return np.array([a+(b-a)*u+(d-a)*v for u in np.linspace(0, 1, 7) for v in np.linspace(0, 1, 7)])
-CASTILLO = np.array([[b["x"], b["z"]] for b in VES["edificios"] if b["s"] < 0][0])
-PL = [_puntos(b["planta"] if b["s"] >= 0 else np.mean(b["planta"], 0)+(np.array(b["planta"])-np.mean(b["planta"], 0))*1.15) for b in VES["edificios"]]; PLANTAS = cKDTree(np.vstack([q for q, b in zip(PL, VES["edificios"]) if b["s"] >= 0]))
+LEJOS = np.array([[1e7, 1e7]]); CASTILLO = LEJOS[0]                 # el castillo va dentro de la ciudad
+PL = [_puntos(b["planta"] if b["s"] >= 0 else np.mean(b["planta"], 0)+(np.array(b["planta"])-np.mean(b["planta"], 0))*1.15) for b in VES["edificios"]]; PLANTAS = cKDTree(np.vstack([LEJOS, *[q for q, b in zip(PL, VES["edificios"]) if b["s"] >= 0]]))
 CERRO = 9.                                                         # el cerro del castillo, 9 m mas alto que a escala 1:2, para que se vea por encima de los tejados (decision 022)
 RIO = None; CAUCE, PUENTE = 8., 30.                                # medio ancho del agua y media luz de los puentes
 class Suelo:
@@ -283,7 +284,8 @@ def losetas(H, scs, corte, x0, x1, z0, z1):
     for i, j in np.argwhere(medio): G.append((X[i, j], Z[i, j], 64., 4 if cerca[i, j] else 16, 9, i, j, 0.))
     XX, ZZ = np.meshgrid(np.arange(x0-1656, x1+1656, 414.), np.arange(z1+1536, z0-1300, -256.), indexing="ij"); cc = np.stack([XX, ZZ-128], -1)
     qq = np.stack(np.meshgrid(np.linspace(-207, 207, 7), np.linspace(-128, 128, 5), indexing="ij"), -1).reshape(-1, 2); dd = H.t.query(cc[:, :, None]+qq)[0]
-    for i, j in np.argwhere((dd.min(2) < 1500) & (dd.max(2) > 360)): G.append((XX[i, j], ZZ[i, j], 256., 32, 13, -1, -1, 3.))
+    for i, j in np.argwhere((dd.min(2) < 1500) & (dd.max(2) > 360) & (XX > -51990) & (ZZ < 51990)):      # sin salirse de los 4 sectores del mod
+        G.append((XX[i, j], ZZ[i, j], 256., 32, 13, -1, -1, 5.))
     lejos = lambda g: g[3] != 32 or OCUPA.query(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
     n0 = len(G); G = [g for g in G if lejos(g)]; print("losetas grandes quitadas por estar dentro de lo de SCS:", n0-len(G))
     out = open("salida/relieve.bin", "wb"); out.write(struct.pack("<i", len(G))); nv = 0
@@ -293,7 +295,7 @@ def losetas(H, scs, corte, x0, x1, z0, z1):
 
 if __name__ == "__main__":
     R = json.load(open("data/red.json", encoding="utf-8")); X, Y, h, h0, paso = resolver(R); R["alturas"] = h
-    print("cruces movidos mas de 3 m respecto al relieve:", {k: round(h[k]-h0[k], 1) for k in h if abs(h[k]-h0[k]) > 3})
+    print("cruces movidos mas de 3 m respecto al relieve:", {k: round(h[k]-h0[k], 1) for k in h0 if abs(h[k]-h0[k]) > 3})
     print("pendiente maxima:", sorted(((e["pendiente"], e["via"], e["de"], e["a"]) for e in R["enlaces"]), reverse=True)[:4]); print("paso a distinto nivel: libre", round(paso["libre"], 2), "m")
     H = Suelo(X, Y, R, paso)
     with ProcessPoolExecutor(5, initializer=preparar, initargs=(dict(red=(X, Y, R, H, paso)), dict(RIO=RIO))) as h_: T_ = list(h_.map(un_tramo, range(len(X))))

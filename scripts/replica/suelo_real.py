@@ -5,8 +5,9 @@ Visto en el juego el 2026-12-29: a la izquierda del eje de una loseta el cuadro 
 Uso: python scripts/replica/suelo_real.py x y radio"""
 import sys, json, struct, numpy as np, numba as nb
 from scipy import ndimage as nd
-sys.path[:0] = ["scripts/replica"]; import escena as e
+sys.path[:0] = ["scripts/replica"]; import escena as e; from puentes import PUENTES
 MAT = ["asfalto", "acera", "cesped", "adoquin", "enlucido"]; AS, AC, CE, AD, EN = range(5)
+BORDE_C = 1300.
 N = 3000; ALZA, BORDE = .03, .11                                    # sobre el terreno, y alto del bordillo
 @nb.njit(cache=True)
 def tramos(D, Q, W, x0, y0, tope):
@@ -21,7 +22,7 @@ def tramos(D, Q, W, x0, y0, tope):
 def campos():
     g = lambda: np.full((N+1, N+1), 9., np.float32); A, S, P = g(), g(), g()
     for v in e.VIAS:
-        if v["hw"] == "track" or len(v["q"]) < 2: continue
+        if v["hw"] == "track" or len(v["q"]) < 2 or v["id"] in PUENTES: continue      # el tablero de un puente lo pone la carretera
         if v["hw"] == "pedestrian": tramos(P, v["q"], np.minimum(np.full(len(v["q"]), 3.), 3.), *e.X0, 4.); continue
         tramos(A, v["q"], v["m"], *e.X0, 4.)
         if v["hw"] != "service": tramos(S, v["q"], v["m"]+2.2, *e.X0, 4.)
@@ -45,7 +46,7 @@ def campos():
     S = np.where(parque, np.minimum(S, -1.), S)                      # un parque se hace entero: cesped, y tierra clara en los caminos
     G = np.where(parque | lejos | isla, G, np.maximum(G, .5))
     G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
-    return np.stack([A, W, K, P, G, S]).astype(np.float32)
+    F = np.stack([A, W, K, P, G, S]).astype(np.float32); return np.maximum(F, (np.hypot(x+e.X0[0], y+e.X0[1])-BORDE_C).astype(np.float32))      # la ciudad acaba en un circulo; fuera sigue scripts/red
 @nb.njit(cache=True)
 def corta(P, n, k, dentro, Q):
     """Deja en Q la parte del poligono con el campo k negativo (o positivo)."""
@@ -116,7 +117,7 @@ def rayas():
     """Pintura: ejes, bordes, pasos, stops y cedas. Cuadrilateros en planta."""
     o = []; r = lambda a, b, w: o.append([a+(q := np.array([-(b-a)[1], (b-a)[0]])/max(1e-6, np.hypot(*(b-a)))*w/2), a-q, b-q, b+q]); C = np.array([q for q, _ in e.NOD]); cuenta = dict(crossing=0, stop=0, give_way=0)
     for v in e.VIAS:
-        if v["hw"] not in ("trunk", "secondary", "tertiary", "trunk_link") or v["rot"]: continue
+        if v["hw"] not in ("trunk", "secondary", "tertiary", "trunk_link") or v["rot"] or v["id"] in PUENTES: continue
         q, nn, w = v["q"], v["nn"], v["m"]
         for k in range(len(q)-1):
             if np.hypot(*(C-q[k]).T).min() < 5: continue
@@ -130,7 +131,7 @@ def rayas():
         if t["highway"] == "crossing": [r(m+nn*(u+.25)-g*2, m+nn*(u+.25)+g*2, .5) for u in np.arange(-w+.25, w-.4, 1.)]
         elif t["highway"] == "stop": r(m-nn*w, m, .45)
         else: [r(m+nn*u, m+nn*(u+.45), .4) for u in np.arange(-w+.2, 0, .8)]
-    return np.array(o), cuenta
+    o = np.array(o); return o[np.hypot(*o.mean(1).T) < BORDE_C-1], cuenta
 def altura(Z, p):
     """Altura de la malla (dos triangulos por cuadro), no la del modelo del IGN."""
     q = (np.asarray(p)-e.X0)/4; i, j = np.floor(q).astype(int).T; u, w = (q-np.floor(q)).T; a, b, c, d = Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]; return np.where((i//9) % 2 == 1, np.where(u+w <= 1, a+u*(b-a)+w*(d-a), c+(1-u)*(d-c)+(1-w)*(b-c)), np.where(u >= w, a+u*(b-a)+w*(c-b), a+w*(d-a)+u*(c-d)))

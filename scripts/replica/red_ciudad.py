@@ -2,7 +2,7 @@
 Metros desde la Plaza de España (x este, y norte, z alto). Uso: python scripts/replica/red_ciudad.py [radio]"""
 import sys, json, itertools, collections, numpy as np
 from scipy.optimize import linear_sum_assignment
-sys.path[:0] = ["scripts/replica"]; import escena as e; from suelo_real import altura
+sys.path[:0] = ["scripts/replica"]; import escena as e; from suelo_real import altura; from puentes import en_via
 TIPOS = "trunk trunk_link secondary secondary_link tertiary tertiary_link unclassified residential living_street".split(); RANGO = {t: i for i, t in enumerate(TIPOS)}
 R = float(sys.argv[1]) if len(sys.argv) > 1 else 1300.; JUNTA, BOCA = 13., 8.
 u = lambda v: v/(np.hypot(*v)+1e-9)
@@ -144,6 +144,22 @@ class Cruce:
             """Vuelta de lineas con prioridad: no puede haber ninguna."""
             return any(j in v or ciclo(j, v | {j}) for j in s.c[i]["sig"] if s.c[j]["prio"])
         assert not any(ciclo(i, {i}) for i, c in enumerate(s.c) if c["prio"]), "zona de cruce sin fin"
+def estribos(T, q, s, L, Z):
+    """El tablero empieza donde el terreno aun no ha empezado a caer (hasta 20 m antes del punto de OSM)."""
+    h = lambda t: float(altura(Z, np.array([[np.interp(t, s, q[:, 0]), np.interp(t, s, q[:, 1])]]))[0]); o = []
+    for a, b, y in T:
+        a0, b0 = a, b
+        while a > 4 and a0-a < 20 and h(a-2)-h(a) > .12: a -= 2
+        while b < L-4 and b-b0 < 20 and h(b+2)-h(b) > .12: b += 2
+        o.append((a if a > 4 else 0., b if b < L-4 else L, y))
+    return o
+def tablero(z, f, T):
+    """En los puentes, la altura va recta de estribo a estribo."""
+    for a, b, y in T:
+        i, j = int(np.abs(f-a).argmin()), int(np.abs(f-b).argmin())
+        if y is not None: z[i if a == 0 else j] = y
+        z[i:j+1] = np.interp(f[i:j+1], [f[i], f[j]], [z[i], z[j]])
+    return z
 def montar():
     Z = np.load("salida/replica/alturas.npy"); P, B, an = grafo(); nudo, E = tramos(P, B); print(len(nudo), "nudos,", len(E), "tramos,", len(an), "rotondas")
     grupo = {k: k for k in nudo}
@@ -207,12 +223,12 @@ def montar():
                        curvas=[dict(p=g(c["p"]), q=g(c["q"]), dp=g(c["dp"]), dq=g(c["dq"]), L=round(c["L"], 3), t=c["t"], k=c["k"], prio=c["prio"], luz=c["luz"], sig=c["sig"], ant=c["ant"], a=c["a"], de=c["de"]) for c in cr.c]))
     vias = []
     for x in E:
-        q = x["t"]; L = largo(q); s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; n = max(1, round(L/16)); f = np.linspace(0, L, n+1); p = np.column_stack([np.interp(f, s, q[:, 0]), np.interp(f, s, q[:, 1])]); h = 1.5
+        q = x["t"]; L = largo(q); s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; T = estribos(en_via(q), q, s, L, Z); c_ = sorted({0., L, *[a for t in T for a in t[:2]]}); c_ = [a for k, a in enumerate(c_) if k == 0 or a-c_[k-1] > 1 or a == L]; f = np.concatenate([np.linspace(a, b, max(1, round((b-a)/16))+1)[:-1] for a, b in zip(c_, c_[1:])]+[[L]]); p = np.column_stack([np.interp(f, s, q[:, 0]), np.interp(f, s, q[:, 1])]); h = 1.5
         g = np.column_stack([np.interp(np.minimum(f+h, L), s, q[:, a])-np.interp(np.maximum(f-h, 0), s, q[:, a]) for a in (0, 1)]); g /= np.hypot(*g.T)[:, None]
-        v = dict(n=x["n"], hw=x["hw"], a=ids.get(x["ka"]), b=ids.get(x["kb"]), na=x.get("na"), nb=x.get("nb"), un=x["un"], o=x["o"], w=round(x["w"], 2), p=np.column_stack([p, altura(Z, p)+.02]).round(4).tolist(), d=g.round(5).tolist())
+        v = dict(n=x["n"], hw=x["hw"], a=ids.get(x["ka"]), b=ids.get(x["kb"]), na=x.get("na"), nb=x.get("nb"), un=x["un"], o=x["o"], w=round(x["w"], 2), p=np.column_stack([p, tablero(altura(Z, p)+.02, f, T)]).round(4).tolist(), aire=[any(a-.1 < (u_+w_)/2 < b+.1 for a, b, _ in T) for u_, w_ in zip(f, f[1:])], d=g.round(5).tolist())
         for c_, l in ((v["a"], 0), (v["b"], -1)):                    # en la boca, el rumbo exacto de la pieza
             if c_: k = next(y for y in pz if y["t"] == c_)["nodos"][v["na" if l == 0 else "nb"]]["d"]; v["d"][l] = [-k[0], -k[1]] if l == 0 else k
-        if x.get("gira"): v.update(a=v["b"], b=v["a"], na=v["nb"], nb=v["na"], un=-v["un"], p=v["p"][::-1], d=[[-a, -b] for a, b in v["d"][::-1]])
+        if x.get("gira"): v.update(a=v["b"], b=v["a"], na=v["nb"], nb=v["na"], un=-v["un"], p=v["p"][::-1], aire=v["aire"][::-1], d=[[-a, -b] for a, b in v["d"][::-1]])
         vias.append(v)
     ent = sum(1 for z in pz for c in z["curvas"] if c["t"] == "e"); print(len(pz), "piezas;", collections.Counter(len(z["nodos"]) for z in pz), ";", sum(z["rot"] for z in pz), "rotondas;", len(vias), "calles,", round(sum(largo(np.array(v["p"])[:, :2]) for v in vias)/1000, 1), "km; giradas", giro, "; en contra del sentido", sum(v["un"] < 0 for v in vias), "; pegados sin juntar", aviso, "; entradas", ent)
     print("cruces por pieza: curvas max", max(len(z["curvas"]) for z in pz), "cortes max", max(len(z["cortes"]) for z in pz)); return dict(piezas=pz, vias=vias)

@@ -2,16 +2,15 @@
 Lo usa relieve.py. Uso suelto: python scripts/red/rio.py   (lista los cruces)"""
 import json, sys
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 sys.path[:0] = ["scripts/datos", "scripts/red"]
-from tramos_geo import ALC, R0, R1, RF, juego
-def _g(la, lo):
-    p = np.array(juego(la, lo)); d = p-ALC; r = np.hypot(*d)
-    return p if r >= RF else ALC+d*((r*R1/R0 if r < R0 else R1+(r-R0)*(RF-R1)/(RF-R0))/max(r, 1e-9))
-def eje(radio=1500., paso=6.):
+from tramos_geo import ALC, C1, plano
+def _g(la, lo): return plano(la, lo)
+def eje(radio=1700., paso=6.):
     """Eje del rio cada 'paso' metros, de aguas arriba (suroeste) a aguas abajo."""
     W = [np.array([_g(p["lat"], p["lon"]) for p in e["geometry"]]) for e in json.load(open("data/osm/agua.json", encoding="utf-8"))["elements"] if e.get("tags", {}).get("name") == "Río Guadalope" and e["tags"].get("waterway") == "river" and "geometry" in e]
-    L = max(W, key=len) if not W else next(w for w in sorted(W, key=len, reverse=True) if np.hypot(*(w-ALC).T).min() < 400); W = [w for w in W if w is not L]; ok = True
+    L = max(W, key=len) if not W else next(w for w in sorted(W, key=len, reverse=True) if np.hypot(*(w-ALC).T).min() < 600); W = [w for w in W if w is not L]; ok = True
     while ok:                                                      # une los trozos por los extremos, en el sentido de la corriente
         ok = False
         for i, w in enumerate(W):
@@ -28,23 +27,33 @@ def corte(P, Q):
             r, s = P[i+1]-P[i], Q[j+1]-Q[j]; D = r[0]*s[1]-r[1]*s[0]; w = Q[j]-P[i]
             if abs(D) > 1e-9 and 0 <= (w[0]*s[1]-w[1]*s[0])/D < 1 and 0 <= (w[0]*r[1]-w[1]*r[0])/D < 1: S.append((i, j))
     return S
-PUENTES = [("acceso_oeste", "n232_n211"), ("n232a_n211a", "a1409_n232a"), ("avda_aragon_norte", "ronda_belchite"), ("camino_via", "galan_bergua"), ("n211_n211a", "las_horcas")]
+# Fuera, los meandros salen aplastados por el cambio de escala: los dos extremos van dibujados a mano y cruzan las carreteras de frente
+ARRIBA = [(-50040, 49900), (-49950, 49720), (-49830, 49550), (-49720, 49430)]; ABAJO = [(-47440, 47960), (-47340, 47740), (-47260, 47480)]
+def al_fondo(G, alt, ancho=44, paso=2):
+    """Lleva el eje (un punto cada 74 m en OSM) al fondo del cauce del terreno real: camino de menor altura con giros suaves."""
+    u = np.gradient(G, axis=0); u /= np.hypot(*u.T)[:, None]; n = np.c_[-u[:, 1], u[:, 0]]; o = np.arange(-ancho, ancho+1, paso); H = alt(G[:, None]+n[:, None]*o[None, :, None]); H = H-H.min(1)[:, None]+np.abs(o)*.002
+    P = np.abs(o[:, None]-o[None])*.06; C = H[0]; V = []
+    for h in H[1:]: T = C[None]+P; k = T.argmin(1); V.append(k); C = T[np.arange(len(o)), k]+h
+    i = [int(C.argmin())]
+    for k in V[::-1]: i.append(int(k[i[-1]]))
+    return G+n*gaussian_filter1d(o[i[::-1]].astype(float), 2)[:, None]
 def rio(R):
-    """Eje ajustado a la red comprimida: solo cruza en los puentes que existen y se separa de rotondas, cruces y carreteras paralelas."""
-    G = eje(); t = cKDTree(G); L = {(e["de"], e["a"]): np.array(e["eje"], float) for e in R["enlaces"]}
-    G = G[455:1010].copy(); C = [(np.array(p["centro"]), {"R": 62., "G": 80., "E": 80.}.get(p["tipo"][0], 48.)) for p in R["piezas"]]; C = [(c, r if np.hypot(*(c-(-48450, 48195))) > 30 and np.hypot(*(c-(-48561, 48329))) > 30 else 50.) for c, r in C]
-    lado = {}
-    for k, x in L.items():                                         # de que lado queda el rio cuando no debe cruzar: el de la mayoria de sus puntos cercanos
-        if k in PUENTES: continue
+    """Eje del rio. Dentro de la ciudad, el real; fuera se separa de rotondas, cruces y carreteras que no cruza."""
+    G = eje(); k = np.flatnonzero(np.hypot(*(G-ALC).T) < C1); G = G[k[0]:k[-1]+1]       # al este sale unos metros del circulo y vuelve a entrar
+    import ciudad as CI; d = np.hypot(*(G-ALC).T) < C1; G = np.where(d[:, None], al_fondo(G, CI.alt), G)
+    P = np.vstack([ARRIBA, G, ABAJO]); s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; q = np.arange(0, s[-1], 6.); G = np.c_[np.interp(q, s, P[:, 0]), np.interp(q, s, P[:, 1])]
+    L = [np.array(e["eje"], float) for e in R["enlaces"]]; C = [(np.array(p["centro"]), {"R": 62., "G": 80., "E": 80.}.get(p["tipo"][0], 48.)) for p in R["piezas"]]; fuera = np.hypot(*(G-ALC).T) > C1+20; lado = {}
+    for k, x in enumerate(L):
+        if len(corte(x, G)) % 2: continue                          # la cruza de verdad: ahi va un puente
         d, j = cKDTree(x).query(G); c = d < 60
         if c.any(): u = np.gradient(x, axis=0)[j]; lado[k] = np.sign(np.sum((u[:, 0]*(G-x[j])[:, 1]-u[:, 1]*(G-x[j])[:, 0])[c])) or 1.
     for it in range(400):
         A = G.copy()
         for c, r in C:
-            v = G-c; d = np.hypot(*v.T); k = d < r; G[k] += v[k]/np.maximum(d[k], 1)[:, None]*(r-d[k])[:, None]*.5
+            v = G-c; d = np.hypot(*v.T); k = (d < r) & fuera; G[k] += v[k]/np.maximum(d[k], 1)[:, None]*(r-d[k])[:, None]*.5
         for q, s in lado.items():
-            x = L[q]; d, j = cKDTree(x).query(G); u = np.gradient(x, axis=0)[j]; u /= np.hypot(*u.T)[:, None]; n = np.c_[-u[:, 1], u[:, 0]]*s; h = ((G-x[j])*n).sum(1); k = (d < 70) & (h < 30) & (h > -60) & (np.abs(((G-x[j])*u).sum(1)) < 8); G[k] += n[k]*((30-h[k])*.4)[:, None]
-        G[1:-1] = .25*G[:-2]+.5*G[1:-1]+.25*G[2:]
+            x = L[q]; d, j = cKDTree(x).query(G); u = np.gradient(x, axis=0)[j]; u /= np.hypot(*u.T)[:, None]; n = np.c_[-u[:, 1], u[:, 0]]*s; h = ((G-x[j])*n).sum(1); k = (d < 70) & (h < 30) & (h > -60) & (np.abs(((G-x[j])*u).sum(1)) < 8) & fuera; G[k] += n[k]*((30-h[k])*.4)[:, None]
+        S = .25*G[:-2]+.5*G[1:-1]+.25*G[2:]; k = fuera[1:-1]; G[1:-1][k] = S[k]
         if it > 60 and np.abs(G-A).max() < .02: break
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(G, axis=0).T))]; q = np.arange(0, s[-1], 6.); return np.c_[np.interp(q, s, G[:, 0]), np.interp(q, s, G[:, 1])]
 if __name__ == "__main__":
@@ -59,4 +68,4 @@ if __name__ == "__main__":
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(11, 11)); [ax.plot(*np.array(e["eje"]).T, "k", lw=2) for e in R["enlaces"]]; ax.plot(*eje().T, c="#9cf", lw=1); ax.plot(*G.T, c="b", lw=3)
     for b in json.load(open("data/tramo_vestido.json", encoding="utf-8"))["edificios"]: ax.fill(*np.array(b["planta"]).T, c="#c96")
-    ax.set_xlim(-49500, -47700); ax.set_ylim(49300, 47500); ax.set_aspect("equal"); fig.tight_layout(); fig.savefig("salida/rio.png", dpi=75)
+    ax.set_xlim(-50700, -46900); ax.set_ylim(50200, 46400); ax.set_aspect("equal"); fig.tight_layout(); fig.savefig("salida/rio.png", dpi=75)

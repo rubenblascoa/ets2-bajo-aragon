@@ -166,7 +166,7 @@ for e in J("data/osm/alcaniz_vias.json"):
     p = np.array([ll(g["lat"], g["lon"]) for g in e["geometry"]]); un = t.get("oneway") == "yes" or t.get("junction") == "roundabout"; ca = int(float((t.get("lanes") or "0").split(";")[0]))
     w = 6. if "Andrade" in t.get("name", "") and not un else ca*3.5+.6 if ca else ANCHO[hw]*(.62 if un and hw != "service" else 1)
     if t.get("junction") == "roundabout": w = max(w, 7.) if ca != 1 else 5.5
-    VIAS.append(dict(p=p, w=w, un=un, hw=hw, n=t.get("name", ""), rot=t.get("junction") == "roundabout", ref=t.get("ref", ""), ca=ca))
+    VIAS.append(dict(id=e["id"], p=p, w=w, un=un, hw=hw, n=t.get("name", ""), rot=t.get("junction") == "roundabout", ref=t.get("ref", ""), ca=ca))
 def tira(p, paso=2.):
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; k = max(2, int(s[-1]/paso)+1); q = np.linspace(0, s[-1], k); return np.stack([np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 1])], 1), q
 for v in VIAS:

@@ -1,10 +1,29 @@
 cruce;hacia;carretera;destinos
+acceso_oeste;tev7033;N-232;Híjar|Zaragoza
+acceso_oeste;poligono_norte;N-232a;Alcañiz
+acceso_oeste;s_n232_oeste;N-232;Castellón|Tarragona
+acceso_oeste;a2405;N-211;Calanda|Teruel
 poligono_norte;acceso_oeste;N-232;Zaragoza|Teruel
-poligono_norte;gasolinera;;Alcañiz|centro ciudad
+poligono_norte;gasolinera;N-232a;Alcañiz|centro ciudad
 poligono_norte;corte;;polígono industrial
-avda_zaragoza;gasolinera;N-232;Zaragoza
-avda_zaragoza;n232a_n211a;N-211;Caspe|centro ciudad
-n232a_n211a;avda_zaragoza;N-232;Zaragoza
-n232a_n211a;ronda_belchite;N-211;Caspe
-n232a_n211a;a1409_n232a;N-232;Castellón|centro ciudad
-n232a_n211a;te35_tev7032;TE-V-7032;Valmuel
+tev7033;te35;N-232;Híjar|Zaragoza
+tev7033;te35_tev7033;A-2404;Puigmoreno|Valmuel
+tev7033;acceso_oeste;N-232;Alcañiz|Castellón
+te35;a1415;N-232;Híjar|Zaragoza
+te35;te35_tev7033;TE-35;Puigmoreno
+te35;tev7033;N-232;Alcañiz|Castellón
+a1415;zaragoza;N-232;Híjar|Zaragoza
+a1415;te35;N-232;Alcañiz|Castellón
+a1415;a1415_tev1336;A-1415;
+n232_n211;s_n232_este;N-232;Zaragoza|Teruel
+n232_n211;a2407_n232;N-232;Castellón|Tarragona
+n232_n211;acceso_este;N-232a;Alcañiz|Caspe
+acceso_este;s_ronda_sur;N-232a;Alcañiz
+acceso_este;las_horcas;N-211;Caspe|Lleida
+acceso_este;n232_n211;N-232;Castellón|Zaragoza
+las_horcas;almazara;;Las Horcas
+las_horcas;s_morella;N-211;Caspe|Lleida
+las_horcas;acceso_este;N-232;Alcañiz|Castellón
+a2405;acceso_oeste;N-211;Alcañiz|Zaragoza
+a2405;a1408;N-211;Calanda|Teruel
+a2405;a2405_a1409;A-2405;

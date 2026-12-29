@@ -30,7 +30,8 @@ def bloque(T, x0, x1, y, via, dest):
     for d in dest: T.texto(d, min(.32, (x1-x0)/(.56*len(d))), x0, y, x1, y-.35); y -= .36
 os.makedirs("mod/def/sign/board", exist_ok=True); os.makedirs("mod/def/sign/template", exist_ok=True); L = []
 for n, p in PZ.items():
-    if p["tipo"][0] != "R" or not any(k[0] == n for k in D): continue
+    if not any(k[0] == n for k in D): continue
+    glorieta = p["tipo"][0] == "R"
     B = []                                                         # brazos: vecino, rumbo de salida, eje desde la rotonda
     for e in R["enlaces"]:
         for a, b, x in ((e["de"], e["a"], e["eje"]), (e["a"], e["de"], e["eje"][::-1])):
@@ -38,7 +39,8 @@ for n, p in PZ.items():
     for j, (b, v, x) in enumerate(B):
         s = np.r_[0, np.cumsum(np.hypot(*np.diff(x, axis=0).T))]
         if b == "corte" or s[-1] < 60: continue
-        T = Tablero(f"{len(L):02d}"); T.marco("frame_white1_round_es", .02, AL-.03, AN-.05, .03); T.dibujo("roundabout_es", 1.2, 2.2, 2.04, 1.36); T.dibujo("arrow_tail_vertical_es", 1.39, 1.42, 1.85, .83); hay = 0
+        T = Tablero(f"{len(L):02d}"); T.marco("frame_white1_round_es", .02, AL-.03, AN-.05, .03); hay = 0
+        if glorieta: T.dibujo("roundabout_es", 1.2, 2.2, 2.04, 1.36); T.dibujo("arrow_tail_vertical_es", 1.39, 1.42, 1.85, .83)
         for i, (c, w, _) in enumerate(B):
             if i == j or (n, c) not in D: continue
             g = math.degrees(math.atan2(-v[0]*w[1]+v[1]*w[0], -v@w)); via, dest = D[n, c]; hay += 1       # 0 de frente, positivo a la derecha
@@ -48,6 +50,17 @@ for n, p in PZ.items():
         if not hay: continue
         q = min(62, s[-1]*.55); o = np.array([np.interp(q, s, x[:, 0]), np.interp(q, s, x[:, 1])]); u = np.array([np.interp(q-3, s, x[:, 0]), np.interp(q-3, s, x[:, 1])])-o; u /= np.hypot(*u)
         T.guarda(); pos = o+np.array([-u[1], u[0]])*9.4; L.append(dict(plantilla=f"ba11_{T.n}", cruce=n, viene=b, x=round(float(pos[0]), 2), z=round(float(pos[1]), 2), rumbo=u.round(4).tolist()))
+def ruta(r):
+    """Cartel de confirmacion (S-600): numero de la carretera y distancias."""
+    e = next(e for e in R["enlaces"] if (e["via"], e["de"], e["a"]) == (r["via"], r["de"], r["a"])); x = np.array(e["eje"]); s = np.r_[0, np.cumsum(np.hypot(*np.diff(x, axis=0).T))]; q = float(r["donde"])*s[-1]
+    o, w = (np.array([np.interp(v, s, x[:, 0]), np.interp(v, s, x[:, 1])]) for v in (q, q+3)); u = (w-o)/np.hypot(*(w-o))*(1 if r["sentido"] == "ida" else -1)
+    T = Tablero(f"{len(L):02d}"); T.marco("frame_white1_round_es", .02, AL-.03, AN-.05, .03); c = r["numero"]; m = AN/2; a = .27*len(c)+.2
+    T.marco("frame_red_es", m-a/2, 3.8, m+a/2, 3.2); T.texto(c, .5, m-a/2, 3.8, m+a/2, 3.2, color=16777215)
+    for i, l in enumerate(r["lineas"].split("|")):
+        n, _, km = l.rpartition(" ") if l[-1].isdigit() else (l, "", ""); y = 2.75-i*1.15
+        T.texto(n, .5, .2, y, 2.4, y-.65, lado="left"); km and T.texto(km, .5, 2.3, y, AN-.2, y-.65, lado="right")
+    T.guarda(); pos = o+np.array([-u[1], u[0]])*9.4; L.append(dict(plantilla=f"ba11_{T.n}", cruce=r["a"], viene=r["de"], x=round(float(pos[0]), 2), z=round(float(pos[1]), 2), rumbo=u.round(4).tolist()))
+for r in csv.DictReader(open("data/carteles_ruta.csv", encoding="utf-8"), delimiter=";"): ruta(r)
 for t, u in (("board", "sign_board"), ("template", "sign_template")):
     open(f"mod/def/sign/{t}s.ba11.sii", "w", newline="\n").write("SiiNunit\n{\n"+"".join(f'{u}_def : sign_{"templ" if t == "template" else t}.{c["plantilla"]} {{\n path: "/def/sign/{t}/{c["plantilla"]}.sii"\n}}\n\n' for c in L)+"}\n")
 json.dump(L, open("data/carteles.json", "w", encoding="utf-8"), indent=0); print(len(L), "carteles:", [(c["cruce"], c["viene"]) for c in L])

@@ -124,7 +124,7 @@ class CiudadReal
 
     public void Poner(Map m, string juegoDir)
     {
-        var P = new Dictionary<string, Prefab>(); int nr = 0; float peor = 0; Corridas(); var antes = m.Nodes.Values.ToHashSet();
+        var P = new Dictionary<string, Prefab>(); int nr = 0, np = 0; float peor = 0; var Calles = new List<List<Road>>(); Corridas(); var antes = m.Nodes.Values.ToHashSet();
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
         {
             var t = z.GetProperty("t").GetString(); var d = Pieza(z); var o = Pun(z.GetProperty("centro")); var p = Prefab.Add(m, o + d.Nodes[0].Position, t, d, Rumbo(d.Nodes[0].Direction)); p.Variant = "default"; p.Look = "default"; p.Boundary = false;
@@ -144,14 +144,42 @@ class CiudadReal
                 var n = i < l.Count ? l[i].Node : l[^1].ForwardNode; bool boca = i == 0 && a != null || i == Q.Count - 1 && b != null; var s = Q[Math.Min(i + 1, Q.Count - 1)] - Q[Math.Max(i - 1, 0)]; float cuesta = boca ? 0 : MathF.Atan2(s.Y, new Vector2(s.X, s.Z).Length());
                 n.FreeRotation = true; n.Rotation = Quaternion.CreateFromYawPitchRoll(MathF.Atan2(-D[i].X, -D[i].Z), cuesta, 0);
             }
-            foreach (var r in l) { r.Right.Look = "default"; r.Right.Variant = "no_lanes"; r.Boundary = false; r.ShowInUiMap = true; r.Resolution = RoadResolution.Normal; r.Recalculate(); r.Left.Terrain.Size = r.Right.Terrain.Size = 0; nr++; }
+            var aire = v.GetProperty("aire").EnumerateArray().Select(q => q.GetBoolean()).ToList(); if (aire.Count != l.Count) throw new InvalidDataException("puentes: no casan los tramos");
+            for (int i = 0; i < l.Count; i++)
+            {
+                var r = l[i]; r.Right.Look = "default"; r.Right.Variant = "no_lanes"; r.Boundary = false; r.ShowInUiMap = true; r.Resolution = RoadResolution.Normal;
+                if (aire[i]) { if (un != 0) throw new InvalidDataException("puente de sentido unico: sin hacer"); Zona.Puente(r); np++; }
+                r.Recalculate(); r.Left.Terrain.Size = r.Right.Terrain.Size = 0; nr++;
+            }
+            Calles.Add(l);
         }
-        if (peor > .05f) throw new InvalidDataException($"una boca de cruce queda a {peor:F2} m de su sitio");
-        int nm = 0; foreach (var f in new[] { "colocacion.json", "suelo.json" }) foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, f))).RootElement.EnumerateArray())
+        // las 8 salidas: la calle y la carretera de fuera comparten nodo. Manda el rumbo de fuera, que ya lleva su cuesta
+        int unidas = 0, limites = 0; var L50 = JsonDocument.Parse(File.ReadAllText("data/velocidades.json")).RootElement.GetProperty("ciudad");
+        foreach (var s in JsonDocument.Parse(File.ReadAllText("data/salidas_ciudad.json")).RootElement.EnumerateObject())
         {
+            var l = Calles[s.Value.GetProperty("calle").GetInt32()]; bool ini = s.Value.GetProperty("punta").GetString() == "a"; var mio = ini ? l[0].Node : l[^1].ForwardNode; var otro = antes.MinBy(n => Vector3.Distance(n.Position, mio.Position)); float d = Vector3.Distance(otro.Position, mio.Position);
+            if (d > .3f) { if (Zona.Sin("salidas")) continue; throw new InvalidDataException($"{s.Name}: la carretera de fuera queda a {d:F2} m de la calle ({mio.Position} y {otro.Position})"); }
+            var r = otro.Rotation; otro.Merge(mio); otro.FreeRotation = true; otro.Rotation = r; (ini ? l[0] : l[^1]).Recalculate(); unidas++;
+            if (L50.GetProperty(s.Name).GetInt32() is var lim && lim < 90) { var f = s.Value.GetProperty("fuera"); var h = -new Vector3(N(f[0]), 0, N(f[1])); Zona.Limitar(m, otro.Position + h * 6 + new Vector3(-h.Z, 0, h.X) * 6.4f, h, lim); }
+        }
+        // 50 en las calles; las travesias de la N-232 y la N-211 siguen a 90. Pasillos de hasta 5 trozos, como fuera
+        int cv = 0; foreach (var v in red.GetProperty("vias").EnumerateArray())
+        {
+            var l = Calles[cv++]; if (v.GetProperty("hw").GetString().StartsWith("trunk")) continue; float w = MathF.Max(3.5f, N(v.GetProperty("w")) / 2 + .5f); var X = l.Select(r => r.Node).Append(l[^1].ForwardNode).Select(n => (p: n.Position, d: Vector3.Normalize(Vector3.Transform(-Vector3.UnitZ, n.Rotation) with { Y = 0 }))).ToList();
+            for (int i = 0; i < X.Count - 1; i += 5)
+            {
+                int k = Math.Min(i + 5, X.Count - 1); var q = X.GetRange(i, k - i + 1).Select((x, j) => (p: x.p + x.d * (j == 0 && i == 0 ? -9 : j == 0 ? -.5f : i + j == X.Count - 1 ? 9 : 0), n: new Vector3(-x.d.Z, 0, x.d.X) * w)).ToList();
+                var z = TrafficArea.Add(m, [.. q.Select(x => x.p + x.n), .. q.AsEnumerable().Reverse().Select(x => x.p - x.n)], "limit_50"); Comun.Caja(z, 120); limites++;
+            }
+        }
+        Console.WriteLine($"ciudad: {unidas} salidas unidas a las carreteras; {limites} pasillos a 50");
+        if (peor > .05f) throw new InvalidDataException($"una boca de cruce queda a {peor:F2} m de su sitio");
+        int nm = 0, fuera = 0; foreach (var f in new[] { "colocacion.json", "suelo.json" }) foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, f))).RootElement.EnumerateArray())
+        {
+            if (new Vector2(N(q.GetProperty("x")), N(q.GetProperty("z"))).Length() > (f == "suelo.json" ? 1400 : 1295)) { fuera++; continue; }
             var o = Model.Add(m, Dir(N(q.GetProperty("x")), -N(q.GetProperty("z"))) + new Vector3(tx, N(q.GetProperty("y")) - baja, tz), q.GetProperty("t").GetString(), "default", "default"); o.Node.Rotation = giro; o.ViewDistance = 1400; Comun.Caja(o, N(q.GetProperty("r")) + 10); nm++;
         }
-        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras invisibles y {nm} modelos"); Terreno(m); Arboles(m, juegoDir);
+        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m); Arboles(m, juegoDir);
         // la ciudad se anade despues del repaso general: aqui recibe su pais y su caja
         foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
     }
@@ -162,6 +190,7 @@ class CiudadReal
         var f = Path.Combine(dir, "arboles.json"); if (!File.Exists(f)) return; using var j = new Juego(juegoDir); var r = JsonDocument.Parse(File.ReadAllText(f)).RootElement; var M = r.GetProperty("modelos").EnumerateObject().Select(x => (n: x.Name, v: Bulto(j, x.Value[0].GetString()))).ToList(); int k = 0; var S = new List<float>(); var G = new Dictionary<(int, int), Compound>();      // en grupos de 40 m: el juego avisa si hay miles de objetos sueltos a la vista
         foreach (var a in r.GetProperty("arboles").EnumerateArray())
         {
+            if (new Vector2(N(a[0]), N(a[1])).Length() > 1295) continue;
             var L = M.Where(x => x.n[5] == "hpc"[a[4].GetInt32()]).ToList(); var (n, v) = L[(k * 7 + a[5].GetInt32()) % L.Count]; float e = Math.Clamp(N(a[3]) * 1.35f / v.X, .55f, 1.35f); S.Add(v.Y * e);
             var pa = Pun(a) - new Vector3(0, .1f, 0); var cg = ((int)MathF.Floor(pa.X / 40), (int)MathF.Floor(pa.Z / 40)); if (!G.TryGetValue(cg, out var gr)) { G[cg] = gr = Compound.Add(m, pa); gr.ViewDistance = 400; }
             var o = Model.Add(gr, pa, n, "default", "default"); o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, N(a[5]) * MathF.PI / 180); o.Scale = new(e, e, e); o.ViewDistance = 400; ((Node)o.Node).ForwardCountry = ((Node)o.Node).BackwardCountry = 42; Comun.Caja(o, v.Y * e + 2); k++;
@@ -179,7 +208,8 @@ class CiudadReal
     void Terreno(Map m)
     {
         using var r = new BinaryReader(File.OpenRead(Path.Combine(dir, "terreno.bin"))); int nl = r.ReadInt32(), ny = r.ReadInt32(), nx = r.ReadInt32(); float x0 = r.ReadSingle(), y0 = r.ReadSingle(); var Z = new float[ny, nx]; for (int j = 0; j < ny; j++) for (int i = 0; i < nx; i++) Z[j, i] = r.ReadSingle(); const int F = 9, K = 16;
-        float A(int j, int i) => Z[Math.Clamp(j, 0, ny - 1), Math.Clamp(i, 0, nx - 1)]; Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
+        // pasado el borde de la ciudad el terreno se hunde: alli sigue el de fuera
+        float A(int j, int i) { j = Math.Clamp(j, 0, ny - 1); i = Math.Clamp(i, 0, nx - 1); float d = new Vector2(x0 + i * 4, y0 + j * 4).Length() - 1306; return Z[j, i] - (d > 0 ? .4f + d * .8f : 0); } Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
         for (int k = 0; k < nl; k++)
         {
             int j0 = r.ReadInt32(), i0 = r.ReadInt32(); var o = V(j0, i0); var t = TruckLib.ScsMap.Terrain.Add(m, o, o + Dir(0, 63.99f), "ibe_19", 47, 47); t.StepSize = StepSize.Meters4; t.AdaptiveTessellation = false; t.Boundary = false; t.ViewDistance = 950; t.Recalculate(); Vector3 lo = new(1e9f), hi = new(-1e9f);

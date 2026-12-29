@@ -73,11 +73,11 @@ static class Generador
         Console.WriteLine($"otros modelos a menos de 500 m de la red: {otros.Count} {string.Join(" ", otros.Take(8).Select(t => $"{t.x.Name}@{t.d:F0}"))}");
         zona.LineasAutovia([.. ramal.OfType<Road>().Where(r => r.RoadType == "ibe6"), .. enlace]);
 
-        var ci = CityArea.Add(m, new(-48760, zona.Altura(-48760, 48500), 48500), "ba11_alcaniz", 900, 1000); ci.ShowInUi = ci.TriggerVisit = true;
+        var ci = CityArea.Add(m, new(-48830.8f, 25, 48301.6f), "ba11_alcaniz", 2600, 2600); ci.ShowInUi = ci.TriggerVisit = true;
 
         foreach (var n in m.Nodes.Values) n.ForwardCountry = n.BackwardCountry = 42;
         ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0;
-        foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 510, Model mm when mm.Name == "1143" => 700, _ => 40 });
+        foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 1500, Model mm when mm.Name == "1143" => 700, _ => 40 });
         zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m, carpetaJuego);
 
         var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false); Insercion.RepartirNodos(Path.Combine(tmp, "t"), m);

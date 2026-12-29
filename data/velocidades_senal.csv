@@ -1,7 +1,2 @@
 via,de,a,desde,hasta,sentido,limite,fuente
-N-232,acceso_oeste,n232_n211,0.898,1.0,vuelta,70,"señales R-301 vistas en vídeo aLLAy9NP_SM (70 en el km 131,18 y 90 en el 131,97), sitio aproximado"
-N-232a,avda_zaragoza,n232a_n211a,0,1,ambos,50,travesía sin señal localizada: 50 (RGC art. 50)
-N-232a,n232a_n211a,a1409_n232a,0,1,ambos,50,travesía sin señal localizada: 50 (RGC art. 50)
-N-232a,a1409_n232a,avda_aragon_sur,0,1,ambos,50,travesía sin señal localizada: 50 (RGC art. 50)
-N-232a,avda_aragon_sur,ronda_sur,0,1,ambos,50,travesía sin señal localizada: 50 (RGC art. 50)
-N-211a,camino_via,galan_bergua,0,1,ambos,50,travesía sin señal localizada: 50 (RGC art. 50)
+N-232,n232_n211,s_n232_este,0,0.26,ida,70,"señales R-301 vistas en vídeo aLLAy9NP_SM (70 en el km 131,18 y 90 en el 131,97), sitio aproximado"
