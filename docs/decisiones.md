@@ -117,3 +117,11 @@
 
 ## 023 - Etapa 5B, perfeccionar con imágenes reales (2026-12-29, pedida por Rubén)
 - **Decisión:** etapa nueva entre la 5 y la 6, sitio por sitio y empezando por la entrada de Alcañiz. Texto en [encargos.md](encargos.md).
+
+## 024 - Nombres de Alcañiz en el mapa del juego (2026-12-29, pedida por Rubén)
+- **Decisión:** calles principales, polígonos, castillo, río y las cuatro entradas salen con su nombre en el mapa y en el navegador. Lista editable: `data/nombres_mapa.csv`.
+- **Límite del juego:** cada rótulo se dibuja en un cuadrado fijo de unos 37 píxeles. Por eso van en dos o tres líneas, abreviados, y se esconden al alejar el zoom. Cambiar ese tamaño obligaría a sustituir `map_data.sii`, que afecta a toda Europa y chocaría con ProMods.
+
+## 025 - Río Guadalope (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
+- **Decisión:** el río sigue su trazado real, movido lo justo para cruzar las carreteras solo en sus cinco puentes. Agua marrón, la que SCS usa en los ríos de esta zona.
+- **Simplificado:** dos láminas de agua planas con un azud, porque el juego solo admite tres alturas de agua a la vez. Los dos extremos están cortados y tapados con arbolado. Los puentes son todos del mismo modelo; los reales quedan para la 5B.

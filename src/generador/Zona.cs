@@ -98,7 +98,7 @@ sealed class Zona(Map m, Juego juego, string red)
             giros.Clear();
             for (int i = 0; i < l.Count; i++)
             {
-                var r = l[i]; r.Right.Look = acera ? "2_ibe" : "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera ? "ibe_sw_3m_a" : "ibe_sh_15";
+                var r = l[i]; r.Right.Look = acera ? "2_ibe" : "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera && !T[i].GetProperty("aire").GetBoolean() ? "ibe_sw_3m_a" : T[i].GetProperty("aire").GetBoolean() ? "ibe_sh_asp" : "ibe_sh_15";
                 if (de == "zaragoza" && Sin("muestra")) Muestra(r, i);
                 r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
                 foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })
@@ -133,7 +133,25 @@ sealed class Zona(Map m, Juego juego, string red)
         {
             var q = Model.Add(m, new(o[1].GetSingle(), o[2].GetSingle(), o[3].GetSingle()), o[0].GetString(), o[0].GetString() is "ibe_1l013" or "ibe_1l015" ? "roofed" : "default", "default"); q.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, o[4].GetSingle()); q.ViewDistance = 500; objetos++;
         }
-        Console.WriteLine($"paisaje: {postes} vanos de tendido y {objetos} objetos");
+        Terrain rio = null; int agua = 0; var A = v.GetProperty("agua").EnumerateArray().Select(V).ToList();
+        for (int i = 1; i < A.Count; i++)
+        {   // como el unico rio de SCS en la zona: material 182, paso 16. Las orillas tapan lo que sobra de ancho
+            rio = rio == null || A[i].Y != A[i - 1].Y ? Terrain.Add(m, A[i - 1] with { Y = A[i].Y }, A[i], "182", 20, 20) : rio.Append(A[i], "182", 20, 20); rio.StepSize = StepSize.Meters16; rio.Left.Terrain.Noise = rio.Right.Terrain.Noise = TerrainNoise.Percent0; rio.Boundary = false; rio.TerrainShadows = false; rio.ViewDistance = 700; agua++;
+        }
+        foreach (var t in m.MapItems.Values.OfType<Terrain>().Where(t => t.Right.Terrain.QuadData.BrushMaterials.Any(b => b.Name.ToString() == "182"))) Comun.Caja(t, 24);      // sin caja el juego no lo dibuja
+        Console.WriteLine($"rio: {agua} tramos de agua"); Console.WriteLine($"paisaje: {postes} vanos de tendido y {objetos} objetos");
+    }
+
+    // Nombres de calles, poligonos y entradas en el mapa del juego (data/rotulos.json). Las marcas dicen con que zoom se esconden
+    public void Nombres(string fichero)
+    {
+        int n = 0;
+        foreach (var r in JsonDocument.Parse(File.ReadAllText(fichero)).RootElement.EnumerateArray())
+        {
+            float x = r.GetProperty("x").GetSingle(), z = r.GetProperty("z").GetSingle(); var o = MapOverlay.Add(m, new(x, Altura(x, z), z), OverlayType.RoadName); o.Look = r.GetProperty("look").GetString();
+            Rotulos.Poner(o, r.GetProperty("marcas").GetUInt32()); n++;
+        }
+        Console.WriteLine($"nombres en el mapa: {n}");
     }
 
     public void Arcenes() { if (!Sin("muestra") && !Sin("arcen")) Arcen.Poner(m, Vias, j.GetProperty("enlaces"), (de, a) => Aceras.Contains((de, a)), (de, a) => Farolas.Contains((de, a))); }
@@ -251,7 +269,10 @@ sealed class Zona(Map m, Juego juego, string red)
         foreach (var e in v.GetProperty("edificios").EnumerateArray())
         {
             var o = Model.Add(m, new(e.GetProperty("x").GetSingle(), alturas[i++] + .05f, e.GetProperty("z").GetSingle()), e.GetProperty("modelo").GetString(), e.GetProperty("variante").GetString(), e.GetProperty("aspecto").GetString());
-            o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, e.GetProperty("giro").GetSingle()); o.ViewDistance = (ushort)e.GetProperty("vista").GetInt32();
+            o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, e.GetProperty("giro").GetSingle()); o.ViewDistance = (ushort)e.GetProperty("vista").GetInt32(); 
+            if (e.GetProperty("s").GetSingle() < 0)      // el cerro se ve desde tan lejos como el castillo: si no, de lejos el castillo flota
+                foreach (var t in m.MapItems.Values.OfType<Terrain>())
+                { var ca = Comun.LeerCaja(t); var pc = o.Node.Position; if (ca.Minimums[0] < pc.X + 80 && ca.Maximums[0] > pc.X - 80 && ca.Minimums[2] < pc.Z + 80 && ca.Maximums[2] > pc.Z - 80) t.ViewDistance = Math.Max(t.ViewDistance, o.ViewDistance); }
         }
         foreach (var f in v.GetProperty("farolas").EnumerateArray())
         {

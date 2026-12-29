@@ -1,0 +1,31 @@
+SiiNunit
+{
+overlay_def : .overlay
+{
+	road_names[]: "ba11_00"
+	road_names[]: "ba11_01"
+	road_names[]: "ba11_02"
+	road_names[]: "ba11_03"
+	road_names[]: "ba11_04"
+	road_names[]: "ba11_05"
+	road_names[]: "ba11_06"
+	road_names[]: "ba11_07"
+	road_names[]: "ba11_08"
+	road_names[]: "ba11_09"
+	road_names[]: "ba11_10"
+	road_names[]: "ba11_11"
+	road_names[]: "ba11_12"
+	road_names[]: "ba11_13"
+	road_names[]: "ba11_14"
+	road_names[]: "ba11_15"
+	road_names[]: "ba11_16"
+	road_names[]: "ba11_17"
+	road_names[]: "ba11_18"
+	road_names[]: "ba11_19"
+	road_names[]: "ba11_20"
+	road_names[]: "ba11_21"
+	road_names[]: "ba11_22"
+	road_names[]: "ba11_23"
+	road_names[]: "ba11_24"
+}
+}

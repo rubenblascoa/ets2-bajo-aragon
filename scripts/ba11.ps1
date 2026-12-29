@@ -21,9 +21,11 @@ $env:PYTHONIOENCODING = 'utf-8'
 Paso 'Red'        { python scripts\red\red.py > salida\red.txt }
 Paso 'Vecinos'    { & $Dotnet $Ba11 volcar $Juego salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012 > salida\volcar.txt }
 Paso 'Vestir'     { python scripts\tramo\vestir.py > salida\vestir.txt; if (-not $LASTEXITCODE) { python scripts\tramo\casco.py > salida\casco.txt } }
+Paso 'Rotulos'    { python scripts\red\rotulos.py > salida\rotulos.txt }
 Paso 'Relieve'    { python scripts\red\relieve.py > salida\relieve.txt }
 Paso 'Solapes'    { python scripts\red\solapes.py }
 Paso 'Matorral'   { python scripts\red\matorral.py }
+Paso 'Rio'        { python scripts\red\fondo.py }
 Paso 'Velocidad'  { python scripts\red\velocidad.py > salida\velocidad.txt }
 Paso 'Carteles'   { python scripts\red\carteles.py > salida\carteles_red.txt }
 Paso 'Generar'    { & $Dotnet $Ba11 generar $Juego data\ruta_escala.json salida\relieve.json salida\relieve.bin data\velocidades.json mod $montado }

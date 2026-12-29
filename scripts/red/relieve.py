@@ -9,7 +9,7 @@ import scipy.sparse as sp
 from scipy.sparse.linalg import spsolve
 sys.path[:0] = ["scripts/datos", "scripts/red"]
 from geo import utm
-import usos as US
+import usos as US, rio as RI
 from tramos_geo import ALC, J, K, R0, R1, RF
 sys.stdout.reconfigure(encoding="utf-8")
 ENLACE = np.array([-50126.4, 45997.4]); Y0 = 1.0       # donde acaba la autovia cortada de SCS y su altura; se corrige con la red
@@ -81,6 +81,14 @@ def resolver(R):
     for i, e in enumerate(E):
         f = [(j, medio+GALIBO*.6) for j in range(jv-9, jv+10)] if i == iv else [(j, medio-GALIBO*.4) for j in range(ja-9, ja+10)] if i == ia else []
         y, m = rasante(X[i], Y0 if e["de"] == "zaragoza" else h.get(e["de"]), h.get(e["a"]), f); Y.append(y); e["pendiente"] = round(float(m), 4)
+    G = RI.rio(R); puentes = []                                    # rio: el agua baja siempre hacia el este y pasa 5 m por debajo de cada puente
+    d = np.gradient(G, axis=0); d /= np.hypot(*d.T)[:, None]; n = np.c_[-d[:, 1], d[:, 0]]; w = np.min([campo(G+n*l) for l in (-24, -12, 0, 12, 24)], 0)-2.2
+    for i, x in enumerate(X):
+        for j, k in RI.corte(x, G): puentes.append((i, j)); w[max(k-5, 0):k+6] = np.minimum(w[max(k-5, 0):k+6], Y[i][j]-5.2)
+    w = np.minimum.accumulate(w); azud = min(range(25, len(w)-20, 8), key=lambda k: (w[:k]-w[k-1]).sum()+(w[k:]-w[-1]).sum())
+    w[:azud], w[azud:] = w[azud-1], w[-1]; print("rio: dos remansos a", round(float(w[0]), 1), "y", round(float(w[-1]), 1), "m; azud en", G[azud].round())      # el juego solo admite 3 alturas de agua a la vez
+    global RIO
+    RIO = dict(eje=G, t=cKDTree(G), y=w, puentes=puentes)
     return X, Y, h, h0, dict(variante=iv, a1409=ia, jv=jv, ja=ja, libre=float(Y[iv][jv]-Y[ia][ja]))
 
 # --- losetas de terreno -----------------------------------------------------------------------------------------
@@ -93,6 +101,7 @@ def mezcla(p, inc, d0, tr=None):
     if PLANTAS is not None: u = (1-c)*suave(1.45-PLANTAS.query(p.reshape(-1, 2))[0].reshape(d0.shape)/22+.15*r)
     k = (1-c)*(1-g)*(1-u); W = W*k[..., None]; W[..., US.TIERRA] += c*(1-u); fr = suave((25-d0)/7+.2*r)                                       # delante de las fachadas, asfalto; detras, grava
     W[..., US.URBANO] += g*(1-c)*(1-u)+u*(1-fr); W[..., US.ASFALTO] += u*fr
+    dr = RIO["t"].query(p.reshape(-1, 2))[0].reshape(d0.shape); o = suave((26-dr)/6)*(d0 > 9); W *= (1-o)[..., None]; W[..., US.RIBERA] += o     # orillas con cañas
     lejos = suave((d0-15)/4)*(1-c); h = (np.floor(p[..., 0]/17).astype(np.int64)*73856093 ^ np.floor(p[..., 1]/13).astype(np.int64)*19349663) % 100      # detras de las casas: patios, huertos y solares
     for cl, m in ((US.TIERRA, h < 34), (US.HIERBA, (h >= 34) & (h < 52)), (US.PASTO, (h >= 52) & (h < 70))):
         q = (W[..., US.URBANO]+W[..., US.ASFALTO])*lejos*m; W[..., US.URBANO] *= 1-lejos*m; W[..., US.ASFALTO] *= 1-lejos*m; W[..., cl] += q
@@ -102,6 +111,7 @@ def _puntos(q): a, b, c, d = np.array(q); return np.array([a+(b-a)*u+(d-a)*v for
 CASTILLO = np.array([[b["x"], b["z"]] for b in VES["edificios"] if b["s"] < 0][0])
 PL = [_puntos(b["planta"] if b["s"] >= 0 else np.mean(b["planta"], 0)+(np.array(b["planta"])-np.mean(b["planta"], 0))*1.15) for b in VES["edificios"]]; PLANTAS = cKDTree(np.vstack([q for q, b in zip(PL, VES["edificios"]) if b["s"] >= 0]))
 CERRO = 9.                                                         # el cerro del castillo, 9 m mas alto que a escala 1:2, para que se vea por encima de los tejados (decision 022)
+RIO = None; CAUCE, PUENTE = 8., 30.                                # medio ancho del agua y media luz de los puentes
 class Suelo:
     """Altura del terreno en cualquier punto: cerca de la carretera va a su cota y se funde con el relieve."""
     def __init__(s, X, Y, R, paso):
@@ -109,6 +119,8 @@ class Suelo:
         for i, (x, y) in enumerate(zip(X, Y)):
             ok = np.ones(len(x), bool)
             if i == paso["variante"]: ok = np.hypot(*(x-X[paso["a1409"]][paso["ja"]]).T) > 21     # bajo el tablero manda la carretera de abajo
+            for ii, j in RIO["puentes"]:
+                if ii == i: ok &= np.hypot(*(x-x[j]).T) > PUENTE-2           # bajo los puentes del rio manda el cauce
             P.append(x[ok]); Hh.append(y[ok]); An.append(np.full(ok.sum(), 0.))
         for p in R["piezas"]:
             c = np.array(p["centro"]); y = R["alturas"][p["nombre"]]; g = p["giro"]; G = np.array([[math.cos(g), -math.sin(g)], [math.sin(g), math.cos(g)]])
@@ -132,6 +144,8 @@ class Suelo:
         y = np.where(S > 0, (w*s.H[k]).sum(1)/np.maximum(S, 1e-30), g); z = (w*s.pz[k]).sum(1)/np.maximum(S, 1e-30); d0 = np.where(ok[:, 0], d[:, 0], 1e9)
         an = np.clip(3.2*np.abs(y-g), 22, 200); h = y+(g-y)*suave((d0-MEDIA-4)/an)
         dv, kv = s.vt.query(f, k=6); h = np.minimum(h, (s.vh[kv]+.02+np.maximum(dv-MEDIA-9, 0)*2).min(1))      # ninguna explanada ni ladera pasa de este talud junto a una calzada
+        dr, kr = RIO["t"].query(f); orilla = RIO["y"][kr]-1.6+np.maximum(dr-CAUCE, 0)*.55; cw = suave((dv[:, 0]-7)/6)
+        h = np.where(dr < 60, np.minimum(h, orilla)*cw+h*(1-cw), h)
         if hundir: h = h-(.75*(1-z)+.14*z)*(1-suave((d0-(MEDIA+5.5))/5))
         return h.reshape(p.shape[:-1]), d0.reshape(p.shape[:-1])
 def normales(H, p, hundir=True):
@@ -145,7 +159,9 @@ def trocear(X, Y, R, H, paso):
         e = R["enlaces"][i]; ac = (e["de"], e["a"]) in ACERA; media = 8.25 if ac else MEDIA
         s = np.r_[0, np.cumsum(np.sqrt((np.diff(x, axis=0)**2).sum(1)+np.diff(y)**2))]; L = s[-1]; cortes = [0, L]
         if i == paso["variante"]: j = s[paso["jv"]]; cortes = [0, j-24, j+24, L]
-        t = [0.]
+        for ii, jj in RIO["puentes"]:
+            if ii == i: cortes = sorted(cortes+[max(s[jj]-PUENTE, 0), min(s[jj]+PUENTE, L)])
+        cortes = [c for k, c in enumerate(cortes) if k == 0 or c-cortes[k-1] > 9 or c == L]; t = [0.]
         for a, b in zip(cortes, cortes[1:]):
             n = max(1, round((b-a)/38))
             while (b-a)/n > 44 or .97 < ((b-a)/n/15) % 1 or ((b-a)/n/15) % 1 < .03: n += 1
@@ -154,7 +170,7 @@ def trocear(X, Y, R, H, paso):
         T3 = np.gradient(np.c_[x[:, 0], y, x[:, 1]], s, axis=0); ta = lambda q: (lambda v: v/np.linalg.norm(v, axis=-1, keepdims=True))(np.stack([np.interp(q, s, T3[:, k]) for k in range(3)], -1))
         N = en(np.array(t)); D = ta(np.array(t)); tr = []
         for a, b in zip(t, t[1:]):
-            aire = i == paso["variante"] and abs((a+b)/2-s[paso["jv"]]) < 24; q = np.linspace(a, b, int((b-a)/15)+2); c, d = en(q), ta(q); f = {}
+            aire = i == paso["variante"] and abs((a+b)/2-s[paso["jv"]]) < 24 or any(ii == i and abs((a+b)/2-s[jj]) < PUENTE for ii, jj in RIO["puentes"]); q = np.linspace(a, b, int((b-a)/15)+2); c, d = en(q), ta(q); f = {}
             if not aire:
                 for lado, sg in (("der", 1), ("izq", -1)):
                     lat = np.stack([-d[:, 2], d[:, 0]], -1)*sg/np.hypot(d[:, 0], d[:, 2])[:, None]; w = np.array(FILAS[1:7])
@@ -191,13 +207,13 @@ def paisaje(H, X, R):
             t = np.array([t+g.uniform(-30, 30)]); la = g.choice([-1, 1]); sep = g.uniform(38, 75); p = en(t)+no(t)*la*sep; h, d = H(p); z = np.array([[-10, -10], [10, -10], [10, 10], [-10, 10]])+p; hz = H(z)[0]
             if d[0] < 32 or np.ptp(hz) > 2.2 or OCUPA.query(p)[0][0] < 45 or PLANTAS.query(p)[0][0] < 50 or VIAS.query(p)[0][0] < 40 or any(math.hypot(o[1]-p[0, 0], o[3]-p[0, 1]) < 60 for o in obj): continue
             m = g.choice(masia) if g.random() < .45 else g.choice(["381", "382"]); obj.append([str(m), round(float(p[0, 0]), 2), round(float(hz.min()), 2), round(float(p[0, 1]), 2), round(float(g.uniform(0, 6.28)), 2)])
-    json.dump(dict(tendidos=lin, objetos=obj), open("salida/paisaje.json", "w")); print("paisaje:", len(lin), "tendidos y", len(obj), "objetos")
+    json.dump(dict(tendidos=lin, objetos=obj, agua=[[round(float(v), 2) for v in (a[0], y, a[1])] for a, y in zip(RIO["eje"][::4], RIO["y"][::4])]), open("salida/paisaje.json", "w")); print("paisaje:", len(lin), "tendidos y", len(obj), "objetos")
 
 def losetas(H, scs, x0, x1, z0, z1):
     """Cuadricula de losetas de 94 x 64 m: vertices cada 4 m junto a la carretera y cada 16 mas lejos; alrededor, grandes de 414 x 256."""
     r = FILAS[:10]; lat = np.array([-v for v in r[:0:-1]]+r, float); G = []; X, Z = np.meshgrid(np.arange(x0, x1, 94.), np.arange(z1, z0, -64.), indexing="ij")
     c = np.stack([X, Z-32], -1); q = np.stack(np.meshgrid([-47, -23, 0, 23, 47], [-32, -16, 0, 16, 32], indexing="ij"), -1).reshape(-1, 2); d = H.t.query(c[:, :, None]+q)[0].min(2)
-    cerca, medio = d < 95, d < 420
+    rr = RIO["t"].query(c[:, :, None]+q)[0].min(2); cerca, medio = (d < 95) | (rr < 40) & (d < 420), d < 420
     for i, j in np.argwhere(medio): G.append((X[i, j], Z[i, j], 64., 4 if cerca[i, j] else 16, 9, i, j, 0.))
     XX, ZZ = np.meshgrid(np.arange(x0-1656, x1+1656, 414.), np.arange(z1+1536, z0-1300, -256.), indexing="ij"); cc = np.stack([XX, ZZ-128], -1)
     qq = np.stack(np.meshgrid(np.linspace(-207, 207, 7), np.linspace(-128, 128, 5), indexing="ij"), -1).reshape(-1, 2); dd = H.t.query(cc[:, :, None]+qq)[0]
@@ -219,10 +235,10 @@ def losetas(H, scs, x0, x1, z0, z1):
         out.write(struct.pack("<4f4i", x, h[0, nf], z, h[-1, nf], int(L), paso, nf, nc))
         for lado in (v[:, nf:], v[:, nf::-1]): out.write(lado.tobytes())
         ic = (inc[:-1, :-1]+inc[1:, 1:]+inc[1:, :-1]+inc[:-1, 1:])/4; m4 = lambda q: (q[:-1, :-1]+q[1:, 1:]+q[1:, :-1]+q[:-1, 1:])/4
-        W = mezcla(m4(p), ic, m4(dd0)); a, b, op = US.cuadros(W); mm = m4(dd0); media_diag = np.hypot(paso, np.abs(np.diff(lat)))[None]/2; via = VIAS.query(m4(p))[0] < media_diag+6; cl = W[..., :10].argmax(-1)
+        W = mezcla(m4(p), ic, m4(dd0)); a, b, op = US.cuadros(W); mm = m4(dd0); media_diag = np.hypot(paso, np.abs(np.diff(lat)))[None]/2; via = VIAS.query(m4(p))[0] < media_diag+7; cl = W[..., :10].argmax(-1)
         for f0 in (0, 1):                                              # vegetacion: la de la clase que mas ocupa en cada mitad; en el resto de cuadros, ninguna
             k = slice(nf, None) if f0 == 0 else slice(nf-1, None, -1); c = cl[:, k]; cu = np.bincount(c.ravel(), minlength=12)*np.array([bool(v) for _, v in US.CLASES]); cv = int(cu.argmax())
-            no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+8) | (PLANTAS.query(m4(p))[0][:, k] < 30) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3) | (m4(ds)[:, k] < 150) | ((paso == 32) & (mm[:, k] < 470)) | via[:, k]
+            no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+8) | (PLANTAS.query(m4(p))[0][:, k] < 30) | (RIO["t"].query(m4(p))[0][:, k] < CAUCE+1.5) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3) | (m4(ds)[:, k] < 150) | ((paso == 32) & (mm[:, k] < 470)) | via[:, k]
             out.write(np.stack([a[:, k], b[:, k], op[:, k] | (no.astype("u1") << 7)], -1).tobytes()); out.write(struct.pack("<B", cv if cu[cv] else 255))
         nv += v.shape[0]*v.shape[1]
     out.close(); print(f"losetas: {sum(g[3] == 4 for g in G)} finas, {sum(g[3] == 16 for g in G)} medias, {sum(g[3] == 32 for g in G)} grandes; {nv} vertices")
@@ -234,7 +250,7 @@ if __name__ == "__main__":
     H = Suelo(X, Y, R, paso); T_ = trocear(X, Y, R, H, paso)
     scs = [np.linspace(a["nodos"][0], a["nodos"][-1], 12)[:, [0, 2]] for a in json.load(open("salida/scs.json")) if a["tipo"] == "Road" and a["ancho"] and max(a["ancho"]) > 100 and a["nodos"]]; scs = cKDTree(np.vstack(scs))
     from solapes import puntos_scs; from matorral import empalme
-    VIAS = cKDTree(np.vstack([puntos_scs()[0], empalme()])[:, [0, 2]])              # calzadas que no son de la red: debajo no crece nada
+    VIAS = cKDTree(np.vstack([np.vstack([puntos_scs()[0], empalme()])[:, [0, 2]], *X]))              # todas las calzadas, puentes incluidos: debajo no crece nada
     oc = np.vstack([puntos_scs()[0][::3], *[np.array(a["nodos"], float) for a in json.load(open("salida/scs.json")) if a["tipo"] in ("Buildings", "Curve", "Company", "Service") and a["nodos"]]]); OCUPA, OCUPA_Y = cKDTree(oc[:, [0, 2]]), oc[:, 1]
     json.dump(dict(clases=US.CLASES, alturas_edificios=R['alt_ed'], piezas=[dict(p, y=h[p["nombre"]]) for p in R["piezas"]], enlaces=[dict(via=e["via"], de=e["de"], a=e["a"], nodo_de=e["nodo_de"], nodo_a=e["nodo_a"], **t) for e, t in zip(R["enlaces"], T_)]), open("salida/relieve.json", "w", encoding="utf-8"), ensure_ascii=False)
     paisaje(H, X, R)

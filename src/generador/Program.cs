@@ -41,6 +41,9 @@ switch (args.FirstOrDefault())
     case "volcar": Volcar.Ver(args[1], args[2], args[3..]); break;
     case "suelos": Suelos.Ver(args[1], args[2..]); break;
     case "bordes": Bordes.Ver(args[1], args[2..]); break;
+    case "agua": Agua.Ver(args[1], args[2..]); break;
+    case "rotulos": Rotulos.Ver(args[1], args[2..]); break;
+    case "agua2": Agua2.Ver(args[1], args[2]); break;
     case "campos": Campos.Ver(args[1], args[2], args[3..]); break;
     case "esquinas": Esquinas.Ver(args[1], args[2], args[3..]); break;
     case "junto": { float F(int i) => float.Parse(args[i], System.Globalization.CultureInfo.InvariantCulture); Junto.Ver(args[1], F(2), F(3), F(4), args[5..]); break; }

@@ -38,4 +38,5 @@ El mod usa modelos del juego base y del DLC Iberia por su nombre, sin copiarlos.
 |---|---|---|
 | [TruckLib](https://github.com/sk-zk/TruckLib) 0.1.7 | GPL v2 | leer y escribir el mapa |
 | [xUnit](https://xunit.net) | Apache 2.0 | pruebas |
+| DejaVu Sans Bold (incluida en matplotlib) | Bitstream Vera / DejaVu, libre | letra de los nombres del mapa (`road_ba11_*.dds`) |
 | [map-docs](https://github.com/sk-zk/map-docs/wiki) | documentación, solo consulta | formato del mapa |

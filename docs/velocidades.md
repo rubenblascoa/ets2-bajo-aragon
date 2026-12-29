@@ -25,9 +25,9 @@ Lo escribe `scripts/red/velocidad.py`; no se edita a mano. `ba11 limites` lee el
 | N-211 | 90 | 90 | 80 | ambos | 2228 | OSM |
 | N-211 | 90 | 90 | 80 | ambos | 455 | OSM; OSM dice 100, pero desde 2019 el maximo sin separacion fisica es 90 |
 | N-211a | 50 | 50 | 50 | ambos | 1113 | OSM |
-| N-211a | 50 | 50 | 50 | ambos | 112 | travesía sin señal localizada: 50 (RGC art. 50) |
-| N-232 | 90 | 90 | 80 | ambos | 2447 | OSM |
-| N-232 | 90 | 90 | 80 | ambos | 1640 | norma: carretera convencional (RGC art. 48) |
+| N-211a | 50 | 50 | 50 | ambos | 113 | travesía sin señal localizada: 50 (RGC art. 50) |
+| N-232 | 90 | 90 | 80 | ambos | 2441 | OSM |
+| N-232 | 90 | 90 | 80 | ambos | 1646 | norma: carretera convencional (RGC art. 48) |
 | N-232 | 80 | 80 | 80 | ambos | 374 | OSM |
 | N-232 | 70 | 70 | 70 | vuelta | 191 | señales R-301 vistas en vídeo aLLAy9NP_SM (70 en el km 131,18 y 90 en el 131,97), sitio aproximado |
 | N-232 | 50 | 50 | 50 | ambos | 75 | OSM |

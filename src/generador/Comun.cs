@@ -27,6 +27,13 @@ static class Comun
     // Comprueba, contra un mapa original, que nuestra formula coincide con las cajas de SCS
     public static KdopBounds LeerCaja(MapItem i) => (KdopBounds)Kdop.GetValue(i);
 
+    // La caja tiene que rodear los nodos del elemento: TruckLib deja una de relleno (1 a 2) que esta a kilometros
+    public static bool CajaBuena(MapItem i)
+    {
+        var c = LeerCaja(i); bool Dentro(float v, int e) => v >= c.Minimums[e] - 1 && v <= c.Maximums[e] + 1;
+        return ((IEnumerable<INode>)NodosDe.Invoke(i, null)).Where(n => n != null).All(n => Dentro(n.Position.X, 0) && Dentro(n.Position.Z, 2));
+    }
+
     public static void Empaquetar(string carpeta, string scs)
     {
         File.Delete(scs);

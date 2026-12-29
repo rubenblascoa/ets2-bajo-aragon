@@ -2,6 +2,12 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.5 (2026-12-29)
+- Río Guadalope alrededor de Alcañiz, con sus cinco puentes, el azud y chopos en las orillas.
+- Mapa del juego: 25 nombres de calles, polígonos y entradas de Alcañiz, visibles al acercar el zoom y en el navegador (pedido por Rubén).
+- Corregido: de lejos, el castillo flotaba en el cielo.
+- Comprobaciones nuevas: `scripts/red/fondo.py` (cauce por debajo del agua) y, en el validador, caja de visibilidad y rótulos del mapa.
+
 ## 0.2.4 (2026-12-29)
 - N-232 y demás carreteras: líneas de borde, arcén asfaltado en las nacionales, línea continua en curva, quitamiedos e hitos de arista.
 - Paisaje de campos en vez de matorral seguido; tendidos, masías y pacas.

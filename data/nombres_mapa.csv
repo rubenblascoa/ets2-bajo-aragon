@@ -1,0 +1,26 @@
+nombre;rotulo;tipo;sitio
+Las Horcas;Pol.|Las|Horcas;zona;pieza:las_horcas
+La Estación;Pol. La|Estación;zona;pieza:poligono_norte
+Entrada oeste;Entrada|OESTE;entrada;pieza:acceso_oeste
+Entrada este;Entrada|ESTE;entrada;pieza:acceso_este
+Entrada norte;Entrada|NORTE;entrada;pieza:n211_n211a
+Entrada sur;Entrada|SUR;entrada;pieza:a2405_a1409
+Castillo;Castillo;zona;41.0484,-0.1327
+Avenida Aragón;Avda.|Aragón;avenida;
+Paseo de Andrade;Paseo|Andrade;avenida;
+Calle Mayor;Calle|Mayor;calle;
+Plaza de España;Plaza|España;calle;
+Avenida de Zaragoza;Avda.|Zaragoza;avenida;
+Avenida Galán Bergua;Avda.|Galán|Bergua;avenida;
+Avenida Maestrazgo;Avda.|Maes-|trazgo;avenida;
+Avenida Bartolomé Esteban;Avda.|Bartol.|Esteban;avenida;
+Ronda Teruel;Ronda|Teruel;avenida;
+Ronda Belchite;Ronda|Belchite;avenida;
+Ronda de Caspe;Ronda|Caspe;avenida;
+Ronda de Castelserás;Ronda|Castel-|serás;avenida;
+Camino de la Vía;Cno. de|la Vía;calle;
+Avenida de Huesca;Avda.|Huesca;calle;
+Avenida de Tortosa;Avda.|Tortosa;calle;
+Calle Muro de Santiago;Muro de|Santiago;calle;
+Calle Barrio del Pueyo;Barrio|Pueyo;calle;
+Río Guadalope;Río|Guada-|lope;agua;rio

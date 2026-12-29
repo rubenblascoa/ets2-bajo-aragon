@@ -124,6 +124,10 @@ sealed class Validador
                 case Sign s: Def("sign_model", "sign." + s.Model, i); break;
                 case TrafficArea a: Def("traffic_rule_data", "traffic_rule." + a.Rule, i); break;
                 case Service or FuelPump or Garage: break;
+                case MapOverlay o:
+                    if (o.Type != OverlayType.RoadName) Errores.Add($"rotulo del mapa de tipo no previsto: {o.Type} {Donde(o)}");
+                    else if (!propias.TryGetValue("overlay_def .overlay", out var nombres) || !nombres.Contains($"\"{o.Look}\"")) Errores.Add($"rotulo del mapa sin declarar: {o.Look} {Donde(o)}");
+                    break;
                 default: Avisos.Add($"tipo sin comprobacion de tokens: {i.GetType().Name} {Donde(i)}"); break;
             }
     }
@@ -146,7 +150,13 @@ sealed class Validador
             foreach (var (k, v) in u)
             {
                 if (!propias.TryAdd(k, v)) Errores.Add($"{nombre}: unidad repetida {k}");
-                if (!k.Contains("ba11")) Errores.Add($"{nombre}: {k} no lleva el prefijo ba11");
+                if (!k.Contains("ba11") && k != "overlay_def .overlay") Errores.Add($"{nombre}: {k} no lleva el prefijo ba11");
+                if (k == "overlay_def .overlay")
+                    foreach (Match r in Regex.Matches(v, "road_names\\[\\]:\\s*\"([^\"]+)\""))
+                    {
+                        if (!r.Groups[1].Value.StartsWith("ba11_")) Errores.Add($"{nombre}: el rotulo {r.Groups[1].Value} no lleva el prefijo ba11");
+                        foreach (var e in new[] { "mat", "tobj", "dds" }) if (!File.Exists(Path.Combine(mod, "material", "ui", "map", "road", $"road_{r.Groups[1].Value}.{e}"))) Errores.Add($"{nombre}: falta road_{r.Groups[1].Value}.{e}");
+                    }
                 if (k.StartsWith("city_data "))
                     foreach (var o in new[] { "map_x_offsets", "map_y_offsets" })
                         if (Regex.Count(v, $@"^\s*{o}\[\]", RegexOptions.Multiline) != 8) Errores.Add($"{nombre}: {k} necesita 8 {o}; sin ellos el juego se cierra");
@@ -171,6 +181,8 @@ sealed class Validador
         foreach (var u in ns.Except(b.Nodes.Keys)) v.Errores.Add($"se ha perdido el nodo de SCS {u:x}");
         v.Enlaces(b, ns, es); v.Duplicados(b, es); v.Tokens(b, es, juego, propias);
         foreach (var i in Muros.Estorban(b.MapItems.Values.Where(i => !es.Contains(i.Uid)))) v.Errores.Add($"muro invisible en la calzada: {i.ItemType} {Donde(i)}");
+        foreach (var i in b.MapItems.Values.Where(i => !es.Contains(i.Uid)))
+            if (!Comun.CajaBuena(i)) v.Errores.Add($"sin caja de visibilidad, el juego no lo dibuja: {i.ItemType} {Donde(i)}");
         foreach (var x in v.Avisos) Console.WriteLine("  aviso: " + x);
         foreach (var x in v.Errores) Console.WriteLine("  ERROR: " + x);
         Console.WriteLine($"validados {b.MapItems.Count - es.Count} elementos nuestros en {sectores.Count} sectores: {v.Errores.Count} errores, {v.Avisos.Count} avisos");

@@ -28,7 +28,8 @@ if not os.path.exists(CACHE): json.dump([[*b[:4], list(b[4])] for b in edificios
 B = json.load(open(CACHE)); PB = a_juego(np.array([b[4] for b in B])); ok = np.isfinite(PB[:, 0]) & (np.hypot(*(PB-ALC).T) < LIM); B = [b for b, o in zip(B, ok) if o]; PB = PB[ok]; tb = cKDTree(PB); print(len(B), "edificios reales en el casco")
 # --- ejes: primero las carreteras de la red, luego las calles ---
 def muestra(x, paso=1.): s = np.r_[0, np.cumsum(np.hypot(*np.diff(x, axis=0).T))]; q = np.arange(0, s[-1], paso); return np.c_[np.interp(q, s, x[:, 0]), np.interp(q, s, x[:, 1])]
-red = [muestra(np.array(e["eje"])) for e in R["enlaces"]]; tr = cKDTree(np.vstack(red)); con_acera = {tuple(t) for t in V["acera"]}
+red = [muestra(np.array(e["eje"])) for e in R["enlaces"]]; tr = cKDTree(np.vstack(red)); from rio import rio
+agua = cKDTree(rio(R)); con_acera = {tuple(t) for t in V["acera"]}
 calles = [muestra(a_juego(np.array([utm(*p) for p in c]))) for c in json.load(open("data/calles_alcaniz.json", encoding="utf-8")) if len(c) > 1]
 calles = [c for c in calles if len(c) > 8 and np.isfinite(c).all() and np.hypot(*(c-ALC).T).max() < LIM]; calles.sort(key=len, reverse=True); tc = cKDTree(np.vstack(calles)); largas = [c for c in calles if len(c) > 75]; tl = cKDTree(np.vstack(largas)); print(len(calles), "calles")
 centros = [(np.array(p["centro"]), {"R": 40, "G": 75, "E": 75}.get(p["tipo"][0], 26)) for p in R["piezas"]]
@@ -50,7 +51,7 @@ for b in V["edificios"]: pon(np.array(b["planta"]))
 BORDE = np.array([[u, v] for u in np.linspace(-1, 1, 7) for v in np.linspace(-1, 1, 5)])
 def libre(P, sep_red, sep_calle, calle=tc):
     c = P.mean(0); q = c+BORDE[:, :1]*(P[0]-P[3])/2+BORDE[:, 1:]*(P[0]-P[1])/2
-    if tr.query(q)[0].min() < sep_red or calle.query(q)[0].min() < sep_calle or any(np.hypot(*(q-o).T).min() < r for o, r in centros): return False
+    if agua.query(q)[0].min() < 19 or tr.query(q)[0].min() < sep_red or calle.query(q)[0].min() < sep_calle or any(np.hypot(*(q-o).T).min() < r for o, r in centros): return False
     return not any(choca(P, o) for k in claves(P) for o in celda[k])
 usado = defaultdict(list); sal = []; FICHAS = [(t, cara, tipo, pl, v, *caja(t, cara)) for t, cara, tipo, pl, vs in C for v in vs]
 def candidatos(b, o, cerca):
