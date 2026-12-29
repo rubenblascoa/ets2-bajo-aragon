@@ -95,7 +95,7 @@ sealed class Zona(Map m, Juego juego, string red)
             giros.Clear();
             for (int i = 0; i < l.Count; i++)
             {
-                var r = l[i]; r.Right.Look = "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera ? "ibe_sw_3m_a" : "ibe_sh_15";
+                var r = l[i]; r.Right.Look = acera ? "2_ibe" : "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera ? "ibe_sw_3m_a" : "ibe_sh_15";
                 r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
                 foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })
                 {
@@ -106,6 +106,7 @@ sealed class Zona(Map m, Juego juego, string red)
                     for (int c = 0; c <= cols; c++) for (int k = 0; k < 6; k++)
                     { t.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(v[c][k]) }); t.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(nn[c][k]) }); }
                     Suelos(t.QuadData, [.. T[i].GetProperty("m" + lado).EnumerateArray().SelectMany(q => q.EnumerateArray().Select(b => b.GetByte()))]);
+                    if (acera && (i + (lado == "der" ? 0 : 1)) % 2 == 0) { var ar = (lado == "der" ? r.Right : r.Left).Vegetation[0]; ar.Name = "v2_66i"; ar.Density = 800; ar.From = 1; ar.To = 2.2f; ar.Scale = VegetationScale.Percent50to80; }     // arbolado de calle: una carretera si y otra no, alternando lado
                     if (!acera) Vegetacion((lado == "der" ? r.Right : r.Left).Vegetation, T[i].GetProperty("v" + lado).GetInt32(), 5, 16);
                 }
                 for (float t = 0; t < 1; t += .25f) Eje.Add(Vector3.Lerp(r.Node.Position, r.ForwardNode.Position, t));
