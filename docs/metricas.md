@@ -9,21 +9,22 @@
 <!-- cobertura: lo escribe scripts/inventario/comparar.py -->
 ## Cobertura del inventario
 
-1166 elementos conocidos, 47 verificados. "Conocidos" es lo que sale en los datos abiertos y en vídeos, no todo lo que hay de verdad: faltan sentidos sin vídeo y la travesía.
+1187 elementos conocidos, 47 verificados. "Conocidos" es lo que sale en los datos abiertos y en vídeos, no todo lo que hay de verdad: faltan sentidos sin vídeo y la travesía.
 
 | Carretera | Prioridad | Tipo | Conocidos | Verificados | En el mapa |
 |---|---|---|---|---|---|
-| N-211 | A | carriles | 2 | 2 | 0 |
+| N-211 | A | carriles | 3 | 2 | 0 |
 | N-211 | A | ceda el paso | 17 | 0 | 0 |
-| N-211 | A | curva peligrosa | 15 | 5 | 0 |
+| N-211 | A | curva peligrosa | 16 | 5 | 0 |
 | N-211 | A | límite de velocidad | 15 | 1 | 0 |
-| N-211 | A | orientación | 23 | 6 | 0 |
-| N-211 | A | panel de curva | 12 | 9 | 0 |
-| N-211 | A | peligro | 18 | 2 | 0 |
-| N-211 | A | prohibición | 23 | 4 | 0 |
+| N-211 | A | orientación | 26 | 6 | 0 |
+| N-211 | A | panel de curva | 14 | 9 | 0 |
+| N-211 | A | peligro | 24 | 2 | 0 |
+| N-211 | A | prohibición | 25 | 4 | 0 |
 | N-211 | A | rotonda | 3 | 0 | 0 |
 | N-211 | A | stop | 7 | 0 | 0 |
 | N-211 | B | cauce | 1 | 0 | 0 |
+| N-211 | B | ceda el paso | 2 | 0 | 0 |
 | N-211 | B | cruce | 42 | 0 | 0 |
 | N-211 | B | escultura o monumento | 2 | 0 | 0 |
 | N-211 | B | hito kilométrico | 13 | 6 | 0 |
@@ -35,7 +36,7 @@
 | N-211 | B | resto histórico | 1 | 0 | 0 |
 | N-211 | B | ruina | 1 | 0 | 0 |
 | N-211 | B | torre eléctrica | 7 | 0 | 0 |
-| N-211 | B | velocidad aconsejada | 8 | 3 | 0 |
+| N-211 | B | velocidad aconsejada | 9 | 3 | 0 |
 | N-211 | C | balsa o lago | 6 | 0 | 0 |
 | N-211 | C | cauce | 1 | 0 | 0 |
 | N-211 | C | cultivo o terreno | 208 | 0 | 0 |
@@ -69,10 +70,10 @@
 | N-232 | A | ceda el paso | 21 | 0 | 0 |
 | N-232 | A | curva peligrosa | 5 | 0 | 0 |
 | N-232 | A | límite de velocidad | 11 | 0 | 0 |
-| N-232 | A | orientación | 20 | 1 | 0 |
+| N-232 | A | orientación | 21 | 1 | 0 |
 | N-232 | A | panel de curva | 2 | 0 | 0 |
 | N-232 | A | peligro | 8 | 0 | 0 |
-| N-232 | A | prohibición | 12 | 0 | 0 |
+| N-232 | A | prohibición | 13 | 0 | 0 |
 | N-232 | A | radar fijo | 2 | 2 | 0 |
 | N-232 | A | rotonda | 1 | 0 | 0 |
 | N-232 | A | stop | 18 | 0 | 0 |
@@ -92,7 +93,7 @@
 | N-232 | B | paso inferior | 4 | 0 | 0 |
 | N-232 | B | puente | 4 | 0 | 0 |
 | N-232 | B | resto histórico | 1 | 0 | 0 |
-| N-232 | B | servicios | 4 | 0 | 0 |
+| N-232 | B | servicios | 5 | 0 | 0 |
 | N-232 | B | torre eléctrica | 2 | 0 | 0 |
 | N-232 | B | turística | 5 | 0 | 0 |
 | N-232 | B | velocidad aconsejada | 3 | 0 | 0 |

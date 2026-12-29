@@ -169,3 +169,24 @@ D1;428.5;prohibición;R-305;;X 6137.5;
 D1;438.4;panel de curva;;;;
 D1;455;orientación;S-200;N-232 Zaragoza, Alcañiz / N-232 N-420 Castellón, Tarragona / caminos;X 6202.5;
 G1;72;prohibición;R-305;;;vídeo de hace 11 años
+R1;615.1;curva peligrosa;P-13b;;;
+R1;616.5;panel de curva;;;;
+R1;617.9;peligro;;;;triángulo sin leer, antes de un cruce
+R1;621.4;peligro;;;;triángulo con placa, sin leer
+R1;624.9;peligro;;;;triángulo sin leer
+R1;625;velocidad aconsejada;S-7;80;;
+R1;625.7;prohibición;;;;redonda con borde rojo, sin leer
+R1;628.4;panel de curva;;;;doble
+R1;634.7;prohibición;R-305;;;
+R1;641;peligro;;;;triángulo sin leer
+R1;665.5;carriles;;;;panel azul con placa naranja debajo, sin leer
+R1;666.2;orientación;S-341;Alcañiz / N-232 Castellón, Zaragoza, N-420 Teruel, Tarragona;;
+R1;671.1;ceda el paso;R-1;;;en la incorporación
+R1;673.2;orientación;S-600;N-232 Zaragoza 107, Castellón / N-420 Teruel, Tarragona;;las otras tres distancias, sin leer
+R1;680.9;peligro;;;;triángulo sin leer
+R1;683.7;peligro;;;;triángulo sin leer, antes de la rotonda
+R1;685.1;ceda el paso;R-1;;;entrada a la rotonda
+R1;685.8;orientación;S-300;Alcañiz;;otra flecha debajo, sin leer
+R2;698.4;servicios;S-261;Las Horcas (250 m, a la izquierda);;
+R2;699.1;orientación;S-300;Las Horcas;;
+R2;704.7;prohibición;R-305;;;

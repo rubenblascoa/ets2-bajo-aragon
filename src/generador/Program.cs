@@ -35,6 +35,9 @@ switch (args.FirstOrDefault())
     case "caja3d": Caja3d.Ver(args[1], args[2]); break;
     case "arriba": Arriba.Ver(args[1], args[2], args[3]); break;
     case "montes": Montes.Ver(args[1]); break;
+    case "cruces": Cruces.Ver(args[1], args[2], args[3]); break;
+    case "geometria": Geometria.Ver(args[1], args[2]); break;
+    case "vertices": Vertices.Ver(args[1]); break;
     case "ciudad": Ciudad.Ver(args[1]); break;
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;
     case "cabecera": Archivos.Cabecera(args[1]); break;

@@ -8,7 +8,7 @@ import numpy as np
 sys.path[:0] = ["scripts/datos", "scripts/inventario"]
 from geo import utm
 from tierra import inversa
-VIA = {"A1": ("N-232", 1), "A2": ("N-211", -1), "B1": ("N-232", -1), "B2": ("N-211", 1), "C1": ("N-232", 1), "D1": ("N-211", 1), "X1": ("N-211", 1), "G1": ("N-232", -1)}
+VIA = {"A1": ("N-232", 1), "A2": ("N-211", -1), "B1": ("N-232", -1), "B2": ("N-211", 1), "C1": ("N-232", 1), "D1": ("N-211", 1), "X1": ("N-211", 1), "G1": ("N-232", -1), "R1": ("N-211", -1), "R2": ("N-232", -1)}
 A = {"límite de velocidad", "prohibición", "peligro", "curva peligrosa", "orientación", "panel de curva", "carriles", "aviso de radar"}
 def lee(p, d=","): return list(csv.DictReader(open(p, encoding="utf-8"), delimiter=d))
 def ajuste(EJE):
