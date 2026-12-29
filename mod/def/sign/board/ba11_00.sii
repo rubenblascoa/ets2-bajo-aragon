@@ -1,0 +1,174 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba11.0000 {
+ board_name: "ba11 00"
+ width: &4051eb85
+ height: &40847ae1
+ model_name: ibe_16008
+ items: 8
+ items[0]: _nameless.ba11.0001
+ items[1]: _nameless.ba11.0002
+ items[2]: _nameless.ba11.0003
+ items[3]: _nameless.ba11.0004
+ items[4]: _nameless.ba11.0005
+ items[5]: _nameless.ba11.0006
+ items[6]: _nameless.ba11.0007
+ items[7]: _nameless.ba11.0008
+ dynamic_attributes: 0
+}
+
+sign_template_frame : _nameless.ba11.0001 {
+ frame_path: "/def/sign/frame/frame_white1_round_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1001
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ca3d70a
+ coords_r: &404eb852
+ coords_t: &4083851f
+ coords_b: &3cf5c28f
+ z_order: 1
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0002 {
+ atlas_path: "/def/sign/atlas/roundabout_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1002
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f99999a
+ coords_r: &40028f5c
+ coords_t: &400ccccd
+ coords_b: &3fae147b
+ z_order: 2
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0003 {
+ atlas_path: "/def/sign/atlas/arrow_tail_vertical_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb1eb85
+ coords_r: &3feccccd
+ coords_t: &3fb5c28f
+ coords_b: &3f547ae1
+ z_order: 3
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0004 {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1004
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
+ z_order: 4
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0005 {
+ text: "Alca\xc3\xb1iz"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1005
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &4071eb85
+ coords_b: &405b851f
+ z_order: 5
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0006 {
+ text: "centro ciudad"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1006
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &405ae148
+ coords_b: &40447ae1
+ z_order: 6
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0007 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: true
+ vflip: false
+ image_overridable: false
+ id: 1007
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f23d70a
+ coords_r: &3f9eb852
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
+ z_order: 7
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0008 {
+ text: "pol\xc3\xadgono industrial"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3de6fa3a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1008
+ area_name: ""
+ area_idx: nil
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
+ coords_t: &3f970a3d
+ coords_b: &3f547ae1
+ z_order: 8
+ tag: ""
+}
+
+}

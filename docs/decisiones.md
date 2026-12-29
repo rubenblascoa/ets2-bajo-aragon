@@ -93,3 +93,7 @@
 - **Límites:** manda la señal vista; si no, OSM; si no, la norma. Donde OSM dice 100 se usa 90, que es el máximo legal desde 2019 sin separación física.
 - **Radares:** multan a partir de 87 km/h, 80 del juego más 7 de margen.
 - **Pruebas:** solo en modo `-preview`. El modo normal abre la partida real de Rubén desde la nube de Steam.
+
+## 019 - Tramo de muestra (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
+- **Decisión:** el tramo de la etapa 4 es la entrada por la N-232a, de la gasolinera a la rotonda de la N-211a (unos 560 m de juego).
+- **Motivo:** tiene el castillo de frente y reúne naves, casas, farolas y rotonda; lo que se aprenda sirve para el resto. Alternativas: A-1409 y TE-V-7032 ([etapa-4-notas.md](etapa-4-notas.md)).

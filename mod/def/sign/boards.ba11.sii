@@ -1,0 +1,31 @@
+SiiNunit
+{
+sign_board_def : sign_board.ba11_00 {
+ path: "/def/sign/board/ba11_00.sii"
+}
+
+sign_board_def : sign_board.ba11_01 {
+ path: "/def/sign/board/ba11_01.sii"
+}
+
+sign_board_def : sign_board.ba11_02 {
+ path: "/def/sign/board/ba11_02.sii"
+}
+
+sign_board_def : sign_board.ba11_03 {
+ path: "/def/sign/board/ba11_03.sii"
+}
+
+sign_board_def : sign_board.ba11_04 {
+ path: "/def/sign/board/ba11_04.sii"
+}
+
+sign_board_def : sign_board.ba11_05 {
+ path: "/def/sign/board/ba11_05.sii"
+}
+
+sign_board_def : sign_board.ba11_06 {
+ path: "/def/sign/board/ba11_06.sii"
+}
+
+}

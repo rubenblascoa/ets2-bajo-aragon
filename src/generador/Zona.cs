@@ -14,13 +14,37 @@ sealed class Zona(Map m, Juego juego, string red)
     static readonly Dictionary<string, (string variante, string look)> Aspecto = new() { ["ibe276"] = ("mirosol_sp", "current"), ["ibe250"] = ("ib_casa_oliv", "default") };
     // modelo de esquina de cada boca, por el orden de la definicion (corner0, corner1...); SCS usa estos mismos sea cual sea el origen
     static readonly Dictionary<string, string[]> Esquinas = new() { ["ibe85"] = ["ibe233", "ibe233", "ibe233", "ibe233"], ["ibe86"] = ["ibe242", "ibe242", "ibe242", "ibe242"], ["ibe87"] = ["ibe233", "ibe233", "ibe236"], ["ibe88"] = ["ibe239", "ibe242", "ibe242"] };
-    static readonly string[] Suelo = ["dlc_it_32", "ibe_09"];         // hierba seca y, en las cuestas, tierra
+    // suelo y vegetacion de cada clase de uso (scripts/red/usos.py); los indices de los vertices apuntan aqui
+    (string suelo, (string tok, float dens)[] veg)[] Clases => clases ??= [.. j.GetProperty("clases").EnumerateArray().Select(c => (c[0].GetString(), c[1].EnumerateArray().Select(v => (v[0].GetString(), v[1].GetSingle())).ToArray()))];
+    (string, (string, float)[])[] clases;
+
+    // Un lado de terreno solo lleva los suelos que usa: se renumeran. q: suelo, segundo suelo, opacidad (bit 7: sin vegetacion)
+    void Suelos(TerrainQuadData d, byte[] q)
+    {
+        var usa = new List<byte>(); byte I(byte c) { int k = usa.FindIndex(u => Clases[u].suelo == Clases[c].suelo); if (k < 0) { k = usa.Count; usa.Add(c); } return (byte)k; }
+        var L = new List<TerrainQuad>();
+        for (int i = 0; i < q.Length; i += 3)
+        {
+            int op = q[i + 2] & 15; byte a = I(q[i]), b = op == 0 ? a : I(q[i + 1]);
+            L.Add(new TerrainQuad { MainMaterial = (TruckLib.Nibble)a, BlendMaterial = (TruckLib.Nibble)b, Opacity = (TruckLib.Nibble)(a == b ? 0 : op), Vegetation = (q[i + 2] & 128) != 0 ? QuadVegetation.NoVegetation : QuadVegetation.Normal });
+        }
+        if (usa.Count > 15) throw new InvalidDataException($"demasiados suelos en un lado: {usa.Count}");
+        d.BrushMaterials = [.. usa.Select(u => new Material(Clases[u].suelo))]; if (L.Count != d.Cols * d.Rows) throw new InvalidDataException($"cuadros {L.Count}, rejilla {d.Cols}x{d.Rows}"); d.Quads = L;
+    }
+
+    void Vegetacion(RoadVegetation[] v, int clase, float desde, float hasta)
+    {
+        if (clase >= Clases.Length || Sin("vegetacion")) return; int k = 0;
+        foreach (var (tok, dens) in Clases[clase].veg.Take(v.Length)) { v[k].Name = tok; v[k].Density = dens; v[k].From = desde; v[k].To = hasta; v[k].Scale = VegetationScale.Percent80to120; k++; }
+    }
 
     // BA11_SIN=losetas,relieve,brocha: quita partes para buscar la causa de un cierre del juego (solo pruebas)
     public static bool Sin(string que) => (Environment.GetEnvironmentVariable("BA11_SIN") ?? "").Split(',').Contains(que);
 
     static Vector3 V(JsonElement e) => new(e[0].GetSingle(), e[1].GetSingle(), e[2].GetSingle());
     static Quaternion Giro(Vector3 v) => Quaternion.CreateFromYawPitchRoll(MathF.Atan2(-v.X, -v.Z), MathF.Asin(v.Y / v.Length()), 0);
+
+    readonly HashSet<(string, string)> Aceras = [.. JsonDocument.Parse(File.ReadAllText("data/tramo_vestido.json")).RootElement.GetProperty("acera").EnumerateArray().Select(a => (a[0].GetString(), a[1].GetString()))];
 
     void Piezas()
     {
@@ -60,7 +84,7 @@ sealed class Zona(Map m, Juego juego, string red)
             string via = e.GetProperty("via").GetString(), de = e.GetProperty("de").GetString(), a = e.GetProperty("a").GetString();
             if (Sin($"{de}-{a}")) continue;
             var P = e.GetProperty("nodos").EnumerateArray().Select(V).ToList(); var D = e.GetProperty("rumbos").EnumerateArray().Select(V).ToList(); var T = e.GetProperty("trozos").EnumerateArray().ToList();
-            var l = new List<Road>();
+            var l = new List<Road>(); bool acera = Aceras.Contains((de, a));
             if (de == "zaragoza") l.Add(salida.AppendRoad(1, P[1], "ibe14"));
             else if (piezas.TryGetValue(de, out var q)) { var n = Nodo(q, e.GetProperty("nodo_de").GetInt32()); l.Add(q.p.AppendRoad((ushort)q.p.Nodes.IndexOf(n), P[1], "ibe14")); }
             else l.Add(Road.Add(m, P[0], P[1], "ibe14"));
@@ -71,16 +95,18 @@ sealed class Zona(Map m, Juego juego, string red)
             giros.Clear();
             for (int i = 0; i < l.Count; i++)
             {
-                var r = l[i]; r.Right.Look = "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_15";
+                var r = l[i]; r.Right.Look = "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera ? "ibe_sw_3m_a" : "ibe_sh_15";
                 r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
                 foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })
                 {
-                    t.Noise = TerrainNoise.Percent0; t.QuadData.BrushMaterials = [new(Suelo[0])]; t.Size = aire && !Sin("aire") ? 0 : 17; t.CalculateQuadGrid(r.Resolution, r.Length);
+                    t.Noise = TerrainNoise.Percent0; t.QuadData.BrushMaterials = [new(Clases[0].suelo)]; t.Size = aire && !Sin("aire") ? 0 : 17; t.CalculateQuadGrid(r.Resolution, r.Length);
                     if (aire || Sin("relieve")) continue;
                     var v = T[i].GetProperty(lado); var nn = T[i].GetProperty("n" + lado); int cols = v.GetArrayLength() - 1;
                     if (t.QuadData.Cols != cols || t.QuadData.Rows != 6) { distintas++; Console.WriteLine($"rejilla distinta en {via} {de}-{a}: {t.QuadData.Cols}x{t.QuadData.Rows}, calculada {cols}x6, largo {r.Length}"); continue; }
                     for (int c = 0; c <= cols; c++) for (int k = 0; k < 6; k++)
                     { t.QuadData.Offsets.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(v[c][k]) }); t.QuadData.Normals.Add(new() { X = (ushort)c, Y = (ushort)(k + 1), Data = V(nn[c][k]) }); }
+                    Suelos(t.QuadData, [.. T[i].GetProperty("m" + lado).EnumerateArray().SelectMany(q => q.EnumerateArray().Select(b => b.GetByte()))]);
+                    if (!acera) Vegetacion((lado == "der" ? r.Right : r.Left).Vegetation, T[i].GetProperty("v" + lado).GetInt32(), 5, 16);
                 }
                 for (float t = 0; t < 1; t += .25f) Eje.Add(Vector3.Lerp(r.Node.Position, r.ForwardNode.Position, t));
             }
@@ -91,7 +117,15 @@ sealed class Zona(Map m, Juego juego, string red)
 
     // el orden de los nodos cambia con el origen: se busca por posicion
     static INode Nodo((Prefab p, Vector3[] nodos) q, int i) => q.p.Nodes.MinBy(n => Vector3.Distance(n.Position, q.nodos[i]));
-    public float Altura(float x, float z) => Eje.MinBy(e => Vector2.Distance(new(e.X, e.Z), new(x, z))).Y;
+    public float Altura(float x, float z)
+    {
+        Vector2 q = new(x, z); float mejor = 1e9f, y = 0; foreach (var r in Vias.SelectMany(v => v.trozos))
+        {   // proyeccion sobre la cuerda de cada carretera (rectas de 40 m como mucho)
+            Vector3 a = r.Node.Position, b = r.ForwardNode.Position; Vector2 p = new(a.X, a.Z), d = new Vector2(b.X, b.Z) - p; float t = Math.Clamp(Vector2.Dot(q - p, d) / d.LengthSquared(), 0, 1), l = Vector2.Distance(q, p + d * t);
+            if (l < mejor) (mejor, y) = (l, a.Y + (b.Y - a.Y) * t);
+        }
+        return y;
+    }
 
     // Isletas, barandillas, cortes, limites de velocidad con sus senales y radares
     public void Detalles(string velocidades)
@@ -154,10 +188,51 @@ sealed class Zona(Map m, Juego juego, string red)
     // SCS gira la senal igual que el sentido de la marcha de quien la lee
     void Poste(Vector3 p, Vector3 d, string modelo) { var s = TruckLib.ScsMap.Sign.Add(m, p, modelo); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 400; }
 
+    // Solo para mirar modelos: los deja flotando en cuadricula y se fotografian con scripts/catalogo.sh (BA11_CATALOGO = lista)
+    public void Catalogo()
+    {
+        if (Environment.GetEnvironmentVariable("BA11_CATALOGO") is not { Length: > 0 } f) return; int i = 0;
+        foreach (var l in File.ReadAllLines(f)) { var c = l.Split(';'); Model.Add(m, new(-50900 + i % 10 * 120, 300, 44300 + i / 10 * 200), c[0], c[1], c[2]).ViewDistance = 1200; i++; }
+    }
+
     public void QuitarMuros()
     {
         var L = Muros.Estorban([.. Vias.SelectMany(v => v.trozos), .. piezas.Values.Select(q => q.p)]).OfType<Road>().ToList(); foreach (var r in L) r.Boundary = false;
         Console.WriteLine($"muros laterales quitados porque cortaban otra calzada: {L.Count} de {Vias.Sum(v => v.trozos.Count)} carreteras");
+    }
+
+    // Tramo de muestra: edificios, farolas y castillo ya colocados por scripts/tramo/vestir.py
+    public void Vestir(string fichero)
+    {
+        var v = JsonDocument.Parse(File.ReadAllText(fichero)).RootElement; var alturas = j.GetProperty("alturas_edificios").EnumerateArray().Select(a => a.GetSingle()).ToList(); int i = 0;
+        foreach (var e in v.GetProperty("edificios").EnumerateArray())
+        {
+            var o = Model.Add(m, new(e.GetProperty("x").GetSingle(), alturas[i++] + .05f, e.GetProperty("z").GetSingle()), e.GetProperty("modelo").GetString(), e.GetProperty("variante").GetString(), e.GetProperty("aspecto").GetString());
+            o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, e.GetProperty("giro").GetSingle()); o.ViewDistance = (ushort)e.GetProperty("vista").GetInt32();
+        }
+        foreach (var f in v.GetProperty("farolas").EnumerateArray())
+        {
+            float x = f.GetProperty("x").GetSingle(), z = f.GetProperty("z").GetSingle(); var h = f.GetProperty("hacia"); Poste(new(x, Altura(x, z) + .1f, z), new(h[0].GetSingle(), 0, h[1].GetSingle()), "ibe_0u004");
+        }
+        float F(JsonElement e, string k) => e.GetProperty(k).GetSingle(); Vector3 H(JsonElement e) => new(e.GetProperty("rumbo")[0].GetSingle(), 0, e.GetProperty("rumbo")[1].GetSingle());
+        foreach (var o in v.GetProperty("objetos").EnumerateArray())
+        {
+            Vector3 p = new(F(o, "x"), Altura(F(o, "x"), F(o, "z")) + (o.TryGetProperty("alto", out var al) ? al.GetSingle() : .1f), F(o, "z")); var d = H(o); var mo = o.GetProperty("modelo").GetString();
+            if (o.GetProperty("clase").GetString() == "senal") { Poste(p, d, mo); continue; }
+            var q = Model.Add(m, p, mo, o.GetProperty("variante").GetString(), o.GetProperty("aspecto").GetString()); q.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); q.ViewDistance = 300;
+        }
+        foreach (var c in v.GetProperty("curvas").EnumerateArray())
+        {
+            float alto = F(c, "alto"); var P = c.GetProperty("puntos").EnumerateArray().Select(q => new Vector3(q[0].GetSingle(), Altura(q[0].GetSingle(), q[1].GetSingle()) + alto, q[1].GetSingle())).ToList();
+            var k = Curve.Add(m, P[0], P[1], c.GetProperty("modelo").GetString()); k.CenterPartVariation = c.GetProperty("variante").GetString(); k.Look = c.GetProperty("aspecto").GetString(); k.ViewDistance = 300; k.RandomSeed = (uint)(P[0].X * -7 + P[0].Z); 
+            for (int n = 2; n < P.Count; n++) k = k.Append(P[n]);
+        }
+        foreach (var c in JsonDocument.Parse(File.ReadAllText("data/carteles.json")).RootElement.EnumerateArray())
+        {
+            var s = TruckLib.ScsMap.Sign.Add(m, new(F(c, "x"), Altura(F(c, "x"), F(c, "z")), F(c, "z")), "ibe_14004", "sign_templ." + c.GetProperty("plantilla").GetString()); var d = H(c);
+            s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 500;
+        }
+        Console.WriteLine($"tramo vestido: {i} edificios y {v.GetProperty("farolas").GetArrayLength()} farolas, {v.GetProperty("objetos").GetArrayLength()} objetos, {v.GetProperty("curvas").GetArrayLength()} curvas, {JsonDocument.Parse(File.ReadAllText("data/carteles.json")).RootElement.GetArrayLength()} carteles");
     }
 
     public void Terreno(string fichero)
@@ -168,12 +243,12 @@ sealed class Zona(Map m, Juego juego, string red)
         {
             float x = b.ReadSingle(), y = b.ReadSingle(), z = b.ReadSingle(); b.ReadSingle(); int largo = b.ReadInt32(), paso = b.ReadInt32(), filas = b.ReadInt32(), cols = b.ReadInt32();
             // los dos nodos a la misma altura: el largo queda exacto y la rejilla tambien; la forma la dan los vertices
-            float ancho = filas == 9 ? 47 : 207; var t = Terrain.Add(m, new(x, y, z), new(x, y, z - largo), Suelo[0], ancho, ancho);
+            float ancho = filas == 9 ? 47 : 207; var t = Terrain.Add(m, new(x, y, z), new(x, y, z - largo), Clases[0].suelo, ancho, ancho);
             t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ t.ViewDistance = (ushort)(paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
             var lados = new[] { t.Right.Terrain, t.Left.Terrain }; Vector3 lo = new(1e9f), hi = new(-1e9f), o = t.Node.Position;
             foreach (var s in lados)
             {
-                s.Noise = TerrainNoise.Percent0; s.QuadData.BrushMaterials = [new(Suelo[0]), new(Suelo[1])];
+                s.Noise = TerrainNoise.Percent0; 
                 if (s.QuadData.Cols != cols || s.QuadData.Rows != filas) throw new InvalidDataException($"loseta de {largo} m: rejilla {s.QuadData.Cols}x{s.QuadData.Rows}, calculada {cols}x{filas}");
                 for (int c = 0; c <= cols; c++) for (int f = 0; f <= filas; f++)
                 {
@@ -182,8 +257,7 @@ sealed class Zona(Map m, Juego juego, string red)
                     lo = Vector3.Min(lo, o + v); hi = Vector3.Max(hi, o + v);
                 }
             }
-            foreach (var s in lados) for (int c = 0; c < cols; c++) for (int f = 0; f < filas; f++)
-            { b.ReadByte(); /* segundo suelo de las cuestas: sale a cuadros, queda para la etapa 4 */ var q = new TerrainQuad(); s.QuadData.Quads[f * cols + c] = q; }
+            foreach (var (s, lado) in new[] { (t.Right, 0), (t.Left, 1) }) { Suelos(s.Terrain.QuadData, b.ReadBytes(filas * cols * 3)); Vegetacion(s.Vegetation, b.ReadByte(), 0, ancho); }
             if (Sin("vertices")) foreach (var s in lados) { s.QuadData.Offsets.Clear(); s.QuadData.Normals.Clear(); }
             if (Sin("brocha")) foreach (var s in lados) for (int q = 0; q < s.QuadData.Quads.Count; q++) s.QuadData.Quads[q] = new TerrainQuad();
             Comun.Caja(t, lo, hi);
