@@ -2,9 +2,9 @@ SiiNunit
 {
 mod_package : .ba11.package
 {
-	package_version: "0.2.7"
+	package_version: "0.2.8"
 	display_name: "Bajo Aragón"
-	author: "Rubén Blasco (TFG)"
+	author: "Rubén Blasco"
 	category[]: "map"
 	compatible_versions[]: "1.52.*"
 	dlc_dependencies[]: "dlc_iberia"

@@ -62,7 +62,7 @@ Detalle por tramo en [tramos.csv](tramos.csv), calles en [calles_alcaniz.csv](ca
 | Aparte | fotos (72) e inventario 2B (20) | | | 92 |
 | **Total** | | **unos 926** | **unos 66** | **unas 1080** |
 
-**Las horas son una estimación mía, no una medida.** Cuentan solo tu trabajo: revisar conduciendo, editor, Blender y fotos. No incluyen la memoria. Supuestos: 2 h por km de juego normal, 4 h por km de calle y 6 h por km de la Ruta del Silencio; 25 h por hito grande, 8 a 10 h por hito mediano, 0,1 h por edificio corriente, 12 h por pueblo de más de 1.000 habitantes, 5 h por los demás y 10 h por cruce nuevo. A 40 h por semana son unas 27 semanas. Se corrigen al acabar la v0.2, con horas reales.
+**Las horas son una estimación mía, no una medida.** Cuentan solo tu trabajo: revisar conduciendo, editor, Blender y fotos. Supuestos: 2 h por km de juego normal, 4 h por km de calle y 6 h por km de la Ruta del Silencio; 25 h por hito grande, 8 a 10 h por hito mediano, 0,1 h por edificio corriente, 12 h por pueblo de más de 1.000 habitantes, 5 h por los demás y 10 h por cruce nuevo. A 40 h por semana son unas 27 semanas. Se corrigen al acabar la v0.2, con horas reales.
 
 **Edificios:** Catastro da 38.103 en 36 municipios, 5.114 de ellos en Alcañiz. Propuesta: unos 2.000 en Alcañiz (los que dan a calle) y, en cada pueblo, toda la primera línea de la travesía.
 

@@ -1,10 +1,9 @@
 # Decisiones
 
 ## 001 - Alcance completo, sin recorte por plazo (2026-12-28)
-- **Decisión (Rubén):** se mantiene el objetivo de hacer el proyecto completo. No hay fecha límite cercana: la entrega es "el año que viene". Sustituye a las "2 semanas" del plan.
+- **Decisión (Rubén):** se mantiene el objetivo de hacer el proyecto completo. No hay fecha límite. Sustituye a las "2 semanas" del plan.
 - **Alternativas:** recortar a Alcañiz; Alcañiz básico y un tramo corto de la A-1702.
 - **Motivo:** el plazo de 2 semanas no era una fecha oficial.
-- **Pendiente:** concretar el mes de entrega cuando se sepa.
 
 ## 002 - Un único territorio continuo (2026-12-28)
 - **Decisión (Rubén):** todo a 1:1 y continuo, como en la realidad. Las carreteras entre pueblos se construyen enteras y se conduce de uno a otro sin saltos. El único enlace es el que une la zona con el mapa base.
@@ -38,7 +37,7 @@
 - **Escala:** 1:19,9 ajustada con siete ciudades de SCS (error de 25 a 1.352 m, así que es aproximada). Plano: [escala_juego.png](escala_juego.png).
 - **Qué se pierde:** distancias reales. Alcañiz-Híjar pasa de 31,9 a 1,6 km; Alcañiz-Gargallo de 53,3 a 2,7 km. En los pueblos hay que elegir qué calles e hitos entran, y las curvas cerradas se suavizan.
 - **Qué se gana:** el reloj, el GPS y el mapa mundial deberían funcionar como en el resto del juego (por probar).
-- **Pendiente:** el título y los objetivos del TFG hablan de 1:1 (docs/plan.md, sin tocar). ProMods necesita versión propia, porque se modifican sectores existentes.
+- **Pendiente:** ProMods necesita versión propia, porque se modifican sectores existentes.
 
 ## 008 - Radares en su sitio real (2026-12-28, decidido por Rubén)
 - **Decisión:** los radares fijos se colocan donde están en la realidad, con su sentido y su límite. Lista en [radares.md](radares.md).
@@ -54,7 +53,6 @@
 ## 010 - Alcance a la escala del juego (2026-12-29, aprobado por Rubén)
 - **Decisión:** se sigue [plan-escala-juego.md](plan-escala-juego.md) y la gestión de datos de [datos-grandes.md](datos-grandes.md).
 - **Motivo:** a 1:19,9 los pueblos no caben enteros y hay que elegir qué entra.
-- **Pendiente:** consultar con el tutor o la tutora el título y los objetivos, que hablan de 1:1.
 
 ## 011 - Alrededores de Alcañiz obligatorios (2026-12-29, pedido por Rubén)
 - **Decisión:** La Estanca, el circuito de MotorLand y el resto de los alrededores de Alcañiz tienen que estar en el mapa, no solo la ciudad.
@@ -125,3 +123,7 @@
 ## 025 - Río Guadalope (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
 - **Decisión:** el río sigue su trazado real, movido lo justo para cruzar las carreteras solo en sus cinco puentes. Agua marrón, la que SCS usa en los ríos de esta zona.
 - **Simplificado:** dos láminas de agua planas con un azud, porque el juego solo admite tres alturas de agua a la vez. Los dos extremos están cortados y tapados con arbolado. Los puentes son todos del mismo modelo; los reales quedan para la 5B.
+
+## 026 - Proyecto personal (2026-12-29, decisión de Rubén)
+- **Decisión:** es un proyecto personal, sin fecha límite ni entrega académica. Se quitan del plan y de los encargos las tareas que dependían de ella.
+- **No cambia:** el alcance, las etapas ni el estándar de calidad.

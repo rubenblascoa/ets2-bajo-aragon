@@ -1,6 +1,6 @@
 # Bajo Aragón para Euro Truck Simulator 2
 
-Mod de mapa que añade el Bajo Aragón (Teruel) a ETS2, en su sitio real y a la escala del juego (1:19,9). Trabajo de Fin de Grado de Rubén Blasco. **En desarrollo.**
+Mod de mapa que añade el Bajo Aragón (Teruel) a ETS2, en su sitio real y a la escala del juego (1:19,9). Proyecto personal de Rubén Blasco. **En desarrollo.**
 
 - **Ahora mismo:** carretera continua de Zaragoza a Alcañiz por la N-232, sin relieve ni pueblos.
 - **Requisitos para jugar:** ETS2 1.52 y DLC Iberia. Todavía no es compatible con ProMods.

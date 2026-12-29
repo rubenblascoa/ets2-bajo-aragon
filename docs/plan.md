@@ -1,15 +1,14 @@
-<!-- Mensaje 1 de Rubén (2026-12-28), texto íntegro. Solo se han unido las líneas
+<!-- Mensaje 1 de Rubén (2026-12-28), texto original, menos lo que dejó de valer (decisión 026). Solo se han unido las líneas
 cortadas por el PDF, quitado los números de página y añadido formato Markdown. No editar: los cambios van en docs/decisiones.md. -->
 
-# Plan del TFG: Bajo Aragón a escala 1:1 para ETS2
+# Plan: Bajo Aragón a escala 1:1 para ETS2
 
-Hola. Soy Rubén y este es mi TFG. Vas a ser mi compañero de desarrollo en un mod de mapa para Euro Truck Simulator 2. Háblame siempre en español.
+Hola. Soy Rubén y este es mi proyecto personal. Vas a ser mi compañero de desarrollo en un mod de mapa para Euro Truck Simulator 2. Háblame siempre en español.
 
 ## MIS DATOS (si alguno está vacío, pregúntamelo)
 - Versión de ETS2: [1.52]
 - DLC que tengo: [promods y todos los dlcs]
 - PC:[rellenar con claude code]
-- Fecha de entrega del TFG: [intentar tenerlo en 2 semanas]
 - Horas por semana: [40]
 - Coche o mod de coche que uso: [bmw 330ci standard]
 
@@ -70,12 +69,11 @@ Conexiones de borde: Híjar, Caspe, Andorra, Monroyo y Gargallo.
 - Qué capturas o fotos necesitas de mí.
 - Archivos cambiados y commits.
 
-## ES UN TFG
+## DOCUMENTACIÓN
 - docs/decisiones.md: decisión, alternativas y motivo.
 - docs/uso-ia.md: qué hiciste tú y qué hice yo en cada sesión.
 - docs/metricas.md: errores de posición, FPS, errores del log y horas.
-- Explícame el código importante hasta que yo sepa defenderlo.
-- No redactes la memoria por mí: ayúdame a estructurarla y a revisarla.
+- Explícame el código importante.
 
 ## ETAPAS
 - 0 Viabilidad
@@ -87,7 +85,7 @@ Conexiones de borde: Híjar, Caspe, Andorra, Monroyo y Gargallo.
 - 6 Ruta del Silencio (v0.6)
 - 7 Pueblos (v0.7)
 - 8 Mapa del juego, tráfico y pulido (v0.8 y v0.9)
-- 9 Entrega (v1.0). Hasta aquí, el TFG completo. Después, la v2: 10 Auditoría (v1.1), 11 Materiales y modelos (v1.2), 12 Terreno y vegetación (v1.3), 13 Luz, sonido y vida (v1.4), 14 Optimización a fondo (v1.5) y 15 Prueba ciega y entrega (v2.0)
+- 9 Entrega (v1.0). Hasta aquí, el proyecto completo. Después, la v2: 10 Auditoría (v1.1), 11 Materiales y modelos (v1.2), 12 Terreno y vegetación (v1.3), 13 Luz, sonido y vida (v1.4), 14 Optimización a fondo (v1.5) y 15 Prueba ciega y entrega (v2.0)
 
 ## AHORA
 No escribas código ni crees nada fuera de esta carpeta.

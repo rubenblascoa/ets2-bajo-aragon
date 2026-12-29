@@ -101,7 +101,7 @@ v0.5 SERVICIOS
 PRUEBAS: reparar, repostar, dormir, comprar el garaje, recoger y entregar en
 cada empresa con remolque largo, y conducir de noche y con lluvia.
 HECHO CUANDO: pasan todas las pruebas y apruebo las comparativas.
-Con esto queda cubierto el mínimo del TFG.
+Con esto queda cubierto el mínimo del proyecto.
 
 ## ETAPA 5B: PERFECCIONAR SITIO POR SITIO CON IMÁGENES REALES
 Pedida por Rubén el 2026-12-29. Texto redactado por Claude a partir de su mensaje.
@@ -255,19 +255,14 @@ MOD
  reales ni texturas sin licencia. Completa CREDITOS.
 4. Release v1.0 en el repo privado, con instrucciones, capturas y limitaciones.
  No lo hagas público ni lo subas a ninguna web sin que te lo pida.
-TFG
+DOCUMENTACIÓN
 5. Tabla de resultados: objetivos del plan frente a lo conseguido, con cifras.
 6. Gráficas de error de posición, perfiles de altitud y FPS, generadas por
  script y reproducibles.
 7. Diagrama del proceso: datos abiertos, generador, editor y mod.
 8. Comparativas foto y captura ordenadas por zona.
-9. Propuesta de índice para la memoria, con qué evidencia del repo va en cada
- apartado. El texto lo escribo yo.
-10. Repasa docs/uso-ia.md conmigo para que sea completo y cierto.
-11. Hazme de tribunal: 20 preguntas difíciles, de una en una, y corrige mis
- respuestas sin suavizarlas.
-HECHO CUANDO: otra persona instala el mod sin ayuda y yo sé explicar cada parte
-del proyecto.
+9. Repasa docs/uso-ia.md conmigo para que sea completo y cierto.
+HECHO CUANDO: otra persona instala el mod sin ayuda.
 
 ## ETAPA 10: AUDITORÍA DE LA v1 (v1.1)
 La v1.0 está entregada y etiquetada. Trabaja en la rama v2. La v1 no se toca

@@ -97,7 +97,7 @@ static class PruebaC
         File.Delete(Path.Combine(dm, "europe.mbd"));        // nunca se sustituye la cabecera de Europa
 
         Definiciones(mod, fe.Node.Position);
-        Comun.Manifiesto(mod, "BA11 Prueba C: 2 km de la A-1409 a 1:1", "Prueba tecnica del TFG. Datos: (c) colaboradores de OpenStreetMap (ODbL). Obra derivada de MDT05 CC-BY 4.0 scne.es.");
+        Comun.Manifiesto(mod, "BA11 Prueba C: 2 km de la A-1409 a 1:1", "Prueba tecnica. Datos: (c) colaboradores de OpenStreetMap (ODbL). Obra derivada de MDT05 CC-BY 4.0 scne.es.");
         Comun.Empaquetar(mod, Path.Combine(salida, "ba11_prueba_c.scs"));
         string F(Vector3 v) => string.Create(CultureInfo.InvariantCulture, $"{v.X:F0};{v.Y:F0};{v.Z:F0}");
         Console.WriteLine($"SUR (puerto) {F(p[u - 2])} | MEDIO {F(p[mitad])} | NORTE {F(p[1])}; largo {largo:F1} m, mitad a {ac:F1} m del norte");

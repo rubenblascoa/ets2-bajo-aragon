@@ -2,6 +2,9 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.8 (2026-12-29)
+- Ficha del mod y documentación: proyecto personal (decisión 026). El mapa no cambia.
+
 ## 0.2.7 (2026-12-29)
 - Los 12 finales provisionales avisan: calle sin salida desde el cruce y, en los largos, obras 70 m antes del corte.
 - `ba11.ps1` hace a la vez los pasos que no dependen entre sí. `scripts/mirar.sh`: fotos de una lista de puntos en el juego de pruebas.

@@ -30,6 +30,6 @@ De noche, solo la travesía: farolas y semáforos encendidos.
 ## Qué me pasas
 - Los vídeos en `data/grande/video/`, con este nombre: `N-232_creciente_2027-01-10.mp4` (creciente = suben los kilómetros). Esa carpeta no se sube a git.
 - El GPX con el mismo nombre.
-- **Privacidad:** salen matrículas y personas. Los vídeos no se publican, y cualquier imagen que vaya a la memoria se difumina antes.
+- **Privacidad:** salen matrículas y personas. Los vídeos no se publican, y cualquier imagen que se vaya a enseñar se difumina antes.
 
 **Primero una prueba de 2 minutos.** Pásamela antes de grabar todo y compruebo que se leen las señales y que el GPS cuadra.

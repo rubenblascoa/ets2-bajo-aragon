@@ -56,7 +56,7 @@ static class PruebaB
         var dest = Directory.CreateDirectory(Path.Combine(mod, "map", "europe")).FullName;
         foreach (var f in Directory.GetFiles(original, Sector + ".*")) File.Copy(f, Path.Combine(dest, Path.GetFileName(f)));
         File.WriteAllBytes(Path.Combine(dest, Sector + ".aux"), s.ToArray());
-        Comun.Manifiesto(mod, "BA11 Prueba B: objeto en Zaragoza", "Prueba tecnica del TFG. No compatible con ProMods.");
+        Comun.Manifiesto(mod, "BA11 Prueba B: objeto en Zaragoza", "Prueba tecnica. No compatible con ProMods.");
 
         // 4) comprobar: se reabre y solo hay un elemento y un nodo mas
         var antes = Abrir(original); var luego = Abrir(dest);

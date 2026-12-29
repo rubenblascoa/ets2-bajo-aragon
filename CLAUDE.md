@@ -1,11 +1,11 @@
-# Bajo Aragón para ETS2 (TFG de Rubén)
+# Bajo Aragón para ETS2 (proyecto personal de Rubén)
 
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
 **Etapa 5 (v0.3): en curso**, rama `etapa-5-alcaniz` (texto en [docs/encargos.md](docs/encargos.md)). Rubén probó la v0.2 el 2026-12-29 y **no la aprueba**: «muy pobre», no reconoce ni la carretera ni el pueblo. Errores y estado: [docs/errores-prueba.md](docs/errores-prueba.md). Siguiente paso: que la N-232 y la entrada de Alcañiz se reconozcan (errores 5 a 7); después, los cruces propios (decisión 020). Al acabar la 5 va la **etapa 5B**, pedida por Rubén: perfeccionar sitio por sitio con imágenes reales (decisión 023). Hechas y pendientes de que Rubén las pruebe: la 3 (v0.1, [docs/etapa-3.md](docs/etapa-3.md)) y la 4 (v0.2, [docs/etapa-4.md](docs/etapa-4.md)). Aspecto y densidades: [docs/guia-de-estilo.md](docs/guia-de-estilo.md). Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15 y la 5B: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
 
-Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
+Objetivo: **proyecto completo**, sin recortes por plazo. Sin fecha límite. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
 Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](docs/estandar-calidad.md).
 
@@ -29,7 +29,7 @@ Además:
 - Requisito único: juego base + DLC Iberia. Compatible con ProMods, sin incluir archivos suyos.
 - Google Maps y Street View solo para mirar: no calcar, descargar ni automatizar.
 - Lo que se mueva, simplifique o quite se anota en `docs/decisiones.md` con el motivo.
-- Explicar el código importante a Rubén. No redactar la memoria por él.
+- Explicar el código importante a Rubén.
 
 ## Entorno (comprobado el 2026-12-28)
 - ETS2 1.52.0.6. ProMods 2.72 en la carpeta mod.

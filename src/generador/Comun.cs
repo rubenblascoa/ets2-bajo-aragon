@@ -63,7 +63,7 @@ static class Comun
         {
         	package_version: "0.0.1"
         	display_name: "{{nombre}}"
-        	author: "Ruben (TFG)"
+        	author: "Ruben"
         	category[]: "map"
         	compatible_versions[]: "1.52.*"
         	dlc_dependencies[]: "dlc_iberia"

@@ -167,7 +167,7 @@ def e14():
         for p in L: q = utm(*(LL[p] if isinstance(p, str) else p)); x.scatter(*q, s=260, c=c, edgecolors="white", linewidths=1.5, zorder=8+(i == 0)); x.text(*q, i+1, color="w", ha="center", va="center", fontsize=10, weight="bold", zorder=10+(i == 0)); isinstance(p, str) and rotulo(x, q, p, (12, 0), 11)
     x.set_xlim(672000, 806000); x.set_ylim(4478000, 4592000); x.set_aspect("equal"); x.legend(loc="upper left", fontsize=12.5, facecolor=F, framealpha=1); return fin(f, "14", "Mapa de fotos")
 def e15():
-    f, ax = hoja(17, 13, "Trabajo y proceso", "Arriba, tus horas estimadas por bloque (unas 1.080, sin la memoria). Abajo, cómo se fabrica el mod con un solo comando.", 2, 1); f.subplots_adjust(.2, .04, .95, .87, 0, .2); x, y = ax.flat
+    f, ax = hoja(17, 13, "Trabajo y proceso", "Arriba, tus horas estimadas por bloque (unas 1.080). Abajo, cómo se fabrica el mod con un solo comando.", 2, 1); f.subplots_adjust(.2, .04, .95, .87, 0, .2); x, y = ax.flat
     H = [("v0.1 carreteras principales", 80, AZ), ("v0.2 muestra", 40, NA), ("v0.3 a v0.5 Alcañiz y alrededores", 415, NA), ("v0.6 Ruta del Silencio", 45, MO), ("v0.7 carreteras entre pueblos", 20, VE), ("v0.7 los 51 pueblos de paso", 330, VE), ("v0.8 y v0.9 remate", 60, "#777"), ("Fotos e inventario", 92, "#777")]
     x.barh([k[0] for k in H], [k[1] for k in H], color=[k[2] for k in H], height=.62); x.invert_yaxis(); x.set_xticks([]); [s.set_visible(False) for s in x.spines.values()]; x.tick_params(length=0, labelsize=13); [x.text(v+5, i, f"{v} h", va="center", fontsize=13, weight="bold") for i, (_, v, _) in enumerate(H)]
     y.set_position([.03, .04, .94, .36]); y.axis("off"); y.set_xlim(0, 100); y.set_ylim(0, 40)

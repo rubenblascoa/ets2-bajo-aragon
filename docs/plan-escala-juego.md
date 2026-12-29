@@ -18,6 +18,5 @@ El plan original ([plan.md](plan.md)) no se toca. Esto recoge solo lo que cambia
 **Radares** en su sitio real ([radares.md](radares.md)).
 
 ## Qué hay que decidir
-- **Título y objetivos del TFG:** hablan de 1:1. Consultarlo con el tutor o la tutora.
 - **Mundo abierto:** el plan pide recorrer toda vía asfaltada. En Alcañiz entran todas las calles (decisión 012). En los demás pueblos, toda calle que se vea abierta se podrá recorrer.
 - **ProMods:** versión aparte del mod, que se mira en la etapa 8.

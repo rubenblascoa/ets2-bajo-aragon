@@ -23,7 +23,7 @@ static class PruebaD
         var b = Zona(json, dest);
         Definiciones(mod, a, b);
         File.Copy(Path.Combine(salida, "mod_c", "def", "city.ba11.sii"), Path.Combine(mod, "def", "city.ba11.sii"));
-        Comun.Manifiesto(mod, "BA11 Prueba D: entrada por Zaragoza", "Prueba tecnica del TFG. No compatible con ProMods. Datos: (c) colaboradores de OpenStreetMap (ODbL). Obra derivada de MDT05 CC-BY 4.0 scne.es.");
+        Comun.Manifiesto(mod, "BA11 Prueba D: entrada por Zaragoza", "Prueba tecnica. No compatible con ProMods. Datos: (c) colaboradores de OpenStreetMap (ODbL). Obra derivada de MDT05 CC-BY 4.0 scne.es.");
         Comun.Empaquetar(mod, Path.Combine(salida, "ba11_prueba_d.scs"));
     }
 
