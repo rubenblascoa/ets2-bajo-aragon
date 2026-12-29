@@ -17,7 +17,7 @@ static class Limites
             var P = enl.Single(e => e.GetProperty("via").GetString() == g.Key.via && e.GetProperty("de").GetString() == g.Key.de && e.GetProperty("a").GetString() == g.Key.a).GetProperty("nodos").EnumerateArray().Select(p => new Vector2(p[0].GetSingle(), p[2].GetSingle())).ToList();
             foreach (var ida in new[] { true, false })
             {
-                int? senal = null;
+                int? senal = null; int previo = g.Key.de == "zaragoza" && ida ? 0 : -1;
                 foreach (var i in ida ? Enumerable.Range(0, P.Count - 1) : Enumerable.Range(0, P.Count - 1).Reverse())
                 {
                     Vector2 a = ida ? P[i] : P[i + 1], b = ida ? P[i + 1] : P[i], d = Vector2.Normalize(b - a), q = (a + b) / 2 + new Vector2(-d.Y, d.X) * 1.9f;      // centro del carril derecho
@@ -25,7 +25,7 @@ static class Limites
                     var dentro = areas.Where(x => Dentro(x.p, q)).Select(x => x.v).ToList(); int juego = dentro.Count > 0 ? dentro.Min() : 90;
                     // senales de este tramo, a la derecha y mirando a quien circula
                     foreach (var s in senales) { var r = s.p - a; float l = Vector2.Dot(r, d), t = Vector2.Dot(r, new(-d.Y, d.X)); if (l > -4 && l < Vector2.Distance(a, b) - 4 && t > 4 && t < 9 && Vector2.Dot(new(s.d.X, s.d.Z), d) > .8f) senal = s.v; }
-                    n++; if (real != juego) mal++; if (senal is { } z && z != real) malSenal++;
+                    n++; if (real != juego) mal++; if (senal is { } z ? z != real : previo >= 0 && previo != real) { malSenal++; if (senal == null) Console.WriteLine($"  cambia a {real} sin senal: {g.Key.via} {g.Key.de}-{g.Key.a} carretera {i}"); } previo = real;
                     L.Add($"{g.Key.via};{g.Key.de};{g.Key.a};{i};{(ida ? "ida" : "vuelta")};{real};{juego};{senal};{q.X:F0};{q.Y:F0}");
                 }
             }

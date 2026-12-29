@@ -125,7 +125,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 }
             // la senal va en el mismo nodo donde cambia el limite; tras un cruce solo hace falta si se juntan limites distintos
             var modelo = Limite[real];
-            if (sentido != "vuelta" && (a > 0 || distintos[e.de].Count > 1) && e.de != "zaragoza") { Poste(e.P[a] + (a == 0 ? e.D[a] * 8 : default) + Derecha(e.D[a]) * 6.4f, e.D[a], modelo); senales++; }
+            if (sentido != "vuelta" && (a > 0 || distintos[e.de].Count > 1 || e.de == "zaragoza")) { Poste(e.P[a] + (a == 0 ? e.D[a] * 8 : default) + Derecha(e.D[a]) * 6.4f, e.D[a], modelo); senales++; }
             // donde empieza un limite de un solo sentido, manda su senal y no la general
             bool tapada = sentido == "ambos" && tramos.Any(o => o.GetProperty("sentido").GetString() == "vuelta" && o.GetProperty("i1").GetInt32() == b && o.GetProperty("de").GetString() == e.de && o.GetProperty("a").GetString() == e.a && o.GetProperty("via").GetString() == e.via);
             if (!tapada && sentido != "ida" && e.a != "corte" | b < fin && (b < fin || distintos[e.a].Count > 1)) { Poste(e.P[b] - (b == fin ? e.D[b] * 8 : default) - Derecha(e.D[b]) * 6.4f, -e.D[b], modelo); senales++; }
