@@ -22,7 +22,7 @@ Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](d
 Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).
 - Rubén puede ir a la zona a hacer fotos y medir.
-- **A la escala del juego (1:19,9), en su hueco real y unido por carretera, sin ferris ni pasos** (decisión 007, sustituye al 1:1 del plan). Conversión: `data/escala_juego.json`. Entran todas sus carreteras reales ([docs/enlaces.md](docs/enlaces.md)).
+- **Alcañiz ciudad a tamaño real, 1:1 (decisión 027).** El resto, **a la escala del juego (1:19,9), en su hueco real y unido por carretera, sin ferris ni pasos** (decisión 007, sustituye al 1:1 del plan). Conversión: `data/escala_juego.json`. Entran todas sus carreteras reales ([docs/enlaces.md](docs/enlaces.md)).
 - **Obligatorio:** todas las calles de Alcañiz, también las secundarias (012); todos los pueblos que cruza la carretera, como son en la realidad (013); La Estanca, MotorLand (con nombre ficticio) y los alrededores de Alcañiz (011).
 - Radares fijos en su sitio real, con su sentido y su límite ([docs/radares.md](docs/radares.md)).
 - Misma escala en toda la zona. Edificios y anchos de carretera a tamaño real, como hace SCS.
@@ -46,6 +46,7 @@ Además:
 - `scripts/ver_juego.ps1 -Mapa europe` y `scripts/grabar.ps1`: jugar en la carpeta aislada y hacer capturas. También con aviso previo. El punto de salida se pone con `scripts/datos/salida_europa.py`.
 - Consultas del mapa: `source scripts/net.sh`, `compilar`, `ba11 <comando>` (lista en `src/generador/Program.cs`).
 - Inventario: `python scripts/inventario/inventario.py` (20 s) y `comparar.py v1.0`. Lo que compruebe Rubén va en `data/inventario_campo.csv`, nunca a mano en `inventario.csv`.
+- Réplica de Alcañiz a 1:1 (decisión 027), simulación fuera del juego: `python scripts/datos/descargar_replica.py`, `catastro_alcaniz.py`, `bash scripts/replica/todo.sh` y `python scripts/replica/laminas.py`.
 - Pruebas: `dotnet test tests` y `python -m unittest discover -s tests`. No necesitan el juego y también corren en GitHub Actions.
 
 ## Repositorio

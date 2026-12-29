@@ -19,6 +19,9 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/fachadas_tramo.json`, `data/tramo_vestido.json` | cálculo propio sobre edificios INSPIRE de la Dirección General del Catastro y `data/inventario.csv` | uso gratuito citando a la D. G. del Catastro; ODbL 1.0 | sí: edificios y mobiliario del tramo |
 | `data/destinos.csv`, `data/carteles.json`, `data/poblaciones.csv`, `mod/def/sign/*` | propio; destinos según el inventario | GPL v2 | sí: carteles |
 | `data/grande/ign/mdt25.tif` (fuera de git) | MDT25 del IGN | CC BY 4.0, obra derivada de MDT25 CC-BY 4.0 scne.es | sí: relieve |
+| `data/grande/pnoa/*`, `data/grande/ign/mdt05_alcaniz.tif` (fuera de git) | Ortofoto PNOA y MDT05 del IGN, 2026-12-29 | CC BY 4.0 scne.es | todavía no; en `docs/esquemas/17` a `22` |
+| `data/osm/reconocible.json` | OpenStreetMap, 2026-12-29 | ODbL 1.0, © colaboradores de OpenStreetMap | todavía no |
+| `docs/esquemas/16` a `22` | dibujo propio con Catastro (edificios INSPIRE, transformados), OSM, PNOA y MDT05 | las de cada fuente | no |
 | `data/senales_oficiales.csv` | BOE, Real Decreto 465/2025, anexo I | texto legal | no: consulta |
 | `data/senales_juego.csv` | cálculo propio: nombres de modelos del juego, sin los modelos | GPL v2 | todavía no |
 | `data/escala_juego.json` | cálculo propio | GPL v2 | sí |

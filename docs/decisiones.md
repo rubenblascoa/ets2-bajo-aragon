@@ -130,6 +130,11 @@
 
 ## 027 - Alcañiz, réplica real (2026-12-29)
 - **Decisión (Rubén):** la ciudad se calca de la realidad, con un mínimo del 95 % de parecido.
-- **Propuesta, pendiente de su OK:** casco a tamaño real (1:1) en vez de 1:2. Cabe: unos 1.200 m de radio y lo más cercano de SCS está a 2.180 m. A 1:2 solo entra una de cada dos o tres casas.
+- **Decisión (Rubén, mismo día):** casco a tamaño real (1:1) en vez de 1:2; las carreteras de alrededor se acortan lo justo para que quepa. Cabe: unos 1.200 m de radio y lo más cercano de SCS está a 2.180 m. A 1:2 solo entra una de cada dos o tres casas.
 - **Cómo:** un modelo propio por edificio, con la planta y las plantas del Catastro y el color y los huecos vistos en su foto oficial de fachada. Calles, pasos, stops y monumentos, de OpenStreetMap. Google, solo para mirar.
-- **Pendiente:** leer la licencia de las fotos de fachada antes de usarlas como textura; hasta entonces, solo de referencia. Probar un modelo propio en el juego y medir FPS.
+- **Fotos de fachada:** la licencia INSPIRE del Catastro (v1.0, 2016) autoriza parcelas, direcciones y edificios si se transforman; no nombra las fotos. Se usan solo para mirar colores, huecos y forma. No se guardan en el proyecto ni van como textura.
+- **Parques (Rubén):** entran todos, La Glorieta la primera. Hay 14 zonas de parque en OSM, 7 con nombre.
+- **Orden:** 1.º Plaza Constitución y paseo Andrade; 2.º casco antiguo; 3.º avenida Aragón y ensanche; 4.º entrada de Zaragoza y hospital nuevo. Láminas: `docs/esquemas/16` a `22`.
+- **Hospital nuevo:** su avenida de doble calzada sí está en OSM. El edificio no está en el Catastro: planta de OSM, altura por comprobar.
+- **Por comprobar:** `0589811YL4408N` sale con 22 plantas en 36 m² (errata probable); alturas de Santa María, plaza de toros y mástil de la bandera.
+- **Pendiente:** probar un modelo propio en el juego y medir FPS.
