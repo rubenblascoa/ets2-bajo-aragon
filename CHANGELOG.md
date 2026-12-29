@@ -2,6 +2,10 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.7 (2026-12-29)
+- Los 12 finales provisionales avisan: calle sin salida desde el cruce y, en los largos, obras 70 m antes del corte.
+- `ba11.ps1` hace a la vez los pasos que no dependen entre sí. `scripts/mirar.sh`: fotos de una lista de puntos en el juego de pruebas.
+
 ## 0.2.6 (2026-12-29)
 - Vegetación con la separación que usa SCS en Iberia. Desde la 0.2.4 el matorral estaba más apretado de lo previsto y la ribera de la 0.2.5 bajaba a 33 FPS bajo el castillo; ahora ese punto da 55.
 - El castillo, girado 25° para que apoye entero en su cerro: una esquina quedaba en el aire sobre la N-232a.

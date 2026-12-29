@@ -69,5 +69,6 @@ Además:
 - **`Density` de la vegetación va al revés:** es la superficie por planta, más alto = menos plantas. Valores de SCS: `ba11 plantas`. Al tocarla, medir FPS.
 - El juego admite 3 alturas de agua a la vez. Rótulos del mapa (`MapOverlay`): cuadrado fijo; los bits 17 a 24 los esconden en los zooms 0 a 7.
 - En Git Bash, las rutas del juego (`/model/...`) necesitan `export MSYS_NO_PATHCONV=1`.
+- Fotos en el juego aislado abierto: `scripts/mirar.sh lista nombre` (comprueba que cada orden entra; con `teclas.ps1` a secas la consola pierde órdenes).
 - Medir FPS: `scripts/fps.sh` con el juego aislado abierto. Ver sus límites en `docs/metricas.md`.
 - Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.

@@ -186,11 +186,23 @@ sealed class Zona(Map m, Juego juego, string red)
         var enlaces = j.GetProperty("enlaces").EnumerateArray().Select((e, i) => (via: e.GetProperty("via").GetString(), de: e.GetProperty("de").GetString(), a: e.GetProperty("a").GetString(), P: e.GetProperty("nodos").EnumerateArray().Select(V).ToList(), D: e.GetProperty("rumbos").EnumerateArray().Select(V).ToList(), T: e.GetProperty("trozos").EnumerateArray().Select(t => t.GetProperty("aire").GetBoolean()).ToList(), trozos: Vias[i].trozos)).ToList();
         foreach (var e in enlaces) for (int i = 0; i < e.T.Count; i++) if (e.T[i])
             foreach (var l in new[] { e.trozos[i].Left, e.trozos[i].Right }) { l.Railings.Models[0].Model = Pretil; l.Railings.Models[0].Offset = 6.25f; l.Railings.Models[1].Model = Tablero; l.Railings.DoubleSided = true; }       // separacion y doble cara, como SCS en ibe14
+        int avisos = 0;
         foreach (var e in enlaces.Where(e => e.a == "corte"))
         {   // corte: bloques de hormigon a la vista, muro invisible detras y senal de prohibido en cada sentido de entrada
             Vector3 f = e.P[^1], d = Vector3.Normalize(e.D[^1] with { Y = 0 }), n = Derecha(d);
             Buildings.Add(m, f - d * 3 - n * 6, f - d * 3 + n * 6, "dlc_ibe_4"); Buildings.Add(m, f - d * 1.5f - n * 6.25f, f - d * 1.5f + n * 6.25f, "scheme29");
             Poste(f - d * 5 + n * 5, d, "ibe_72");
+            // aviso desde el cruce: calle sin salida; y obras 70 m antes del corte, para que nadie se lo encuentre de golpe
+            void Aviso(float metros, bool desdeElFinal, string modelo)
+            {
+                var (P, D) = desdeElFinal ? (Enumerable.Reverse(e.P).ToList(), Enumerable.Reverse(e.D).ToList()) : (e.P, e.D); float s = 0;
+                for (int i = 1; i < P.Count; i++)
+                {
+                    float l = Vector3.Distance(P[i - 1], P[i]); if (s + l < metros) { s += l; continue; }
+                    float u = (metros - s) / l; var dir = Vector3.Normalize(Vector3.Lerp(D[i - 1], D[i], u) with { Y = 0 }); Poste(Vector3.Lerp(P[i - 1], P[i], u) + Derecha(dir) * 7.2f, dir, modelo); avisos++; return;
+                }
+            }
+            Aviso(20, false, "ibe_0"); if (e.P.Zip(e.P.Skip(1), Vector3.Distance).Sum() > 150) Aviso(70, true, "ibe_43");
         }
         int areas = 0, senales = 0; var v = JsonDocument.Parse(File.ReadAllText(velocidades)).RootElement; var tramos = v.GetProperty("tramos").EnumerateArray().ToList();
         var distintos = new Dictionary<string, HashSet<int>>();        // limites que se juntan en cada cruce
@@ -228,7 +240,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 t.Actions.Add(new TriggerAction { Name = "offence", Type = ActionType.Default, NumParams = [infraccion] });
             }
         }
-        Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte")}");
+        Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte")} con {avisos} avisos");
     }
 
     const string Pretil = "dlc_ibe_1", Tablero = "dlc_ibe_11";      // railing_bridge_01_es_ibe e ibe_road_1_deep

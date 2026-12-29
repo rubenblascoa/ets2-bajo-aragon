@@ -10,6 +10,22 @@ function Paso([string]$Nombre, [scriptblock]$Que) {
   & $Que
   if ($LASTEXITCODE -ne 0) { Write-Host "FALLO en: $Nombre. No se ha instalado nada." -ForegroundColor Red; exit 1 }
 }
+# Pasos que no dependen entre si, a la vez. Se espera a todos y se ensena lo que dice cada uno; si falla alguno, se para
+function Juntos([hashtable[]]$Pasos) {
+  $v = foreach ($p in $Pasos) {
+    Write-Host "== $($p.Nombre) (a la vez)" -ForegroundColor Cyan
+    $sal = if ($p.Salida) { "$Raiz\salida\$($p.Salida)" } else { [IO.Path]::GetTempFileName() }
+    $err = [IO.Path]::GetTempFileName(); $pr = Start-Process $p.Con -ArgumentList $p.Arg -NoNewWindow -PassThru -RedirectStandardOutput $sal -RedirectStandardError $err; $null = $pr.Handle
+    @{ P = $pr; N = $p.Nombre; S = $sal; E = $err; Ver = -not $p.Salida }
+  }
+  $mal = $false
+  foreach ($x in $v) {
+    $x.P.WaitForExit(); if ($x.Ver) { Get-Content $x.S -Encoding UTF8 | Write-Host }
+    if ($x.P.ExitCode -ne 0) { Get-Content $x.E -Encoding UTF8 | Write-Host; Write-Host "FALLO en: $($x.N). No se ha instalado nada." -ForegroundColor Red; $mal = $true }
+    Remove-Item $x.E; if ($x.Ver) { Remove-Item $x.S }
+  }
+  if ($mal) { exit 1 }
+}
 $version = [regex]::Match((Get-Content mod\manifest.sii -Raw -Encoding UTF8), 'package_version:\s*"([^"]+)"').Groups[1].Value
 if (-not $version) { throw 'mod\manifest.sii no tiene package_version' }
 $montado = "$Raiz\salida\bajo_aragon"; $scs = "$Raiz\salida\bajo_aragon.scs"
@@ -18,16 +34,20 @@ New-Item -ItemType Directory -Force "$Raiz\salida" | Out-Null
 Paso 'Compilar'   { & $Dotnet build src\generador -c Release -v q -clp:'ErrorsOnly' }
 Paso 'Pruebas'    { & $Dotnet test tests -c Release -v q }
 $env:PYTHONIOENCODING = 'utf-8'
-Paso 'Red'        { python scripts\red\red.py > salida\red.txt }
-Paso 'Vecinos'    { & $Dotnet $Ba11 volcar $Juego salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012 > salida\volcar.txt }
+Juntos @(
+  @{ Nombre = 'Red'; Con = 'python'; Arg = 'scripts\red\red.py'; Salida = 'red.txt' }
+  @{ Nombre = 'Vecinos'; Con = $Dotnet; Arg = "`"$Ba11`" volcar `"$Juego`" salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012"; Salida = 'volcar.txt' }
+)
 Paso 'Vestir'     { python scripts\tramo\vestir.py > salida\vestir.txt; if (-not $LASTEXITCODE) { python scripts\tramo\casco.py > salida\casco.txt } }
 Paso 'Rotulos'    { python scripts\red\rotulos.py > salida\rotulos.txt }
 Paso 'Relieve'    { python scripts\red\relieve.py > salida\relieve.txt }
-Paso 'Solapes'    { python scripts\red\solapes.py }
-Paso 'Matorral'   { python scripts\red\matorral.py }
-Paso 'Rio'        { python scripts\red\fondo.py }
-Paso 'Velocidad'  { python scripts\red\velocidad.py > salida\velocidad.txt }
-Paso 'Carteles'   { python scripts\red\carteles.py > salida\carteles_red.txt }
+Juntos @(
+  @{ Nombre = 'Solapes'; Con = 'python'; Arg = 'scripts\red\solapes.py' }
+  @{ Nombre = 'Matorral'; Con = 'python'; Arg = 'scripts\red\matorral.py' }
+  @{ Nombre = 'Rio'; Con = 'python'; Arg = 'scripts\red\fondo.py' }
+  @{ Nombre = 'Velocidad'; Con = 'python'; Arg = 'scripts\red\velocidad.py'; Salida = 'velocidad.txt' }
+  @{ Nombre = 'Carteles'; Con = 'python'; Arg = 'scripts\red\carteles.py'; Salida = 'carteles_red.txt' }
+)
 Paso 'Generar'    { & $Dotnet $Ba11 generar $Juego data\ruta_escala.json salida\relieve.json salida\relieve.bin data\velocidades.json mod $montado }
 Paso 'Limites'    { & $Dotnet $Ba11 limites $montado salida\relieve.json data\velocidades.json salida\limites.csv }
 Paso 'Validar'    { & $Dotnet $Ba11 validar $Juego $montado }
