@@ -170,6 +170,7 @@ sealed class Validador
         foreach (var u in es.Except(b.MapItems.Keys)) v.Errores.Add($"se ha perdido el elemento de SCS {u:x}");
         foreach (var u in ns.Except(b.Nodes.Keys)) v.Errores.Add($"se ha perdido el nodo de SCS {u:x}");
         v.Enlaces(b, ns, es); v.Duplicados(b, es); v.Tokens(b, es, juego, propias);
+        foreach (var i in Muros.Estorban(b.MapItems.Values.Where(i => !es.Contains(i.Uid)))) v.Errores.Add($"muro invisible en la calzada: {i.ItemType} {Donde(i)}");
         foreach (var x in v.Avisos) Console.WriteLine("  aviso: " + x);
         foreach (var x in v.Errores) Console.WriteLine("  ERROR: " + x);
         Console.WriteLine($"validados {b.MapItems.Count - es.Count} elementos nuestros en {sectores.Count} sectores: {v.Errores.Count} errores, {v.Avisos.Count} avisos");

@@ -146,6 +146,12 @@ sealed class Zona(Map m, Juego juego, string red)
     // SCS gira la senal igual que el sentido de la marcha de quien la lee
     void Poste(Vector3 p, Vector3 d, string modelo) { var s = TruckLib.ScsMap.Sign.Add(m, p, modelo); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 400; }
 
+    public void QuitarMuros()
+    {
+        var L = Muros.Estorban([.. Vias.SelectMany(v => v.trozos), .. piezas.Values.Select(q => q.p)]).OfType<Road>().ToList(); foreach (var r in L) r.Boundary = false;
+        Console.WriteLine($"muros laterales quitados porque cortaban otra calzada: {L.Count} de {Vias.Sum(v => v.trozos.Count)} carreteras");
+    }
+
     public void Terreno(string fichero)
     {
         if (Sin("losetas")) return;
@@ -155,7 +161,7 @@ sealed class Zona(Map m, Juego juego, string red)
             float x = b.ReadSingle(), y = b.ReadSingle(), z = b.ReadSingle(); b.ReadSingle(); int largo = b.ReadInt32(), paso = b.ReadInt32(), filas = b.ReadInt32(), cols = b.ReadInt32();
             // los dos nodos a la misma altura: el largo queda exacto y la rejilla tambien; la forma la dan los vertices
             float ancho = filas == 9 ? 47 : 207; var t = Terrain.Add(m, new(x, y, z), new(x, y, z - largo), Suelo[0], ancho, ancho);
-            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.ViewDistance = (ushort)(paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
+            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ t.ViewDistance = (ushort)(paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
             var lados = new[] { t.Right.Terrain, t.Left.Terrain }; Vector3 lo = new(1e9f), hi = new(-1e9f), o = t.Node.Position;
             foreach (var s in lados)
             {

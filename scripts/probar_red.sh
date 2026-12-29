@@ -8,5 +8,5 @@ ba11 empaquetar salida/bajo_aragon salida/bajo_aragon.scs && cp salida/bajo_arag
 D=$B/fotos/$(date +%H%M%S)_$1; mkdir -p $D; $ps scripts/ver_juego.ps1 -Mapa europe -Max 60 > $B/salida.txt 2>&1 </dev/null; P=$(tr -d '\r\n ' < $B/pid.txt)
 for i in $(seq 30); do grep -q "Sector force finished" "$H/game.log.txt" && break; sleep 1; done; sleep 9
 if powershell -c "if(Get-Process -Id $P -EA SilentlyContinue){exit 0}else{exit 1}"; then $ps scripts/teclas.ps1 -Id $P -Prefijo $D/f_ -Teclas "$5"; else echo "EL JUEGO SE HA CERRADO"; fi
-cp "$H/game.log.txt" $B/log_$1.txt; grep -aE "<ERROR>" $B/log_$1.txt | cut -c1-330
+cp "$H/game.log.txt" $B/log_$1.txt; grep -aE "<ERROR>" $B/log_$1.txt | cut -c18-330 | sort | uniq -c | head -15
 ls $D/f_*.png >/dev/null 2>&1 && python scripts/datos/hoja.py $D/f && cp $D/f.jpg $B/$1.jpg
