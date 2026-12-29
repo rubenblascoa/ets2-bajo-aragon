@@ -1,0 +1,188 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba11.1700 {
+ board_name: "ba11 23"
+ width: &4051eb85
+ height: &40847ae1
+ model_name: ibe_16008
+ items: 9
+ items[0]: _nameless.ba11.1701
+ items[1]: _nameless.ba11.1702
+ items[2]: _nameless.ba11.1703
+ items[3]: _nameless.ba11.1704
+ items[4]: _nameless.ba11.1705
+ items[5]: _nameless.ba11.1706
+ items[6]: _nameless.ba11.1707
+ items[7]: _nameless.ba11.1708
+ items[8]: _nameless.ba11.1709
+ dynamic_attributes: 0
+}
+
+sign_template_frame : _nameless.ba11.1701 {
+ frame_path: "/def/sign/frame/frame_white1_round_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1001
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ca3d70a
+ coords_r: &404eb852
+ coords_t: &4083851f
+ coords_b: &3cf5c28f
+ z_order: 1
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.1702 {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1002
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
+ z_order: 2
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.1703 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
+ z_order: 3
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1704 {
+ text: "N-211"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e8a3d71
+ text_halign: center
+ text_valign: center
+ font_color: 16777215
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1004
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
+ z_order: 4
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1705 {
+ text: "Calanda"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1005
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &4065c28f
+ coords_b: &404f5c29
+ z_order: 5
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1706 {
+ text: "Teruel"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1006
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &404eb852
+ coords_b: &403851ec
+ z_order: 6
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.1707 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: true
+ vflip: false
+ image_overridable: false
+ id: 1007
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f23d70a
+ coords_r: &3f9eb852
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
+ z_order: 7
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.1708 {
+ frame_path: "/def/sign/frame/frame_orange_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1008
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e3851ec
+ coords_r: &3f9c28f6
+ coords_t: &3f970a3d
+ coords_b: &3f5eb852
+ z_order: 8
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1709 {
+ text: "A-2405"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e8a3d71
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1009
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e3851ec
+ coords_r: &3f9c28f6
+ coords_t: &3f970a3d
+ coords_b: &3f5eb852
+ z_order: 9
+ tag: ""
+}
+
+}

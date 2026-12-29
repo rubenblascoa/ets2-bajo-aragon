@@ -1,0 +1,212 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba11.0d00 {
+ board_name: "ba11 13"
+ width: &4051eb85
+ height: &40847ae1
+ model_name: ibe_16008
+ items: 10
+ items[0]: _nameless.ba11.0d01
+ items[1]: _nameless.ba11.0d02
+ items[2]: _nameless.ba11.0d03
+ items[3]: _nameless.ba11.0d04
+ items[4]: _nameless.ba11.0d05
+ items[5]: _nameless.ba11.0d06
+ items[6]: _nameless.ba11.0d07
+ items[7]: _nameless.ba11.0d08
+ items[8]: _nameless.ba11.0d09
+ items[9]: _nameless.ba11.0d0a
+ dynamic_attributes: 0
+}
+
+sign_template_frame : _nameless.ba11.0d01 {
+ frame_path: "/def/sign/frame/frame_white1_round_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1001
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ca3d70a
+ coords_r: &404eb852
+ coords_t: &4083851f
+ coords_b: &3cf5c28f
+ z_order: 1
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0d02 {
+ atlas_path: "/def/sign/atlas/roundabout_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1002
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f99999a
+ coords_r: &40028f5c
+ coords_t: &400ccccd
+ coords_b: &3fae147b
+ z_order: 2
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0d03 {
+ atlas_path: "/def/sign/atlas/arrow_tail_vertical_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb1eb85
+ coords_r: &3feccccd
+ coords_t: &3fb5c28f
+ coords_b: &3f547ae1
+ z_order: 3
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0d04 {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1004
+ area_name: ""
+ area_idx: nil
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
+ z_order: 4
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.0d05 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1005
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f8e147b
+ coords_r: &4009999a
+ coords_t: &407d70a4
+ coords_b: &4069999a
+ z_order: 5
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0d06 {
+ text: "N-232a"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e8a3d71
+ text_halign: center
+ text_valign: center
+ font_color: 16777215
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1006
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f8e147b
+ coords_r: &4009999a
+ coords_t: &407d70a4
+ coords_b: &4069999a
+ z_order: 6
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0d07 {
+ text: "Alca\xc3\xb1iz"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1007
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &4065c28f
+ coords_b: &404f5c29
+ z_order: 7
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0d08 {
+ text: "centro ciudad"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1008
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &404eb852
+ coords_b: &403851ec
+ z_order: 8
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.0d09 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1009
+ area_name: ""
+ area_idx: nil
+ coords_l: &40000000
+ coords_r: &40266666
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
+ z_order: 9
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0d0a {
+ text: "pol\xc3\xadgono industrial"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3de320b9
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1010
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
+ coords_t: &3f970a3d
+ coords_b: &3f547ae1
+ z_order: 10
+ tag: ""
+}
+
+}

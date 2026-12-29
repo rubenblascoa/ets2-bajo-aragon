@@ -18,7 +18,7 @@ def grafo():
         K = [(round(g["lat"], 7), round(g["lon"], 7)) for g in w["geometry"]]
         for k, g in zip(K, w["geometry"]): P[k] = e.ll(g["lat"], g["lon"])
         if t.get("junction") == "roundabout": [rot.setdefault(k, True) for k in K]; continue
-        un = {"yes": 1, "-1": -1}.get(t.get("oneway"), 0); ca = int(float((t.get("lanes") or "0").split(";")[0])); w_ = 6. if "Andrade" in t.get("name", "") and not un else ca*3.5+.6 if ca else e.ANCHO[hw]*(.62 if un else 1)
+        un = {"yes": 1, "-1": -1}.get(t.get("oneway"), 0); ca = int(float((t.get("lanes") or "0").split(";")[0])); w_ = e.ANCHOS[w["id"]]
         for a, b in zip(K, K[1:]):
             fa, fb = np.hypot(*P[a]) >= R, np.hypot(*P[b]) >= R
             if a != b and fa != fb:                                  # tramo que sale de la ciudad: se corta justo en el borde
@@ -52,6 +52,11 @@ def tramos(P, B):
     for x in E:                                                     # las de sentido unico, dibujadas en su sentido
         if x["un"] < 0: x.update(a=x["b"], b=x["a"], q=x["q"][::-1], un=1)
     return nudo, E
+def centra(q):
+    """Aparta la linea de las fachadas cercanas (hasta 1,6 m) y la deja en medio del hueco."""
+    g = np.gradient(q, axis=0); g /= np.hypot(*g.T)[:, None]+1e-9; n = np.column_stack([-g[:, 1], g[:, 0]]); r = np.arange(0, 6.1, .25); D = []
+    for s in (1, -1): X = np.clip(e.px((q[:, None]+n[:, None]*s*r[None, :, None]).reshape(-1, 2), .5), 0, 5999).astype(int); h = e.EDI[X[:, 1], X[:, 0]].reshape(len(q), -1) > 0; D.append(np.where(h.any(1), r[h.argmax(1)], 6.))
+    a, b = D; m = np.where(np.minimum(a, b) < 3.2, np.clip((a-b)/2, -1.6, 1.6), 0.); m = e.nd.gaussian_filter1d(m, 1.5, mode="nearest"); return q+n*m[:, None]
 def curva(p, dp, q, dq, n=17):
     """Curva entre dos puntos con sus rumbos, como la traza el juego (cubica); puntos y largo."""
     L = np.hypot(*(q-p)[:2]); t = np.linspace(0, 1, n)[:, None]; h = (2*t**3-3*t**2+1, t**3-2*t**2+t, -2*t**3+3*t**2, t**3-t**2)
@@ -197,12 +202,12 @@ def montar():
         if gan[1] == 1: x["db"] = 0.
         x["t"] = corta(q, x["da"], L-x["db"])
     ids = {k: f"alx_{i:03d}" for i, k in enumerate(sorted({t for x in E for t, g in ((x["ka"], x["gr"][0]), (x["kb"], x["gr"][1])) if g > 1}, key=str))}
-    off = lambda x: 0. if x["un"] else 1.35 if x["w"] < 6.2 else 1.7
+    off = lambda x: 0. if x["un"] else .45 if x["w"] < 5. else 1.35 if x["w"] < 6.6 else 1.7
     for i, x in enumerate(E):
         t = x["t"]; m = max(3, int(largo(t)/2)+1); s = np.linspace(0, largo(t), m); s0 = np.r_[0, np.cumsum(np.hypot(*np.diff(t, axis=0).T))]; t = np.column_stack([np.interp(s, s0, t[:, 0]), np.interp(s, s0, t[:, 1])])
         k = np.array(t); 
         for _ in range(4): k[1:-1] = (k[:-2]+2*k[1:-1]+k[2:])/4
-        x["t"] = k; x["o"] = off(x)
+        k = centra(k); x["t"] = k; x["o"] = off(x)
         for lado, kk, p, d in ((0, x["ka"], k[0], u(k[min(2, m-1)]-k[0])), (1, x["kb"], k[-1], u(k[-min(3, m)]-k[-1]))):
             if kk in ids: bocas[kk].append(dict(x=i, lado=lado, p=p, d=d, un=x["un"]*(1 if lado == 0 else -1), hw=x["hw"], o=x["o"], z=float(altura(Z, p[None])[0])+.02))
     # la primera boca de cada pieza tiene que ser de una calle que llega

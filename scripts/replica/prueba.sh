@@ -5,5 +5,6 @@ BA11_CIUDAD=salida/replica ba11 generar "$JUEGO" data/ruta_escala.json salida/re
 mkdir -p salida/m2/model; cp -r mod/model/ba11 salida/m2/model/          # las conversiones a la vez, cada una en su carpeta
 ba11 modelos "$JUEGO" salida/replica/modelos.bin salida/prueba_e & A=$!; ba11 modelos "$JUEGO" salida/replica/suelo.bin salida/m2 | tail -1; wait $A || exit 1
 cp salida/m2/model/ba11/als_* salida/prueba_e/model/ba11/ && cp salida/m2/def/world/model.ba11_suelo.sii salida/prueba_e/def/world/ || exit 1
+rm -f salida/prueba_e/model/ba11/*.pmc; cp salida/replica/choque/*.pmc salida/prueba_e/model/ba11/ || exit 1
 ba11 ciudadreal "$JUEGO" salida/replica salida/prueba_e || exit 1
 ba11 empaquetar salida/prueba_e salida/prueba_e.scs

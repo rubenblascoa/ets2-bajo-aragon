@@ -58,7 +58,7 @@ def ruta(r):
     T.marco("frame_red_es", m-a/2, 3.8, m+a/2, 3.2); T.texto(c, .5, m-a/2, 3.8, m+a/2, 3.2, color=16777215)
     for i, l in enumerate(r["lineas"].split("|")):
         n, _, km = l.rpartition(" ") if l[-1].isdigit() else (l, "", ""); y = 2.75-i*1.15
-        T.texto(n, .5, .2, y, 2.4, y-.65, lado="left"); km and T.texto(km, .5, 2.3, y, AN-.2, y-.65, lado="right")
+        T.texto(n, .46, .2, y, 2.15, y-.65, lado="left"); km and T.texto(km, .46, 2.05, y, AN-.2, y-.65, lado="right")
     T.guarda(); pos = o+np.array([-u[1], u[0]])*9.4; L.append(dict(plantilla=f"ba11_{T.n}", cruce=r["a"], viene=r["de"], x=round(float(pos[0]), 2), z=round(float(pos[1]), 2), rumbo=u.round(4).tolist()))
 for r in csv.DictReader(open("data/carteles_ruta.csv", encoding="utf-8"), delimiter=";"): ruta(r)
 for t, u in (("board", "sign_board"), ("template", "sign_template")):

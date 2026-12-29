@@ -158,6 +158,7 @@ def cipres(M, p, H=9., r=1.):
     e = esfera(2); M.tri(np.array([*p, alt(p)+H/2])+e*np.array((r, r, H/2)), 4, (.10, .16, .08), n=e)
 
 # --- calles -----------------------------------------------------------------------------------------
+ANCHA = 1.3                                                         # Rubén pidio calles mas anchas que las reales (decision 029); se ensancha solo donde cabe
 ANCHO = dict(trunk=7.4, trunk_link=5, secondary=7, secondary_link=5, tertiary=6.6, tertiary_link=5, unclassified=5.6, residential=5.4, living_street=4.6, service=3.8, pedestrian=0, track=3)
 VIAS = []
 for e in J("data/osm/alcaniz_vias.json"):
@@ -171,7 +172,8 @@ def tira(p, paso=2.):
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; k = max(2, int(s[-1]/paso)+1); q = np.linspace(0, s[-1], k); return np.stack([np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 1])], 1), q
 for v in VIAS:
     q, s = tira(v["p"]); g = np.gradient(q, axis=0); g /= np.hypot(*g.T)[:, None]+1e-9; i, j = np.clip(px(q, .5), 0, 5999).T
-    libre = nd.minimum_filter1d(DE[j, i], 5); v.update(q=q, s=s, g=g, nn=np.stack([-g[:, 1], g[:, 0]], 1), m=nd.gaussian_filter1d(np.clip(np.minimum(v["w"]/2, libre-.9), 1.2 if v["w"] else 0, 9), 2) if len(q) > 3 else np.full(len(q), v["w"]/2))
+    libre = nd.minimum_filter1d(DE[j, i], 5); v.update(q=q, s=s, g=g, nn=np.stack([-g[:, 1], g[:, 0]], 1), m=nd.gaussian_filter1d(np.clip(np.maximum(np.minimum(v["w"]/2, libre-.9), np.minimum(v["w"]/2*(1 if v["rot"] or v["hw"] == "track" else ANCHA), libre-1.5)), 1.2 if v["w"] else 0, 9), 2) if len(q) > 3 else np.full(len(q), v["w"]/2))
+ANCHOS = {v["id"]: 2*float(np.percentile(v["m"], 30)) for v in VIAS if v["w"]}      # ancho que queda de verdad en cada calle
 NOD = [(ll(e["lat"], e["lon"]), e["tags"]) for e in J("data/osm/inv_nodos.json") if e["tags"].get("highway") in ("crossing", "stop", "give_way")]
 PAL = np.array([(0, 0, 0), (.225, .228, .235), (.60, .55, .49), (.42, .41, .39), (.90, .90, .87), (.27, .37, .15), (.13, .26, .25), (.62, .50, .36), (.56, .34, .27), (.70, .56, .38), (.80, .80, .82), (.80, .66, .20)])
 # 1 asfalto 2 acera 3 bordillo 4 pintura 5 hierba 6 agua 7 tierra 8 pista 9 albero 10 mediana clara 11 amarillo

@@ -28,4 +28,108 @@ sign_template_def : sign_templ.ba11_06 {
  path: "/def/sign/template/ba11_06.sii"
 }
 
+sign_template_def : sign_templ.ba11_07 {
+ path: "/def/sign/template/ba11_07.sii"
+}
+
+sign_template_def : sign_templ.ba11_08 {
+ path: "/def/sign/template/ba11_08.sii"
+}
+
+sign_template_def : sign_templ.ba11_09 {
+ path: "/def/sign/template/ba11_09.sii"
+}
+
+sign_template_def : sign_templ.ba11_10 {
+ path: "/def/sign/template/ba11_10.sii"
+}
+
+sign_template_def : sign_templ.ba11_11 {
+ path: "/def/sign/template/ba11_11.sii"
+}
+
+sign_template_def : sign_templ.ba11_12 {
+ path: "/def/sign/template/ba11_12.sii"
+}
+
+sign_template_def : sign_templ.ba11_13 {
+ path: "/def/sign/template/ba11_13.sii"
+}
+
+sign_template_def : sign_templ.ba11_14 {
+ path: "/def/sign/template/ba11_14.sii"
+}
+
+sign_template_def : sign_templ.ba11_15 {
+ path: "/def/sign/template/ba11_15.sii"
+}
+
+sign_template_def : sign_templ.ba11_16 {
+ path: "/def/sign/template/ba11_16.sii"
+}
+
+sign_template_def : sign_templ.ba11_17 {
+ path: "/def/sign/template/ba11_17.sii"
+}
+
+sign_template_def : sign_templ.ba11_18 {
+ path: "/def/sign/template/ba11_18.sii"
+}
+
+sign_template_def : sign_templ.ba11_19 {
+ path: "/def/sign/template/ba11_19.sii"
+}
+
+sign_template_def : sign_templ.ba11_20 {
+ path: "/def/sign/template/ba11_20.sii"
+}
+
+sign_template_def : sign_templ.ba11_21 {
+ path: "/def/sign/template/ba11_21.sii"
+}
+
+sign_template_def : sign_templ.ba11_22 {
+ path: "/def/sign/template/ba11_22.sii"
+}
+
+sign_template_def : sign_templ.ba11_23 {
+ path: "/def/sign/template/ba11_23.sii"
+}
+
+sign_template_def : sign_templ.ba11_24 {
+ path: "/def/sign/template/ba11_24.sii"
+}
+
+sign_template_def : sign_templ.ba11_25 {
+ path: "/def/sign/template/ba11_25.sii"
+}
+
+sign_template_def : sign_templ.ba11_26 {
+ path: "/def/sign/template/ba11_26.sii"
+}
+
+sign_template_def : sign_templ.ba11_27 {
+ path: "/def/sign/template/ba11_27.sii"
+}
+
+sign_template_def : sign_templ.ba11_28 {
+ path: "/def/sign/template/ba11_28.sii"
+}
+
+sign_template_def : sign_templ.ba11_29 {
+ path: "/def/sign/template/ba11_29.sii"
+}
+
+sign_template_def : sign_templ.ba11_30 {
+ path: "/def/sign/template/ba11_30.sii"
+}
+
+sign_template_def : sign_templ.ba11_31 {
+ path: "/def/sign/template/ba11_31.sii"
+}
+
+sign_template_def : sign_templ.ba11_32 {
+ path: "/def/sign/template/ba11_32.sii"
+}
+
 }

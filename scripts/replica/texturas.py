@@ -106,8 +106,9 @@ def losas(k, tono, junta, dado=False):
 def acera(): return losas(6, (1., .97, .91), .022)
 def adoquin(): return losas(16, (.98, .90, .80), .07, True)
 def cesped(): n = 512; g = .36+.03*nube(n, n, 30)+.035*nube(n, n, 4)+.05*nube(n, n, .7); return rgb(np.clip(g, .1, .8), (.86, 1.06, .52))
+def rio(): n = 512; g = .30+.02*nube(n, n, 40)+.02*nube(n, n, 9)+.012*nube(n, n, 2); return rgb(np.clip(g, .1, .6), (.80, 1.0, .82))
 if __name__ == "__main__":
     os.makedirs(D, exist_ok=True)
-    for f in (enlucido, piedra, teja, huecos, barandilla, lejos, asfalto, acera, adoquin, cesped): dds(f.__name__, f())
+    for f in (enlucido, piedra, teja, huecos, barandilla, lejos, asfalto, acera, adoquin, cesped, rio): dds(f.__name__, f())
     for n in ("enlucido", "piedra", "teja", "lejos", "asfalto", "acera", "adoquin", "cesped"): mat(n)
-    mat("huecos", spec=.25, brillo=60); mat("barandilla", "eut2.dif.spec.a.rfx", .1, 30)
+    mat("rio", spec=.55, brillo=90); mat("huecos", spec=.25, brillo=60); mat("barandilla", "eut2.dif.spec.a.rfx", .1, 30)

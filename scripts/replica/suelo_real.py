@@ -6,7 +6,7 @@ Uso: python scripts/replica/suelo_real.py x y radio"""
 import sys, json, struct, numpy as np, numba as nb
 from scipy import ndimage as nd
 sys.path[:0] = ["scripts/replica"]; import escena as e; from puentes import PUENTES
-MAT = ["asfalto", "acera", "cesped", "adoquin", "enlucido"]; AS, AC, CE, AD, EN = range(5)
+MAT = ["asfalto", "acera", "cesped", "adoquin", "enlucido", "rio"]; AS, AC, CE, AD, EN, RI = range(6)
 BORDE_C = 1300.
 N = 3000; ALZA, BORDE = .03, .11                                    # sobre el terreno, y alto del bordillo
 @nb.njit(cache=True)
@@ -132,10 +132,19 @@ def rayas():
         elif t["highway"] == "stop": r(m-nn*w, m, .45)
         else: [r(m+nn*u, m+nn*(u+.45), .4) for u in np.arange(-w+.2, 0, .8)]
     o = np.array(o); return o[np.hypot(*o.mean(1).T) < BORDE_C-1], cuenta
+def rio(Z):
+    """Lamina de agua del Guadalope: cuadros de 6 m de largo, de orilla a orilla, con la pendiente real y siempre bajando."""
+    sys.path[:0] = ["scripts/datos", "scripts/red"]; import rio as RIO, ciudad as CI
+    G = RIO.rio(json.load(open("data/red.json", encoding="utf-8"))); G = G[np.hypot(*(G-CI.ALC).T) < BORDE_C-3]-(CI.CIU["x"], CI.CIU["z"]); q = np.column_stack([CI._C*G[:, 0]+CI._S*G[:, 1], CI._S*G[:, 0]-CI._C*G[:, 1]])
+    h = nd.gaussian_filter1d(np.minimum.accumulate(altura(Z, q)), 2)+.18; u = np.gradient(q, axis=0); u /= np.hypot(*u.T)[:, None]; n = np.column_stack([-u[:, 1], u[:, 0]]); W = []
+    for s in (1, -1):
+        d = np.arange(2, 25, 1.); a = altura(Z, (q[:, None]+n[:, None]*s*d[None, :, None]).reshape(-1, 2)).reshape(len(q), -1) > h[:, None]; w = np.where(a.any(1), d[a.argmax(1)], 24.); W.append(nd.gaussian_filter1d(w, 2)+1.5)      # hasta donde la orilla sobresale
+    A = np.column_stack([q+n*W[0][:, None], h]); B = np.column_stack([q-n*W[1][:, None], h]); ok = np.hypot(*np.diff(q, axis=0).T) < 12
+    return np.stack([A[:-1], B[:-1], B[1:], A[1:]], 1)[ok], W
 def altura(Z, p):
     """Altura de la malla (dos triangulos por cuadro), no la del modelo del IGN."""
     q = (np.asarray(p)-e.X0)/4; i, j = np.floor(q).astype(int).T; u, w = (q-np.floor(q)).T; a, b, c, d = Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]; return np.where((i//9) % 2 == 1, np.where(u+w <= 1, a+u*(b-a)+w*(d-a), c+(1-u)*(d-c)+(1-w)*(b-c)), np.where(u >= w, a+u*(b-a)+w*(c-b), a+w*(d-a)+u*(c-d)))
-def pieza(T, B, Q, Z, o):
+def pieza(T, B, Q, Z, o, RR=()):
     """Vertices del juego: posicion, normal, uv y color."""
     P = []; add = lambda m, X, uv, n, c: P.append((m, X, uv, n, c)); UV = lambda X, k: X[..., :2]/k
     est = {0: (AS, .0, 4., (1, 1, 1)), 1: (EN, .02, 2., (.10, .19, .20)), 2: (EN, .30, 1., (.55, .25, .18)), 3: (AD, BORDE, 3., (1, 1, 1)), 4: (CE, BORDE, 5., (1, 1, 1)), 5: (AC, BORDE, 2.4, (1, 1, 1))}
@@ -149,6 +158,8 @@ def pieza(T, B, Q, Z, o):
             A2, B2 = A1-fn*.15, B1-fn*.15; X = np.concatenate([np.stack([A1, B1, B2], 1), np.stack([A1, B2, A2], 1)]); add(EN, X, UV(X, 2.), np.tile(up, (len(X), 1)), cl)
     if len(Q):
         X = np.dstack([Q, altura(Z, Q.reshape(-1, 2)).reshape(-1, 4)+ALZA+.02]); X = np.concatenate([X[:, [0, 1, 2]], X[:, [0, 2, 3]]]); n = np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]); X[n[:, 2] < 0] = X[n[:, 2] < 0][:, ::-1]; add(EN, X, UV(X, 2.), np.tile([0, 0, 1.], (len(X), 1)), (1.05, 1.05, 1.03))
+    if len(RR):
+        X = np.concatenate([RR[:, [0, 1, 2]], RR[:, [0, 2, 3]]]); n = np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]); X[n[:, 2] < 0] = X[n[:, 2] < 0][:, ::-1]; add(RI, X, UV(X, 9.), np.tile([0, 0, 1.], (len(X), 1)), (1, 1, 1))
     b, n_, t = b"", 0, 0
     for m, X, uv, n, c in P:
         if not len(X): continue
@@ -162,18 +173,20 @@ def pieza(T, B, Q, Z, o):
 def normal(p):
     """Normal suave del terreno, de una rejilla de 4 m."""
     q = ((np.asarray(p)-e.X0)/4).T[::-1]; gy, gx = GR; a = np.column_stack([-nd.map_coordinates(gx, q, order=1, mode="nearest"), -nd.map_coordinates(gy, q, order=1, mode="nearest"), np.ones(q.shape[1])]); return a/np.linalg.norm(a, axis=1)[:, None]
+def una(a):
+    """Una loseta de 128 m de la malla (en su propio proceso)."""
+    j, i, rr, qq = a; F, Z = _D; c = e.X0+(np.array([i, j])+.5)*128; T, B = loseta(F, Z, i*32, j*32, 32)
+    if not len(T) and not len(rr): return None
+    assert len(T) < 89000 and len(B) < 29000; o = np.array([*c, float(Z[j*32+16, i*32+16])]); b, t = pieza(T, B, qq, Z, o, rr); nom = f"als_{i:02d}{j:02d}"
+    return struct.pack("<i", len(nom))+nom.encode()+struct.pack("<i", 1)+b, dict(t=nom, x=float(o[0]), y=float(o[2]), z=float(-o[1]), r=95., tri=t)
+def _ini(): global _D, GR; _D = np.load("salida/replica/campos.npy", mmap_mode="r"), np.load("salida/replica/alturas.npy"); _D = np.ascontiguousarray(_D[0]), _D[1]; GR = np.gradient(_D[1], 4.)
 if __name__ == "__main__":
-    x, y, R = map(float, sys.argv[1:4]); F = campos(); g = np.arange(0, N+1, 4.); Z = e.alt(np.dstack(np.meshgrid(g+e.X0[0], g+e.X0[1]))); np.save("salida/replica/alturas.npy", Z); GR = np.gradient(Z, 4.)
+    from concurrent.futures import ProcessPoolExecutor
+    x, y, R = map(float, sys.argv[1:4]); F = campos(); g = np.arange(0, N+1, 4.); Z = e.alt(np.dstack(np.meshgrid(g+e.X0[0], g+e.X0[1]))); np.save("salida/replica/alturas.npy", Z); np.save("salida/replica/campos.npy", F); GR = np.gradient(Z, 4.)
     # losetas de terreno de 72 x 64 m para sostener las ruedas, dentro del radio de la ciudad
     G = [(j, i) for j in range(0, len(Z)-16, 16) for i in range(9, len(Z)-9, 18) if np.hypot(*(e.X0+(i*4, j*4+32)-(x, y))) < min(R, 1330)]; open("salida/replica/terreno.bin", "wb").write(struct.pack("<3i2f", len(G), *Z.shape, *e.X0)+Z.astype("<f4").tobytes()+np.array(G, "<i4").tobytes())
-    Q, cuenta = rayas(); cq = np.floor((Q.mean(1)-e.X0)/128).astype(int); out, col = [], []
-    for j in range(N//128):
-        for i in range(N//128):
-            c = e.X0+(np.array([i, j])+.5)*128
-            if np.hypot(*(c-(x, y))) > R+90: continue
-            T, B = loseta(F, Z, i*32, j*32, 32)
-            if not len(T): continue
-            assert len(T) < 89000 and len(B) < 29000; o = np.array([*c, float(Z[j*32+16, i*32+16])]); b, t = pieza(T, B, Q[(cq == (i, j)).all(1)], Z, o); nom = f"als_{i:02d}{j:02d}"
-            out.append(struct.pack("<i", len(nom))+nom.encode()+struct.pack("<i", 1)+b); col.append(dict(t=nom, x=float(o[0]), y=float(o[2]), z=float(-o[1]), r=95., tri=t))
+    RR, wr = rio(Z); cr = np.floor((RR[:, :, :2].mean(1)-e.X0)/128).astype(int); print("rio:", len(RR), "cuadros; ancho", np.percentile(wr[0]+wr[1], [5, 50, 95]).round(1), "m"); Q, cuenta = rayas(); cq = np.floor((Q.mean(1)-e.X0)/128).astype(int); out, col = [], []
+    A = [(j, i, RR[(cr == (i, j)).all(1)], Q[(cq == (i, j)).all(1)]) for j in range(N//128) for i in range(N//128) if np.hypot(*(e.X0+(np.array([i, j])+.5)*128-(x, y))) <= R+90]
+    with ProcessPoolExecutor(5, initializer=_ini) as p: out, col = zip(*[r for r in p.map(una, A, chunksize=4) if r])
     open("salida/replica/suelo.bin", "wb").write(struct.pack("<i", len(MAT))+b"".join(struct.pack("<i", len(m))+m.encode() for m in MAT)+struct.pack("<i", len(out))+b"".join(out)); json.dump(col, open("salida/replica/suelo.json", "w"), indent=0)
     print(len(out), "losetas;", sum(c["tri"] for c in col), "triangulos; la mayor", max(c["tri"] for c in col), ";", len(Q), "rayas", cuenta, "; MB", round(sum(map(len, out))/1e6))

@@ -26,7 +26,7 @@ static class Arcen
             if (farolas(v.de, v.a)) for (int i = 0; i < n; i++) if (!T[i].GetProperty("aire").GetBoolean())
                 foreach (var l in new[] { R[i].Right, R[i].Left }) { l.Models[0].Name = "ibe_0u004"; l.Models[0].Distance = 28; l.Models[0].Offset = 7.6f; l.Models[0].Shift = l == R[i].Left; }      // farolas alternadas, como las pone SCS
             if (calle) continue;
-            if (nacional) foreach (var r in R) r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_asp";
+            if (nacional && Zona.Sin("arcen15")) foreach (var r in R) r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_asp";      // se funde con la hierba: Ruben lo vio como pasto en la carretera
             foreach (int lado in new[] { 1, -1 })
             {
                 Curve c = null;

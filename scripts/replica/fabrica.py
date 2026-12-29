@@ -6,7 +6,7 @@ from texturas import HUECOS
 MAT = ["enlucido", "piedra", "teja", "huecos", "barandilla", "lejos"]; EN, PI, TE, HU, BA, LE = range(6)
 R_, PB, H = .16, 3.7, 3.05                                          # hondo de la ventana, planta baja y planta
 class Pieza:
-    def __init__(s, o): s.o, s.q = o, {}
+    def __init__(s, o): s.o, s.q, s.c = o, {}, []                    # c: cajas de choque (choque.py)
     def quad(s, m, P, uv, c):
         """Cuatro puntos (x este, y norte, z alto) en sentido contrario al reloj vistos desde fuera."""
         s.q.setdefault(m, []).append((np.asarray(P, float), np.asarray(uv, float), c, (0, 1, 2, 0, 2, 3)))
@@ -92,6 +92,7 @@ def edificio(L0, L1, r, ed, n, q):
             if l < .15: continue
             d = (Q-P)/l; f = np.array([d[1], -d[0]]); libre = not e.hay((P+Q)/2+f); lp, lq = (P-c)@D-mid, (Q-c)@D-mid; medio = [P+(Q-P)*lp/(lp-lq)] if pen and lp*lq < 0 else []
             ciego = LIN((.62, .52, .42)); col = w if libre else ciego
+            if libre and l > .3: L0.c.append([*map(float, (P+Q)/2-f*.25), z0+1, *map(float, d), l, 10., .5])
             patio = libre and PATIO[tuple(np.clip(e.px((P+Q)/2+f, .5), 0, 5999)[::-1])]      # patio interior: no se ve desde la calle
             if patio and est in (0, 1) and n > 1: a_ = lambda u, z: np.array([*(P+d*u), z]); k = max(1, round(l/3.1)); L0.quad(LE, [a_(0, z0), a_(l, z0), a_(l, z1), a_(0, z1)], [(0, n), (k, n), (k, 0), (0, 0)], w); liso(L0, EN, P, d, 0, l, z0-4, z0, w3)
             elif libre: fachada(L0, P, Q, z0, n, H_, s, est, w, w2, w3)
@@ -125,7 +126,7 @@ def grupos(x, y, R):
     return o
 def empaqueta(nom, A, L0, L1, n):
     b0, t0 = L0.bytes(); b1, t1 = L1.bytes(); o = L0.o
-    return struct.pack("<i", len(nom))+nom.encode()+struct.pack("<i", 2)+b0+b1, dict(t=nom, x=float(o[0]), y=float(o[2]), z=float(-o[1]), r=float(np.hypot(*(A-o[:2]).T).max()), edificios=n, tri=[t0, t1])
+    return struct.pack("<i", len(nom))+nom.encode()+struct.pack("<i", 2)+b0+b1, dict(t=nom, x=float(o[0]), y=float(o[2]), z=float(-o[1]), r=float(np.hypot(*(A-o[:2]).T).max()), edificios=n, tri=[t0, t1], c=L0.c)
 def origen(A): c = (A.min(0)+A.max(0))/2; return np.array([*c, float(np.median(e.alt(A)))])
 def manzana(a):
     nom, L = a[0], _G[a[0]]; A = np.vstack([q[0] for *_, q in L]); o = origen(A); L0, L1 = Pieza(o), Pieza(o)
@@ -141,6 +142,12 @@ def hito(nom, f):
         else: d = np.array([-n[1], n[0]])/np.hypot(n[0], n[1]); uv = np.stack([t[:, :2]@d/3., -t[:, 2]/3.], 1)
         if m == LE: uv = np.stack([u[:, 0]/3.1, -u[:, 1]/3.4], 1)
         L.tri(m, t, uv, LIN(c, 1.6))
+    vis = set()
+    for t in T:                                                      # choque: las caras de pie que llegan al suelo
+        n = np.cross(t[1]-t[0], t[2]-t[0]); g = np.linalg.norm(n)
+        if g < 1e-6 or abs(n[2]) > .4*g or t[:, 2].min() > e.alt(t[:, :2]).min()+2.5: continue
+        d = np.array([-n[1], n[0]])/np.hypot(n[0], n[1]); u = t[:, :2]@d; c = t[:, :2].mean(0); c = c+d*((u.max()+u.min())/2-c@d); l = u.max()-u.min(); k = (*np.round(c*2).astype(int), round(l*2))
+        if l > .4 and k not in vis: vis.add(k); z0, z1 = t[:, 2].min()-1, max(t[:, 2].max(), t[:, 2].min()+1.); L.c.append([*map(float, c), float(z0+z1)/2, *map(float, d), float(l), float(z1-z0), .4])
     return empaqueta(nom, A, L, L, 1)
 def _ini(*a): global _G; _G = grupos(*a)
 if __name__ == "__main__":
@@ -150,6 +157,7 @@ if __name__ == "__main__":
     R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", e.hospital, e.ll(41.05898, -.13164)), ("alc_corcho", monumentos.torreones, (-272, 27)), ("alc_fuente72", monumentos.fuente72, monumentos.FU)) if np.hypot(*(c-np.array(a[:2]))) < a[2]]
     out, col = zip(*R); tt = np.sum([c["tri"] for c in col], 0); assert len({c["t"] for c in col}) == len(col) and max(len(c["t"]) for c in col) <= 12, "nombres"
     mal = [(c["t"], round(c["r"])) for c in col if c["r"] > 260 and c["edificios"] > 1]; assert not mal, f"modelos demasiado grandes: {mal}"
+    json.dump({c["t"]: c.pop("c") for c in col}, open("salida/replica/cajas.json", "w"))
     n = len({r for L in _G.values() for r, *_ in L}); assert sum(len({x[0] for x in L}) for L in _G.values()) == n, "un edificio esta en dos modelos"
     open("salida/replica/modelos.bin", "wb").write(struct.pack("<i", len(MAT))+b"".join(struct.pack("<i", len(x))+x.encode() for x in MAT)+struct.pack("<i", len(out))+b"".join(out)); json.dump(col, open("salida/replica/colocacion.json", "w"), indent=0)
     print(len(out), "modelos,", sum(c["edificios"] for c in col), "edificios; triangulos cerca y lejos:", tt.tolist(), "; el mayor:", max(c["tri"][0] for c in col), "; radio maximo", round(max(c["r"] for c in col)), "; MB", round(sum(map(len, out))/1e6))

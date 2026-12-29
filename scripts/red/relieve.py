@@ -157,7 +157,7 @@ class Suelo:
         p = np.asarray(p, float); f = p.reshape(-1, 2); g = campo(f); d, k = s.t.query(f, k=20, distance_upper_bound=260)
         ok = np.isfinite(d); w = np.where(ok, 1/np.maximum(d, .5)**4, 0); k = np.where(ok, k, 0); S = w.sum(1)
         y = np.where(S > 0, (w*s.H[k]).sum(1)/np.maximum(S, 1e-30), g); z = (w*s.pz[k]).sum(1)/np.maximum(S, 1e-30); d0 = np.where(ok[:, 0], d[:, 0], 1e9)
-        an = np.clip(3.2*np.abs(y-g), 22, 200); h = y+(g-y)*suave((d0-MEDIA-4-8*z)/an)
+        an = np.clip(3.2*np.abs(y-g), 22, 200); an = an+(np.minimum(an, 8)-an)*(1-suave((np.hypot(*(f-ALC).T)-C1-5)/70)); h = y+(g-y)*suave((d0-MEDIA-4-8*z)/an)
         dv, kv = s.vt.query(f, k=6); h = np.minimum(h, (s.vh[kv]+.02+np.maximum(dv-MEDIA-9, 0)*(3.2-1.2*suave((np.hypot(*(f-CASTILLO).T)-60)/30))[:, None]).min(1))      # ninguna explanada ni ladera pasa de este talud junto a una calzada
         dr, kr = RIO["t"].query(f); orilla = RIO["y"][kr]-1.6+np.maximum(dr-CAUCE, 0)*.55; cw = suave((np.minimum(dv[:, 0], s.ct.query(f)[0]-5)-7)/6)      # la orilla no se come ni la calzada ni el borde de un cruce
         h = np.where(dr < 60, np.minimum(h, orilla)*cw+h*(1-cw), h)
@@ -223,7 +223,7 @@ def paisaje(H, X, R):
             t = np.array([t+g.uniform(-30, 30)]); la = g.choice([-1, 1]); sep = g.uniform(38, 75); p = en(t)+no(t)*la*sep; h, d = H(p); z = np.array([[-10, -10], [10, -10], [10, 10], [-10, 10]])+p; hz = H(z)[0]
             if d[0] < 32 or np.ptp(hz) > 2.2 or OCUPA.query(p)[0][0] < 45 or PLANTAS.query(p)[0][0] < 50 or VIAS.query(p)[0][0] < 40 or any(math.hypot(o[1]-p[0, 0], o[3]-p[0, 1]) < 60 for o in obj): continue
             m = g.choice(masia) if g.random() < .45 else g.choice(["381", "382"]); obj.append([str(m), round(float(p[0, 0]), 2), round(float(hz.min()), 2), round(float(p[0, 1]), 2), round(float(g.uniform(0, 6.28)), 2)])
-    json.dump(dict(tendidos=lin, objetos=obj, agua=[[round(float(v), 2) for v in (a[0], y, a[1])] for a, y in zip(RIO["eje"][::4], RIO["y"][::4])]), open("salida/paisaje.json", "w")); print("paisaje:", len(lin), "tendidos y", len(obj), "objetos")
+    json.dump(dict(tendidos=lin, objetos=obj, agua=[[round(float(v), 2) for v in (a[0], y, a[1])] for a, y in zip(RIO["eje"][::4], RIO["y"][::4]) if np.hypot(*(a-ALC)) > C1-20]), open("salida/paisaje.json", "w")); print("paisaje:", len(lin), "tendidos y", len(obj), "objetos")
 
 CTX = {}
 def preparar(ctx, glob):
@@ -264,7 +264,7 @@ def una(g):
         for col, di in ((0, -1), (-1, 1)):
             if 0 <= i+di < cerca.shape[0] and medio[i+di, j] and not cerca[i+di, j]: h[:, col] = np.interp(al, al[::4], h[::4, col])
     s0 = (p-P0)@DIR0; h = h-1.2*(1-suave((scs.query(p)[0]-250)/60))      # por debajo del terreno ancho de SCS...
-    dc = corte.query(p)[0]; h = np.minimum(h, Y0+np.maximum(0, dc-257)*.35+np.maximum(0, s0)*.35); h = h-(1-suave((dc-250)/60))*(.1*suave((12-s0)/8)+1.1*suave((-s0-4)/16)); inc = n[..., 1]; o = np.array([x, h[0, nf], z])
+    dc = corte.query(p)[0]; h = np.minimum(h, Y0+np.maximum(0, dc-257)*.35+np.maximum(0, s0)*.35); h = h-(1-suave((dc-250)/60))*(.1*suave((12-s0)/8)+1.1*suave((-s0-4)/16)); nr = np.hypot(*(p-ALC).transpose(2, 0, 1)); h = h-np.where(nr < C1+10, 9., 0.) if paso == 32 else h-np.where(nr < C1+1, .1, 0.)-np.maximum(0, C1-4-nr)*.8; inc = n[..., 1]; o = np.array([x, h[0, nf], z])
     v = np.concatenate([np.stack([p[..., 0], h, p[..., 1]], -1)-o, n], -1).astype("<f4")
     out.write(struct.pack("<4f4i", x, h[0, nf], z, h[-1, nf], int(L), paso, nf, nc))
     for lado in (v[:, nf:], v[:, nf::-1]): out.write(lado.tobytes())
@@ -272,7 +272,7 @@ def una(g):
     W = mezcla(m4(p), ic, m4(dd0)); a, b, op = US.cuadros(W); mm = m4(dd0); media_diag = np.hypot(paso, np.abs(np.diff(lat)))[None]/2; via = VIAS.query(m4(p))[0] < media_diag+7; cl = W[..., :10].argmax(-1)
     for f0 in (0, 1):                                              # vegetacion: la de la clase que mas ocupa en cada mitad; en el resto de cuadros, ninguna
         k = slice(nf, None) if f0 == 0 else slice(nf-1, None, -1); c = cl[:, k]; cu = np.bincount(c.ravel(), minlength=12)*np.array([bool(v) for _, v in US.CLASES]); cv = int(cu.argmax())
-        no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+8) | (PLANTAS.query(m4(p))[0][:, k] < 30) | (RIO["t"].query(m4(p))[0][:, k] < CAUCE+1.5) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3) | (m4(ds)[:, k] < 150) | ((paso == 32) & (mm[:, k] < 470)) | via[:, k]
+        no = (np.hypot(*(m4(p)-CASTILLO).transpose(2, 0, 1))[:, k] < 75) | (c != cv) | (mm[:, k] < MEDIA+8) | (PLANTAS.query(m4(p))[0][:, k] < 30) | (RIO["t"].query(m4(p))[0][:, k] < CAUCE+1.5) | (W[:, k][..., [US.URBANO, US.ASFALTO]].sum(-1) > .3) | (m4(ds)[:, k] < 150) | ((paso == 32) & (mm[:, k] < 470)) | via[:, k] | (np.hypot(*(m4(p)-ALC).transpose(2, 0, 1))[:, k] < C1+8)
         out.write(np.stack([a[:, k], b[:, k], op[:, k] | (no.astype("u1") << 7)], -1).tobytes()); out.write(struct.pack("<B", cv if cu[cv] else 255))
     return out.getvalue(), v.shape[0]*v.shape[1]
 
@@ -281,12 +281,15 @@ def losetas(H, scs, corte, x0, x1, z0, z1):
     r = FILAS[:10]; lat = np.array([-v for v in r[:0:-1]]+r, float); G = []; X, Z = np.meshgrid(np.arange(x0, x1, 94.), np.arange(z1, z0, -64.), indexing="ij")
     c = np.stack([X, Z-32], -1); q = np.stack(np.meshgrid([-47, -23, 0, 23, 47], [-32, -16, 0, 16, 32], indexing="ij"), -1).reshape(-1, 2); d = H.t.query(c[:, :, None]+q)[0].min(2)
     rr = RIO["t"].query(c[:, :, None]+q)[0].min(2); cerca, medio = (d < 95) | (rr < 40) & (d < 420), d < 420
+    rc = np.hypot(*(c[:, :, None]+q-ALC).transpose(3, 0, 1, 2)); dentro = rc.max(2) < C1-8; anillo = (rc.min(2) < C1+45) & ~dentro      # dentro de la ciudad, nada de fuera; en su borde, losetas finas
+    cerca, medio = (cerca | anillo) & ~dentro, (medio | anillo) & ~dentro
     for i, j in np.argwhere(medio): G.append((X[i, j], Z[i, j], 64., 4 if cerca[i, j] else 16, 9, i, j, 0.))
     XX, ZZ = np.meshgrid(np.arange(x0-1656, x1+1656, 414.), np.arange(z1+1536, z0-1300, -256.), indexing="ij"); cc = np.stack([XX, ZZ-128], -1)
     qq = np.stack(np.meshgrid(np.linspace(-207, 207, 7), np.linspace(-128, 128, 5), indexing="ij"), -1).reshape(-1, 2); dd = H.t.query(cc[:, :, None]+qq)[0]
     for i, j in np.argwhere((dd.min(2) < 1500) & (dd.max(2) > 360) & (XX > -51990) & (ZZ < 51990)):      # sin salirse de los 4 sectores del mod
         G.append((XX[i, j], ZZ[i, j], 256., 32, 13, -1, -1, 5.))
-    lejos = lambda g: g[3] != 32 or OCUPA.query(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
+    fondo = lambda g: np.hypot(*(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]]-ALC).T).max() > C1-8
+    lejos = lambda g: g[3] != 32 or fondo(g) and OCUPA.query(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
     n0 = len(G); G = [g for g in G if lejos(g)]; print("losetas grandes quitadas por estar dentro de lo de SCS:", n0-len(G))
     out = open("salida/relieve.bin", "wb"); out.write(struct.pack("<i", len(G))); nv = 0
     with ProcessPoolExecutor(5, initializer=preparar, initargs=(dict(H=H, scs=scs, corte=corte, cerca=cerca, medio=medio), dict(RIO=RIO, OCUPA=OCUPA, OCUPA_Y=OCUPA_Y, VIAS=VIAS))) as h_:      # no dependen unas de otras; se escriben en su orden

@@ -21,7 +21,7 @@ sealed class Zona(Map m, Juego juego, string red)
     (string, (string, float)[])[] clases;
 
     // Un lado de terreno solo lleva los suelos que usa: se renumeran. q: suelo, segundo suelo, opacidad (bit 7: sin vegetacion)
-    void Suelos(TerrainQuadData d, byte[] q)
+    public void Suelos(TerrainQuadData d, byte[] q)
     {
         var usa = new List<byte>(); byte I(byte c) { int k = usa.FindIndex(u => Clases[u].suelo == Clases[c].suelo); if (k < 0) { k = usa.Count; usa.Add(c); } return (byte)k; }
         var L = new List<TerrainQuad>();
@@ -186,7 +186,9 @@ sealed class Zona(Map m, Juego juego, string red)
         }
         Terrain rio = null; int agua = 0; var A = v.GetProperty("agua").EnumerateArray().Select(V).ToList();
         for (int i = 1; i < A.Count; i++)
-        {   // como el unico rio de SCS en la zona: material 182, paso 16. Las orillas tapan lo que sobra de ancho
+        {
+            if (Vector2.Distance(new(A[i].X, A[i].Z), new(A[i - 1].X, A[i - 1].Z)) > 60) { rio = null; continue; }      // dentro de la ciudad el agua va en su malla
+            // como el unico rio de SCS en la zona: material 182, paso 16. Las orillas tapan lo que sobra de ancho
             rio = rio == null || A[i].Y != A[i - 1].Y ? Terrain.Add(m, A[i - 1] with { Y = A[i].Y }, A[i], "182", 20, 20) : rio.Append(A[i], "182", 20, 20); rio.StepSize = StepSize.Meters16; rio.Left.Terrain.Noise = rio.Right.Terrain.Noise = TerrainNoise.Percent0; rio.Boundary = false; rio.TerrainShadows = false; rio.ViewDistance = 700; agua++;
         }
         foreach (var t in m.MapItems.Values.OfType<Terrain>().Where(t => t.Right.Terrain.QuadData.BrushMaterials.Any(b => b.Name.ToString() == "182"))) Comun.Caja(t, 24);      // sin caja el juego no lo dibuja
@@ -230,7 +232,7 @@ sealed class Zona(Map m, Juego juego, string red)
     // Carretera normal del juego con barandilla y tablero, para los puentes de la ciudad
     public static void Puente(Road r)
     {
-        r.RoadType = "ibe14"; r.Right.Look = "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_asp";
+        r.RoadType = "ibe14"; r.Left.Look = r.Right.Look = "1_ibe"; r.Left.Variant = r.Right.Variant = "broken"; r.Left.LeftEdge = r.Left.RightEdge = "ibe_sh_asp"; r.Right.LeftEdge = r.Right.RightEdge = "ibe_sh_asp";
         foreach (var l in new[] { r.Left, r.Right }) { l.Railings.Models[0].Model = Pretil; l.Railings.Models[0].Offset = 6.25f; l.Railings.Models[1].Model = Tablero; l.Railings.DoubleSided = true; }
     }
 

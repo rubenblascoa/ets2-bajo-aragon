@@ -107,6 +107,9 @@ class CiudadReal
             def.Append($"prefab_model : prefab.{t}\n{{\n\tname: \"{t}\"\n\tmodel_desc: \"/prefab2/ba11/vacio.pmd\"\n\tprefab_desc: \"/prefab2/ba11/{t}.ppd\"\n\tcategory: \"\"\n}}\n\n");
         }
         Modelos.Vacio(juegoDir, p2, "vacio"); var w = Directory.CreateDirectory(Path.Combine(mod, "def", "world")).FullName; var u8 = new UTF8Encoding(false); File.WriteAllText(Path.Combine(w, "prefab.ba11.sii"), def.Append("}\n").ToString(), u8);
+        var ch = new StringBuilder("SiiNunit\n{\n"); foreach (var x in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "choque.json"))).RootElement.EnumerateArray())
+        { var t = x.GetProperty("t").GetString(); ch.Append($"sign_model : sign.{t}\n{{\n\tsign_name: \"ba11 choque {t}\"\n\tmodel_desc: \"/model/sign/navigation/stand/stand_invisible_single.pmd\"\n\tmodel_coll: \"/model/ba11/{t}.pmc\"\n\tlook_name: \"default\"\n\tcategory: \"signs/es\"\n\tdynamic: false\n\tmass: 200\n\troad_model: false\n\tinstanced: false\n}}\n\n"); }
+        File.WriteAllText(Path.Combine(w, "sign.ba11_choque.sii"), ch.Append("}\n").ToString(), u8);
         var ab = Path.Combine(dir, "arboles.json"); if (File.Exists(ab))
         {   // la definicion apunta a los arboles del juego; de lejos usa su dibujo plano
             using var j = new Juego(juegoDir); var s = new StringBuilder("SiiNunit\n{\n"); foreach (var x in JsonDocument.Parse(File.ReadAllText(ab)).RootElement.GetProperty("modelos").EnumerateObject())
@@ -117,12 +120,12 @@ class CiudadReal
             File.WriteAllText(Path.Combine(w, "model.ba11_arboles.sii"), s.Append("}\n").ToString(), u8);
         }
         // carreteras invisibles con el carril donde toca: el del juego va a 2,25 m del eje
-        def = new("SiiNunit\n{\n"); foreach (var (t, o, dos) in new[] { ("ba11_v0", 1.35f, true), ("ba11_v1", 1.7f, true), ("ba11_v2", Unico, false) })
+        def = new("SiiNunit\n{\n"); foreach (var (t, o, dos) in new[] { ("ba11_v3", .45f, true), ("ba11_v0", 1.35f, true), ("ba11_v1", 1.7f, true), ("ba11_v2", Unico, false) })
             def.Append(string.Create(CultureInfo.InvariantCulture, $"road_look : road.{t}\n{{\n\tname: \"{t}\"\n\ttemplate_right: \"/road_template/blke/invis_road.pmd\"\n\tshoulder_space_left: -1.0\n\tshoulder_space_right: -1.0\n{(dos ? $"\tlanes_left[]: traffic_lane.slow_road\n\tlane_offsets_left[]: ({o - 2.25f:F2}, 0.0)\n" : "")}\tlanes_right[]: traffic_lane.slow_road\n\tlane_offsets_right[]: ({o - 2.25f:F2}, 0.0)\n\tinvisible: true\n}}\n\n"));
         File.WriteAllText(Path.Combine(w, "road_look.ba11.sii"), def.Append("}\n").ToString(), u8); Console.WriteLine($"ciudad: {n} cruces propios escritos y releidos");
     }
 
-    public void Poner(Map m, string juegoDir)
+    public void Poner(Map m, string juegoDir, Zona zona)
     {
         var P = new Dictionary<string, Prefab>(); int nr = 0, np = 0; float peor = 0; var Calles = new List<List<Road>>(); Corridas(); var antes = m.Nodes.Values.ToHashSet();
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
@@ -135,7 +138,7 @@ class CiudadReal
         foreach (var v in red.GetProperty("vias").EnumerateArray())
         {
             var Q = v.GetProperty("p").EnumerateArray().Select(Pun).ToList(); var D = v.GetProperty("d").EnumerateArray().Select(Dir).ToList(); if (v.GetProperty("un").GetInt32() > 0) for (int i = 0; i < Q.Count; i++) Q[i] += Izq(D[i]); string a = v.GetProperty("a").GetString(), b = v.GetProperty("b").GetString(); int un = v.GetProperty("un").GetInt32();
-            if (un < 0) throw new InvalidDataException("calle de sentido unico puesta al reves"); var tipo = un > 0 ? "ba11_v2" : N(v.GetProperty("o")) < 1.5f ? "ba11_v0" : "ba11_v1"; var l = new List<Road>();
+            if (un < 0) throw new InvalidDataException("calle de sentido unico puesta al reves"); var tipo = un > 0 ? "ba11_v2" : N(v.GetProperty("o")) < 1f ? "ba11_v3" : N(v.GetProperty("o")) < 1.5f ? "ba11_v0" : "ba11_v1"; var l = new List<Road>();
             l.Add(a != null ? P[a].AppendRoad(v.GetProperty("na").GetUInt16(), Q[1], tipo) : Road.Add(m, Q[0], Q[1], tipo)); for (int i = 2; i < Q.Count; i++) l.Add(l[^1].Append(Q[i], tipo));
             foreach (var (c, q) in new[] { (a, Q[0]), (b, Q[^1]) }) if (c != null) peor = Math.Max(peor, P[c].Nodes.Min(n => Vector3.Distance(n.Position, q)));
             if (b != null) P[b].Nodes[v.GetProperty("nb").GetInt32()].Merge(l[^1].ForwardNode);
@@ -179,7 +182,11 @@ class CiudadReal
             if (new Vector2(N(q.GetProperty("x")), N(q.GetProperty("z"))).Length() > (f == "suelo.json" ? 1400 : 1295)) { fuera++; continue; }
             var o = Model.Add(m, Dir(N(q.GetProperty("x")), -N(q.GetProperty("z"))) + new Vector3(tx, N(q.GetProperty("y")) - baja, tz), q.GetProperty("t").GetString(), "default", "default"); o.Node.Rotation = giro; o.ViewDistance = 1400; Comun.Caja(o, N(q.GetProperty("r")) + 10); nm++;
         }
-        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m); Arboles(m, juegoDir);
+        // choque de fachadas y troncos: el juego solo usa el .pmc de las senales, asi que va en senales invisibles, una por cuadro de 64 m
+        int nc = 0; foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "choque.json"))).RootElement.EnumerateArray())
+        { var o = TruckLib.ScsMap.Sign.Add(m, Dir(N(q.GetProperty("x")), N(q.GetProperty("y"))) + new Vector3(tx, N(q.GetProperty("z")) - baja, tz), q.GetProperty("t").GetString(), ""); o.Node.Rotation = giro; Comun.Caja(o, N(q.GetProperty("r")) + 5); nc++; }
+        Console.WriteLine($"ciudad: {nc} cuadros con choque");
+        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m, zona); Arboles(m, juegoDir);
         // la ciudad se anade despues del repaso general: aqui recibe su pais y su caja
         foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
     }
@@ -205,17 +212,19 @@ class CiudadReal
     }
 
     // Terreno que sostiene las ruedas: mismos vertices que la malla del suelo, en losetas de 72 x 64 m giradas con la ciudad
-    void Terreno(Map m)
+    void Terreno(Map m, Zona zona)
     {
+        var uso = File.ReadAllBytes(Path.Combine(dir, "suelos_uso.bin"));      // suelo de cada cuadro (scripts/replica/suelos_uso.py)
         using var r = new BinaryReader(File.OpenRead(Path.Combine(dir, "terreno.bin"))); int nl = r.ReadInt32(), ny = r.ReadInt32(), nx = r.ReadInt32(); float x0 = r.ReadSingle(), y0 = r.ReadSingle(); var Z = new float[ny, nx]; for (int j = 0; j < ny; j++) for (int i = 0; i < nx; i++) Z[j, i] = r.ReadSingle(); const int F = 9, K = 16;
         // pasado el borde de la ciudad el terreno se hunde: alli sigue el de fuera
-        float A(int j, int i) { j = Math.Clamp(j, 0, ny - 1); i = Math.Clamp(i, 0, nx - 1); float d = new Vector2(x0 + i * 4, y0 + j * 4).Length() - 1306; return Z[j, i] - (d > 0 ? .4f + d * .8f : 0); } Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
+        float A(int j, int i) { j = Math.Clamp(j, 0, ny - 1); i = Math.Clamp(i, 0, nx - 1); float d = new Vector2(x0 + i * 4, y0 + j * 4).Length() - 1302; return Z[j, i] - (d > 0 ? .4f + d * .8f : 0); } Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
         for (int k = 0; k < nl; k++)
         {
             int j0 = r.ReadInt32(), i0 = r.ReadInt32(); var o = V(j0, i0); var t = TruckLib.ScsMap.Terrain.Add(m, o, o + Dir(0, 63.99f), "ibe_19", 47, 47); t.StepSize = StepSize.Meters4; t.AdaptiveTessellation = false; t.Boundary = false; t.ViewDistance = 950; t.Recalculate(); Vector3 lo = new(1e9f), hi = new(-1e9f);
             foreach (var (s, l) in new[] { (t.Right.Terrain, 1), (t.Left.Terrain, -1) })
             {
                 s.Noise = TerrainNoise.Percent0; if (s.QuadData.Cols != K || s.QuadData.Rows != F) throw new InvalidDataException($"rejilla {s.QuadData.Cols}x{s.QuadData.Rows}"); 
+                zona.Suelos(s.QuadData, uso.AsSpan((k * 2 + (l > 0 ? 0 : 1)) * K * F * 3, K * F * 3).ToArray());
                 for (int c = 0; c <= K; c++) for (int f = 0; f <= F; f++)
                 {
                     int j = j0 + c, i = i0 + l * f; var p = V(j, i); var g = Dir(A(j, i + 1) - A(j, i - 1), A(j + 1, i) - A(j - 1, i)) / 8; var n = Vector3.Normalize(new(-g.X, 1, -g.Z));
