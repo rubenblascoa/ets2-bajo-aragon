@@ -97,3 +97,11 @@
 ## 019 - Tramo de muestra (2026-12-29, aplicada con el permiso de la 015; Rubén puede cambiarla)
 - **Decisión:** el tramo de la etapa 4 es la entrada por la N-232a, de la gasolinera a la rotonda de la N-211a (unos 560 m de juego).
 - **Motivo:** tiene el castillo de frente y reúne naves, casas, farolas y rotonda; lo que se aprenda sirve para el resto. Alternativas: A-1409 y TE-V-7032 ([etapa-4-notas.md](etapa-4-notas.md)).
+
+## 020 - Cruces propios para las calles de Alcañiz (2026-12-29, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+- **Problema:** Alcañiz tiene 43,1 km de calles y unos 450 cruces. A 1:2, la mitad de los tramos entre cruces mide menos de 20 m de juego. Con las piezas de SCS hacen falta unos 62 m entre cruce y cruce: así no caben todas las calles (decisión 012).
+- **Decisión:** fabricar piezas de cruce propias, hechas a la medida de cada cruce. Donde dos cruces estén casi pegados, una sola pieza para los dos.
+- **Comprobado:** `src/generador/Descriptor.cs` escribe descriptores con el mismo contenido que las 2714 piezas del juego base e Iberia (`ba11 descriptores`). Una pieza clonada carga en el juego aislado sin errores propios y el camión cruza por sus tres brazos.
+- **Sin comprobar:** una malla nueva, no copiada; el tráfico y el GPS por dentro de una pieza propia; y qué pasa con cientos de ellas en FPS.
+- **Camiones y coches:** cada carril de una pieza dice qué vehículos admite (`SmallVehicles`, `LargeVehicles`, `AllVehicles`), y SCS lo usa. Falta ver si el tráfico lo respeta en una calle entera.
+- **Alternativas:** 1) piezas de SCS en las calles principales y las demás como carretera sin cruce: se conducen, pero sin GPS ni tráfico; 2) subir la escala del casco: ocupa el sitio de los pueblos vecinos.
