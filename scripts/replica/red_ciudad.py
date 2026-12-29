@@ -4,7 +4,7 @@ import sys, json, itertools, collections, numpy as np
 from scipy.optimize import linear_sum_assignment
 sys.path[:0] = ["scripts/replica"]; import escena as e; from suelo_real import altura
 TIPOS = "trunk trunk_link secondary secondary_link tertiary tertiary_link unclassified residential living_street".split(); RANGO = {t: i for i, t in enumerate(TIPOS)}
-R = float(sys.argv[1]) if len(sys.argv) > 1 else 1290.; JUNTA, BOCA = 13., 8.
+R = float(sys.argv[1]) if len(sys.argv) > 1 else 1300.; JUNTA, BOCA = 13., 8.
 u = lambda v: v/(np.hypot(*v)+1e-9)
 def largo(q): return float(np.hypot(*np.diff(q, axis=0).T).sum())
 def corta(q, a, b):
@@ -217,7 +217,7 @@ def montar():
     ent = sum(1 for z in pz for c in z["curvas"] if c["t"] == "e"); print(len(pz), "piezas;", collections.Counter(len(z["nodos"]) for z in pz), ";", sum(z["rot"] for z in pz), "rotondas;", len(vias), "calles,", round(sum(largo(np.array(v["p"])[:, :2]) for v in vias)/1000, 1), "km; giradas", giro, "; en contra del sentido", sum(v["un"] < 0 for v in vias), "; pegados sin juntar", aviso, "; entradas", ent)
     print("cruces por pieza: curvas max", max(len(z["curvas"]) for z in pz), "cortes max", max(len(z["cortes"]) for z in pz)); return dict(piezas=pz, vias=vias)
 # donde sigue cada carretera fuera de la ciudad (sitio aproximado en el juego); data/salidas_ciudad.json lo usa scripts/red
-SALIDAS = {"s_zaragoza": (-49951, 47897), "s_tev7032": (-49610, 47424), "s_caspe": (-47633, 47770), "s_morella": (-47482, 48231), "s_ronda_sur": (-48608, 49676), "s_n232_este": (-48806, 49684), "s_a1409": (-49240, 49593), "s_n232_oeste": (-50011, 48715)}
+SALIDAS = {"s_zaragoza": (-50021, 47803), "s_tev7032": (-49680, 47330), "s_caspe": (-47703, 47676), "s_morella": (-47552, 48137), "s_ronda_sur": (-48678, 49582), "s_n232_este": (-48876, 49590), "s_a1409": (-49310, 49499), "s_n232_oeste": (-50081, 48621)}
 def salidas(R):
     c = json.load(open("data/ciudad_1a1.json", encoding="utf-8")); g = np.radians(c["giro"]); C, S = np.cos(g), np.sin(g); gira = lambda x, y: np.array([C*x+S*y, S*x-C*y]); O = {}
     F = [(i, l, gira(*v["p"][l][:2])+[c["x"], c["z"]]) for i, v in enumerate(R["vias"]) for k, l in (("a", 0), ("b", -1)) if v[k] is None]

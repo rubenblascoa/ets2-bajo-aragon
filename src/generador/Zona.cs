@@ -238,7 +238,7 @@ sealed class Zona(Map m, Juego juego, string red)
         foreach (var e in enlaces) for (int i = 0; i < e.T.Count; i++) if (e.T[i])
             foreach (var l in new[] { e.trozos[i].Left, e.trozos[i].Right }) { l.Railings.Models[0].Model = Pretil; l.Railings.Models[0].Offset = 6.25f; l.Railings.Models[1].Model = Tablero; l.Railings.DoubleSided = true; }       // separacion y doble cara, como SCS en ibe14
         int avisos = 0;
-        foreach (var e in enlaces.Where(e => e.a == "corte"))
+        foreach (var e in enlaces.Where(e => e.a == "corte" || e.de == "corte").Select(e => e.a == "corte" ? e : e with { P = Enumerable.Reverse(e.P).ToList(), D = Enumerable.Reverse(e.D).Select(d => -d).ToList() }))
         {   // corte: bloques de hormigon a la vista, muro invisible detras y senal de prohibido en cada sentido de entrada
             Vector3 f = e.P[^1], d = Vector3.Normalize(e.D[^1] with { Y = 0 }), n = Derecha(d);
             Buildings.Add(m, f - d * 3 - n * 6, f - d * 3 + n * 6, "dlc_ibe_4"); Buildings.Add(m, f - d * 1.5f - n * 6.25f, f - d * 1.5f + n * 6.25f, "scheme29");
@@ -266,7 +266,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 for (int i = a; i < b; i += 5)
                 {   // pasillo de 7,5 m a cada lado del eje, en partes de 5 carreteras; en los extremos entra en la pieza del cruce
                     int k = Math.Min(i + 5, b); var idx = Enumerable.Range(i, k - i + 1).ToList(); float dcha = sentido == "vuelta" ? 0 : 7.5f, izda = sentido == "ida" ? 0 : 7.5f;
-                    Vector3 Q(int x) => e.P[x] + (x == 0 && e.de != "zaragoza" ? -1 : x == fin && e.a != "corte" ? 1 : 0) * e.D[x] * 14 - (x == i ? e.D[x] * .5f : default);     // medio metro de solape: dos nodos en el mismo sitio darian el mismo identificador
+                    Vector3 Q(int x) => e.P[x] + (x == 0 && e.de is not ("zaragoza" or "corte") ? -1 : x == fin && e.a != "corte" ? 1 : 0) * e.D[x] * 14 - (x == i ? e.D[x] * .5f : default);     // medio metro de solape: dos nodos en el mismo sitio darian el mismo identificador
                     TrafficArea.Add(m, [.. idx.Select(x => Q(x) + Derecha(e.D[x]) * dcha), .. idx.AsEnumerable().Reverse().Select(x => Q(x) - Derecha(e.D[x]) * izda)], regla); areas++;
                 }
             // la senal va en el mismo nodo donde cambia el limite; tras un cruce solo hace falta si se juntan limites distintos
@@ -291,7 +291,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 t.Actions.Add(new TriggerAction { Name = "offence", Type = ActionType.Default, NumParams = [infraccion] });
             }
         }
-        Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte")} con {avisos} avisos");
+        Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte" || e.de == "corte")} con {avisos} avisos");
     }
 
     const string Pretil = "dlc_ibe_1", Tablero = "dlc_ibe_11";      // railing_bridge_01_es_ibe e ibe_road_1_deep

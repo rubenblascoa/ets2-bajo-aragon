@@ -15,23 +15,23 @@ SALE = {"G": [(1, 0), (-1, 0)], "E": [(0, 1)]}          # rumbo de salida de cad
 # nombre: tipo, centro. En las T, el primer brazo de BRAZOS es el que acaba (la via que cede el paso)
 # Los de dentro de Alcañiz los pone la ciudad a tamano real (scripts/replica/red_ciudad.py); aqui, las afueras
 CRUCES = {
- "acceso_oeste": ("R4", -50400, 48050), "a1415": ("T", -50450, 47215), "te35": ("T", -50375, 47335), "tev7033": ("T", -50317, 47616),
- "te35_tev7033": ("T", -50090, 47033), "te35_tev7032": ("T", -49534, 46689), "a1415_tev1336": ("T", -50650, 47621),
- "poligono_norte": ("R3", -50262, 47968), "gasolinera": ("G", -50105, 47935),
- "acceso_este": ("R3", -48248, 49700), "n232_n211": ("T", -48248, 49865), "a2407_n232": ("T", -47990, 49860), "valdealgorfa": ("R4", -47760, 49890),
- "las_horcas": ("T", -47960, 49470), "almazara": ("E", -47835, 49585),
- "a2405": ("T", -50367, 48591), "a1408": ("X", -50381, 48885), "a2405_a1409": ("T", -49594, 49592), "castelseras": ("R4", -49325, 49905), "a2407_a1410": ("X", -48600, 50110)}
+ "acceso_oeste": ("R4", -50480, 47940), "a1415": ("T", -50446, 47215), "te35": ("T", -50370, 47333), "tev7033": ("T", -50311, 47606),
+ "te35_tev7033": ("T", -50087, 47034), "te35_tev7032": ("T", -49536, 46693), "a1415_tev1336": ("T", -50646, 47619),
+ "poligono_norte": ("R3", -50350, 47860), "gasolinera": ("G", -50209, 47826),
+ "acceso_este": ("R3", -48258, 49704), "n232_n211": ("T", -48253, 49869), "a2407_n232": ("T", -47990, 49864), "valdealgorfa": ("R4", -47758, 49893),
+ "las_horcas": ("T", -47961, 49469), "almazara": ("E", -47833, 49586),
+ "a2405": ("T", -50372, 48560), "a1408": ("X", -50388, 48865), "a2405_a1409": ("T", -49632, 49569), "castelseras": ("R4", -49341, 49902), "a2407_a1410": ("X", -48605, 50113)}
 SALIDAS = json.load(open("data/salidas_ciudad.json", encoding="utf-8"))          # donde empieza la ciudad: punto y rumbo fijos
 v2 = lambda *p: tuple(float(round(a, 1)) for a in de_v02(p))                     # extremos elegidos sobre el mapa de la v0.2
 # (via, desde, hasta, puntos de paso). Un punto (x, z) en vez de un cruce es un extremo cortado
-E_ = [("N-232", "zaragoza", "a1415", []), ("N-232", "a1415", "te35", []), ("N-232", "te35", "tev7033", []), ("N-232", "tev7033", "acceso_oeste", ((-50335, 47720), (-50385, 47850), (-50420, 47960))),
- ("N-232", "s_n232_oeste", "acceso_oeste", ((-50110, 48650), (-50200, 48480), (-50250, 48300), (-50310, 48150))), ("N-232", "n232_n211", "s_n232_este", ((-48400, 49880), (-48560, 49880), (-48690, 49850), (-48765, 49780))), ("N-232", "n232_n211", "a2407_n232", ()), ("N-232", "a2407_n232", "valdealgorfa", ()), ("N-232", "valdealgorfa", (-47600, 50090), ((-47690, 49980),)), ("N-420", "valdealgorfa", v2(-47900, 49238), []),
- ("N-232a", "acceso_oeste", "poligono_norte", ()), ("N-232a", "poligono_norte", "gasolinera", ()), ("N-232a", "gasolinera", "s_zaragoza", ()), ("N-232a", "acceso_este", "s_ronda_sur", ((-48380, 49740), (-48480, 49765), (-48560, 49760), (-48605, 49725))), ("enlace", "acceso_este", "n232_n211", []),
- ("N-211", "s_morella", "las_horcas", []), ("N-211", "las_horcas", "acceso_este", ((-48060, 49545), (-48190, 49585), (-48240, 49630))), ("calle", "las_horcas", "almazara", []), ("N-211", (-48600, 46780), "s_caspe", ((-48400, 46840), (-48150, 46930), (-47900, 47100), (-47700, 47330), (-47590, 47540), (-47575, 47680))),
- ("N-211", "acceso_oeste", "a2405", ((-50430, 48200), (-50400, 48420))), ("N-211", "a2405", "a1408", []), ("N-211", "a1408", v2(-49815, 49150), []),
- ("TE-V-7033", "tev7033", "te35_tev7033", []), ("TE-35", "te35", "te35_tev7033", []), ("TE-35", "te35_tev7033", "te35_tev7032", []), ("TE-V-7032", "te35_tev7032", "s_tev7032", []), ("TE-V-7032", "te35_tev7032", (-49290, 46520), ((-49420, 46610),)),
- ("A-1415", "a1415", "a1415_tev1336", []), ("A-1415", "a1415_tev1336", v2(-50323, 47977), []), ("TE-V-1336", "a1415_tev1336", "a1408", []), ("A-2405", "a2405", "a2405_a1409", []), ("A-1409", "a2405_a1409", "s_a1409", []), ("A-1409", "a2405_a1409", "castelseras", []), ("A-1409", "castelseras", v2(-48900, 49519), []), ("A-1408", "a1408", "castelseras", []), ("A-1410", "castelseras", "a2407_a1410", []), ("A-1410", "a2407_a1410", "valdealgorfa", ((-48400, 50120), (-48150, 50080), (-47920, 50000))), ("A-2407", "a2407_n232", "a2407_a1410", ((-47992, 49935), (-48060, 49975), (-48200, 49985), (-48450, 49985), (-48570, 50010))), ("A-2407", "a2407_a1410", (-48610, 50290), ()),
- ("calle", "poligono_norte", (-50306, 47885), [])]
+E_ = [("N-232", "zaragoza", "a1415", []), ("N-232", "a1415", "te35", []), ("N-232", "te35", "tev7033", []), ("N-232", "tev7033", "acceso_oeste", ((-50345, 47700), (-50440, 47755), (-50510, 47840))),
+ ("N-232", "s_n232_oeste", "acceso_oeste", ((-50180, 48530), (-50270, 48350), (-50340, 48180), (-50410, 48040))), ("N-232", "n232_n211", "s_n232_este", ((-48408, 49884), (-48572, 49884), (-48708, 49852), (-48795, 49780))), ("N-232", "n232_n211", "a2407_n232", ()), ("N-232", "a2407_n232", "valdealgorfa", ()), ("N-232", "valdealgorfa", (-47598, 50094), ((-47688, 49983),)), ("N-420", "valdealgorfa", v2(-47900, 49238), []),
+ ("N-232a", "acceso_oeste", "poligono_norte", ()), ("N-232a", "poligono_norte", "gasolinera", ()), ("N-232a", "gasolinera", "s_zaragoza", ()), ("N-232a", "acceso_este", "s_ronda_sur", ((-48395, 49744), (-48498, 49769), (-48583, 49763), (-48636, 49728))), ("enlace", "acceso_este", "n232_n211", []),
+ ("N-211", "s_morella", "las_horcas", []), ("N-211", "las_horcas", "acceso_este", ((-48065, 49547), (-48202, 49588), (-48253, 49634))), ("calle", "las_horcas", "almazara", []), ("N-211", (-48628, 46776), "s_caspe", ((-48433, 46831), (-48183, 46914), (-47933, 47075), (-47733, 47292), (-47623, 47488), (-47615, 47607))),
+ ("N-211", "acceso_oeste", "a2405", ((-50515, 48080), (-50460, 48330))), ("N-211", "a2405", "a1408", []), ("N-211", "a1408", v2(-49815, 49150), []),
+ ("TE-V-7033", "tev7033", "te35_tev7033", []), ("TE-35", "te35", "te35_tev7033", []), ("TE-35", "te35_tev7033", "te35_tev7032", []), ("TE-V-7032", "te35_tev7032", "s_tev7032", []), ("TE-V-7032", "te35_tev7032", (-49293, 46524), ((-49423, 46614),)),
+ ("A-1415", "a1415", "a1415_tev1336", []), ("A-1415", "a1415_tev1336", v2(-50323, 47977), []), ("TE-V-1336", "a1415_tev1336", "a1408", []), ("A-2405", "a2405", "a2405_a1409", []), ("A-1409", "a2405_a1409", "s_a1409", []), ("A-1409", "a2405_a1409", "castelseras", []), ("A-1409", "castelseras", v2(-48900, 49519), []), ("A-1408", "a1408", "castelseras", []), ("A-1410", "castelseras", "a2407_a1410", []), ("A-1410", "a2407_a1410", "valdealgorfa", ((-48403, 50124), (-48151, 50084), (-47919, 50004))), ("A-2407", "a2407_n232", "a2407_a1410", ((-47992, 49939), (-48060, 49979), (-48202, 49989), (-48456, 49989), (-48577, 50013))), ("A-2407", "a2407_a1410", (-48612, 50294), ()),
+ ("calle", "poligono_norte", (-50315, 47945), [])]
 def _sentido(e):                                  # donde la calle de la ciudad llega al borde, nuestra carretera sale; donde sale, llega
     v, a, b, q = e; g = a in SALIDAS and SALIDAS[a]["punta"] == "a" or b in SALIDAS and SALIDAS[b]["punta"] == "b"; return (v, b, a, q[::-1]) if g else e
 E_ = [_sentido(e) for e in E_]
@@ -163,6 +163,8 @@ def montar():
     for i, (via, a, b, _) in enumerate(E_):
         sa, sb = sitio.get((i, 0)), sitio.get((i, 1))
         da, pa = (sa[1], sa[0]) if sa else (u(z1-z0), z0) if a == "zaragoza" else (None, None)
+        if sa: T[i][0] = sa[0]                                       # de boca a boca, no de centro a centro: en un tramo corto daria marcha atras
+        if sb: T[i][-1] = sb[0]
         q, r, sig = suavizar(T[i], pa, da, sb[0] if sb else None, sb[1] if sb else None)
         enl.append(dict(via=via, de=a if isinstance(a, str) else "corte", a=b if isinstance(b, str) else "corte", nodo_de=sa[2] if sa else None, nodo_a=sb[2] if sb else None, radio=round(float(r), 1), alisado=sig, largo=round(float(np.hypot(*np.diff(q, axis=0).T).sum()), 1), eje=q.round(3).tolist()))
     orientar(piezas, enl)
@@ -189,11 +191,10 @@ if __name__ == "__main__":
             if p["nombre"] in (R["enlaces"][i]["de"], R["enlaces"][i]["a"]): continue
             d = np.hypot(*(s-np.array(p["centro"])).T).min()
             if d < 60: print(f"pisa pieza: {R['enlaces'][i]['via']} {R['enlaces'][i]['de']}-{R['enlaces'][i]['a']} a {d:.0f} m de {p['nombre']}")
-    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+    import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.collections import LineCollection
     P, A, _ = _grafo(); fig, ax = plt.subplots(1, 2, figsize=(24, 17))
     for x, lim in zip(ax, ((-50950, -47000, 50300, 45980), (-50700, -49300, 48900, 46600))):
-        for a in A:
-            for b in A[a]: x.plot(*np.array([P[a], P[b]]).T, c="0.75", lw=.8)
+        x.add_collection(LineCollection([(P[a], P[q]) for a in A for q in A[a]], colors="0.75", linewidths=.8))
         for e, s in zip(R["enlaces"], S): x.plot(*s.T, lw=2); x.text(*s[len(s)//2], e["via"], fontsize=7, clip_on=True)
         for p in R["piezas"]:
             for q in p["nodos"]: x.plot(*np.array([p["centro"], q]).T, "k", lw=2.5)
