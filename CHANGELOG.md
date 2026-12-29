@@ -2,6 +2,15 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.1.0 (2026-12-29)
+- Red de 22,6 km de juego alrededor de Alcañiz: N-232, N-211, N-420, sus travesías y 13 vías más ([docs/carreteras.md](docs/carreteras.md)).
+- 31 cruces, rotondas y accesos; un paso a distinto nivel; 12 finales cerrados.
+- Relieve real del IGN en toda la zona.
+- Una almazara con encargos (Casa Olivera, empresa del juego) y una gasolinera.
+- Límites de velocidad reales con sus señales, comprobados por un script ([docs/velocidades.md](docs/velocidades.md)).
+- Cabinas de radar en la N-232, km 128,95 y 137,82.
+- Corregido: dos cierres del juego en el límite entre sectores y los muros invisibles que paraban el camión en la carretera.
+
 ## 0.0.3 (2026-12-29)
 - La ciudad se llama "Alcañiz", sin "(prueba)".
 
