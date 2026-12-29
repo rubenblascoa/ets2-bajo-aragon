@@ -93,6 +93,59 @@ sealed class Zona(Map m, Juego juego, string red)
     static INode Nodo((Prefab p, Vector3[] nodos) q, int i) => q.p.Nodes.MinBy(n => Vector3.Distance(n.Position, q.nodos[i]));
     public float Altura(float x, float z) => Eje.MinBy(e => Vector2.Distance(new(e.X, e.Z), new(x, z))).Y;
 
+    // Isletas, barandillas, cortes, limites de velocidad con sus senales y radares
+    public void Detalles(string velocidades)
+    {
+        foreach (var e in j.GetProperty("piezas").EnumerateArray().Where(e => e.GetProperty("tipo").GetString() is "R3" or "R4"))
+        {   // las rotondas de Iberia vienen sin isleta: SCS la pone aparte con este modelo
+            var c = e.GetProperty("centro"); Model.Add(m, new(c[0].GetSingle(), e.GetProperty("y").GetSingle(), c[1].GetSingle()), "ibe_14001", "large", "1_ibe").ViewDistance = 400;
+        }
+        var enlaces = j.GetProperty("enlaces").EnumerateArray().Select((e, i) => (via: e.GetProperty("via").GetString(), de: e.GetProperty("de").GetString(), a: e.GetProperty("a").GetString(), P: e.GetProperty("nodos").EnumerateArray().Select(V).ToList(), D: e.GetProperty("rumbos").EnumerateArray().Select(V).ToList(), T: e.GetProperty("trozos").EnumerateArray().Select(t => t.GetProperty("aire").GetBoolean()).ToList(), trozos: Vias[i].trozos)).ToList();
+        foreach (var e in enlaces) for (int i = 0; i < e.T.Count; i++) if (e.T[i])
+            foreach (var l in new[] { e.trozos[i].Left, e.trozos[i].Right }) { l.Railings.Models[0].Model = Pretil; l.Railings.Models[0].Offset = 6.25f; l.Railings.Models[1].Model = Tablero; l.Railings.DoubleSided = true; }       // separacion y doble cara, como SCS en ibe14
+        foreach (var e in enlaces.Where(e => e.a == "corte"))
+        {   // corte: bloques de hormigon a la vista, muro invisible detras y senal de prohibido en cada sentido de entrada
+            Vector3 f = e.P[^1], d = Vector3.Normalize(e.D[^1] with { Y = 0 }), n = Derecha(d);
+            Buildings.Add(m, f - d * 3 - n * 6, f - d * 3 + n * 6, "dlc_ibe_4"); Buildings.Add(m, f - d * 1.5f - n * 6.25f, f - d * 1.5f + n * 6.25f, "scheme29");
+            Poste(f - d * 5 + n * 5, d, "ibe_72");
+        }
+        int areas = 0, senales = 0; var v = JsonDocument.Parse(File.ReadAllText(velocidades)).RootElement; var tramos = v.GetProperty("tramos").EnumerateArray().ToList();
+        var distintos = new Dictionary<string, HashSet<int>>();        // limites que se juntan en cada cruce
+        foreach (var t in tramos) foreach (var q in new[] { "de", "a" }) { var k = t.GetProperty(q).GetString(); if (!distintos.TryGetValue(k, out var h)) distintos[k] = h = []; h.Add(t.GetProperty("real").GetInt32()); }
+        foreach (var t in tramos)
+        {
+            var e = enlaces.Single(e => e.via == t.GetProperty("via").GetString() && e.de == t.GetProperty("de").GetString() && e.a == t.GetProperty("a").GetString());
+            int a = t.GetProperty("i0").GetInt32(), b = t.GetProperty("i1").GetInt32(), real = t.GetProperty("real").GetInt32(); var sentido = t.GetProperty("sentido").GetString(); int fin = e.P.Count - 1;
+            if (t.GetProperty("regla").GetString() is { } regla)
+                for (int i = a; i < b; i += 5)
+                {   // pasillo de 7,5 m a cada lado del eje, en partes de 5 carreteras; en los extremos entra en la pieza del cruce
+                    int k = Math.Min(i + 5, b); var idx = Enumerable.Range(i, k - i + 1).ToList(); float dcha = sentido == "vuelta" ? 0 : 7.5f, izda = sentido == "ida" ? 0 : 7.5f;
+                    Vector3 Q(int x) => e.P[x] + (x == 0 && e.de != "zaragoza" ? -1 : x == fin && e.a != "corte" ? 1 : 0) * e.D[x] * 14 - (x == i ? e.D[x] * .5f : default);     // medio metro de solape: dos nodos en el mismo sitio darian el mismo identificador
+                    TrafficArea.Add(m, [.. idx.Select(x => Q(x) + Derecha(e.D[x]) * dcha), .. idx.AsEnumerable().Reverse().Select(x => Q(x) - Derecha(e.D[x]) * izda)], regla); areas++;
+                }
+            // la senal va en el mismo nodo donde cambia el limite; tras un cruce solo hace falta si se juntan limites distintos
+            var modelo = Limite[real];
+            if (sentido != "vuelta" && (a > 0 || distintos[e.de].Count > 1) && e.de != "zaragoza") { Poste(e.P[a] + (a == 0 ? e.D[a] * 8 : default) + Derecha(e.D[a]) * 6.4f, e.D[a], modelo); senales++; }
+            // donde empieza un limite de un solo sentido, manda su senal y no la general
+            bool tapada = sentido == "ambos" && tramos.Any(o => o.GetProperty("sentido").GetString() == "vuelta" && o.GetProperty("i1").GetInt32() == b && o.GetProperty("de").GetString() == e.de && o.GetProperty("a").GetString() == e.a && o.GetProperty("via").GetString() == e.via);
+            if (!tapada && sentido != "ida" && e.a != "corte" | b < fin && (b < fin || distintos[e.a].Count > 1)) { Poste(e.P[b] - (b == fin ? e.D[b] * 8 : default) - Derecha(e.D[b]) * 6.4f, -e.D[b], modelo); senales++; }
+            // al acabar un limite de un solo sentido, vuelve el general
+            if (sentido == "vuelta" && a > 0) { Poste(e.P[a] - Derecha(e.D[a]) * 6.4f, -e.D[a], Limite[90]); senales++; }
+        }
+        foreach (var r in v.GetProperty("radares").EnumerateArray())
+        {
+            var e = enlaces.Single(e => e.via == r.GetProperty("via").GetString() && e.de == r.GetProperty("de").GetString() && e.a == r.GetProperty("a").GetString()); int i = r.GetProperty("nodo").GetInt32();
+            var d = r.GetProperty("sentido").GetString() == "vuelta" ? -e.D[i] : e.D[i]; Poste(e.P[i] + Derecha(d) * 7.2f, d, "ibe_2m002");
+        }
+        Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte")}");
+    }
+
+    const string Pretil = "dlc_ibe_1", Tablero = "dlc_ibe_11";      // railing_bridge_01_es_ibe e ibe_road_1_deep
+    static readonly Dictionary<int, string> Limite = new() { [30] = "ibe_49", [40] = "ibe_51", [50] = "ibe_105", [60] = "ibe_52", [70] = "ibe_50", [80] = "ibe_106", [90] = "ibe_108" };
+    static Vector3 Derecha(Vector3 d) => Vector3.Normalize(new(-d.Z, 0, d.X));
+    // SCS gira la senal igual que el sentido de la marcha de quien la lee
+    void Poste(Vector3 p, Vector3 d, string modelo) { var s = TruckLib.ScsMap.Sign.Add(m, p, modelo); s.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z)); s.ViewDistance = 400; }
+
     public void Terreno(string fichero)
     {
         if (Sin("losetas")) return;
@@ -116,7 +169,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 }
             }
             foreach (var s in lados) for (int c = 0; c < cols; c++) for (int f = 0; f < filas; f++)
-            { var q = new TerrainQuad { MainMaterial = (TruckLib.Nibble)b.ReadByte() }; s.QuadData.Quads[f * cols + c] = q; }
+            { b.ReadByte(); /* segundo suelo de las cuestas: sale a cuadros, queda para la etapa 4 */ var q = new TerrainQuad(); s.QuadData.Quads[f * cols + c] = q; }
             if (Sin("vertices")) foreach (var s in lados) { s.QuadData.Offsets.Clear(); s.QuadData.Normals.Clear(); }
             if (Sin("brocha")) foreach (var s in lados) for (int q = 0; q < s.QuadData.Quads.Count; q++) s.QuadData.Quads[q] = new TerrainQuad();
             Comun.Caja(t, lo, hi);

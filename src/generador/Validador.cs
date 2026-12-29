@@ -98,6 +98,8 @@ sealed class Validador
                         foreach (var (lado, campo) in new[] { (r.Right, "template_right"), (r.Left, "template_left") })
                         {
                             Aspecto(Juego.Campo(b, campo), lado.Look.ToString(), null, i);
+                            foreach (var q in lado.Railings.Models.Where(q => q.Model.Value != 0)) Def("railing_model", "railing." + q.Model, i);
+                            foreach (var q in lado.Terrain.QuadData.BrushMaterials) Def("material_def", "terrain_mat." + q.Name, i);
                             foreach (var e in new[] { lado.LeftEdge.ToString(), lado.RightEdge.ToString() }.Where(e => e != "").Distinct()) Def("road_edge", "road_edge." + e, i);
                         }
                     break;
@@ -119,6 +121,8 @@ sealed class Validador
                     if (!propias.ContainsKey("city_data city." + c.CityName)) Errores.Add($"la empresa {c.CompanyName} apunta a una ciudad que no es nuestra: {c.CityName}");
                     if (c.SpawnPoints.Count == 0) Errores.Add($"la empresa {c.CompanyName} no tiene puntos de carga");
                     break;
+                case Sign s: Def("sign_model", "sign." + s.Model, i); break;
+                case TrafficArea a: Def("traffic_rule_data", "traffic_rule." + a.Rule, i); break;
                 case Service or FuelPump or Garage: break;
                 default: Avisos.Add($"tipo sin comprobacion de tokens: {i.GetType().Name} {Donde(i)}"); break;
             }

@@ -4,7 +4,7 @@ using TruckLib.HashFs;
 switch (args.FirstOrDefault())
 {
     // --- construccion del mod (los usa scripts/ba11.ps1)
-    case "generar": Generador.Ejecutar(args[1], args[2], args[3], args[4], args[5], args[6]); break;
+    case "generar": Generador.Ejecutar(args[1], args[2], args[3], args[4], args[5], args[6], args[7]); break;
     case "validar": return Validador.Ejecutar(args[1], args[2]);
     case "empaquetar": Comun.Empaquetar(args[1], args[2]); break;
     case "registro": return Registro.Comparar(args[1], args[2]);
@@ -45,6 +45,14 @@ switch (args.FirstOrDefault())
     case "esquinas": Esquinas.Ver(args[1], args[2], args[3..]); break;
     case "junto": { float F(int i) => float.Parse(args[i], System.Globalization.CultureInfo.InvariantCulture); Junto.Ver(args[1], F(2), F(3), F(4), args[5..]); break; }
     case "dobles": Dobles.Ver(args[1], args[2..]); break;
+    case "isletas": Isletas.Ver(args[1], args[2], float.Parse(args[3]), args[4..]); break;
+    case "cierres": Cierres.Ver(args[1], float.Parse(args[2]), args[3..]); break;
+    case "areas": Areas.Ver(args[1], args[2..]); break;
+    case "postes": Postes.Ver(args[1], args[2], args[3..]); break;
+    case "busca": Busca.Ver(args[1], args[2]); break;
+    case "radar": Junto.Radar(args[1], args[2], float.Parse(args[3]), args[4..]); break;
+    case "barandillas": Barandillas.Ver(args[1], args[2..]); break;
+    case "limites": return Limites.Comparar(args[1], args[2], args[3], args.Length > 4 ? args[4] : null) == 0 ? 0 : 1;
     case "alta": Alta.Ver(args[1], args[2], args[3..]); break;
     case "ciudad": Ciudad.Ver(args[1]); break;
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;

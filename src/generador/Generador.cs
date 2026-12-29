@@ -11,9 +11,9 @@ static class Generador
     const ulong Cortada = 0x35358868340f0001;
     // lo unico que cierra el ramal de Zaragoza: "direction blocker" (scheme30) e "invisible wall" (scheme29)
     static readonly ulong[] Muros = [0x32f0667c91cf0001, 0x3959e794f54b0001];
-    static readonly string[] Sectores = ["sec-0013+0011", "sec-0013+0012", "sec-0012+0011", "sec-0012+0012"];
+    public static readonly string[] Sectores = ["sec-0013+0011", "sec-0013+0012", "sec-0012+0011", "sec-0012+0012"];
 
-    public static void Ejecutar(string carpetaJuego, string json, string red, string vertices, string plantilla, string mod)
+    public static void Ejecutar(string carpetaJuego, string json, string red, string vertices, string velocidades, string plantilla, string mod)
     {
         using var juego = new Juego(carpetaJuego);
         var original = Directory.CreateTempSubdirectory("ba11s").FullName;
@@ -37,7 +37,7 @@ static class Generador
         var autovia = pf.AppendRoad(0, p0, vieja.RoadType, 120, 120);
         foreach (var n in pf.Nodes) n.Rotation = Giro(d);
         autovia.Node.FreeRotation = true; autovia.Node.Rotation = fin.Rotation;
-        var zona = new Zona(m, juego, red); zona.Carreteras(pf); zona.Terreno(vertices);
+        var zona = new Zona(m, juego, red); zona.Carreteras(pf); zona.Detalles(velocidades); zona.Terreno(vertices);
 
         // ramal existente: sale en el mapa del jugador y con lineas pintadas
         var ficheros = Sectores.SelectMany(q => new[] { q + ".base", q + ".aux" }).ToDictionary(q => q, q => File.ReadAllBytes(Path.Combine(original, q)));
