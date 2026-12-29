@@ -51,6 +51,22 @@ public class Pruebas
         Assert.Equal(duplicado, Revisar(m).Errores.Any(e => e.StartsWith("duplicado")));
     }
 
+    // El camion se quedaba clavado en la calzada por estos muros (v0.1)
+    [Theory] [InlineData(true)] [InlineData(false)]
+    public void Detecta_terreno_con_muro(bool muro)
+    {
+        var m = Mapa(); var t = Terrain.Add(m, new(0, 0, 0), new(0, 0, -64), "1", 47, 47); t.Boundary = muro;
+        Assert.Equal(muro, Muros.Estorban(m.MapItems.Values).Contains(t));
+    }
+
+    [Theory] [InlineData(20f, true)] [InlineData(90f, false)]
+    public void Detecta_muro_de_carretera_que_corta_otra(float separacion, bool corta)
+    {
+        var m = Mapa(); var a = Road.Add(m, new(0, 0, 0), new(40, 0, 0), "ibe14"); a.Right.Terrain.Size = a.Left.Terrain.Size = 17;
+        var b = Road.Add(m, new(0, 0, separacion), new(40, 0, separacion), "ibe14"); b.Right.Terrain.Size = b.Left.Terrain.Size = 17;
+        Assert.Equal(corta, Muros.Estorban(m.MapItems.Values).Contains(a)); a.Boundary = b.Boundary = false; Assert.Empty(Muros.Estorban(m.MapItems.Values));
+    }
+
     [Fact] public void Insercion_conserva_lo_original_y_une_la_carretera()
     {
         var a = Mapa(); var vieja = Road.Add(a, new(10, 0, 10), new(100, 0, 10), "ibe6"); Model.Add(a, new(50, 0, 50), "x", "default", "default");

@@ -30,7 +30,7 @@ Trazado: OpenStreetMap, pasado a la escala del juego con `data/escala_juego.json
 |---|---|---|---|
 | Rotondas de Puigmoreno y Valmuel | rotonda | cruce normal | no caben dos piezas seguidas |
 | Un enlace de la N-232 | a distinto nivel | cruce en T | Iberia no trae un enlace de carretera convencional que quepa |
-| N-232 sobre la A-1409 | paso a distinto nivel | igual, con altura libre de unos 5 m | – |
+| N-232 sobre la A-1409 | paso a distinto nivel | igual: 6,9 m entre las dos calzadas, tablero incluido | – |
 | Gasolinera | en su sitio | unos 200 m de juego más allá | la pieza no cabía entre los cruces |
 | N-232a paralela a la N-232 | más junta | algo separada | se pisaban los terrenos |
 | Ancho de calzada | cambia según la vía | el mismo (`ibe14`) en todas | v0.1; cada tipo de vía en la etapa 4 |
