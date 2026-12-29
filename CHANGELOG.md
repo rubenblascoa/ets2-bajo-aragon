@@ -2,6 +2,10 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.1 (2026-12-29)
+- Corregido: las losetas grandes de terreno pasaban por encima de 293 carreteras y cruces de SCS alrededor de la red, también en Zaragoza. Una cortaba la carretera y dejaba el coche parado; en otras se veían matorrales en el aire. Lo encontró Rubén conduciendo desde Zaragoza.
+- Comprobación nueva y obligatoria (`scripts/red/solapes.py`): ningún terreno propio por encima de lo de SCS.
+
 ## 0.2.0 (2026-12-29)
 - Tramo de muestra en la entrada de Alcañiz por la N-232a: 46 edificios situados con Catastro, aceras, farolas, pasos de cebra, mobiliario, muros y arbolado ([docs/etapa-4.md](docs/etapa-4.md)).
 - Suelos y vegetación según el uso real del terreno, sin los cortes cuadrados de la 0.1.
