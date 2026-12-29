@@ -23,3 +23,8 @@
 - **Rubén:** definió qué se registra, las prioridades, los mínimos de cobertura y la comprobación de 30 elementos.
 - **Claude Code (Opus 5.6):** generó el inventario desde OSM, IGN, DGT y Catastro; escribió el control, sus pruebas, el catálogo de señales y la guía de vídeo. Un subagente leyó las condiciones de Mapillary y el BOE.
 - **Errores de la IA corregidos en la sesión:** contaba rotondas dos veces y apuntaba pasos inferiores como túneles.
+
+## 2026-12-29: etapa 2B, segunda parte
+- **Rubén:** decidió sacar las señales de YouTube y dio permiso para seguir con las etapas sin esperar.
+- **Claude Code (Opus 5.6):** buscó los vídeos, leyó las señales mirándolos en el navegador, calculó su sitio y las cruzó entre autores.
+- **Error de la IA corregido en la sesión:** el eje de la N-211 iba por el pueblo y no por la variante; lo delató la velocidad imposible del vídeo.

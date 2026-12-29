@@ -1,0 +1,171 @@
+id,tipo,codigo,texto,carretera,pk,sentido,lado,lat,lon,estado,fuente,fecha,prioridad,verificado,nota
+yt:A1-247,aviso de radar,,panel azul de control de velocidad,N-232,127.785,creciente,derecha,41.011279,-0.087441,en servicio,YouTube aLLAy9NP_SM s 247,2026-11-29,A,no,sitio aproximado
+yt:A1-247.4,límite de velocidad,R-301,90,N-232,127.810,creciente,derecha,41.011474,-0.087553,en servicio,YouTube aLLAy9NP_SM s 247.4,2026-11-29,A,no,sitio aproximado
+yt:A1-248.6,orientación,S-600,Alcañiz / Zaragoza / Teruel,N-232,127.883,creciente,derecha,41.012091,-0.087785,en servicio,YouTube aLLAy9NP_SM s 248.6,2026-11-29,A,no,distancias sin leer; sitio aproximado
+yt:A1-255.6,servicios,S-261,"gasolinera de 0 a 24 h, ITV, restaurante, taller, Las Horcas",N-232,128.305,creciente,derecha,41.015695,-0.089098,en servicio,YouTube aLLAy9NP_SM s 255.6,2026-11-29,B,no,sitio aproximado
+yt:A1-256.6,límite de velocidad,R-301,70,N-232,128.365,creciente,derecha,41.016177,-0.089399,en servicio,YouTube aLLAy9NP_SM s 256.6,2026-11-29,A,no,con flecha: solo para la salida; sitio aproximado
+yt:A1-272.4,prohibición,R-305,,N-232,129.108,creciente,derecha,41.020528,-0.09593,en servicio,YouTube aLLAy9NP_SM s 272.4,2026-11-29,A,no,sitio aproximado
+yt:A1-274.6,servicios,S-261,"Las Horcas, ITV, restaurante, taller (250 m)",N-232,129.205,creciente,derecha,41.021035,-0.09685,en servicio,YouTube aLLAy9NP_SM s 274.6,2026-11-29,B,no,sitio aproximado
+yt:A1-276.4,peligro,,incorporación por la derecha,N-232,129.284,creciente,derecha,41.021484,-0.09757,en servicio,YouTube aLLAy9NP_SM s 276.4,2026-11-29,A,no,código sin confirmar; sitio aproximado
+yt:A1-278.2,límite de velocidad,R-301,40,N-232,129.363,creciente,derecha,41.021933,-0.098289,en servicio,YouTube aLLAy9NP_SM s 278.2,2026-11-29,A,no,con flecha: solo para la salida; sitio aproximado
+yt:A1-279,servicios,S-377,"Las Horcas, ITV, restaurante, taller",N-232,129.398,creciente,derecha,41.022132,-0.09861,en servicio,YouTube aLLAy9NP_SM s 279,2026-11-29,B,no,sitio aproximado
+yt:A1-288.5,orientación,S-300,pol. industrial Las Horcas,N-232,129.815,creciente,derecha,41.024356,-0.102554,en servicio,YouTube aLLAy9NP_SM s 288.5,2026-11-29,A,no,sitio aproximado
+yt:A1-290.4,peligro,,incorporación por la derecha,N-232,129.898,creciente,derecha,41.024771,-0.103372,en servicio,YouTube aLLAy9NP_SM s 290.4,2026-11-29,A,no,código sin confirmar; sitio aproximado
+yt:A1-294.5,turística,,Alcañiz 2 km (a 1000 m),N-232,130.078,creciente,derecha,41.025665,-0.105138,en servicio,YouTube aLLAy9NP_SM s 294.5,2026-11-29,B,no,sitio aproximado
+yt:A1-297.4,curva peligrosa,P-13a,,N-232,130.205,creciente,derecha,41.026297,-0.106387,en servicio,YouTube aLLAy9NP_SM s 297.4,2026-11-29,A,no,sitio aproximado
+yt:A1-301.4,orientación,S-220,"N-232 Zaragoza, N-211 N-420 Teruel / N-232a Alcañiz, N-211 Caspe, Lleida",N-232,130.380,creciente,derecha,41.027172,-0.108107,en servicio,YouTube aLLAy9NP_SM s 301.4,2026-11-29,A,no,sitio aproximado
+yt:A1-302.6,límite de velocidad,R-301,90,N-232,130.432,creciente,derecha,41.027453,-0.108605,en servicio,YouTube aLLAy9NP_SM s 302.6,2026-11-29,A,no,sitio aproximado
+yt:A1-306.6,servicios,S-261,"gasolinera de 0 a 24 h, hotel o aparcamiento, restaurante (200 m)",N-232,130.607,creciente,derecha,41.028512,-0.110122,en servicio,YouTube aLLAy9NP_SM s 306.6,2026-11-29,B,no,un pictograma sin leer; sitio aproximado
+yt:A1-309.8,turística,,"MotorLand, de frente",N-232,130.747,creciente,derecha,41.029563,-0.111027,en servicio,YouTube aLLAy9NP_SM s 309.8,2026-11-29,B,no,"cartel amarillo, en el mod, nombre ficticio; sitio aproximado"
+yt:A1-312.5,peligro,P-1a,,N-232,130.865,creciente,derecha,41.030426,-0.111834,en servicio,YouTube aLLAy9NP_SM s 312.5,2026-11-29,A,no,sitio aproximado
+yt:A1-312.6,velocidad aconsejada,S-7,80,N-232,130.869,creciente,derecha,41.030455,-0.111869,en servicio,YouTube aLLAy9NP_SM s 312.6,2026-11-29,B,no,sitio aproximado
+yt:A1-313.9,orientación,S-220,"N-232 Zaragoza, N-211 N-420 Teruel / N-211 Caspe, Alcañiz, Lleida",N-232,130.926,creciente,derecha,41.030799,-0.112364,en servicio,YouTube aLLAy9NP_SM s 313.9,2026-11-29,A,no,sitio aproximado
+yt:A1-318.6,límite de velocidad,R-301,70,N-232,131.182,creciente,derecha,41.032021,-0.114865,en servicio,YouTube aLLAy9NP_SM s 318.6,2026-11-29,A,no,sitio aproximado
+yt:A1-330.4,orientación,S-600,"N-232 Zaragoza 104, N-211 N-420 Teruel 153",N-232,131.900,creciente,derecha,41.033861,-0.122703,en servicio,YouTube aLLAy9NP_SM s 330.4,2026-11-29,A,no,sitio aproximado
+yt:A1-331.5,límite de velocidad,R-301,90,N-232,131.967,creciente,derecha,41.034055,-0.123431,en servicio,YouTube aLLAy9NP_SM s 331.5,2026-11-29,A,no,sitio aproximado
+yt:A1-347.5,pantalla acústica,,"metálica, a los dos lados, hasta el final del viaducto",N-232,132.918,creciente,derecha,41.040112,-0.13094,en servicio,YouTube aLLAy9NP_SM s 347.5,2026-11-29,B,no,sitio aproximado
+yt:A1-348.4,puente,S-520,viaducto río Guadalope 312 m,N-232,132.972,creciente,derecha,41.040472,-0.131355,en servicio,YouTube aLLAy9NP_SM s 348.4,2026-11-29,B,no,en el otro sentido pone 342 m: un número está mal leído por el autor; sitio aproximado
+yt:A1-356.5,prohibición,R-502,,N-232,133.408,creciente,derecha,41.042763,-0.135511,en servicio,YouTube aLLAy9NP_SM s 356.5,2026-11-29,A,no,sitio aproximado
+yt:A1-361,pantalla acústica,,"verde, a la derecha, unos 900 m",N-232,133.632,creciente,derecha,41.04343,-0.138003,en servicio,YouTube aLLAy9NP_SM s 361,2026-11-29,B,no,sitio aproximado
+yt:A1-367.2,aviso de radar,,panel luminoso de velocidad,N-232,133.940,creciente,derecha,41.044163,-0.141521,en servicio,YouTube aLLAy9NP_SM s 367.2,2026-11-29,A,no,sitio aproximado
+yt:A1-389,pantalla acústica,,"verde, a los dos lados, a trozos",N-232,134.666,creciente,derecha,41.045886,-0.149833,en servicio,YouTube aLLAy9NP_SM s 389,2026-11-29,B,no,sitio aproximado
+yt:A1-405.4,turística,,"MotorLand, de frente",N-232,135.240,creciente,derecha,41.047558,-0.156281,en servicio,YouTube aLLAy9NP_SM s 405.4,2026-11-29,B,no,"cartel amarillo, en el mod, nombre ficticio; sitio aproximado"
+yt:A1-407.6,orientación,S-220,"N-232 Híjar, Zaragoza / N-232a Alcañiz, N-211 N-420 Calanda, Teruel (300 m)",N-232,135.327,creciente,derecha,41.04786,-0.157233,en servicio,YouTube aLLAy9NP_SM s 407.6,2026-11-29,A,no,sitio aproximado
+yt:A1-410.4,prohibición,R-305,,N-232,135.437,creciente,derecha,41.04826,-0.158436,en servicio,YouTube aLLAy9NP_SM s 410.4,2026-11-29,A,no,sitio aproximado
+yt:A2-449.3,peligro,P-24,,N-211,240.270,decreciente,izquierda,41.047473,-0.166986,en servicio,YouTube aLLAy9NP_SM s 449.3,2026-11-29,A,no,longitud del tramo sin leer; sitio aproximado
+yt:A2-453.2,límite de velocidad,R-301,90,N-211,240.174,decreciente,izquierda,41.046441,-0.168925,en servicio,YouTube aLLAy9NP_SM s 453.2,2026-11-29,A,no,sitio aproximado
+yt:A2-458.7,orientación,S-600,"N-211 N-420 Calanda, Teruel",N-211,240.039,decreciente,izquierda,41.04552,-0.172087,en servicio,YouTube aLLAy9NP_SM s 458.7,2026-11-29,A,no,distancias sin leer; sitio aproximado
+yt:A2-469.2,curva peligrosa,P-13a,,N-211,239.486,decreciente,izquierda,41.040921,-0.17482,en servicio,YouTube aLLAy9NP_SM s 469.2,2026-11-29,A,no,sitio aproximado
+yt:A2-476.2,prohibición,R-502,,N-211,239.081,decreciente,izquierda,41.037926,-0.17701,en servicio,YouTube aLLAy9NP_SM s 476.2,2026-11-29,A,no,sitio aproximado
+yt:A2-478.4,peligro,P-23,,N-211,238.956,decreciente,izquierda,41.037285,-0.178143,en servicio,YouTube aLLAy9NP_SM s 478.4,2026-11-29,A,no,sitio aproximado
+yt:A2-483.6,orientación,S-220,N-211 N-420 Teruel / A-2405 Castelserás,N-211,238.672,decreciente,izquierda,41.036144,-0.181163,en servicio,YouTube aLLAy9NP_SM s 483.6,2026-11-29,A,no,sitio aproximado
+yt:A2-486.2,peligro,P-1b,,N-211,238.531,decreciente,izquierda,41.035573,-0.182673,en servicio,YouTube aLLAy9NP_SM s 486.2,2026-11-29,A,no,a 350 m; sitio aproximado
+yt:A2-486.3,velocidad aconsejada,S-7,80,N-211,238.525,decreciente,izquierda,41.035552,-0.182731,en servicio,YouTube aLLAy9NP_SM s 486.3,2026-11-29,B,no,sitio aproximado
+yt:A2-487.5,prohibición,R-305,,N-211,238.460,decreciente,izquierda,41.035288,-0.183428,en servicio,YouTube aLLAy9NP_SM s 487.5,2026-11-29,A,no,sitio aproximado
+yt:A2-491.2,orientación,S-300,,N-211,238.258,decreciente,izquierda,41.034462,-0.185566,en servicio,YouTube aLLAy9NP_SM s 491.2,2026-11-29,A,no,texto sin leer; sitio aproximado
+yt:A2-492.5,peligro,P-24,,N-211,238.173,decreciente,izquierda,41.034138,-0.186476,en servicio,YouTube aLLAy9NP_SM s 492.5,2026-11-29,A,no,con longitud del tramo sin leer; sitio aproximado
+yt:A2-493.5,orientación,S-600,"N-211 N-420 Calanda 11, Teruel 144",N-211,238.104,decreciente,izquierda,41.033866,-0.187205,en servicio,YouTube aLLAy9NP_SM s 493.5,2026-11-29,A,no,sitio aproximado
+yt:A2-495.5,peligro,P-23,,N-211,237.968,decreciente,izquierda,41.033309,-0.188655,en servicio,YouTube aLLAy9NP_SM s 495.5,2026-11-29,A,no,sitio aproximado
+yt:A2-496.4,límite de velocidad,R-301,90,N-211,237.906,decreciente,izquierda,41.033056,-0.189307,en servicio,YouTube aLLAy9NP_SM s 496.4,2026-11-29,A,no,"con placa naranja debajo, sin leer; sitio aproximado"
+yt:A2-502.3,prohibición,R-305,,N-211,237.503,decreciente,izquierda,41.030933,-0.193135,en servicio,YouTube aLLAy9NP_SM s 502.3,2026-11-29,A,no,sitio aproximado
+yt:A2-503.7,peligro,P-24,,N-211,237.407,decreciente,izquierda,41.0303,-0.193908,en servicio,YouTube aLLAy9NP_SM s 503.7,2026-11-29,A,no,sitio aproximado
+yt:A2-527.5,orientación,S-220,N-211 N-420 Teruel / Castelserás / Andorra,N-211,235.779,decreciente,izquierda,41.018007,-0.204389,en servicio,YouTube aLLAy9NP_SM s 527.5,2026-11-29,A,no,"el rótulo del autor repite el cartel del cruce anterior, pero se ve que este tiene tres paneles; sitio aproximado"
+yt:A2-528.5,peligro,P-1,,N-211,235.711,decreciente,izquierda,41.017475,-0.204796,en servicio,YouTube aLLAy9NP_SM s 528.5,2026-11-29,A,no,sitio aproximado
+yt:A2-528.6,velocidad aconsejada,S-7,80,N-211,235.704,decreciente,izquierda,41.017421,-0.204836,en servicio,YouTube aLLAy9NP_SM s 528.6,2026-11-29,B,no,sitio aproximado
+yt:A2-530.3,prohibición,R-305,,N-211,235.588,decreciente,izquierda,41.016511,-0.205519,en servicio,YouTube aLLAy9NP_SM s 530.3,2026-11-29,A,no,sitio aproximado
+yt:A2-534.5,orientación,S-600,"N-211 N-420 Calanda, Teruel",N-211,235.291,decreciente,izquierda,41.014212,-0.207326,en servicio,YouTube aLLAy9NP_SM s 534.5,2026-11-29,A,no,distancias sin leer; sitio aproximado
+yt:A2-536.5,peligro,P-23,,N-211,235.145,decreciente,izquierda,41.013089,-0.208222,en servicio,YouTube aLLAy9NP_SM s 536.5,2026-11-29,A,no,sitio aproximado
+yt:A2-539.4,prohibición,R-305,,N-211,234.933,decreciente,izquierda,41.01146,-0.209522,en servicio,YouTube aLLAy9NP_SM s 539.4,2026-11-29,A,no,sitio aproximado
+yt:A2-544.4,prohibición,R-502,,N-211,234.569,decreciente,izquierda,41.008663,-0.21179,en servicio,YouTube aLLAy9NP_SM s 544.4,2026-11-29,A,no,sitio aproximado
+yt:A2-550.1,peligro,P-23,,N-211,234.153,decreciente,izquierda,41.005473,-0.214372,en servicio,YouTube aLLAy9NP_SM s 550.1,2026-11-29,A,no,sitio aproximado
+yt:A2-557.4,curva peligrosa,P-13b,,N-211,233.648,decreciente,izquierda,41.00159,-0.217492,en servicio,YouTube aLLAy9NP_SM s 557.4,2026-11-29,A,no,sitio aproximado
+yt:A2-557.5,velocidad aconsejada,S-7,80,N-211,233.642,decreciente,izquierda,41.001537,-0.217533,en servicio,YouTube aLLAy9NP_SM s 557.5,2026-11-29,B,no,sitio aproximado
+yt:A2-560.4,prohibición,R-502,,N-211,233.446,decreciente,izquierda,41.000013,-0.218713,en servicio,YouTube aLLAy9NP_SM s 560.4,2026-11-29,A,no,sitio aproximado
+yt:A2-560.5,panel de curva,,,N-211,233.439,decreciente,izquierda,40.999961,-0.218754,en servicio,YouTube aLLAy9NP_SM s 560.5,2026-11-29,A,no,sitio aproximado
+yt:A2-566.1,prohibición,R-502,,N-211,233.060,decreciente,izquierda,40.996665,-0.21971,en servicio,YouTube aLLAy9NP_SM s 566.1,2026-11-29,A,no,sitio aproximado
+yt:B1-45.5,límite de velocidad,R-301,90,N-232,135.460,decreciente,izquierda,41.048343,-0.158687,en servicio,YouTube 4By44JpzLww s 45.5,2026-12-06,A,no,sitio aproximado
+yt:B1-53.5,institucional,S-561,"Red de Carreteras del Estado, N-232",N-232,135.018,decreciente,izquierda,41.046852,-0.153802,en servicio,YouTube 4By44JpzLww s 53.5,2026-12-06,B,no,sitio aproximado
+yt:B1-84,puente,S-520,viaducto río Guadalope 342 m,N-232,133.324,decreciente,izquierda,41.042414,-0.134622,en servicio,YouTube 4By44JpzLww s 84,2026-12-06,B,no,en el otro sentido pone 312 m: un número está mal leído por el autor; sitio aproximado
+yt:B1-107.4,turística,,"Alcañiz 2 km (a 600 m, a la izquierda)",N-232,132.106,decreciente,izquierda,41.034592,-0.124898,en servicio,YouTube 4By44JpzLww s 107.4,2026-12-06,B,no,sitio aproximado
+yt:B1-117,orientación,S-220,"N-232 Castellón, N-420 Tarragona / N-232a Alcañiz, N-211 Caspe, Lleida",N-232,131.601,decreciente,izquierda,41.033335,-0.119325,en servicio,YouTube 4By44JpzLww s 117,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 29; sitio aproximado
+yt:B2-134.3,orientación,S-600,"N-211 Caspe, Lleida",N-211,242.797,creciente,derecha,41.036353,-0.117728,en servicio,YouTube 4By44JpzLww s 134.3,2026-12-06,A,no,distancias sin leer; sitio aproximado
+yt:B2-135,límite de velocidad,R-301,90,N-211,242.812,creciente,derecha,41.036639,-0.117696,en servicio,YouTube 4By44JpzLww s 135,2026-12-06,A,no,sitio aproximado
+yt:B2-138.2,institucional,S-561,"Red de Carreteras del Estado, N-211",N-211,242.880,creciente,derecha,41.037942,-0.117534,en servicio,YouTube 4By44JpzLww s 138.2,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 80.5; sitio aproximado
+yt:B2-142,puente,S-520,viaducto Barranco del Ciego 228 m,N-211,242.961,creciente,derecha,41.039452,-0.117063,en servicio,YouTube 4By44JpzLww s 142,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 85.5; sitio aproximado
+yt:B2-151,curva peligrosa,P-13b,,N-211,243.518,creciente,derecha,41.044075,-0.113375,en servicio,YouTube 4By44JpzLww s 151,2026-12-06,A,no,visto en E 105.5; sitio aproximado
+yt:B2-153.5,panel de curva,,,N-211,243.696,creciente,derecha,41.04554,-0.112548,en servicio,YouTube 4By44JpzLww s 153.5,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 113; sitio aproximado
+yt:B2-157,panel de curva,,,N-211,243.946,creciente,derecha,41.047755,-0.112549,en servicio,YouTube 4By44JpzLww s 157,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 123; sitio aproximado
+yt:B2-159.4,prohibición,R-502,,N-211,244.119,creciente,derecha,41.049163,-0.113344,en servicio,YouTube 4By44JpzLww s 159.4,2026-12-06,A,no,sitio aproximado
+yt:B2-166.5,puente,S-520,viaducto río Guadalope 188 m,N-211,244.635,creciente,derecha,41.053007,-0.116542,en servicio,YouTube 4By44JpzLww s 166.5,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 148; sitio aproximado
+yt:B2-169,panel de curva,,,N-211,244.807,creciente,derecha,41.054101,-0.117912,en servicio,YouTube 4By44JpzLww s 169,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 155.5; sitio aproximado
+yt:B2-171.4,orientación,S-341,"Alcañiz / N-211 Caspe, Lleida",N-211,244.935,creciente,derecha,41.054667,-0.119194,en servicio,YouTube 4By44JpzLww s 171.4,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 163; sitio aproximado
+yt:B2-185.5,carriles,,"tres carriles, panel azul",N-211,245.682,creciente,derecha,41.059353,-0.120302,en servicio,YouTube 4By44JpzLww s 185.5,2026-12-06,A,sí,código sin confirmar; confirmada en EMhBWF2prCM s 185.5; sitio aproximado
+yt:B2-186.2,institucional,S-561,"Red de Carreteras del Estado, N-211",N-211,245.719,creciente,derecha,41.05968,-0.120268,en servicio,YouTube 4By44JpzLww s 186.2,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 188; sitio aproximado
+yt:B2-186.5,límite de velocidad,R-301,90,N-211,245.735,creciente,derecha,41.05982,-0.120254,en servicio,YouTube 4By44JpzLww s 186.5,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 188; sitio aproximado
+yt:B2-190.3,carriles,S-52b,,N-211,245.936,creciente,derecha,41.061598,-0.120083,en servicio,YouTube 4By44JpzLww s 190.3,2026-12-06,A,sí,fin de carril: letra del código sin confirmar; confirmada en EMhBWF2prCM s 190.5; sitio aproximado
+yt:B2-196.4,curva peligrosa,P-14b,,N-211,246.260,creciente,derecha,41.064451,-0.11981,en servicio,YouTube 4By44JpzLww s 196.4,2026-12-06,A,no,sitio aproximado
+yt:B2-198.7,prohibición,R-305,,N-211,246.383,creciente,derecha,41.065522,-0.11987,en servicio,YouTube 4By44JpzLww s 198.7,2026-12-06,A,no,sitio aproximado
+yt:B2-202.5,panel de curva,,,N-211,246.585,creciente,derecha,41.066898,-0.121262,en servicio,YouTube 4By44JpzLww s 202.5,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 221; sitio aproximado
+yt:B2-213.6,curva peligrosa,P-13b,,N-211,247.164,creciente,derecha,41.070655,-0.125502,en servicio,YouTube 4By44JpzLww s 213.6,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 248; sitio aproximado
+yt:B2-218.3,panel de curva,,,N-211,247.398,creciente,derecha,41.072244,-0.127027,en servicio,YouTube 4By44JpzLww s 218.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 257; sitio aproximado
+yt:B2-219.8,peligro,P-1b,,N-211,247.473,creciente,derecha,41.072573,-0.127733,en servicio,YouTube 4By44JpzLww s 219.8,2026-12-06,A,no,sitio aproximado
+yt:B2-219.9,velocidad aconsejada,S-7,80,N-211,247.478,creciente,derecha,41.072592,-0.127783,en servicio,YouTube 4By44JpzLww s 219.9,2026-12-06,B,no,sitio aproximado
+yt:B2-234.3,curva peligrosa,P-13a,,N-211,248.203,creciente,derecha,41.07735,-0.131845,en servicio,YouTube 4By44JpzLww s 234.3,2026-12-06,A,no,sitio aproximado
+yt:B2-246.4,curva peligrosa,P-13b,,N-211,248.833,creciente,derecha,41.082806,-0.131244,en servicio,YouTube 4By44JpzLww s 246.4,2026-12-06,A,no,sitio aproximado
+yt:B2-249.2,prohibición,R-502,,N-211,248.979,creciente,derecha,41.083977,-0.131938,en servicio,YouTube 4By44JpzLww s 249.2,2026-12-06,A,no,sitio aproximado
+yt:B2-250.3,panel de curva,,,N-211,249.036,creciente,derecha,41.084418,-0.132245,en servicio,YouTube 4By44JpzLww s 250.3,2026-12-06,A,no,sitio aproximado
+yt:B2-254.6,prohibición,R-305,,N-211,249.254,creciente,derecha,41.085871,-0.133936,en servicio,YouTube 4By44JpzLww s 254.6,2026-12-06,A,no,sitio aproximado
+yt:B2-262.3,curva peligrosa,P-14b,,N-211,249.645,creciente,derecha,41.088728,-0.136513,en servicio,YouTube 4By44JpzLww s 262.3,2026-12-06,A,no,sitio aproximado
+yt:B2-267.3,panel de curva,,,N-211,249.898,creciente,derecha,41.090856,-0.137483,en servicio,YouTube 4By44JpzLww s 267.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 343; sitio aproximado
+yt:B2-274.4,prohibición,R-502,,N-211,250.280,creciente,derecha,41.093237,-0.140697,en servicio,YouTube 4By44JpzLww s 274.4,2026-12-06,A,no,sitio aproximado
+yt:B2-288.3,prohibición,R-305,,N-211,251.044,creciente,derecha,41.099475,-0.14481,en servicio,YouTube 4By44JpzLww s 288.3,2026-12-06,A,no,sitio aproximado
+yt:B2-292.7,prohibición,R-502,,N-211,251.286,creciente,derecha,41.101449,-0.146112,en servicio,YouTube 4By44JpzLww s 292.7,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 395.5; sitio aproximado
+yt:B2-293.3,panel de curva,,,N-211,251.319,creciente,derecha,41.101713,-0.146304,en servicio,YouTube 4By44JpzLww s 293.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 395.5; sitio aproximado
+yt:B2-302.5,peligro,P-24,en 7 km,N-211,251.825,creciente,derecha,41.105369,-0.150016,en servicio,YouTube 4By44JpzLww s 302.5,2026-12-06,A,no,"leída en E 415.5, en B solo se ve la forma; sitio aproximado"
+yt:B2-304.4,curva peligrosa,P-13a,,N-211,251.929,creciente,derecha,41.106114,-0.150801,en servicio,YouTube 4By44JpzLww s 304.4,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 418; sitio aproximado
+yt:B2-304.5,velocidad aconsejada,S-7,80,N-211,251.934,creciente,derecha,41.106153,-0.150842,en servicio,YouTube 4By44JpzLww s 304.5,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 418; sitio aproximado
+yt:B2-306.3,prohibición,R-305,,N-211,252.034,creciente,derecha,41.10686,-0.151585,en servicio,YouTube 4By44JpzLww s 306.3,2026-12-06,A,no,sitio aproximado
+yt:B2-315.3,curva peligrosa,P-13a,,N-211,252.531,creciente,derecha,41.11087,-0.153586,en servicio,YouTube 4By44JpzLww s 315.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 438; sitio aproximado
+yt:B2-323.4,curva peligrosa,,,N-211,252.978,creciente,derecha,41.11446,-0.151507,en servicio,YouTube 4By44JpzLww s 323.4,2026-12-06,A,no,"hacia qué lado, sin leer; sitio aproximado"
+yt:B2-326.6,prohibición,R-502,,N-211,253.155,creciente,derecha,41.115726,-0.150222,en servicio,YouTube 4By44JpzLww s 326.6,2026-12-06,A,no,sitio aproximado
+yt:B2-327.4,panel de curva,,,N-211,253.199,creciente,derecha,41.116105,-0.150048,en servicio,YouTube 4By44JpzLww s 327.4,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 458; sitio aproximado
+yt:B2-329.5,peligro,P-26,en 1 km,N-211,253.315,creciente,derecha,41.117128,-0.149724,en servicio,YouTube 4By44JpzLww s 329.5,2026-12-06,A,no,sitio aproximado
+yt:B2-335,prohibición,R-305,,N-211,253.619,creciente,derecha,41.119822,-0.148937,en servicio,YouTube 4By44JpzLww s 335,2026-12-06,A,no,visto en E 478; sitio aproximado
+yt:B2-340.5,curva peligrosa,P-13b,,N-211,253.923,creciente,derecha,41.122515,-0.148151,en servicio,YouTube 4By44JpzLww s 340.5,2026-12-06,A,no,sitio aproximado
+yt:B2-345.3,panel de curva,,,N-211,254.188,creciente,derecha,41.124872,-0.147521,en servicio,YouTube 4By44JpzLww s 345.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 495.5; sitio aproximado
+yt:B2-348.7,orientación,,"Vertedero controlado, agrupación n.º 7, Alcañiz",N-211,254.376,creciente,derecha,41.12648,-0.148148,en servicio,YouTube 4By44JpzLww s 348.7,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 505.5; sitio aproximado
+yt:B2-351.3,prohibición,R-303,,N-211,254.519,creciente,derecha,41.127615,-0.148997,en servicio,YouTube 4By44JpzLww s 351.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 510.5; sitio aproximado
+yt:B2-354.3,curva peligrosa,P-13a,,N-211,254.685,creciente,derecha,41.129064,-0.149405,en servicio,YouTube 4By44JpzLww s 354.3,2026-12-06,A,sí,confirmada en EMhBWF2prCM s 515.5; sitio aproximado
+yt:B2-354.4,velocidad aconsejada,S-7,80,N-211,254.691,creciente,derecha,41.129114,-0.149405,en servicio,YouTube 4By44JpzLww s 354.4,2026-12-06,B,sí,confirmada en EMhBWF2prCM s 515.5; sitio aproximado
+yt:C1-898.3,límite de velocidad,R-301,,N-232,137.084,creciente,derecha,41.04963,-0.171821,en servicio,YouTube 2erBpF624FU s 898.3,,A,no,cifra sin leer; sitio aproximado
+yt:C1-900.2,peligro,P-1a,,N-232,137.790,creciente,derecha,41.051705,-0.175848,en servicio,YouTube 2erBpF624FU s 900.2,,A,no,sitio aproximado
+yt:C1-900.3,velocidad aconsejada,S-7,,N-232,137.827,creciente,derecha,41.051802,-0.17607,en servicio,YouTube 2erBpF624FU s 900.3,,B,no,cifra sin leer; sitio aproximado
+yt:C1-901,turística,S-320,"La Estanca, a la derecha, con cuatro pictogramas",N-232,138.051,creciente,derecha,41.052456,-0.177647,en servicio,YouTube 2erBpF624FU s 901,,B,no,sitio aproximado
+yt:C1-902.6,peligro,P-24,,N-232,138.397,creciente,derecha,41.053663,-0.181436,en servicio,YouTube 2erBpF624FU s 902.6,,A,no,longitud del tramo sin leer; sitio aproximado
+yt:C1-903,prohibición,,,N-232,138.484,creciente,derecha,41.053954,-0.18239,en servicio,YouTube 2erBpF624FU s 903,,A,no,"redonda con borde rojo, sin leer; sitio aproximado"
+yt:C1-903.4,curva peligrosa,P-14a,,N-232,138.570,creciente,derecha,41.054245,-0.183343,en servicio,YouTube 2erBpF624FU s 903.4,,A,no,sitio aproximado
+yt:C1-904.2,límite de velocidad,R-301,90,N-232,138.743,creciente,derecha,41.054746,-0.185286,en servicio,YouTube 2erBpF624FU s 904.2,,A,no,"con placa naranja debajo, sin leer; sitio aproximado"
+yt:C1-904.6,panel de curva,,,N-232,138.830,creciente,derecha,41.054886,-0.186297,en servicio,YouTube 2erBpF624FU s 904.6,,A,no,sitio aproximado
+yt:C1-913.8,cambio de sentido,S-22,a 250 m,N-232,140.830,creciente,derecha,41.063037,-0.206973,en servicio,YouTube 2erBpF624FU s 913.8,,B,no,sitio aproximado
+yt:C1-914.2,orientación,S-220,"N-232 Híjar, Zaragoza / A-2404 Puigmoreno, Valmuel",N-232,140.919,creciente,derecha,41.063408,-0.207857,en servicio,YouTube 2erBpF624FU s 914.2,,A,no,sitio aproximado
+yt:C1-914.8,orientación,S-300,"A-2404 Puigmoreno 6, Valmuel 9",N-232,141.049,creciente,derecha,41.063921,-0.209211,en servicio,YouTube 2erBpF624FU s 914.8,,A,no,sitio aproximado
+yt:C1-916.2,orientación,S-600,"N-232 Híjar 24, Zaragoza 96",N-232,141.366,creciente,derecha,41.065258,-0.212652,en servicio,YouTube 2erBpF624FU s 916.2,,A,no,el 24 se lee mal; sitio aproximado
+yt:C1-916.9,límite de velocidad,R-301,90,N-232,141.525,creciente,derecha,41.065882,-0.214417,en servicio,YouTube 2erBpF624FU s 916.9,,A,no,sitio aproximado
+yt:C1-919.4,prohibición,R-305,,N-232,142.096,creciente,derecha,41.068102,-0.220725,en servicio,YouTube 2erBpF624FU s 919.4,,A,no,sitio aproximado
+yt:C1-923.8,prohibición,R-305,,N-232,143.129,creciente,derecha,41.073149,-0.230959,en servicio,YouTube 2erBpF624FU s 923.8,,A,no,sitio aproximado
+yt:C1-925,prohibición,R-502,,N-232,143.411,creciente,derecha,41.074578,-0.233715,en servicio,YouTube 2erBpF624FU s 925,,A,no,sitio aproximado
+yt:C1-925.3,peligro,P-23,,N-232,143.481,creciente,derecha,41.074927,-0.23441,en servicio,YouTube 2erBpF624FU s 925.3,,A,no,sitio aproximado
+yt:C1-927.8,peligro,P-24,,N-232,144.071,creciente,derecha,41.077939,-0.240114,en servicio,YouTube 2erBpF624FU s 927.8,,A,no,sitio aproximado
+yt:C1-928.1,prohibición,R-305,,N-232,144.145,creciente,derecha,41.078337,-0.240762,en servicio,YouTube 2erBpF624FU s 928.1,,A,no,sitio aproximado
+yt:C1-930.2,curva peligrosa,,,N-232,144.659,creciente,derecha,41.080867,-0.245509,en servicio,YouTube 2erBpF624FU s 930.2,,A,no,"hacia qué lado, sin leer; sitio aproximado"
+yt:C1-934.6,curva peligrosa,,,N-232,145.671,creciente,derecha,41.084086,-0.256759,en servicio,YouTube 2erBpF624FU s 934.6,,A,no,"hacia qué lado, sin leer; sitio aproximado"
+yt:C1-940.6,curva peligrosa,,,N-232,147.056,creciente,derecha,41.088433,-0.272252,en servicio,YouTube 2erBpF624FU s 940.6,,A,no,"hacia qué lado, sin leer; sitio aproximado"
+yt:C1-941,prohibición,R-502,,N-232,147.150,creciente,derecha,41.088723,-0.273296,en servicio,YouTube 2erBpF624FU s 941,,A,no,sitio aproximado
+yt:C1-941.7,panel de curva,,,N-232,147.315,creciente,derecha,41.089022,-0.275204,en servicio,YouTube 2erBpF624FU s 941.7,,A,no,sitio aproximado
+yt:C1-942.6,prohibición,R-305,,N-232,147.527,creciente,derecha,41.089464,-0.277635,en servicio,YouTube 2erBpF624FU s 942.6,,A,no,sitio aproximado
+yt:C1-947,cambio de sentido,S-22,,N-232,148.555,creciente,derecha,41.093724,-0.288512,en servicio,YouTube 2erBpF624FU s 947,,B,no,distancia sin leer; sitio aproximado
+yt:C1-947.8,orientación,S-220,"N-232 Híjar, Zaragoza / TE-35 Puigmoreno",N-232,148.741,creciente,derecha,41.094495,-0.290492,en servicio,YouTube 2erBpF624FU s 947.8,,A,no,sitio aproximado
+yt:C1-948.2,prohibición,R-305,,N-232,148.834,creciente,derecha,41.094886,-0.291479,en servicio,YouTube 2erBpF624FU s 948.2,,A,no,sitio aproximado
+yt:C1-948.5,peligro,P-1,,N-232,148.903,creciente,derecha,41.095177,-0.29222,en servicio,YouTube 2erBpF624FU s 948.5,,A,no,letra del código sin confirmar; sitio aproximado
+yt:C1-948.6,velocidad aconsejada,S-7,80,N-232,148.927,creciente,derecha,41.095272,-0.292468,en servicio,YouTube 2erBpF624FU s 948.6,,B,no,sitio aproximado
+yt:D1-358,curva peligrosa,P-13a,,N-211,233.169,creciente,derecha,40.997644,-0.219587,en servicio,YouTube dlkpcddW0lo s 358,,A,sí,confirmada en Xn_8s7QDTe8 s 5940; sitio aproximado
+yt:D1-364,peligro,P-23,,N-211,233.633,creciente,derecha,41.001471,-0.217584,en servicio,YouTube dlkpcddW0lo s 364,,A,no,sitio aproximado
+yt:D1-366.4,peligro,P-24,,N-211,233.819,creciente,derecha,41.002903,-0.216445,en servicio,YouTube dlkpcddW0lo s 366.4,,A,no,sitio aproximado
+yt:D1-371,prohibición,R-305,,N-211,234.174,creciente,derecha,41.005637,-0.214239,en servicio,YouTube dlkpcddW0lo s 371,,A,no,sitio aproximado
+yt:D1-377,peligro,P-23,,N-211,234.639,creciente,derecha,41.0092,-0.211356,en servicio,YouTube dlkpcddW0lo s 377,,A,no,sitio aproximado
+yt:D1-381,orientación,S-220,N-211 Alcañiz / TE-V-1336 Andorra / A-1408 Castelserás,N-211,234.948,creciente,derecha,41.011574,-0.209431,en servicio,YouTube dlkpcddW0lo s 381,,A,no,sitio aproximado
+yt:D1-384.5,peligro,P-1,,N-211,235.219,creciente,derecha,41.01366,-0.207766,en servicio,YouTube dlkpcddW0lo s 384.5,,A,no,sitio aproximado
+yt:D1-384.6,velocidad aconsejada,S-7,80,N-211,235.227,creciente,derecha,41.01372,-0.207719,en servicio,YouTube dlkpcddW0lo s 384.6,,B,no,sitio aproximado
+yt:D1-389.8,orientación,S-600,"N-211 Alcañiz 9, N-232 Zaragoza 107",N-211,235.618,creciente,derecha,41.016745,-0.205343,en servicio,YouTube dlkpcddW0lo s 389.8,,A,sí,el 9 se lee en espejo en el vídeo; confirmada en Xn_8s7QDTe8 s 6030; sitio aproximado
+yt:D1-408.4,prohibición,R-305,,N-211,236.966,creciente,derecha,41.027072,-0.196929,en servicio,YouTube dlkpcddW0lo s 408.4,,A,no,sitio aproximado
+yt:D1-409.8,curva peligrosa,P-13a,,N-211,237.067,creciente,derecha,41.027855,-0.196308,en servicio,YouTube dlkpcddW0lo s 409.8,,A,no,sitio aproximado
+yt:D1-414.4,prohibición,R-305,,N-211,237.401,creciente,derecha,41.030258,-0.193959,en servicio,YouTube dlkpcddW0lo s 414.4,,A,sí,confirmada en Xn_8s7QDTe8 s 6095; sitio aproximado
+yt:D1-415.4,peligro,P-23,,N-211,237.473,creciente,derecha,41.030737,-0.193374,en servicio,YouTube dlkpcddW0lo s 415.4,,A,sí,confirmada en Xn_8s7QDTe8 s 6097.5; sitio aproximado
+yt:D1-420.5,orientación,S-220,N-211 Alcañiz / A-2405 Castelserás,N-211,237.843,creciente,derecha,41.032795,-0.189979,en servicio,YouTube dlkpcddW0lo s 420.5,,A,sí,confirmada en Xn_8s7QDTe8 s 6110; sitio aproximado
+yt:D1-424.5,peligro,P-1a,,N-211,238.133,creciente,derecha,41.033978,-0.186906,en servicio,YouTube dlkpcddW0lo s 424.5,,A,sí,confirmada en Xn_8s7QDTe8 s 6120; sitio aproximado
+yt:D1-424.6,velocidad aconsejada,S-7,80,N-211,238.140,creciente,derecha,41.034006,-0.186829,en servicio,YouTube dlkpcddW0lo s 424.6,,B,sí,confirmada en Xn_8s7QDTe8 s 6115; sitio aproximado
+yt:D1-428,orientación,S-600,"N-211 Alcañiz 6, N-232 Zaragoza 104",N-211,238.388,creciente,derecha,41.034986,-0.184178,en servicio,YouTube dlkpcddW0lo s 428,,A,sí,confirmada en Xn_8s7QDTe8 s 6127.5; sitio aproximado
+yt:D1-428.5,prohibición,R-305,,N-211,238.425,creciente,derecha,41.035148,-0.183798,en servicio,YouTube dlkpcddW0lo s 428.5,,A,sí,confirmada en Xn_8s7QDTe8 s 6137.5; sitio aproximado
+yt:D1-438.4,panel de curva,,,N-211,239.160,creciente,derecha,41.038447,-0.176446,en servicio,YouTube dlkpcddW0lo s 438.4,,A,no,sitio aproximado
+yt:D1-455,orientación,S-200,"N-232 Zaragoza, Alcañiz / N-232 N-420 Castellón, Tarragona / caminos",N-211,240.201,creciente,derecha,41.046599,-0.168288,en servicio,YouTube dlkpcddW0lo s 455,,A,sí,confirmada en Xn_8s7QDTe8 s 6202.5; sitio aproximado
+yt:G1-72,prohibición,R-305,,N-232,133.412,decreciente,izquierda,41.042777,-0.135553,en servicio,YouTube Z4qUF-kZI1s s 72,,A,no,vídeo de hace 11 años; sitio aproximado

@@ -70,6 +70,16 @@
 - **Decisión:** entra todo pueblo que cruce una carretera del mod, parecido al real, también fuera de la comarca. Lista: [pueblos.csv](pueblos.csv).
 - **Límite:** el largo de la travesía se reduce, porque a 1:19,9 no hay sitio entre pueblos (aprobado el 2026-12-29).
 
-## 014 - Señales que no caben (2026-12-29, propuesta, pendiente del OK de Rubén)
+## 014 - Señales que no caben (2026-12-29, aplicada con el permiso general de la 015; Rubén puede cambiarla)
 - **Problema:** el encargo de la 2B cuenta con el 1:1, pero el mapa va a 1:19,9 fuera de Alcañiz (007) y no caben todas.
 - **Propuesta:** todas las A en su orden real; las iguales y seguidas se juntan en una, apuntadas como "agrupado". Separación mínima de 40 m de juego. Detalle: [etapa-2b.md](etapa-2b.md).
+
+## 015 - Trabajo seguido, sin esperar aprobaciones (2026-12-29, decidido por Rubén)
+- **Decisión:** Rubén pasa los encargos de las etapas 3 a 15 y manda seguir de una a otra sin pedir permiso.
+- **Consecuencia:** lo que el encargo deja a su elección lo decide Claude, se apunta aquí con el motivo y Rubén lo puede cambiar. Lo que solo puede hacer Rubén (conducir, fotos, comparar con la realidad) queda como **pendiente de Rubén** y no se da por aprobado.
+- **Sigue igual:** no tocar la instalación del juego ni sus partidas, no hacer nada público, no usar marcas reales.
+- **1:1:** los encargos hablan de 1:1, pero se escribieron antes de la decisión 007. Se mantiene la escala del juego.
+
+## 016 - Vídeos de YouTube como fuente del inventario (2026-12-29, pedido por Rubén)
+- **Decisión:** las señales se sacan mirando vídeos de otras personas en vez de grabarlos Rubén.
+- **Condición:** solo se miran. No se descargan ni se usan sus imágenes. Solo cuenta como verificada la señal que sale en vídeos de dos autores distintos.

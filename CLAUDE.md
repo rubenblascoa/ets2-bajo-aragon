@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 2B (inventario de la realidad): en curso** ([docs/etapa-2b.md](docs/etapa-2b.md)). Hecho lo que dan los datos abiertos; falta el vídeo de Rubén ([docs/guia-video.md](docs/guia-video.md)) y que compruebe 30 elementos. Etapas 0, 1 y 2 aprobadas; de la 2 quedan las hojas LiDAR y las fotos. No empezar la 3 hasta que la mande.
+**Etapa 3 (carreteras principales, v0.1): en curso.** Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -15,9 +15,9 @@ Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](d
 3. No modificar la instalación de ETS2 ni las partidas. Trabajar con copias; backup antes de escribir en `Documentos\Euro Truck Simulator 2`.
 4. No subir a git archivos extraídos del juego ni de otros mods.
 5. Sin logos ni marcas reales. Empresas con nombre ficticio.
-6. Solo la etapa mandada. Al terminar: parar, informe de cierre y esperar el OK.
+6. Al terminar cada etapa: informe de cierre y seguir con la siguiente (decisión 015).
 7. Si algo no es viable, decirlo pronto con 2 o 3 alternativas.
-8. Preguntar antes de instalar programas, publicar o borrar archivos.
+8. Nada público. No instalar programas ni borrar archivos ajenos sin decirlo.
 
 Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).

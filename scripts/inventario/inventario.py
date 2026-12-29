@@ -11,6 +11,7 @@ from geo import utm
 sys.stdout.reconfigure(encoding="utf-8")
 CAMPOS = "id tipo codigo texto carretera pk sentido lado lat lon estado fuente fecha prioridad verificado nota".split()
 VIAS = ["N-232", "N-211", "N-232a", "N-211a"]
+PASO = {"N-211": ((41.0389669, -0.1172615), (41.0408601, -0.1161633), "N-232")}   # la N-211 va por su variante, con la N-232 hasta el cruce, y no por el pueblo
 A_UTM = lambda g: np.array([utm(q["lat"], q["lon"]) for q in g if q])
 def lee(k): return json.load(open(f"data/{'grande/' if k in ('inv_zonas', 'inv_lineas') else ''}osm/{k}.json", encoding="utf-8"))["elements"]
 def dentro(poli, p):
@@ -26,9 +27,9 @@ class Eje:
     def __init__(s, ref):
         s.ref = ref; G = defaultdict(list); P = {}; propios = set()
         for w in VIARIO:
-            m = ref in REFS[w["id"]]; k = [(round(q["lat"], 6), round(q["lon"], 6)) for q in w["geometry"]]
+            m = ref in REFS[w["id"]] or ref in PASO and PASO[ref][2] in REFS[w["id"]]; k = [(round(q["lat"], 6), round(q["lon"], 6)) for q in w["geometry"]]
             for q in k: P.setdefault(q, np.array(utm(*q)))
-            if m: propios |= set(k)
+            if ref in REFS[w["id"]]: propios |= set(k)
             for a, b in zip(k, k[1:]):
                 d = float(np.hypot(*(P[a]-P[b]))); c = d*(1 if m else 6); G[a].append((b, c)); G[b].append((a, c))
         def dij(o):
@@ -42,6 +43,13 @@ class Eje:
         ex = lambda o: max(propios & o[0].keys(), key=lambda n: o[0][n])
         a = ex(dij(next(iter(propios)))); D, V = dij(a); c = [ex((D, V))]
         while c[-1] != a: c.append(V[c[-1]])
+        if ref in PASO:
+            def tramo(o, d):
+                V = dij(o)[1]; r = [d]
+                while r[-1] != o: r.append(V[r[-1]])
+                return r[::-1]
+            n = [min(P, key=lambda q: math.dist(P[q], utm(*x))) for x in PASO[ref][:2]]
+            c = min((tramo(c[0], x)+tramo(x, y)[1:]+tramo(y, c[-1])[1:] for x, y in (n, n[::-1])), key=lambda r: sum(math.dist(P[a], P[b]) for a, b in zip(r, r[1:])))
         s.p = np.array([P[n] for n in c]); s.nodos = c
         s.s = np.r_[0, np.cumsum(np.hypot(*np.diff(s.p, axis=0).T))]
         t = cKDTree(np.array([P[n] for n in propios])); H = defaultdict(list)
@@ -265,7 +273,13 @@ for i in [i for i, f in F.items() if f["tipo"] == "hito kilométrico" and i.star
     if o: o.update(fuente="IGN y OSM", verificado="sí", nota="señal vista en OSM junto al punto oficial"); F.pop(i)
 for f in F.values():
     if f["tipo"] == "radar fijo": f["pk"] = re.search(r"oficial ([\d.]+)", f["nota"])[1]
-# 9. Lo comprobado por Rubén manda sobre todo lo anterior
+# 9. Señales vistas en vídeos de YouTube (scripts/inventario/videos.py)
+from videos import filas
+for f in filas(EJE, dentro, TERMINO, CAMPOS)[0]: F[f["id"]] = f
+VISTOS_YT = [("N-211", k) for k in (234, 240, 248, 250)]+[("N-232", k) for k in (131, 134, 140)]
+for f in F.values():
+    if f["id"].startswith("ign:") and tuple([f["carretera"], round(float(f["pk"]))]) in VISTOS_YT: f.update(verificado="sí", fuente="IGN y YouTube" if f["verificado"] == "no" else f["fuente"]+" y YouTube", nota="punto oficial, y el hito se ve en el vídeo", estado="en servicio")
+# 10. Lo comprobado por Rubén manda sobre todo lo anterior
 if os.path.exists("data/inventario_campo.csv"):
     for f in csv.DictReader(open("data/inventario_campo.csv", encoding="utf-8")): F.setdefault(f["id"], dict.fromkeys(CAMPOS, "")).update({k: v for k, v in f.items() if k in CAMPOS and v})
 R = sorted(F.values(), key=lambda f: (f["carretera"], float(f["pk"] or 0), f["id"]))

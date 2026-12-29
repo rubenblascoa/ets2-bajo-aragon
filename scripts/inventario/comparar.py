@@ -44,5 +44,5 @@ if __name__ == "__main__":
     with open("salida/comparacion.csv", "w", newline="", encoding="utf-8") as f: w = csv.writer(f); w.writerow(["id", "estado", "motivo"]); w.writerows(F)
     M = "<!-- cobertura: lo escribe scripts/inventario/comparar.py -->"; s = open("docs/metricas.md", encoding="utf-8").read().split(M)[0].rstrip()
     n = sum(f["verificado"] == "sí" for f in inv)
-    open("docs/metricas.md", "w", encoding="utf-8", newline="\n").write(f"{s}\n\n{M}\n## Cobertura del inventario\n\n{len(inv)} elementos conocidos, {n} verificados. \"Conocidos\" es lo que sale en los datos abiertos, no lo que hay de verdad: falta el vídeo.\n\n{tabla(inv, F)}\n")
+    open("docs/metricas.md", "w", encoding="utf-8", newline="\n").write(f"{s}\n\n{M}\n## Cobertura del inventario\n\n{len(inv)} elementos conocidos, {n} verificados. \"Conocidos\" es lo que sale en los datos abiertos y en vídeos, no todo lo que hay de verdad: faltan sentidos sin vídeo y la travesía.\n\n{tabla(inv, F)}\n")
     print(len(inv), "elementos;", {s: sum(e == s for _, e, _ in F) for s in ("colocado", "movido", "agrupado", "quitado", "pendiente")}); print("construido:", {k: c for k, c in C.items() if c[1]} or "nada todavía"); [print("FALLO", e) for e in E[:30]]; sys.exit(bool(E))
