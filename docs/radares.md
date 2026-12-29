@@ -16,4 +16,6 @@ Hay otro en 40.67621, -0.96342 (límite 80), fuera de la comarca, hacia Teruel.
 
 ## En el juego
 - Comprobado: ETS2 tiene multa por velocidad con icono de cámara (`def/police_data.sii`) y carteles de radar que miden (`def/sign/template/speed_camera_*.sii`, con versiones de 70, 90 y Francia).
-- **Sin comprobar:** qué elemento del mapa pone la multa, y qué modelo de cabina usa SCS en España.
+- En España SCS usa la cabina `ibe_2m002` (`speedcamera_01_es_ibe`), en 11 sitios de Iberia, sin ningún disparador al lado.
+- **En la v0.1 (dos):** N-232 km 137,82 y km 128,95. Los otros tres quedan fuera de la zona construida.
+- **Sin comprobar:** si la cabina multa por sí sola.

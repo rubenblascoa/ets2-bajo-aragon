@@ -58,4 +58,20 @@ if __name__ == "__main__":
     RAD = [dict(via="N-232", pk=137.82, de="tev7033", a="acceso_oeste", nodo=4, sentido="ida", limite=90), dict(via="N-232", pk=128.95, de="n232_n211", a="a2407_n232", nodo=2, sentido="vuelta", limite=90)]
     json.dump(dict(tramos=S, radares=RAD), open("data/velocidades.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     for s in S: print(f"{s['via']:20} {s['de']:16} {s['a']:16} {s['i0']:3}-{s['i1']:3} {s['metros']:5} m  {s['real']:3}  {s['fuente'][:60]}")
+    F = {}
+    for t in S: F.setdefault((t["via"], t["real"], t["coche"], t["camion"], t["sentido"], t["fuente"]), []).append(t)
+    with open("docs/velocidades.md", "w", encoding="utf-8", newline="\n") as f:
+        f.write("""# Velocidades de la v0.1
+
+Lo escribe `scripts/red/velocidad.py`; no se edita a mano. `ba11 limites` lee el mapa ya generado y comprueba que límite real, límite del juego y señal son iguales en cada carretera y sentido.
+
+- **Orden de las fuentes:** señal vista en vídeo, OpenStreetMap (© colaboradores de OpenStreetMap, ODbL), norma general.
+- **Norma:** Reglamento General de Circulación, art. 48 (convencional: 90 coches, 80 camiones) y art. 50 (travesía 50, calle de un carril por sentido 30).
+- **Coche y camión:** el juego ya limita a 80 los camiones en España. Donde el límite es menor de 90, el mapa lleva un área de velocidad que vale para todos: jugador, GPS y tráfico.
+- **Sin confirmar en la zona:** todo lo que no sale de una señal vista.
+
+| Vía | Límite real | Coche en el juego | Camión en el juego | Sentido | Metros de juego | Fuente |
+|---|---|---|---|---|---|---|
+""")
+        for k in sorted(F, key=lambda k: (k[0], -k[1])): f.write(f"| {k[0]} | {k[1]} | {k[2]} | {k[3]} | {k[4]} | {sum(t['metros'] for t in F[k])} | {k[5]} |\n")
     print(Counter(s["real"] for s in S))

@@ -9,6 +9,7 @@ foreach($t in $Teclas -split ' '){ $k,$ms=$t -split ':'
   if([K]::Act() -ne $Id){ "la ventana activa no es el juego: paro"; exit 1 }
   if($t.StartsWith('T=')){ foreach($c in $t.Substring(2).Replace('_',' ').ToCharArray()){ [K]::Letra($c) }; continue }     # T=texto_con_espacios
   if($t -match '^[CR]='){ $x,$y=$t.Substring(2) -split ','; [K]::mouse_event(1,-4000,-3000,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 150; for($q=0;$q -lt 20;$q++){ [K]::mouse_event(1,[int]([int]$x*($q+1)/20)-[int]([int]$x*$q/20),[int]([int]$y*($q+1)/20)-[int]([int]$y*$q/20),0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 12 }; if($t.StartsWith('R=')){ continue }; Start-Sleep -Milliseconds 200; [K]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 80; [K]::mouse_event(4,0,0,0,[UIntPtr]::Zero); continue }     # C=x,y clic; R=x,y solo mueve. El juego lee el movimiento: se va a la esquina y se baja desde alli
+  if($k -eq 'CTRLF9'){ foreach($z in @(0xA2,0),@(0x78,0),@(0x78,2),@(0xA2,2)){ [K]::keybd_event([byte]$z[0],[byte][K]::MapVirtualKey($z[0],0),$z[1],[UIntPtr]::Zero); Start-Sleep -Milliseconds 90 }; continue }     # lleva el camion a la camara libre
   if($k -eq '-'){ Start-Sleep -Milliseconds $ms; continue }
   if($k -eq 'FOTO'){ $n++; & "$PSScriptRoot\captura.ps1" -Id $Id -Salida "$Prefijo$n.png" | Out-Null; "$(Get-Date -Format HH:mm:ss.fff) foto $n"; continue }
   $v=[byte]$Codigos[$k]; $s=[byte][K]::MapVirtualKey($v,0); [K]::keybd_event($v,$s,0,[UIntPtr]::Zero)
