@@ -40,6 +40,8 @@ def campos():
         if (t.get("leisure") in ("park", "garden") or t.get("landuse") in ("grass", "village_green")) and len(z.get("geometry") or []) > 3: dr.polygon([tuple(e.ll(g["lat"], g["lon"])-e.X0) for g in z["geometry"]], fill=1)
     parque = np.zeros((N+1, N+1), bool); parque[:N, :N] = np.array(im); lejos = m(e.DE.astype(np.float32), .5) > 5.; isla = np.zeros_like(parque)
     for ce, ra in e.anillos(): isla |= np.hypot(x+e.X0[0]-ce[0], y+e.X0[1]-ce[1]) < ra
+    lum = e.F1.mean(2); claro = nd.gaussian_filter(nd.binary_opening((lum > .55) & (e.F1[..., 1] < e.F1[..., 0]*1.03), iterations=1).astype(np.float32), .8); cam = np.where(parque, (.45-m(claro, 1.))*4, 9.); P = np.minimum(P, cam); G = np.where(parque, np.minimum(G, np.maximum(-1., -cam)), G)
+    S = np.where(parque, np.minimum(S, -1.), S)                      # un parque se hace entero: cesped, y tierra clara en los caminos
     G = np.where(parque | lejos | isla, G, np.maximum(G, .5))
     G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
     return np.stack([A, W, K, P, G, S]).astype(np.float32)

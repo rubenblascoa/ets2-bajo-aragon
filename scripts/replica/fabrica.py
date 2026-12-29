@@ -1,7 +1,7 @@
 """Convierte los edificios reales en modelos del juego, uno por manzana del Catastro. -> salida/replica/modelos.bin y colocacion.json
 Cerca: ventanas hundidas, balcones y aleros. Lejos: pared con ventanas dibujadas. Uso: python scripts/replica/fabrica.py x y radio   (m desde la Plaza de España)"""
 import sys, json, struct, numpy as np
-sys.path[:0] = ["scripts/replica"]; import escena as e
+sys.path[:0] = ["scripts/replica"]; import escena as e, monumentos
 from texturas import HUECOS
 MAT = ["enlucido", "piedra", "teja", "huecos", "barandilla", "lejos"]; EN, PI, TE, HU, BA, LE = range(6)
 R_, PB, H = .16, 3.7, 3.05                                          # hondo de la ventana, planta baja y planta
@@ -111,7 +111,7 @@ PATIO = ~_v[_l] & ~e.EDI
 def grupos(x, y, R):
     E, G, C = {}, {}, np.array([x, y])
     for r, ed, n, q in e.B:
-        if r != e.TOROS: E.setdefault(r, []).append((r, ed, n, q))          # un edificio nunca se reparte entre dos modelos
+        if r != e.TOROS and not monumentos.es_torre(q[0].mean(0)): E.setdefault(r, []).append((r, ed, n, q))          # un edificio nunca se reparte entre dos modelos
     for r, L in E.items():
         c = np.vstack([q[0] for *_, q in L]).mean(0)
         if np.hypot(*(c-C)) < R: G.setdefault("alc_"+r[:5].lower(), []).append((c, L))
@@ -147,7 +147,7 @@ if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     a = tuple(map(float, sys.argv[1:4])); _ini(*a); K = sorted(_G, key=lambda k: -len(_G[k]))
     with ProcessPoolExecutor(8, initializer=_ini, initargs=a) as p: R = list(p.map(manzana, [(k,) for k in K], chunksize=4))
-    R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", e.hospital, e.ll(41.05898, -.13164))) if np.hypot(*(c-np.array(a[:2]))) < a[2]]
+    R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", e.hospital, e.ll(41.05898, -.13164)), ("alc_corcho", monumentos.torreones, (-272, 27)), ("alc_fuente72", monumentos.fuente72, monumentos.FU)) if np.hypot(*(c-np.array(a[:2]))) < a[2]]
     out, col = zip(*R); tt = np.sum([c["tri"] for c in col], 0); assert len({c["t"] for c in col}) == len(col) and max(len(c["t"]) for c in col) <= 12, "nombres"
     mal = [(c["t"], round(c["r"])) for c in col if c["r"] > 260 and c["edificios"] > 1]; assert not mal, f"modelos demasiado grandes: {mal}"
     n = len({r for L in _G.values() for r, *_ in L}); assert sum(len({x[0] for x in L}) for L in _G.values()) == n, "un edificio esta en dos modelos"

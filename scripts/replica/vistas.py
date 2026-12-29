@@ -3,13 +3,14 @@ Uso: python scripts/replica/vistas.py [vista ...]"""
 import sys, time, os
 os.environ.setdefault("NUMBA_NUM_THREADS", "8")                    # deja libre medio PC
 sys.path[:0] = ["scripts/replica"]
-import numpy as np, escena as e, pintor as p
+import numpy as np, escena as e, pintor as p, monumentos
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 SOL = np.array([.52, -.55, .72]); SOL /= np.linalg.norm(SOL)
 def base(d, arriba=(0, 0, 1.)):
     d = np.asarray(d, float)/np.linalg.norm(d); r = np.cross(d, arriba); r /= np.linalg.norm(r); return np.array([r, np.cross(r, d), d])
 def mundo(c, detalle):
     M = e.Malla(); [getattr(M, a).append(v.astype(float) if a != 'k' else v.astype(int)) for a, v in zip(('t', 'n', 'u', 'k', 'c', 'c2', 'c3', 'd'), e.guardado('ciudad', e.ciudad))]
+    monumentos.torreones(M); monumentos.fuente72(M)
     if detalle: e.edificios(M, c)
     P, R, C = e.arboles(); e.bosque(M, P, R, C, c if detalle else None)
     for x, y in ((16, -9.3), (26, 21), (34.5, 26.3), (41, 31), (49, 37)): e.cipres(M, e.PC+np.array([x, y]))
@@ -28,6 +29,8 @@ VISTAS = {
  "glorieta": ("Paseo Andrade y parque de La Glorieta", GL, (*(GL+(-45, -95)), 60), (*(GL+(35, 45)), 0), 60, 240, True),
  "andrade": ("Paseo Andrade, junto al parque de La Glorieta", GL, (*AN[0], 3.2), (*AN[1], 4.), 74, 170, True),
  "planta": ("", (500, 192), (500, 191.9, 2600), (500, 192, 0), 5.9, 230, True),
+ "torreones": ("Los torreones del Corcho", (-268, -10), (-252, -72, 2.6), (-272, 5, 5.), 68, 150, True),
+ "fuente": ("Fuente de los 72 caños", monumentos.FU, (-411, 217, 2.6), (-404.5, 233, 1.2), 74, 90, True),
  "casco": ("Casco antiguo y Santa María", SM, (*(SM+(210, -40)), 95), (*(SM+(-30, -40)), 8), 58, 330, True),
 }
 LUZ = {"planta": (.42, -.38, .8), "toros": (-.62, -.35, .62), "andrade": (-.35, -.6, .7)}

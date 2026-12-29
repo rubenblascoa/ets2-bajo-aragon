@@ -78,7 +78,7 @@ static class Generador
         foreach (var n in m.Nodes.Values) n.ForwardCountry = n.BackwardCountry = 42;
         ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0;
         foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 510, Model mm when mm.Name == "1143" => 700, _ => 40 });
-        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m);
+        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m, carpetaJuego);
 
         var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false); Insercion.RepartirNodos(Path.Combine(tmp, "t"), m);
         var fijos = Identificador.Tabla(m);

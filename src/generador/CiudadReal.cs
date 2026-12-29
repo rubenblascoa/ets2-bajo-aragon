@@ -95,13 +95,22 @@ class CiudadReal
             def.Append($"prefab_model : prefab.{t}\n{{\n\tname: \"{t}\"\n\tmodel_desc: \"/prefab2/ba11/vacio.pmd\"\n\tprefab_desc: \"/prefab2/ba11/{t}.ppd\"\n\tcategory: \"\"\n}}\n\n");
         }
         Modelos.Vacio(juegoDir, p2, "vacio"); var w = Directory.CreateDirectory(Path.Combine(mod, "def", "world")).FullName; var u8 = new UTF8Encoding(false); File.WriteAllText(Path.Combine(w, "prefab.ba11.sii"), def.Append("}\n").ToString(), u8);
+        var ab = Path.Combine(dir, "arboles.json"); if (File.Exists(ab))
+        {   // la definicion apunta a los arboles del juego; de lejos usa su dibujo plano
+            using var j = new Juego(juegoDir); var s = new StringBuilder("SiiNunit\n{\n"); foreach (var x in JsonDocument.Parse(File.ReadAllText(ab)).RootElement.GetProperty("modelos").EnumerateObject())
+            {
+                var v = x.Value.EnumerateArray().Select(q => q.GetString()).ToArray(); foreach (var q in v) if (!j.Existe(q)) throw new FileNotFoundException(q);
+                s.Append($"model_def : model.{x.Name}\n{{\n\tmodel_desc: \"{v[0]}\"\n\tname: \"{x.Name}\"\n\tdynamic_lod_desc: 2\n\tdynamic_lod_dist: 2\n\tdynamic_lod_desc[0]: \"{v[1]}\"\n\tdynamic_lod_dist[0]: 40\n\tdynamic_lod_desc[1]: \"{v[2]}\"\n\tdynamic_lod_dist[1]: 110\n}}\n\n");
+            }
+            File.WriteAllText(Path.Combine(w, "model.ba11_arboles.sii"), s.Append("}\n").ToString(), u8);
+        }
         // carreteras invisibles con el carril donde toca: el del juego va a 2,25 m del eje
         def = new("SiiNunit\n{\n"); foreach (var (t, o, dos) in new[] { ("ba11_v0", 1.35f, true), ("ba11_v1", 1.7f, true), ("ba11_v2", 0f, false) })
             def.Append(string.Create(CultureInfo.InvariantCulture, $"road_look : road.{t}\n{{\n\tname: \"{t}\"\n\ttemplate_right: \"/road_template/blke/invis_road.pmd\"\n\tshoulder_space_left: -1.0\n\tshoulder_space_right: -1.0\n{(dos ? $"\tlanes_left[]: traffic_lane.slow_road\n\tlane_offsets_left[]: ({o - 2.25f:F2}, 0.0)\n" : "")}\tlanes_right[]: traffic_lane.slow_road\n\tlane_offsets_right[]: ({o - 2.25f:F2}, 0.0)\n\tinvisible: true\n}}\n\n"));
         File.WriteAllText(Path.Combine(w, "road_look.ba11.sii"), def.Append("}\n").ToString(), u8); Console.WriteLine($"ciudad: {n} cruces propios escritos y releidos");
     }
 
-    public void Poner(Map m)
+    public void Poner(Map m, string juegoDir)
     {
         var P = new Dictionary<string, Prefab>(); int nr = 0; float peor = 0;
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
@@ -130,7 +139,25 @@ class CiudadReal
         {
             var o = Model.Add(m, Dir(N(q.GetProperty("x")), -N(q.GetProperty("z"))) + new Vector3(tx, N(q.GetProperty("y")) - baja, tz), q.GetProperty("t").GetString(), "default", "default"); o.Node.Rotation = giro; o.ViewDistance = 1400; Comun.Caja(o, N(q.GetProperty("r")) + 10); nm++;
         }
-        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras invisibles y {nm} modelos"); Terreno(m);
+        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras invisibles y {nm} modelos"); Terreno(m); Arboles(m, juegoDir);
+    }
+
+    // Un arbol del juego en el sitio de cada copa real. El tamano sale de la copa medida en la foto
+    void Arboles(Map m, string juegoDir)
+    {
+        var f = Path.Combine(dir, "arboles.json"); if (!File.Exists(f)) return; using var j = new Juego(juegoDir); var r = JsonDocument.Parse(File.ReadAllText(f)).RootElement; var M = r.GetProperty("modelos").EnumerateObject().Select(x => (n: x.Name, v: Bulto(j, x.Value[0].GetString()))).ToList(); int k = 0; var S = new List<float>();
+        foreach (var a in r.GetProperty("arboles").EnumerateArray())
+        {
+            var L = M.Where(x => x.n[5] == "hpc"[a[4].GetInt32()]).ToList(); var (n, v) = L[(k * 7 + a[5].GetInt32()) % L.Count]; float e = Math.Clamp(N(a[3]) * 1.35f / v.X, .55f, 1.35f); S.Add(v.Y * e);
+            var o = Model.Add(m, Pun(a) - new Vector3(0, .1f, 0), n, "default", "default"); o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, N(a[5]) * MathF.PI / 180); o.Scale = new(e, e, e); o.ViewDistance = 400; Comun.Caja(o, v.Y * e + 2); k++;
+        }
+        S.Sort(); Console.WriteLine($"ciudad: {k} arboles en su sitio; alto de {S[S.Count / 20]:F1} a {S[S.Count * 19 / 20]:F1} m, el del medio {S[S.Count / 2]:F1}");
+    }
+    // radio de copa y alto de un modelo del juego
+    static Vector2 Bulto(Juego j, string pmd)
+    {
+        var d = TruckLib.Models.Model.Open(pmd, j.Con(pmd)); Vector3 a = new(1e9f), b = new(-1e9f); foreach (var p in d.Parts) foreach (var q in p.Pieces) foreach (var v in q.Vertices) { a = Vector3.Min(a, v.Position); b = Vector3.Max(b, v.Position); }
+        if (b.Y - a.Y is < 1 or > 40) throw new InvalidDataException($"{pmd}: alto {b.Y - a.Y}"); return new((b.X - a.X + b.Z - a.Z) / 4, b.Y);
     }
 
     // Terreno que sostiene las ruedas: mismos vertices que la malla del suelo, en losetas de 72 x 64 m giradas con la ciudad

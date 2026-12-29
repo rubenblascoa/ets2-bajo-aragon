@@ -16,5 +16,7 @@ Capturas (fuera de git): `C:/Users/Ruben/ets2-mcp/data/ba11juego/fotos/ruben_v0*
 | 9 | 0.2.7 | Cruces entre carreteras | Quedan trozos sin carretera entre la pieza del cruce y la vía | Las esquinas eran siempre de arcén, también en calles con acera; la bifurcación no tenía ninguna | Corregido en la 0.2.9, sin ver en el juego: falta que Rubén lo pruebe |
 | 10 | 0.2.7 | Alcañiz | Casas partidas o cortadas | Por investigar | **Pendiente** |
 | 11 | 0.2.7 | Alcañiz | Todo parece igual. Faltan centros de rotonda, badenes (paseo Andrade), pasos de cebra, stops grandes, mucha señalización, la bandera de España, la plaza de toros, el hospital nuevo y su doble carril | Se han puesto casas genéricas antes que lo reconocible | **Pendiente: etapa 5B, adelantada por Rubén** |
+| 12 | réplica 1:1 | La Glorieta | Rubén pide la fuente de muchos caños (es la **Fuente de los 72 caños**) | El Catastro y OSM no traen su forma | Hecha en `scripts/replica/monumentos.py`: planta de la ortofoto, 72 cabezas de león contadas; altos a ojo por fotos. Sin ver en el juego |
+| 13 | réplica 1:1 | El Corcho (Muro de Santiago) | Rubén pide los torreones | El Catastro los da como viviendas y salían como casas | Hechos los cuatro, con planta de OSM; altura estimada a ojo (11,5 y 12,5 m). Sin ver en el juego |
 
 Valoración de Rubén: «es muy pobre», no se ubica ni en el pueblo ni en la autopista. **La v0.2 no está aprobada.**

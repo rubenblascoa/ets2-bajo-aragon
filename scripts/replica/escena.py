@@ -83,8 +83,9 @@ class Malla:
 
 def edificios(M, cerca=None):
     """Sin `cerca`: todos los edificios. Con `cerca`: solo los balcones con vuelo a menos de 170 m."""
+    import monumentos
     for r, e, n, q in B:
-        if r == TOROS or cerca is not None and np.hypot(*(q[0]-cerca).T).min() > 170: continue
+        if r == TOROS or monumentos.es_torre(q[0].mean(0)) or cerca is not None and np.hypot(*(q[0]-cerca).T).min() > 170: continue
         p = q[0]; c = p.mean(0); s = (int(r[:7]) if r[:7].isdigit() else sum(map(ord, r))) % 997; z0 = float(np.median(alt(p))); v = VISTO.get(r)
         w1, w2, w3, est = (h(v[0]), h(v[1]), h(v[2]), v[3]) if v else (GAMA[s % 10], GAMA[(s*7) % 10], GAMA[(s*3) % 10], 3 if e["uso"][:3] in ("ind", "agr") and n < 3 else int(s % 5 == 0 and n > 3))
         H = ALTO.get(r, n*3.05+.65 if n > 1 else 3.6 if est != 3 else 6.)
