@@ -58,6 +58,7 @@ sealed class Zona(Map m, Juego juego, string red)
             for (int i = 0; i < nodos.Length; i++)
                 if (Vector3.Distance(p.Nodes[i].Position with { Y = y }, nodos[i]) > .3f) throw new InvalidDataException($"{nombre}: el nodo {i} queda en {p.Nodes[i].Position} y se esperaba {nodos[i]}");
             if (e.GetProperty("origen").GetInt32() is var o and > 0) p.ChangeOrigin((ushort)o);
+            if (Environment.GetEnvironmentVariable("BA11_CLON")?.Split('=') is [var cual, var clon] && cual == nombre) p.Model = clon;       // experimento de piezas propias (ba11 clon)
             (p.Variant, p.Look) = Aspecto.TryGetValue(tok, out var a) ? a : ("default", "1_ibe");
             foreach (var n in p.PrefabNodes) n.Terrain.Size = 0;
             if (Esquinas.TryGetValue(tok, out var esq)) for (int k = 0; k < esq.Length; k++) (p.PrefabNodes[k].Model, p.PrefabNodes[k].Look, p.PrefabNodes[k].Variant) = (esq[k], "1_ibe", "default");

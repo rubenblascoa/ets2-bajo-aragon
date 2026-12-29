@@ -59,6 +59,9 @@ switch (args.FirstOrDefault())
     case "carteles": Carteles.Ver(args[1], args[2], args[3..]); break;
     case "aspectos": Aspectos.Ver(args[1], args[2..]); break;
     case "existe": { using var jx = new Juego(args[1]); foreach (var r in args[2..]) Console.WriteLine($"{r}: {(jx.Existe(r) ? "si" : "no")}"); break; }
+    case "descriptores": Descriptor.Comprobar(args[1]); break;
+    case "crudo": Crudo.Ver(args[1], args[2]); break;
+    case "clon": Clon.Hacer(args[1], args[2], args[3], args[4], args[5] == "si"); break;
     case "fps": Fps.Medir(double.Parse(args[1]), args.Length > 2 ? args[2] : ""); break;
     case "puntos": Puntos.Ver(args[1], args[2..]); break;
     case "nodos": CercaNodos.Ver(args[1], float.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture), float.Parse(args[3], System.Globalization.CultureInfo.InvariantCulture), float.Parse(args[4], System.Globalization.CultureInfo.InvariantCulture), args[5..]); break;
