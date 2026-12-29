@@ -149,3 +149,6 @@
 - **Sin comprobar:** conducir por ella, el GPS y el tráfico; de noche; y Rubén no la ha visto.
 - **Se ve mal:** agujeros donde falta terreno (de momento flota) y césped donde no toca en calles del casco.
 - **Límites:** ventanas, puertas y colores son reales solo en las fachadas miradas una a una (unas 20); en las demás son verosímiles, no copiados. Solo hay 32 stops y 128 pasos en OpenStreetMap: faltan muchos.
+- **Foto de la prueba:** `docs/pruebas/ciudad-1a1-en-juego.jpg` (juego aislado, ciudad flotando).
+- **Encaje calculado, sin aplicar** (`scripts/replica/ensayo_encaje.py`): 1:1 hasta 1.300 m del centro; lo de fuera se acorta hasta los 2.400 m. La ciudad va girada 13,88° (error máximo 7 cm). El cruce más cercano a algo de SCS queda a 889 m. Hay que separar a mano la gasolinera y el polígono norte (57 m).
+- **Falta, por orden:** 1) aplicar el encaje a la red de fuera; 2) terreno de la ciudad que sostenga las ruedas; 3) carreteras invisibles y unos 450 cruces propios para GPS y tráfico; 4) árboles, señales, farolas, bandera y parques; 5) quitar el casco 1:2 e instalar.
