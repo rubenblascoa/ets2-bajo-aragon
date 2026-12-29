@@ -15,7 +15,7 @@ def main(R):
     import monumentos; m = np.hypot(*(P-monumentos.FU).T) > 0; b = P-monumentos.FU; m &= ~((abs(b@monumentos.FD) < 13) & (abs(b@np.array([-monumentos.FD[1], monumentos.FD[0]])) < 2.6)); P, r, C = P[m], r[m], C[m]
     # fuera de la calzada y de las casas; en espesura, una copa cada 4,5 m
     q = np.concatenate([v["q"] for v in e.VIAS if v["hw"] not in ("track", "pedestrian")]); w = np.concatenate([v["m"] for v in e.VIAS if v["hw"] not in ("track", "pedestrian")]); d, i = cKDTree(q).query(P); j = e.px(P, .5)
-    m = (d > w[i]+.6) & (e.DE[j[:, 1], j[:, 0]] > 1.2); quita = int((~m).sum()); P, r, C = P[m], r[m], C[m]
+    m = (d > w[i]+np.maximum(.9, r*.45)) & (e.DE[j[:, 1], j[:, 0]] > 1.2); quita = int((~m).sum()); P, r, C = P[m], r[m], C[m]
     o = np.argsort(-r); T = cKDTree(P); vivo = np.ones(len(P), bool)
     for k in o:
         if vivo[k]: v = [x for x in T.query_ball_point(P[k], max(4.5, r[k]*1.5)) if x != k]; vivo[v] = False

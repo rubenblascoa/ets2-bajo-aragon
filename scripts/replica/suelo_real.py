@@ -1,6 +1,7 @@
 """El suelo real de Alcañiz como malla: asfalto con su ancho, bordillo, acera, cesped, adoquin y pintura. -> salida/replica/suelo.bin y suelo.json
 Cada material sale de un campo de distancias (negativo dentro) medido cada metro; los triangulos se cortan por la linea de cero.
 La altura es la del terreno que sostiene las ruedas (cuadros de 4 m), con el mismo corte en diagonal: asi nunca se cruzan.
+Visto en el juego el 2026-12-29: a la izquierda del eje de una loseta el cuadro se corta de suroeste a noreste; a la derecha, al reves.
 Uso: python scripts/replica/suelo_real.py x y radio"""
 import sys, json, struct, numpy as np, numba as nb
 from scipy import ndimage as nd
@@ -56,14 +57,19 @@ def corta(P, n, k, dentro, Q):
         if (a < 0 and b > 0) or (a > 0 and b < 0): Q[m] = P[i]+(P[j]-P[i])*(a/(a-b)); Q[m, 3+k] = 0.; m += 1
     return m
 @nb.njit(cache=True)
-def basta(F, y, x, p, tol):
+def plano(a, b, c, d, u, w, rev):
+    """Valor en un cuadro (a suroeste, b sureste, c noreste, d noroeste) cortado en dos triangulos; rev: corte de sureste a noroeste."""
+    if rev: return a+u*(b-a)+w*(d-a) if u+w <= 1 else c+(1-u)*(d-c)+(1-w)*(b-c)
+    return a+u*(b-a)+w*(c-b) if u >= w else a+w*(d-a)+u*(c-d)
+@nb.njit(cache=True)
+def basta(F, y, x, p, tol, rev):
     """Vale un cuadro de p metros sin partir: cada borde que se ve dentro es casi recto."""
     if p == 1: return True
     for k in range(F.shape[0]):
         a, b, c, d = F[k, y, x], F[k, y, x+p], F[k, y+p, x+p], F[k, y+p, x]; lo = 1e9; hi = -1e9; err = 0.
         for v in range(p+1):
             for u in range(p+1):
-                f = F[k, y+v, x+u]; lo = min(lo, f); hi = max(hi, f); U, W = u/p, v/p; g = a+U*(b-a)+W*(c-b) if U >= W else a+W*(d-a)+U*(c-d); err = max(err, abs(f-g))
+                f = F[k, y+v, x+u]; lo = min(lo, f); hi = max(hi, f); U, W = u/p, v/p; g = plano(a, b, c, d, U, W, rev); err = max(err, abs(f-g))
         if hi < 0: return True                                      # todo de este material: lo que mande menos no se ve
         if lo < 0 and err > tol: return False
     return True
@@ -75,20 +81,21 @@ def loseta(F, Z, cx, cy, n):
         for i in range(cx, cx+n):
             z = (Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]); C = F[:, j*4:j*4+5, i*4:i*4+5]
             if C[0].min() >= 0 and C[nk-1].min() >= 0 and C[3].min() >= 0: continue
-            L = [(0, 0, 4)]
+            L = [(0, 0, 4)]; rev = (i//9) % 2 == 1                  # losetas de 18 cuadros: los 9 de la derecha
             while len(L):
                 a, b, p = L.pop()
-                if not basta(C, b, a, p, .05 if p > 2 else .08):
+                if not basta(C, b, a, p, .05 if p > 2 else .08, rev):
                     p //= 2
                     for db in (0, p):
                         for da in (0, p): L.append((a+da, b+db, p))
                     continue
                 for _ in range(1):
                     for h in range(2):
-                        E = ((0, 0), (p, 0), (p, p)) if h == 0 else ((0, 0), (p, p), (0, p))
+                        if rev: E = ((0, 0), (p, 0), (0, p)) if h == 0 else ((p, 0), (p, p), (0, p))
+                        else: E = ((0, 0), (p, 0), (p, p)) if h == 0 else ((0, 0), (p, p), (0, p))
                         for q in range(3):
                             u, v = a+E[q][0], b+E[q][1]; U, W = u/4., v/4.
-                            V[q, 0] = i*4+u; V[q, 1] = j*4+v; V[q, 2] = z[0]+U*(z[1]-z[0])+W*(z[2]-z[1]) if U >= W else z[0]+W*(z[3]-z[0])+U*(z[2]-z[3])
+                            V[q, 0] = i*4+u; V[q, 1] = j*4+v; V[q, 2] = plano(z[0], z[1], z[2], z[3], U, W, rev)
                             for k in range(nk): V[q, 3+k] = C[k, v, u]
                         m = 3; R[:3] = V
                         for k in range(nk):                         # por orden de mando: lo que cae dentro del campo k es del material k; el resto sigue
@@ -126,7 +133,7 @@ def rayas():
     return np.array(o), cuenta
 def altura(Z, p):
     """Altura de la malla (dos triangulos por cuadro), no la del modelo del IGN."""
-    q = (np.asarray(p)-e.X0)/4; i, j = np.floor(q).astype(int).T; u, w = (q-np.floor(q)).T; a, b, c, d = Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]; return np.where(u >= w, a+u*(b-a)+w*(c-b), a+w*(d-a)+u*(c-d))
+    q = (np.asarray(p)-e.X0)/4; i, j = np.floor(q).astype(int).T; u, w = (q-np.floor(q)).T; a, b, c, d = Z[j, i], Z[j, i+1], Z[j+1, i+1], Z[j+1, i]; return np.where((i//9) % 2 == 1, np.where(u+w <= 1, a+u*(b-a)+w*(d-a), c+(1-u)*(d-c)+(1-w)*(b-c)), np.where(u >= w, a+u*(b-a)+w*(c-b), a+w*(d-a)+u*(c-d)))
 def pieza(T, B, Q, Z, o):
     """Vertices del juego: posicion, normal, uv y color."""
     P = []; add = lambda m, X, uv, n, c: P.append((m, X, uv, n, c)); UV = lambda X, k: X[..., :2]/k

@@ -125,9 +125,21 @@ class Cruce:
                     for q, i in enumerate(g): s.i.append((i, s.c[i]["L"] if f else 0., r, tipo | len(g) << 4 if q == 0 else 0))
         for a, b in itertools.combinations(range(n), 2):
             x, y = s.c[a], s.c[b]
-            if x["t"] != "g" and y["t"] != "g" or min(np.linalg.norm(p-q) for p in (x["p"], x["q"]) for q in (y["p"], y["q"])) < .05: continue
+            if not x["prio"] or not y["prio"] or x["t"] != "g" and y["t"] != "g" or min(np.linalg.norm(p-q) for p in (x["p"], x["q"]) for q in (y["p"], y["q"])) < .05: continue
             D = np.hypot(*(x["X"][:, None, :2]-y["X"][None, :, :2]).transpose(2, 0, 1)); i, j = np.unravel_index(D.argmin(), D.shape)
             if D[i, j] < 1.2: s.i += [(a, x["L"]*i/16, 6., 0x20), (b, y["L"]*j/16, 6., 0)]
+        # como en SCS: solo lleva prioridad lo que se junta o se cruza. Un anillo entero con prioridad es una zona de cruce sin fin y cuelga el juego
+        usa, g = set(), 0
+        for i, _, _, f in s.i:
+            g = f or g
+            if not g & 0x10000: usa.add(i)
+        for i, c in enumerate(s.c):
+            if i not in usa: c["prio"] = 0
+        R = [c for c in s.c if c["t"] == "r"]; assert not R or any(not c["prio"] for c in R), (s.t if hasattr(s, "t") else "", "anillo sin tramo libre")
+        def ciclo(i, v):
+            """Vuelta de lineas con prioridad: no puede haber ninguna."""
+            return any(j in v or ciclo(j, v | {j}) for j in s.c[i]["sig"] if s.c[j]["prio"])
+        assert not any(ciclo(i, {i}) for i, c in enumerate(s.c) if c["prio"]), "zona de cruce sin fin"
 def montar():
     Z = np.load("salida/replica/alturas.npy"); P, B, an = grafo(); nudo, E = tramos(P, B); print(len(nudo), "nudos,", len(E), "tramos,", len(an), "rotondas")
     grupo = {k: k for k in nudo}

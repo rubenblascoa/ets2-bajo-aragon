@@ -12,6 +12,7 @@ using TruckLib.ScsMap;
 class CiudadReal
 {
     readonly JsonElement red; readonly float cos, sin, tx, tz, baja; readonly Quaternion giro; readonly string dir;
+    const float Unico = 1.7f;                                        // el juego no deja centrar el carril en el eje: en sentido unico se corre el eje a la izquierda
     static float N(JsonElement e) => e.GetSingle();
     public CiudadReal(string dir)
     {
@@ -25,13 +26,24 @@ class CiudadReal
     static Quaternion Rumbo(Vector3 d) => Quaternion.CreateFromAxisAngle(Vector3.UnitY, MathF.Atan2(-d.X, -d.Z));
     static int[] Ocho(IEnumerable<int> v, int n) { var a = v.ToList(); if (a.Count > n) throw new InvalidDataException($"{a.Count} lineas donde caben {n}"); while (a.Count < n) a.Add(-1); return [.. a]; }
 
+    readonly Dictionary<(string, int), Vector3> corre = [];           // bocas de calles de sentido unico
+    static Vector3 Izq(Vector3 d) => new Vector3(d.Z, 0, -d.X) * Unico;
+    void Corridas()
+    {
+        if (corre.Count == 0) foreach (var v in red.GetProperty("vias").EnumerateArray().Where(v => v.GetProperty("un").GetInt32() > 0))
+        {
+            var D = v.GetProperty("d").EnumerateArray().Select(Dir).ToList();
+            if (v.GetProperty("a").GetString() is { } a) corre[(a, v.GetProperty("na").GetInt32())] = Izq(D[0]); if (v.GetProperty("b").GetString() is { } b) corre[(b, v.GetProperty("nb").GetInt32())] = Izq(D[^1]);
+        }
+    }
+
     public PrefabDescriptor Pieza(JsonElement z)
     {
         var o = Pun(z.GetProperty("centro")); var d = new PrefabDescriptor(); var C = z.GetProperty("curvas").EnumerateArray().ToList(); var B = z.GetProperty("nodos").EnumerateArray().ToList();
         int[] L(JsonElement c, string k) => [.. c.GetProperty(k).EnumerateArray().Select(x => x.GetInt32())]; string T(int i) => C[i].GetProperty("t").GetString(); int K(int i) => C[i].GetProperty("k") is { ValueKind: JsonValueKind.Number } k ? k.GetInt32() : -1;
         for (int i = 0; i < B.Count; i++)
         {
-            var n = new ControlNode { Position = Pun(B[i].GetProperty("p")) - o, Direction = Dir(B[i].GetProperty("d")), TerrainPoints = [] };
+            var n = new ControlNode { Position = Pun(B[i].GetProperty("p")) - o + corre.GetValueOrDefault((z.GetProperty("t").GetString(), i)), Direction = Dir(B[i].GetProperty("d")), TerrainPoints = [] };
             n.InputLines = Ocho(Enumerable.Range(0, C.Count).Where(c => T(c) == "e" && K(c) == i), 8); n.OutputLines = Ocho(Enumerable.Range(0, C.Count).Where(c => T(c) == "s" && K(c) == i), 8); d.Nodes.Add(n);
         }
         for (int i = 0; i < C.Count; i++)
@@ -87,7 +99,7 @@ class CiudadReal
     // Ficheros del mod: descriptores, un modelo minimo escondido bajo el suelo y las definiciones de cruces y carreteras
     public void Ficheros(string juegoDir, string mod)
     {
-        var p2 = Directory.CreateDirectory(Path.Combine(mod, "prefab2", "ba11")).FullName; var def = new StringBuilder("SiiNunit\n{\n"); int n = 0;
+        Corridas(); var p2 = Directory.CreateDirectory(Path.Combine(mod, "prefab2", "ba11")).FullName; var def = new StringBuilder("SiiNunit\n{\n"); int n = 0;
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
         {
             var t = z.GetProperty("t").GetString(); var d = Pieza(z); File.WriteAllBytes(Path.Combine(p2, t + ".ppd"), Descriptor.Escribir(d)); n++;
@@ -105,14 +117,14 @@ class CiudadReal
             File.WriteAllText(Path.Combine(w, "model.ba11_arboles.sii"), s.Append("}\n").ToString(), u8);
         }
         // carreteras invisibles con el carril donde toca: el del juego va a 2,25 m del eje
-        def = new("SiiNunit\n{\n"); foreach (var (t, o, dos) in new[] { ("ba11_v0", 1.35f, true), ("ba11_v1", 1.7f, true), ("ba11_v2", 0f, false) })
+        def = new("SiiNunit\n{\n"); foreach (var (t, o, dos) in new[] { ("ba11_v0", 1.35f, true), ("ba11_v1", 1.7f, true), ("ba11_v2", Unico, false) })
             def.Append(string.Create(CultureInfo.InvariantCulture, $"road_look : road.{t}\n{{\n\tname: \"{t}\"\n\ttemplate_right: \"/road_template/blke/invis_road.pmd\"\n\tshoulder_space_left: -1.0\n\tshoulder_space_right: -1.0\n{(dos ? $"\tlanes_left[]: traffic_lane.slow_road\n\tlane_offsets_left[]: ({o - 2.25f:F2}, 0.0)\n" : "")}\tlanes_right[]: traffic_lane.slow_road\n\tlane_offsets_right[]: ({o - 2.25f:F2}, 0.0)\n\tinvisible: true\n}}\n\n"));
         File.WriteAllText(Path.Combine(w, "road_look.ba11.sii"), def.Append("}\n").ToString(), u8); Console.WriteLine($"ciudad: {n} cruces propios escritos y releidos");
     }
 
     public void Poner(Map m, string juegoDir)
     {
-        var P = new Dictionary<string, Prefab>(); int nr = 0; float peor = 0;
+        var P = new Dictionary<string, Prefab>(); int nr = 0; float peor = 0; Corridas(); var antes = m.Nodes.Values.ToHashSet();
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
         {
             var t = z.GetProperty("t").GetString(); var d = Pieza(z); var o = Pun(z.GetProperty("centro")); var p = Prefab.Add(m, o + d.Nodes[0].Position, t, d, Rumbo(d.Nodes[0].Direction)); p.Variant = "default"; p.Look = "default"; p.Boundary = false;
@@ -122,7 +134,7 @@ class CiudadReal
         }
         foreach (var v in red.GetProperty("vias").EnumerateArray())
         {
-            var Q = v.GetProperty("p").EnumerateArray().Select(Pun).ToList(); var D = v.GetProperty("d").EnumerateArray().Select(Dir).ToList(); string a = v.GetProperty("a").GetString(), b = v.GetProperty("b").GetString(); int un = v.GetProperty("un").GetInt32();
+            var Q = v.GetProperty("p").EnumerateArray().Select(Pun).ToList(); var D = v.GetProperty("d").EnumerateArray().Select(Dir).ToList(); if (v.GetProperty("un").GetInt32() > 0) for (int i = 0; i < Q.Count; i++) Q[i] += Izq(D[i]); string a = v.GetProperty("a").GetString(), b = v.GetProperty("b").GetString(); int un = v.GetProperty("un").GetInt32();
             if (un < 0) throw new InvalidDataException("calle de sentido unico puesta al reves"); var tipo = un > 0 ? "ba11_v2" : N(v.GetProperty("o")) < 1.5f ? "ba11_v0" : "ba11_v1"; var l = new List<Road>();
             l.Add(a != null ? P[a].AppendRoad(v.GetProperty("na").GetUInt16(), Q[1], tipo) : Road.Add(m, Q[0], Q[1], tipo)); for (int i = 2; i < Q.Count; i++) l.Add(l[^1].Append(Q[i], tipo));
             foreach (var (c, q) in new[] { (a, Q[0]), (b, Q[^1]) }) if (c != null) peor = Math.Max(peor, P[c].Nodes.Min(n => Vector3.Distance(n.Position, q)));
@@ -140,18 +152,21 @@ class CiudadReal
             var o = Model.Add(m, Dir(N(q.GetProperty("x")), -N(q.GetProperty("z"))) + new Vector3(tx, N(q.GetProperty("y")) - baja, tz), q.GetProperty("t").GetString(), "default", "default"); o.Node.Rotation = giro; o.ViewDistance = 1400; Comun.Caja(o, N(q.GetProperty("r")) + 10); nm++;
         }
         Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras invisibles y {nm} modelos"); Terreno(m); Arboles(m, juegoDir);
+        // la ciudad se anade despues del repaso general: aqui recibe su pais y su caja
+        foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
     }
 
     // Un arbol del juego en el sitio de cada copa real. El tamano sale de la copa medida en la foto
     void Arboles(Map m, string juegoDir)
     {
-        var f = Path.Combine(dir, "arboles.json"); if (!File.Exists(f)) return; using var j = new Juego(juegoDir); var r = JsonDocument.Parse(File.ReadAllText(f)).RootElement; var M = r.GetProperty("modelos").EnumerateObject().Select(x => (n: x.Name, v: Bulto(j, x.Value[0].GetString()))).ToList(); int k = 0; var S = new List<float>();
+        var f = Path.Combine(dir, "arboles.json"); if (!File.Exists(f)) return; using var j = new Juego(juegoDir); var r = JsonDocument.Parse(File.ReadAllText(f)).RootElement; var M = r.GetProperty("modelos").EnumerateObject().Select(x => (n: x.Name, v: Bulto(j, x.Value[0].GetString()))).ToList(); int k = 0; var S = new List<float>(); var G = new Dictionary<(int, int), Compound>();      // en grupos de 40 m: el juego avisa si hay miles de objetos sueltos a la vista
         foreach (var a in r.GetProperty("arboles").EnumerateArray())
         {
             var L = M.Where(x => x.n[5] == "hpc"[a[4].GetInt32()]).ToList(); var (n, v) = L[(k * 7 + a[5].GetInt32()) % L.Count]; float e = Math.Clamp(N(a[3]) * 1.35f / v.X, .55f, 1.35f); S.Add(v.Y * e);
-            var o = Model.Add(m, Pun(a) - new Vector3(0, .1f, 0), n, "default", "default"); o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, N(a[5]) * MathF.PI / 180); o.Scale = new(e, e, e); o.ViewDistance = 400; Comun.Caja(o, v.Y * e + 2); k++;
+            var pa = Pun(a) - new Vector3(0, .1f, 0); var cg = ((int)MathF.Floor(pa.X / 40), (int)MathF.Floor(pa.Z / 40)); if (!G.TryGetValue(cg, out var gr)) { G[cg] = gr = Compound.Add(m, pa); gr.ViewDistance = 400; }
+            var o = Model.Add(gr, pa, n, "default", "default"); o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, N(a[5]) * MathF.PI / 180); o.Scale = new(e, e, e); o.ViewDistance = 400; ((Node)o.Node).ForwardCountry = ((Node)o.Node).BackwardCountry = 42; Comun.Caja(o, v.Y * e + 2); k++;
         }
-        S.Sort(); Console.WriteLine($"ciudad: {k} arboles en su sitio; alto de {S[S.Count / 20]:F1} a {S[S.Count * 19 / 20]:F1} m, el del medio {S[S.Count / 2]:F1}");
+        S.Sort(); Console.WriteLine($"ciudad: {k} arboles en su sitio, en {G.Count} grupos; alto de {S[S.Count / 20]:F1} a {S[S.Count * 19 / 20]:F1} m, el del medio {S[S.Count / 2]:F1}");
     }
     // radio de copa y alto de un modelo del juego
     static Vector2 Bulto(Juego j, string pmd)

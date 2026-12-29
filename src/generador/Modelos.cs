@@ -36,10 +36,10 @@ static class Modelos
         Directory.CreateDirectory(Path.Combine(mod, "def", "world")); File.WriteAllText(Path.Combine(mod, "def", "world", $"model.ba11_{Path.GetFileNameWithoutExtension(entrada)}.sii"), def.Append("}\n").ToString(), new UTF8Encoding(false));
         Console.WriteLine($"{n} modelos escritos en {carpeta}; caras en el orden contrario a SCS: {fuera / vistas:P1}");
     }
-    // Modelo de un triangulo de 1 cm bajo tierra, para los cruces: lo que se ve es la malla del suelo
+    // Modelo de un triangulo de 2 m bajo tierra, para los cruces: lo que se ve es la malla del suelo
     public static void Vacio(string juegoDir, string carpeta, string nombre)
     {
-        using var m = new MemoryStream(); using var w = new BinaryWriter(m); w.Write(1); w.Write(0); w.Write(3); w.Write(1); foreach (var (x, z) in new[] { (0f, 0f), (.01f, 0f), (0f, .01f) }) foreach (var f in new[] { x, -6f, z, 0, 1, 0, 0, 0 }) w.Write(f); w.Write(Enumerable.Repeat((byte)128, 12).ToArray()); foreach (ushort i in new ushort[] { 0, 2, 1 }) w.Write(i);
+        using var m = new MemoryStream(); using var w = new BinaryWriter(m); w.Write(1); w.Write(0); w.Write(3); w.Write(1); foreach (var (x, z) in new[] { (0f, 0f), (2f, 0f), (0f, 2f) }) foreach (var f in new[] { x, -8f, z, 0, 1, 0, 0, 0 }) w.Write(f); w.Write(Enumerable.Repeat((byte)128, 12).ToArray()); foreach (ushort i in new ushort[] { 0, 2, 1 }) w.Write(i);
         using var j = new Juego(juegoDir); const string muestra = "/model2/building/village_close/village_es/village_close_01_es_ibe.pmd"; var tipo = Model.Open(muestra, j.Con(muestra)).Variants[0].Attributes[0].Type; m.Position = 0; Leer(new BinaryReader(m), ["enlucido"], tipo, 0).Save(carpeta, nombre);
     }
     static Model Leer(BinaryReader r, List<string> mats, int tipo, double minimo = 1e-5)
