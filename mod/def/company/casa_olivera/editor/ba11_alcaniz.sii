@@ -1,0 +1,8 @@
+SiiNunit
+{
+# da de alta la almazara de Las Horcas: sin esto no salen cargas en la ciudad
+company_def : .ba11_alcaniz {
+	city: ba11_alcaniz
+	prefab: ibe250
+}
+}

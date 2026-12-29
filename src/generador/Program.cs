@@ -4,7 +4,7 @@ using TruckLib.HashFs;
 switch (args.FirstOrDefault())
 {
     // --- construccion del mod (los usa scripts/ba11.ps1)
-    case "generar": Generador.Ejecutar(args[1], args[2], args[3], args[4]); break;
+    case "generar": Generador.Ejecutar(args[1], args[2], args[3], args[4], args[5], args[6]); break;
     case "validar": return Validador.Ejecutar(args[1], args[2]);
     case "empaquetar": Comun.Empaquetar(args[1], args[2]); break;
     case "registro": return Registro.Comparar(args[1], args[2]);
@@ -38,12 +38,15 @@ switch (args.FirstOrDefault())
     case "cruces": Cruces.Ver(args[1], args[2], args[3]); break;
     case "geometria": Geometria.Ver(args[1], args[2]); break;
     case "vertices": Vertices.Ver(args[1]); break;
+    case "volcar": Volcar.Ver(args[1], args[2], args[3..]); break;
+    case "suelos": Suelos.Ver(args[1], args[2..]); break;
+    case "alta": Alta.Ver(args[1], args[2], args[3..]); break;
     case "ciudad": Ciudad.Ver(args[1]); break;
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;
     case "cabecera": Archivos.Cabecera(args[1]); break;
     case "sector": Consulta.Sector(args[1], args[2], args[3]); break;
     case "pruebaA": PruebaA.Ejecutar(args[1], args[2]); break;
-    default: Console.Error.WriteLine("ba11 generar <juego> <ruta.json> <plantilla> <mod> | validar <juego> <mod> | empaquetar <mod> <scs> | registro <sin> <con>; consultas: ver Program.cs"); return 1;
+    default: Console.Error.WriteLine("ba11 generar <juego> <ruta.json> <relieve.json> <relieve.bin> <plantilla> <mod> | validar <juego> <mod> | empaquetar <mod> <scs> | registro <sin> <con>; consultas: ver Program.cs"); return 1;
 }
 return 0;
 

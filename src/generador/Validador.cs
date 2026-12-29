@@ -16,7 +16,7 @@ sealed class Validador
     public static string Nombre(MapItem i) => i switch
     {
         Road r => r.RoadType.ToString(), Prefab p => p.Model.ToString(), Model m => m.Name.ToString(), Buildings b => b.Name.ToString(),
-        Curve k => k.Model.ToString(), CityArea c => c.Name.ToString(), TrafficArea t => t.Rule.ToString(), Sign s => s.Model.ToString(),
+        Curve k => k.Model.ToString(), CityArea c => c.Name.ToString(), Company e => e.CompanyName.ToString(), TrafficArea t => t.Rule.ToString(), Sign s => s.Model.ToString(),
         Trigger t => string.Join("+", t.Actions.Select(a => a.Name)), Ferry f => f.Port.ToString(), _ => ""
     };
 
@@ -113,6 +113,13 @@ sealed class Validador
                 case Trigger t: foreach (var a in t.Actions) Def("trigger_action", "trig_action." + a.Name, i); break;
                 case Curve k: if (Def("curve_model", "curve." + k.Model, i) is { } kb) Aspecto(Juego.Campo(kb, "model_desc"), k.Look.ToString(), null, i); break;
                 case Buildings e: Def("building_scheme", "bld_scheme." + e.Name, i); break;
+                case Terrain t: foreach (var lado in new[] { t.Left, t.Right }) foreach (var q in lado.Terrain.QuadData.BrushMaterials) Def("material_def", "terrain_mat." + q.Name, i); break;
+                case Company c:
+                    if (!juego.Unidades.ContainsKey("company_permanent company.permanent." + c.CompanyName)) Errores.Add($"empresa inexistente: {c.CompanyName}");
+                    if (!propias.ContainsKey("city_data city." + c.CityName)) Errores.Add($"la empresa {c.CompanyName} apunta a una ciudad que no es nuestra: {c.CityName}");
+                    if (c.SpawnPoints.Count == 0) Errores.Add($"la empresa {c.CompanyName} no tiene puntos de carga");
+                    break;
+                case Service or FuelPump or Garage: break;
                 default: Avisos.Add($"tipo sin comprobacion de tokens: {i.GetType().Name} {Donde(i)}"); break;
             }
     }

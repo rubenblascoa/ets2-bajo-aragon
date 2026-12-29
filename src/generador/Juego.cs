@@ -59,7 +59,7 @@ sealed partial class Juego : IDisposable
     {
         var r = new Dictionary<string, string>();
         foreach (var (n, fs) in archivos)
-            foreach (var dir in new[] { "/def", "/def/world", "/def/country", "/def/city" })
+            foreach (var dir in new[] { "/def", "/def/world", "/def/country", "/def/city", "/def/company" })
             {
                 if (fs.EntryExists(dir) != EntryType.Directory) continue;
                 foreach (var x in fs.GetFiles(dir).Where(x => x.EndsWith(".sii") || x.EndsWith(".sui")))
