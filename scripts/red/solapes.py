@@ -15,14 +15,15 @@ def leer(ruta="salida/relieve.bin"):
         yield x, z, L, paso, np.array([-v for v in FILAS[nf:0:-1]]+FILAS[:nf+1], float), np.concatenate([H[1][:, :0:-1], H[0]], 1)
 
 def puntos_scs(ruta="salida/scs.json", cada=8.):
-    """Puntos (x, y, z, etiqueta) sobre las carreteras y los cruces de SCS, con 8 m a cada lado."""
+    """Puntos (x, y, z, etiqueta) sobre las carreteras (por su curva real, con 14 m a cada lado: hay autovias) y los cruces de SCS (8 m)."""
     P, E = [], []
     for a in json.load(open(ruta)):
         if a["tipo"] not in ("Road", "Prefab") or not a["nodos"]: continue
         n = np.array(a["nodos"], float); c = n.mean(0)
-        for p, q in ([(n[0], n[-1])] if a["tipo"] == "Road" else [(c, m) for m in n]):
+        via = a["tipo"] == "Road"; k = np.array(a["curva"], float) if via else None
+        for p, q in (zip(k, k[1:]) if via else [(c, m) for m in n]):
             t = np.linspace(0, 1, max(2, int(np.linalg.norm(q-p)/cada)+1))[:, None]; m = p+(q-p)*t; d = (q-p)[[0, 2]]; d = np.array([-d[1], d[0]])/max(np.hypot(*d), 1e-6)
-            for lat in (-8, 0, 8): P.append(m+np.array([d[0]*lat, 0, d[1]*lat])); E += [f"{a['tipo']} {a['nombre']} {a['uid']}"]*len(m)
+            for lat in ((-14, -7, 0, 7, 14) if via else (-8, 0, 8)): P.append(m+np.array([d[0]*lat, 0, d[1]*lat])); E += [f"{a['tipo']} {a['nombre']} {a['uid']}"]*len(m)
     return np.vstack(P), np.array(E)
 
 def solapes(losetas, P, margen=.1):

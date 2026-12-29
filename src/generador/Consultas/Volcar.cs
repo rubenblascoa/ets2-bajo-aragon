@@ -17,6 +17,7 @@ static class Volcar
             tipo = i.ItemType.ToString(), nombre = Validador.Nombre(i), uid = i.Uid.ToString("x"),
             nodos = Validador.Nodos(i).Where(n => n is Node).Select(n => V(n.Position)).ToArray(),
             ancho = i switch { Road r => [r.Left.Terrain.Size, r.Right.Terrain.Size], Terrain t => [t.Left.Terrain.Size, t.Right.Terrain.Size], _ => Array.Empty<float>() },
+            curva = i is Road c ? Enumerable.Range(0, (int)(c.Length / 8) + 2).Select(k => V(c.InterpolateCurve(k / (float)((int)(c.Length / 8) + 1)).Position)).ToArray() : [],     // la curva real, no la recta entre nodos
             escala = i is Model mo ? V(mo.Scale) : []
         }).ToList();
         File.WriteAllText(salida, JsonSerializer.Serialize(l));

@@ -2,6 +2,10 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.2.3 (2026-12-29)
+- Corregido: matorrales que atravesaban la calzada en el empalme de Zaragoza con la N-232 y en puntos de nuestra red. La vegetación del terreno ahora respeta todas las carreteras.
+- Comprobación nueva y obligatoria: `scripts/red/matorral.py`. `solapes.py` sigue la curva real de cada carretera.
+
 ## 0.2.2 (2026-12-29)
 - Corregido: quitados tres bloqueos de SCS (flechas y muro) en las rampas entre Zaragoza y la N-232, dos de ida y uno de vuelta. Solo estaba abierta la rampa de la Z-40. Lo encontró Rubén saliendo desde la ciudad.
 

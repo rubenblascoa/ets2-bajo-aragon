@@ -7,4 +7,10 @@ Capturas (fuera de git): `C:/Users/Ruben/ets2-mcp/data/ba11juego/fotos/ruben_v0*
 |---|---|---|---|---|---|
 | 1 | 0.2.0 | Zaragoza y su salida (-49568, 44623) | Matorrales en el aire y coche clavado | Losetas grandes de terreno por encima de lo de SCS | Corregido en 0.2.1. Rubén ha visto limpia la calle; el punto del atasco, sin repetir |
 | 2 | 0.2.1 | Rampa de la ciudad a la N-232 (-50108, 45110) | Flechas amarillas, no deja pasar | Bloqueos de SCS sin quitar | Corregido en 0.2.2. Rubén ha pasado por la rampa; la de vuelta, sin probar |
-| 3 | 0.2.2 | Curva a la derecha de la autovía antes de la N-232, 11:34 (tramo `ibe6` entre -50319, 45480 y -50243, 45961; punto exacto por medir) | Arbolado y terreno cruzan los dos carriles; el coche y el tráfico se paran | Por confirmar. Sospecha: `solapes.py` y `bajo_scs` miden la recta entre los dos nodos y no la curva real de la carretera | **Pendiente** |
+| 3 | 0.2.2 | Empalme de la autovía de Zaragoza con la N-232, 11:34 (-50243, 45961 a -50108, 46079) | Matorrales altos cruzan los dos carriles | Las plantas del terreno de debajo atravesaban el asfalto; la vegetación solo respetaba nuestra red. No era la curva, como se sospechó | Corregido en 0.2.3 por cálculo. **Sin ver en el juego** |
+| 4 | 0.2.2 | N-232, 11:36 | Plantas sueltas en la calzada | La misma: loseta grande bajo la fina | Corregido en 0.2.3 por cálculo. **Sin ver en el juego** |
+| 5 | 0.2.2 | N-232 entera | No se reconoce la carretera: sin línea de borde, quitamiedos, hitos ni carteles; matorral repetido a los dos lados | Se generó con un único tipo de carretera y vegetación por clase de suelo | **Pendiente** |
+| 6 | 0.2.2 | Alcañiz, 11:37 a 11:38 | No se reconoce el pueblo: solo 46 edificios genéricos en una avenida, casi sin color, solares vacíos y el castillo apenas visible | Es un tramo de muestra; falta el casco, las calles, los hitos y el río (etapa 5) | **Pendiente** |
+| 7 | 0.2.2 | Pasada la avenida, 11:38 | La carretera acaba en un muro de hormigón | Final provisional de la red | **Pendiente** |
+
+Valoración de Rubén: «es muy pobre», no se ubica ni en el pueblo ni en la autopista. **La v0.2 no está aprobada.**
