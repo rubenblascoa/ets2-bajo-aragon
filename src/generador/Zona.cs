@@ -136,6 +136,14 @@ sealed class Zona(Map m, Juego juego, string red)
         {
             var e = enlaces.Single(e => e.via == r.GetProperty("via").GetString() && e.de == r.GetProperty("de").GetString() && e.a == r.GetProperty("a").GetString()); int i = r.GetProperty("nodo").GetInt32();
             var d = r.GetProperty("sentido").GetString() == "vuelta" ? -e.D[i] : e.D[i]; Poste(e.P[i] + Derecha(d) * 7.2f, d, "ibe_2m002");
+            // la cabina no multa por si sola: lo hace un disparador en su carril. La condicion va en km/h y hace falta: sin ella multa tambien por debajo del limite. Infraccion 3 = "speeding (camera)" en def/police_data.sii
+            var multas = r.TryGetProperty("multas", out var mu) ? mu.EnumerateArray().Select(q => (q[0].GetString(), q[1].GetSingle(), q[2].GetSingle())).ToList() : [($"speed {Math.Min(r.GetProperty("limite").GetInt32(), 80) + 7} 500", 3f, 0f)];
+            foreach (var (condicion, infraccion, metros) in multas)
+            {
+                var o = e.P[i] + d * metros; var t = Trigger.Add(m, [o, o + Derecha(d) * 5.5f, o + Derecha(d) * 5.5f + d * 4, o + d * 4]);
+                t.Actions.Add(new TriggerAction { Name = "check_and", Type = ActionType.Condition, StringParams = [condicion] });
+                t.Actions.Add(new TriggerAction { Name = "offence", Type = ActionType.Default, NumParams = [infraccion] });
+            }
         }
         Console.WriteLine($"limites: {areas} areas y {senales} senales; radares {v.GetProperty("radares").GetArrayLength()}; cortes {enlaces.Count(e => e.a == "corte")}");
     }

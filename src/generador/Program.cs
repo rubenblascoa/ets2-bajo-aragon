@@ -49,11 +49,12 @@ switch (args.FirstOrDefault())
     case "cierres": Cierres.Ver(args[1], float.Parse(args[2]), args[3..]); break;
     case "areas": Areas.Ver(args[1], args[2..]); break;
     case "postes": Postes.Ver(args[1], args[2], args[3..]); break;
-    case "busca": Busca.Ver(args[1], args[2]); break;
+    case "busca": Busca.Ver(args[1], args[2], args.Length > 3 ? args[3] : "dlc_iberia"); break;
     case "radar": Junto.Radar(args[1], args[2], float.Parse(args[3]), args[4..]); break;
     case "barandillas": Barandillas.Ver(args[1], args[2..]); break;
     case "limites": return Limites.Comparar(args[1], args[2], args[3], args.Length > 4 ? args[4] : null) == 0 ? 0 : 1;
     case "vestido": Vestido.Ver(args[1], args[2], args[3..]); break;
+    case "acciones": Junto.Acciones(args[1], args[2], args[3..]); break;
     case "alta": Alta.Ver(args[1], args[2], args[3..]); break;
     case "ciudad": Ciudad.Ver(args[1]); break;
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;

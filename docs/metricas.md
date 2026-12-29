@@ -128,3 +128,14 @@
 | N-232a | C | estación de autobuses | 1 | 0 | 0 |
 | N-232a | C | iglesia o ermita | 2 | 0 | 0 |
 | N-232a | C | árbol singular | 4 | 0 | 0 |
+
+## v0.1 (2026-12-29)
+| Medida | Valor |
+|---|---|
+| Red | 22,6 km de juego, 587 carreteras, 31 piezas, 1967 losetas de terreno |
+| Elementos propios | 2765 en 4 sectores, 0 errores de validación |
+| Límites comprobados | 1174, 0 diferencias |
+| Entradas a cruces conducidas | 97 de 97 libres |
+| Pruebas automáticas | 17 de .NET y 9 de Python |
+| Tamaño del mod | 24,4 MB |
+| `.\ba11` completo | 1 min 34 s |

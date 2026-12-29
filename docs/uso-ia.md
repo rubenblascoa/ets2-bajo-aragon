@@ -28,3 +28,8 @@
 - **Rubén:** decidió sacar las señales de YouTube y dio permiso para seguir con las etapas sin esperar.
 - **Claude Code (Opus 5.6):** buscó los vídeos, leyó las señales mirándolos en el navegador, calculó su sitio y las cruzó entre autores.
 - **Error de la IA corregido en la sesión:** el eje de la N-211 iba por el pueblo y no por la variante; lo delató la velocidad imposible del vídeo.
+
+## 2026-12-29: etapa 3
+- **Rubén:** definió la etapa, los límites por tramo y los radares, y mandó seguir sin esperar.
+- **Claude Code (Opus 5.6):** escribió el cálculo de la red, el relieve, las velocidades, el validador y los scripts que conducen el camión en el juego aislado; decidió qué carreteras entran.
+- **Errores de la IA corregidos en la sesión:** dos cierres del juego en el límite entre sectores, muros invisibles que paraban el camión y señales que faltaban en la N-232. Además abrió el juego en modo normal y cargó el perfil real de Rubén; lo cerró sin guardar y comprobó que la partida no había cambiado.

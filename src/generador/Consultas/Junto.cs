@@ -17,6 +17,14 @@ static class Junto
         }
     }
 
+    // Disparadores que llevan una accion, con sus parametros. Uso: ba11 acciones <juego> <accion> <sector>...
+    public static void Acciones(string juegoDir, string accion, string[] sectores)
+    {
+        using var juego = new Juego(juegoDir); var dir = Directory.CreateTempSubdirectory("ba11a").FullName; foreach (var s in sectores) juego.Sector(s, dir);
+        foreach (var t in Insercion.Abrir(dir, sectores).MapItems.Values.OfType<Trigger>().Where(t => t.Actions.Any(a => a.Name.ToString() == accion)))
+            Console.WriteLine($"[{string.Join(",", t.Tags)}] nodos {t.Nodes.Count} parcial {t.PartialActivation} vehiculo {t.VehicleActivation} orientado {t.OrientedActivation} :: " + string.Join(" | ", t.Actions.Select(a => $"{a.Name}({a.Type}) num[{string.Join(",", a.NumParams)}] txt[{string.Join(";", a.StringParams)}]")) + $" @ {t.Nodes[0].Position:F0}");
+    }
+
     public static void Ver(string dir, float x, float z, float radio, string[] sectores)
     {
         foreach (var i in Insercion.Abrir(dir, sectores).MapItems.Values)

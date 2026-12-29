@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 3 (carreteras principales, v0.1): en curso.** Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
+**Etapa 4 (tramo de muestra, v0.2): en curso**; notas en [docs/etapa-4-notas.md](docs/etapa-4-notas.md). La 3 (v0.1) está hecha y falta que Rubén la pruebe: [docs/etapa-3.md](docs/etapa-3.md). Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -41,7 +41,7 @@ Además:
 - Extraídos del juego: `C:/Users/Ruben/ets2-mcp/data/`. Copia de partidas: `C:/Users/Ruben/ets2-mcp/backup-2026-12-28`.
 
 ## Comandos
-- `.\ba11`: compila, prueba, genera, valida, empaqueta e instala en `Documentos\...\mod\bajo_aragon.scs`. `-SinInstalar` lo deja en `salida/`. Unos 25 s.
+- `.\ba11`: compila, prueba, genera, valida, empaqueta e instala en `Documentos\...\mod\bajo_aragon.scs`. `-SinInstalar` lo deja en `salida/`. Unos 95 s.
 - `scripts/registro.ps1`: errores del juego con y sin el mod. **Abre el juego dos veces: avisar y esperar el OK de Rubén.**
 - `scripts/ver_juego.ps1 -Mapa europe` y `scripts/grabar.ps1`: jugar en la carpeta aislada y hacer capturas. También con aviso previo. El punto de salida se pone con `scripts/datos/salida_europa.py`.
 - Consultas del mapa: `source scripts/net.sh`, `compilar`, `ba11 <comando>` (lista en `src/generador/Program.cs`).
@@ -59,5 +59,9 @@ Además:
 - Una ciudad necesita 8 `map_x_offsets` y 8 `map_y_offsets`; sin ellos el juego se cierra. El editor no lo detecta: probar siempre en el juego.
 - Todo nodo lleva país (España = 42).
 - Nunca distribuir `europe.mbd`.
+- **Límite entre sectores (cada 4 km):** el fichero de cada sector lleva todos los nodos de sus elementos, repetidos si hace falta, y el `.desc` se ensancha hasta donde lleguen. Si no, el juego se cierra. Lo hace `Insercion.cs`.
+- TruckLib crea terrenos y carreteras con `Boundary = true`: un muro invisible en el borde. En terrenos sueltos, siempre `false`. Se vigila en `Muros.cs`.
+- Las fotos desde arriba no bastan: conducir con `scripts/rodar.sh` (juego aislado abierto con `scripts/probar_red.sh`).
+- **Nunca abrir el juego sin `-preview`:** carga la partida real de Rubén desde la nube de Steam, aunque lleve `-homedir`.
 - El error `bre_tra1` del registro es del propio juego. Windows no deja llamar `con` a un archivo.
 - Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.
