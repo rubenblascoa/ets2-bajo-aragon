@@ -160,6 +160,8 @@ sealed class Validador
         var orig = Directory.CreateTempSubdirectory("ba11o").FullName;
         foreach (var s in sectores) try { juego.Sector(s, orig); } catch (FileNotFoundException) { }      // sector nuevo
         var a = Insercion.Abrir(orig, [.. sectores]); var b = Insercion.Abrir(dir, [.. sectores]);
+        if (Insercion.FueraDeLimites(dir, [.. sectores]).Count is var fl && fl > Insercion.FueraDeLimites(orig, [.. sectores]).Count) v.Errores.Add($"{fl} nodos fuera de los limites del .desc de su sector (el juego se cierra al acercarse)");
+        foreach (var i in Insercion.NodosFuera(dir, [.. sectores], b)) v.Errores.Add($"{i.ItemType} {i.Uid:x}: tiene nodos fuera de su fichero (el juego se cierra al cargarlo)");
         var (ns, es) = (a.Nodes.Keys.ToHashSet(), a.MapItems.Keys.ToHashSet());
         foreach (var u in es.Except(b.MapItems.Keys)) v.Errores.Add($"se ha perdido el elemento de SCS {u:x}");
         foreach (var u in ns.Except(b.Nodes.Keys)) v.Errores.Add($"se ha perdido el nodo de SCS {u:x}");

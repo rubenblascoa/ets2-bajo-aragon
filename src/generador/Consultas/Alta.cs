@@ -8,7 +8,7 @@ static class Alta
     public static void Ver(string carpetaJuego, string piezas, string[] sectores)
     {
         using var juego = new Juego(carpetaJuego); var dir = Directory.CreateTempSubdirectory("ba11w").FullName; var ok = piezas.Split(',').ToHashSet();
-        foreach (var s in sectores) juego.Sector(s, dir);
+        if (sectores.Length > 0 && Directory.Exists(sectores[0])) { dir = sectores[0]; sectores = sectores[1..]; } else foreach (var s in sectores) juego.Sector(s, dir);   // una carpeta: el mod montado
         var m = Insercion.Abrir(dir, sectores);
         void Todo(object o, string s) => Console.WriteLine(s + string.Join("; ", o.GetType().GetProperties().Where(p => p.GetIndexParameters().Length == 0).Select(p => { try { var v = p.GetValue(o); return $"{p.Name}={(v is System.Collections.IEnumerable e and not string ? "[" + string.Join(",", e.Cast<object>().Take(12)) + "]" : v)}"; } catch { return p.Name + "=?"; } })));
         foreach (var p in m.MapItems.Values.OfType<Prefab>().Where(p => ok.Contains(p.Model.ToString())).Take(3))

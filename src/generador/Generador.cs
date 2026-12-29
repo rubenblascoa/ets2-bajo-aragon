@@ -78,15 +78,16 @@ static class Generador
         ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0;
         foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 510, Model mm when mm.Name == "1143" => 700, _ => 40 });
 
-        var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false);
+        var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false); Insercion.RepartirNodos(Path.Combine(tmp, "t"), m);
         var fijos = Identificador.Tabla(m);
         if (Directory.Exists(mod)) Directory.Delete(mod, true);
         var dest = Directory.CreateDirectory(Path.Combine(mod, "map", "europe")).FullName;
-        foreach (var s in m.Sectors.Keys.Select(k => $"sec{k.X:+0000;-0000}{k.Z:+0000;-0000}"))
+        foreach (var s in m.Sectors.Keys.Select(k => $"sec{k.X:+0000;-0000}{k.Z:+0000;-0000}").Union(Sectores))
         {
             if (!Sectores.Contains(s)) throw new InvalidDataException("sector no previsto: " + s);
-            byte[] O(string e) => ficheros.GetValueOrDefault(s + e) ?? File.ReadAllBytes(Path.Combine(original, s + e)); byte[] N(string e) => Identificador.Aplicar(File.ReadAllBytes(Path.Combine(tmp, "t", s + e)), fijos);
+            byte[] O(string e) => ficheros.GetValueOrDefault(s + e) ?? File.ReadAllBytes(Path.Combine(original, s + e)); byte[] N(string e) => !File.Exists(Path.Combine(tmp, "t", s + e)) ? null : Identificador.Aplicar(File.ReadAllBytes(Path.Combine(tmp, "t", s + e)), fijos);
             foreach (var f in Directory.GetFiles(original, s + ".*")) File.Copy(f, Path.Combine(dest, Path.GetFileName(f)));
+            File.WriteAllBytes(Path.Combine(dest, s + ".desc"), Insercion.AmpliarLimites(File.ReadAllBytes(Path.Combine(original, s + ".desc")), Path.Combine(tmp, "t"), s, m));
             (ulong, ulong)? unir = s == Sectores[0] ? (fijos[autovia.Node.Uid], fin.Uid) : null;
             File.WriteAllBytes(Path.Combine(dest, s + ".base"), Insercion.Mezclar(O(".base"), N(".base"), unir));
             File.WriteAllBytes(Path.Combine(dest, s + ".aux"), Insercion.Mezclar(O(".aux"), N(".aux"), null));
@@ -106,7 +107,7 @@ static class Generador
         int nuestras = luego.MapItems.Values.Count(i => i is Road or Prefab && !antes.MapItems.ContainsKey(i.Uid));
         Console.WriteLine($"elementos {antes.MapItems.Count} -> {luego.MapItems.Count} (+{m.MapItems.Count}), nodos {antes.Nodes.Count} -> {luego.Nodes.Count}, perdidos {perdidos}");
         Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"se llega desde Zaragoza a {visto.Count - 1} de {nuestras} carreteras y piezas; {luego.MapItems.Values.OfType<Road>().Where(r => visto.Contains(r.Uid)).Sum(r => r.Length) / 1000:F1} km"));
-        if (perdidos != 0 || luego.MapItems.Count != antes.MapItems.Count + m.MapItems.Count || visto.Count - 1 != nuestras) throw new InvalidDataException("la red no queda unida o falta algo");
+        if (perdidos != 0 || luego.MapItems.Count != antes.MapItems.Count + m.MapItems.Count || visto.Count - 1 != nuestras && Environment.GetEnvironmentVariable("BA11_SIN") == null) throw new InvalidDataException("la red no queda unida o falta algo");
 
         // lo escrito a mano: manifest, definiciones, icono y descripcion
         foreach (var f in Directory.GetFiles(plantilla, "*", SearchOption.AllDirectories))
