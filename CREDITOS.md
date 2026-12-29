@@ -11,6 +11,11 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/ign/hitos_km.json`, `data/ign/vertices.json` | IGN, hitos kilométricos y vértices geodésicos, 2026-12-29 | CC BY 4.0 scne.es (comprobada en el servicio de elevaciones; por confirmar en estos dos) | no: comprobaciones |
 | `data/edificios.json`, `data/hitos_medidas.json` | cálculo propio sobre edificios INSPIRE de la Dirección General del Catastro y MDT25 del IGN | uso gratuito citando a la D. G. del Catastro; MDT25 CC BY 4.0 scne.es | todavía no |
 | `data/tramos.json`, `data/tramos_reales.json`, `data/calles_alcaniz.json`, `docs/tramos.csv`, `docs/calles_alcaniz.csv`, `docs/pueblos.csv` | derivados de OpenStreetMap | ODbL 1.0 | todavía no |
+| `data/dgt/radares.xml` | DGT, Punto de Acceso Nacional, publicado el 2025-12-18 | reutilización de información pública; **condiciones exactas por confirmar** | no: comprobaciones |
+| `data/videos/*` | señales vistas en siete vídeos de YouTube (títulos y enlaces en `videos.csv`) | solo anotaciones propias: no hay imágenes ni vídeo | no: comprobaciones |
+| `data/inventario.csv` | derivado de OSM, IGN, DGT y Catastro, más lo visto en vídeos | ODbL 1.0 | todavía no |
+| `data/senales_oficiales.csv` | BOE, Real Decreto 465/2025, anexo I | texto legal | no: consulta |
+| `data/senales_juego.csv` | cálculo propio: nombres de modelos del juego, sin los modelos | GPL v2 | todavía no |
 | `data/escala_juego.json` | cálculo propio | GPL v2 | sí |
 | `referencias/bajo_aragon.jpg` | folleto turístico de la Comarca, aportado por Rubén | **derechos de terceros, sin licencia** | no: solo para mirar |
 

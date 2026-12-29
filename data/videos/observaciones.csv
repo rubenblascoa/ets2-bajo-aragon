@@ -1,0 +1,171 @@
+tramo;t;tipo;codigo;texto;confirma;nota
+A1;247;aviso de radar;;panel azul de control de velocidad;;
+A1;247.4;límite de velocidad;R-301;90;;
+A1;248.6;orientación;S-600;Alcañiz / Zaragoza / Teruel;;distancias sin leer
+A1;255.6;servicios;S-261;gasolinera de 0 a 24 h, ITV, restaurante, taller, Las Horcas;;
+A1;256.6;límite de velocidad;R-301;70;;con flecha: solo para la salida
+A1;272.4;prohibición;R-305;;;
+A1;274.6;servicios;S-261;Las Horcas, ITV, restaurante, taller (250 m);;
+A1;276.4;peligro;;incorporación por la derecha;;código sin confirmar
+A1;278.2;límite de velocidad;R-301;40;;con flecha: solo para la salida
+A1;279;servicios;S-377;Las Horcas, ITV, restaurante, taller;;
+A1;288.5;orientación;S-300;pol. industrial Las Horcas;;
+A1;290.4;peligro;;incorporación por la derecha;;código sin confirmar
+A1;294.5;turística;;Alcañiz 2 km (a 1000 m);;
+A1;297.4;curva peligrosa;P-13a;;;
+A1;301.4;orientación;S-220;N-232 Zaragoza, N-211 N-420 Teruel / N-232a Alcañiz, N-211 Caspe, Lleida;;
+A1;302.6;límite de velocidad;R-301;90;;
+A1;306.6;servicios;S-261;gasolinera de 0 a 24 h, hotel o aparcamiento, restaurante (200 m);;un pictograma sin leer
+A1;309.8;turística;;MotorLand, de frente;;cartel amarillo, en el mod, nombre ficticio
+A1;312.5;peligro;P-1a;;;
+A1;312.6;velocidad aconsejada;S-7;80;;
+A1;313.9;orientación;S-220;N-232 Zaragoza, N-211 N-420 Teruel / N-211 Caspe, Alcañiz, Lleida;;
+A1;318.6;límite de velocidad;R-301;70;;
+A1;330.4;orientación;S-600;N-232 Zaragoza 104, N-211 N-420 Teruel 153;;
+A1;331.5;límite de velocidad;R-301;90;;
+A1;347.5;pantalla acústica;;metálica, a los dos lados, hasta el final del viaducto;;
+A1;348.4;puente;S-520;viaducto río Guadalope 312 m;;en el otro sentido pone 342 m: un número está mal leído por el autor
+A1;356.5;prohibición;R-502;;;
+A1;361;pantalla acústica;;verde, a la derecha, unos 900 m;;
+A1;367.2;aviso de radar;;panel luminoso de velocidad;;
+A1;389;pantalla acústica;;verde, a los dos lados, a trozos;;
+A1;405.4;turística;;MotorLand, de frente;;cartel amarillo, en el mod, nombre ficticio
+A1;407.6;orientación;S-220;N-232 Híjar, Zaragoza / N-232a Alcañiz, N-211 N-420 Calanda, Teruel (300 m);;
+A1;410.4;prohibición;R-305;;;
+A2;449.3;peligro;P-24;;;longitud del tramo sin leer
+A2;453.2;límite de velocidad;R-301;90;;
+A2;458.7;orientación;S-600;N-211 N-420 Calanda, Teruel;;distancias sin leer
+A2;469.2;curva peligrosa;P-13a;;;
+A2;476.2;prohibición;R-502;;;
+A2;478.4;peligro;P-23;;;
+A2;483.6;orientación;S-220;N-211 N-420 Teruel / A-2405 Castelserás;;
+A2;486.2;peligro;P-1b;;;a 350 m
+A2;486.3;velocidad aconsejada;S-7;80;;
+A2;487.5;prohibición;R-305;;;
+A2;491.2;orientación;S-300;;;texto sin leer
+A2;492.5;peligro;P-24;;;con longitud del tramo sin leer
+A2;493.5;orientación;S-600;N-211 N-420 Calanda 11, Teruel 144;;
+A2;495.5;peligro;P-23;;;
+A2;496.4;límite de velocidad;R-301;90;;con placa naranja debajo, sin leer
+A2;502.3;prohibición;R-305;;;
+A2;503.7;peligro;P-24;;;
+A2;527.5;orientación;S-220;N-211 N-420 Teruel / Castelserás / Andorra;;el rótulo del autor repite el cartel del cruce anterior, pero se ve que este tiene tres paneles
+A2;528.5;peligro;P-1;;;
+A2;528.6;velocidad aconsejada;S-7;80;;
+A2;530.3;prohibición;R-305;;;
+A2;534.5;orientación;S-600;N-211 N-420 Calanda, Teruel;;distancias sin leer
+A2;536.5;peligro;P-23;;;
+A2;539.4;prohibición;R-305;;;
+A2;544.4;prohibición;R-502;;;
+A2;550.1;peligro;P-23;;;
+A2;557.4;curva peligrosa;P-13b;;;
+A2;557.5;velocidad aconsejada;S-7;80;;
+A2;560.4;prohibición;R-502;;;
+A2;560.5;panel de curva;;;;
+A2;566.1;prohibición;R-502;;;
+B1;45.5;límite de velocidad;R-301;90;;
+B1;53.5;institucional;S-561;Red de Carreteras del Estado, N-232;;
+B1;84;puente;S-520;viaducto río Guadalope 342 m;;en el otro sentido pone 312 m: un número está mal leído por el autor
+B1;107.4;turística;;Alcañiz 2 km (a 600 m, a la izquierda);;
+B1;117;orientación;S-220;N-232 Castellón, N-420 Tarragona / N-232a Alcañiz, N-211 Caspe, Lleida;E 29;
+B2;134.3;orientación;S-600;N-211 Caspe, Lleida;;distancias sin leer
+B2;135;límite de velocidad;R-301;90;;
+B2;138.2;institucional;S-561;Red de Carreteras del Estado, N-211;E 80.5;
+B2;142;puente;S-520;viaducto Barranco del Ciego 228 m;E 85.5;
+B2;151;curva peligrosa;P-13b;;;visto en E 105.5
+B2;153.5;panel de curva;;;E 113;
+B2;157;panel de curva;;;E 123;
+B2;159.4;prohibición;R-502;;;
+B2;166.5;puente;S-520;viaducto río Guadalope 188 m;E 148;
+B2;169;panel de curva;;;E 155.5;
+B2;171.4;orientación;S-341;Alcañiz / N-211 Caspe, Lleida;E 163;
+B2;185.5;carriles;;tres carriles, panel azul;E 185.5;código sin confirmar
+B2;186.2;institucional;S-561;Red de Carreteras del Estado, N-211;E 188;
+B2;186.5;límite de velocidad;R-301;90;E 188;
+B2;190.3;carriles;S-52b;;E 190.5;fin de carril: letra del código sin confirmar
+B2;196.4;curva peligrosa;P-14b;;;
+B2;198.7;prohibición;R-305;;;
+B2;202.5;panel de curva;;;E 221;
+B2;213.6;curva peligrosa;P-13b;;E 248;
+B2;218.3;panel de curva;;;E 257;
+B2;219.8;peligro;P-1b;;;
+B2;219.9;velocidad aconsejada;S-7;80;;
+B2;234.3;curva peligrosa;P-13a;;;
+B2;246.4;curva peligrosa;P-13b;;;
+B2;249.2;prohibición;R-502;;;
+B2;250.3;panel de curva;;;;
+B2;254.6;prohibición;R-305;;;
+B2;262.3;curva peligrosa;P-14b;;;
+B2;267.3;panel de curva;;;E 343;
+B2;274.4;prohibición;R-502;;;
+B2;288.3;prohibición;R-305;;;
+B2;292.7;prohibición;R-502;;E 395.5;
+B2;293.3;panel de curva;;;E 395.5;
+B2;302.5;peligro;P-24;en 7 km;;leída en E 415.5, en B solo se ve la forma
+B2;304.4;curva peligrosa;P-13a;;E 418;
+B2;304.5;velocidad aconsejada;S-7;80;E 418;
+B2;306.3;prohibición;R-305;;;
+B2;315.3;curva peligrosa;P-13a;;E 438;
+B2;323.4;curva peligrosa;;;;hacia qué lado, sin leer
+B2;326.6;prohibición;R-502;;;
+B2;327.4;panel de curva;;;E 458;
+B2;329.5;peligro;P-26;en 1 km;;
+B2;335;prohibición;R-305;;;visto en E 478
+B2;340.5;curva peligrosa;P-13b;;;
+B2;345.3;panel de curva;;;E 495.5;
+B2;348.7;orientación;;Vertedero controlado, agrupación n.º 7, Alcañiz;E 505.5;
+B2;351.3;prohibición;R-303;;E 510.5;
+B2;354.3;curva peligrosa;P-13a;;E 515.5;
+B2;354.4;velocidad aconsejada;S-7;80;E 515.5;
+C1;898.3;límite de velocidad;R-301;;;cifra sin leer
+C1;900.2;peligro;P-1a;;;
+C1;900.3;velocidad aconsejada;S-7;;;cifra sin leer
+C1;901;turística;S-320;La Estanca, a la derecha, con cuatro pictogramas;;
+C1;902.6;peligro;P-24;;;longitud del tramo sin leer
+C1;903;prohibición;;;;redonda con borde rojo, sin leer
+C1;903.4;curva peligrosa;P-14a;;;
+C1;904.2;límite de velocidad;R-301;90;;con placa naranja debajo, sin leer
+C1;904.6;panel de curva;;;;
+C1;913.8;cambio de sentido;S-22;a 250 m;;
+C1;914.2;orientación;S-220;N-232 Híjar, Zaragoza / A-2404 Puigmoreno, Valmuel;;
+C1;914.8;orientación;S-300;A-2404 Puigmoreno 6, Valmuel 9;;
+C1;916.2;orientación;S-600;N-232 Híjar 24, Zaragoza 96;;el 24 se lee mal
+C1;916.9;límite de velocidad;R-301;90;;
+C1;919.4;prohibición;R-305;;;
+C1;923.8;prohibición;R-305;;;
+C1;925;prohibición;R-502;;;
+C1;925.3;peligro;P-23;;;
+C1;927.8;peligro;P-24;;;
+C1;928.1;prohibición;R-305;;;
+C1;930.2;curva peligrosa;;;;hacia qué lado, sin leer
+C1;934.6;curva peligrosa;;;;hacia qué lado, sin leer
+C1;940.6;curva peligrosa;;;;hacia qué lado, sin leer
+C1;941;prohibición;R-502;;;
+C1;941.7;panel de curva;;;;
+C1;942.6;prohibición;R-305;;;
+C1;947;cambio de sentido;S-22;;;distancia sin leer
+C1;947.8;orientación;S-220;N-232 Híjar, Zaragoza / TE-35 Puigmoreno;;
+C1;948.2;prohibición;R-305;;;
+C1;948.5;peligro;P-1;;;letra del código sin confirmar
+C1;948.6;velocidad aconsejada;S-7;80;;
+D1;358;curva peligrosa;P-13a;;X 5940;
+D1;364;peligro;P-23;;;
+D1;366.4;peligro;P-24;;;
+D1;371;prohibición;R-305;;;
+D1;377;peligro;P-23;;;
+D1;381;orientación;S-220;N-211 Alcañiz / TE-V-1336 Andorra / A-1408 Castelserás;;
+D1;384.5;peligro;P-1;;;
+D1;384.6;velocidad aconsejada;S-7;80;;
+D1;389.8;orientación;S-600;N-211 Alcañiz 9, N-232 Zaragoza 107;X 6030;el 9 se lee en espejo en el vídeo
+D1;408.4;prohibición;R-305;;;
+D1;409.8;curva peligrosa;P-13a;;;
+D1;414.4;prohibición;R-305;;X 6095;
+D1;415.4;peligro;P-23;;X 6097.5;
+D1;420.5;orientación;S-220;N-211 Alcañiz / A-2405 Castelserás;X 6110;
+D1;424.5;peligro;P-1a;;X 6120;
+D1;424.6;velocidad aconsejada;S-7;80;X 6115;
+D1;428;orientación;S-600;N-211 Alcañiz 6, N-232 Zaragoza 104;X 6127.5;
+D1;428.5;prohibición;R-305;;X 6137.5;
+D1;438.4;panel de curva;;;;
+D1;455;orientación;S-200;N-232 Zaragoza, Alcañiz / N-232 N-420 Castellón, Tarragona / caminos;X 6202.5;
+G1;72;prohibición;R-305;;;vídeo de hace 11 años

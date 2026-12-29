@@ -117,4 +117,4 @@ Descargados: OSM, MDT25 del IGN de toda la zona, edificios de Catastro de 36 mun
 | Villarluengo | 708-4502 | 2 |
 | Valloré, Montoro y Majalinos | 702-4507, 703-4507, 702-4513 | 3 |
 
-**Radares:** tres de los cinco (N-232 km 169,8, N-211 km 228,15 y N-420 km 776,98) salen también en listados de prensa del motor. La lista oficial de la DGT no se dejó descargar: queda para la 2B.
+**Radares:** tres de los cinco (N-232 km 169,8, N-211 km 228,15 y N-420 km 776,98) salen también en listados de prensa del motor. En la 2B se descargó la lista oficial de la DGT y los cinco coinciden.

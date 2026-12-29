@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 2 (documentación y plano): aprobada por Rubén el 2026-12-29** ([docs/etapa-2.md](docs/etapa-2.md)). Quedan pendientes las hojas LiDAR y las fotos. Etapas 0 y 1 cerradas. No empezar la 2B ni la 3 hasta que las mande.
+**Etapa 3 (carreteras principales, v0.1): en curso.** Rubén mandó el 2026-12-29 seguir de una etapa a otra sin pedir permiso (decisión 015): decidir, apuntarlo y seguir; lo que solo puede hacer Rubén queda como pendiente, nunca como aprobado. Encargos de las etapas 3 a 15: [docs/encargos.md](docs/encargos.md). De la 2B falta que Rubén compruebe 30 elementos ([docs/etapa-2b.md](docs/etapa-2b.md)); de la 2, las hojas LiDAR y las fotos.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -15,9 +15,9 @@ Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](d
 3. No modificar la instalación de ETS2 ni las partidas. Trabajar con copias; backup antes de escribir en `Documentos\Euro Truck Simulator 2`.
 4. No subir a git archivos extraídos del juego ni de otros mods.
 5. Sin logos ni marcas reales. Empresas con nombre ficticio.
-6. Solo la etapa mandada. Al terminar: parar, informe de cierre y esperar el OK.
+6. Al terminar cada etapa: informe de cierre y seguir con la siguiente (decisión 015).
 7. Si algo no es viable, decirlo pronto con 2 o 3 alternativas.
-8. Preguntar antes de instalar programas, publicar o borrar archivos.
+8. Nada público. No instalar programas ni borrar archivos ajenos sin decirlo.
 
 Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).
@@ -45,7 +45,8 @@ Además:
 - `scripts/registro.ps1`: errores del juego con y sin el mod. **Abre el juego dos veces: avisar y esperar el OK de Rubén.**
 - `scripts/ver_juego.ps1 -Mapa europe` y `scripts/grabar.ps1`: jugar en la carpeta aislada y hacer capturas. También con aviso previo. El punto de salida se pone con `scripts/datos/salida_europa.py`.
 - Consultas del mapa: `source scripts/net.sh`, `compilar`, `ba11 <comando>` (lista en `src/generador/Program.cs`).
-- Pruebas: `dotnet test tests`. No necesitan el juego y también corren en GitHub Actions.
+- Inventario: `python scripts/inventario/inventario.py` (20 s) y `comparar.py v1.0`. Lo que compruebe Rubén va en `data/inventario_campo.csv`, nunca a mano en `inventario.csv`.
+- Pruebas: `dotnet test tests` y `python -m unittest discover -s tests`. No necesitan el juego y también corren en GitHub Actions.
 
 ## Repositorio
 - GitHub: `rubenblascoa/ets2-bajo-aragon`, **privado**. `gh` está en `C:/Program Files/GitHub CLI`.

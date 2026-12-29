@@ -2,7 +2,7 @@
 
 Requisito de Rubén (2026-12-28): los radares del mod van donde están en la vida real, con su sentido y su límite.
 
-Fuente: OpenStreetMap (ODbL), descargado el 2026-12-28 con `scripts/datos/radares.py`. **Por contrastar** con la lista oficial de la DGT y, si se puede, en la zona.
+Fuente: OpenStreetMap (ODbL), descargado el 2026-12-28 con `scripts/datos/radares.py`. Los cinco están en la [lista oficial de la DGT](https://nap.dgt.es/datex2/dgt/PredefinedLocationsPublication/radares/content.xml) publicada el 18/12/2025, con el mismo sitio y sentido (comprobado el 2026-12-29). El límite solo sale de OSM: falta verlo en la zona.
 
 | Carretera | Punto km | Lugar | Vigila el sentido | Límite | Posición |
 |---|---|---|---|---|---|
