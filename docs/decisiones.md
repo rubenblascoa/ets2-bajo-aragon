@@ -69,3 +69,7 @@
 ## 013 - Todos los pueblos de paso, como son (2026-12-29, requisito mínimo de Rubén)
 - **Decisión:** entra todo pueblo que cruce una carretera del mod, parecido al real, también fuera de la comarca. Lista: [pueblos.csv](pueblos.csv).
 - **Límite:** el largo de la travesía se reduce, porque a 1:19,9 no hay sitio entre pueblos (aprobado el 2026-12-29).
+
+## 014 - Señales que no caben (2026-12-29, propuesta, pendiente del OK de Rubén)
+- **Problema:** el encargo de la 2B cuenta con el 1:1, pero el mapa va a 1:19,9 fuera de Alcañiz (007) y no caben todas.
+- **Propuesta:** todas las A en su orden real; las iguales y seguidas se juntan en una, apuntadas como "agrupado". Separación mínima de 40 m de juego. Detalle: [etapa-2b.md](etapa-2b.md).

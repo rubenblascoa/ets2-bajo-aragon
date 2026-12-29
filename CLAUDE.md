@@ -3,7 +3,7 @@
 Habla siempre en español. Plan completo: [docs/plan.md](docs/plan.md). Léelo antes de empezar una etapa.
 
 ## Etapa actual
-**Etapa 2 (documentación y plano): aprobada por Rubén el 2026-12-29** ([docs/etapa-2.md](docs/etapa-2.md)). Quedan pendientes las hojas LiDAR y las fotos. Etapas 0 y 1 cerradas. No empezar la 2B ni la 3 hasta que las mande.
+**Etapa 2B (inventario de la realidad): en curso** ([docs/etapa-2b.md](docs/etapa-2b.md)). Hecho lo que dan los datos abiertos; falta el vídeo de Rubén ([docs/guia-video.md](docs/guia-video.md)) y que compruebe 30 elementos. Etapas 0, 1 y 2 aprobadas; de la 2 quedan las hojas LiDAR y las fotos. No empezar la 3 hasta que la mande.
 
 Objetivo: **proyecto completo**, sin recortes por plazo. Entrega en 2027, mes por concretar. Cambios sobre el plan: [docs/decisiones.md](docs/decisiones.md). Alcance vigente, adaptado a la escala del juego: [docs/plan-escala-juego.md](docs/plan-escala-juego.md).
 
@@ -45,7 +45,8 @@ Además:
 - `scripts/registro.ps1`: errores del juego con y sin el mod. **Abre el juego dos veces: avisar y esperar el OK de Rubén.**
 - `scripts/ver_juego.ps1 -Mapa europe` y `scripts/grabar.ps1`: jugar en la carpeta aislada y hacer capturas. También con aviso previo. El punto de salida se pone con `scripts/datos/salida_europa.py`.
 - Consultas del mapa: `source scripts/net.sh`, `compilar`, `ba11 <comando>` (lista en `src/generador/Program.cs`).
-- Pruebas: `dotnet test tests`. No necesitan el juego y también corren en GitHub Actions.
+- Inventario: `python scripts/inventario/inventario.py` (20 s) y `comparar.py v1.0`. Lo que compruebe Rubén va en `data/inventario_campo.csv`, nunca a mano en `inventario.csv`.
+- Pruebas: `dotnet test tests` y `python -m unittest discover -s tests`. No necesitan el juego y también corren en GitHub Actions.
 
 ## Repositorio
 - GitHub: `rubenblascoa/ets2-bajo-aragon`, **privado**. `gh` está en `C:/Program Files/GitHub CLI`.

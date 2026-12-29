@@ -1,0 +1,62 @@
+codigo,valor,nombre_oficial,senal_juego,modelo,estado
+R-1,,Ceda el paso,sign.ibe_68,/model/sign/traffic/es/give_road_es.pmd,"elegida por el nombre, sin ver"
+R-2,,Detención obligatoria o stop,sign.ibe_73,/model/sign/traffic/es/stop_es.pmd,"elegida por el nombre, sin ver"
+R-3,,Calzada con prioridad,sign.ibe_77,/model/sign/traffic/es/main_road_es.pmd,"elegida por el nombre, sin ver"
+R-4,,Fin de prioridad,sign.ibe_79,/model/sign/traffic/es/main_road_end_es.pmd,"elegida por el nombre, sin ver"
+R-101,,Entrada prohibida,sign.ibe_72,/model/sign/traffic/es/no_entry_es.pmd,"elegida por el nombre, sin ver"
+R-116,,Entrada prohibida a peatones,sign.ibe_1401d,/model/sign/traffic/es/no_pedestrians_es.pmd,"elegida por el nombre, sin ver"
+R-302,,Giro a la derecha prohibido,sign.ibe_37,/model/sign/traffic/es/no_turn_right_es.pmd,"elegida por el nombre, sin ver"
+R-303,,Giro a la izquierda prohibido,sign.ibe_36,/model/sign/traffic/es/no_turn_left_es.pmd,"elegida por el nombre, sin ver"
+R-305,,Adelantamiento prohibido,sign.ibe_84,/model/sign/traffic/es/no_overtaking_es.pmd,"elegida por el nombre, sin ver"
+R-307,,Parada y estacionamiento prohibido,sign.ibe_80,/model/sign/traffic/es/no_stoping_es.pmd,"elegida por el nombre, sin ver"
+R-308,,Estacionamiento prohibido,sign.ibe_78,/model/sign/traffic/es/no_parking_es.pmd,"elegida por el nombre, sin ver"
+R-402,,Sentido obligatorio en glorieta,sign.ibe_45,/model/sign/traffic/es/roundabout_es.pmd,"elegida por el nombre, sin ver"
+R-301,30,Velocidad máxima,sign.ibe_49,/model/sign/traffic/es/speedlimit_30_es.pmd,"elegida por el nombre, sin ver"
+R-301,40,Velocidad máxima,sign.ibe_51,/model/sign/traffic/es/speedlimit_40_es.pmd,"elegida por el nombre, sin ver"
+R-301,50,Velocidad máxima,sign.ibe_105,/model/sign/traffic/es/speedlimit_50_es.pmd,"elegida por el nombre, sin ver"
+R-301,60,Velocidad máxima,sign.ibe_52,/model/sign/traffic/es/speedlimit_60_es.pmd,"elegida por el nombre, sin ver"
+R-301,70,Velocidad máxima,sign.ibe_50,/model/sign/traffic/es/speedlimit_70_es.pmd,"elegida por el nombre, sin ver"
+R-301,80,Velocidad máxima,sign.ibe_106,/model/sign/traffic/es/speedlimit_80_es.pmd,"elegida por el nombre, sin ver"
+R-301,90,Velocidad máxima,sign.ibe_108,/model/sign/traffic/es/speedlimit_90_es.pmd,"elegida por el nombre, sin ver"
+R-301,100,Velocidad máxima,sign.ibe_47,/model/sign/traffic/es/speedlimit_100_es.pmd,"elegida por el nombre, sin ver"
+R-301,110,Velocidad máxima,sign.ibe_48,/model/sign/traffic/es/speedlimit_110_es.pmd,"elegida por el nombre, sin ver"
+R-301,120,Velocidad máxima,sign.ibe_107,/model/sign/traffic/es/speedlimit_120_es.pmd,"elegida por el nombre, sin ver"
+P-3,,Semáforos,sign.ibe_71,/model/sign/traffic/es/traffic_signals_es.pmd,"elegida por el nombre, sin ver"
+P-4,,Glorieta,sign.ibe_88,/model/sign/traffic/es/roundabout_ahead_es.pmd,"elegida por el nombre, sin ver"
+P-13a,,Curva peligrosa hacia la derecha,sign.ibe_76,/model/sign/traffic/es/bend_right_es.pmd,"elegida por el nombre, sin ver"
+P-13b,,Curva peligrosa hacia la izquierda,sign.ibe_75,/model/sign/traffic/es/bend_left_es.pmd,"elegida por el nombre, sin ver"
+P-16a,,Bajada con fuerte pendiente,sign.ibe_81,/model/sign/traffic/es/steep_descend_es.pmd,"elegida por el nombre, sin ver"
+P-16b,,Subida con fuerte pendiente,sign.ibe_82,/model/sign/traffic/es/steep_ascend_es.pmd,"elegida por el nombre, sin ver"
+P-17,,Estrechamiento de calzada,sign.ibe_83,/model/sign/traffic/es/narrowing_road_es.pmd,"elegida por el nombre, sin ver"
+P-18,,Obras,sign.ibe_43,/model/sign/traffic/es/road_works_es.pmd,"elegida por el nombre, sin ver"
+P-25,,Circulación en los dos sentidos,sign.ibe_104,/model/sign/traffic/es/two_way_traffic_ahead_es.pmd,"elegida por el nombre, sin ver"
+S-15a,,Calzada sin salida,sign.ibe_0,/model/sign/traffic/es/dead_end_es.pmd,"elegida por el nombre, sin ver"
+S-17,,Estacionamiento,sign.ibe_67,/model/sign/traffic/es/parking_es.pmd,"elegida por el nombre, sin ver"
+S-19,,Parada de autobuses,sign.ibe_1401o,/model/sign/traffic/es/bus_stop_es.pmd,"elegida por el nombre, sin ver"
+S-105,,Surtidor de carburante,sign.ibe_1,/model/sign/traffic/es/fuel_es.pmd,"elegida por el nombre, sin ver"
+S-500,,Entrada a poblado,sign.ibe_2k008,/model/sign/navigation/city_limit_es_start.pmd,"elegida por el nombre, sin ver"
+S-510,,Fin de poblado,sign.ibe_2k009,/model/sign/navigation/city_limit_es_end.pmd,"elegida por el nombre, sin ver"
+R-107,,Entrada prohibida a vehículos destinados al transporte de mercancías con mayor masa autorizada que la indicada,,,no encontrada: buscar o crear
+R-201,,Limitación de masa,,,no encontrada: buscar o crear
+R-203,,Limitación de longitud,,,no encontrada: buscar o crear
+R-204,,Limitación de anchura,,,no encontrada: buscar o crear
+R-205,,Limitación de altura,,,no encontrada: buscar o crear
+R-306,,Adelantamiento prohibido para camiones,,,no encontrada: buscar o crear
+R-502,,Fin de la prohibición de adelantamiento,,,no encontrada: buscar o crear
+P-1,,Intersección con prioridad,,,no encontrada: buscar o crear
+P-1a,,Intersección con prioridad sobre vía a la derecha,,,no encontrada: buscar o crear
+P-1b,,Intersección con prioridad sobre vía a la izquierda,,,no encontrada: buscar o crear
+P-14a,,Curvas peligrosas hacia la derecha,,,no encontrada: buscar o crear
+P-14b,,Curvas peligrosas hacia la izquierda,,,no encontrada: buscar o crear
+P-19,,Pavimento deslizante,,,no encontrada: buscar o crear
+P-20a,,Paso para peatones,,,no encontrada: buscar o crear
+P-20b,,Peatones,,,no encontrada: buscar o crear
+P-21a,,Niños,,,no encontrada: buscar o crear
+P-23,,Paso de animales domésticos o ganado,,,no encontrada: buscar o crear
+P-24,,Paso de animales en libertad,,,no encontrada: buscar o crear
+P-26,,Desprendimiento,,,no encontrada: buscar o crear
+P-29,,Viento transversal,,,no encontrada: buscar o crear
+S-13,,Situación de un paso para peatones,,,no encontrada: buscar o crear
+S-109,,Lugar pintoresco,,,no encontrada: buscar o crear
+S-572,,Hito kilométrico en carretera convencional o carretera multicarril,,,no encontrada: buscar o crear
+S-574,,Hito miriamétrico en carretera convencional o carretera multicarril,,,no encontrada: buscar o crear

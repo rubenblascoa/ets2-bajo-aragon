@@ -18,3 +18,8 @@
 ## 2026-12-29: etapa 2
 - **Rubén:** mandó la etapa y puso tres requisitos: La Estanca, MotorLand y los alrededores; todas las calles de Alcañiz; y todos los pueblos de paso como son.
 - **Claude Code (Opus 5.6):** descargó OSM, IGN y Catastro; midió errores, kilómetros y curvas; buscó los enlaces en el mapa del juego; escribió fichas, lista de fotos, recortes y planos. Las horas y el radio de curva son supuestos suyos.
+
+## 2026-12-29: etapa 2B, primera parte
+- **Rubén:** definió qué se registra, las prioridades, los mínimos de cobertura y la comprobación de 30 elementos.
+- **Claude Code (Opus 5.6):** generó el inventario desde OSM, IGN, DGT y Catastro; escribió el control, sus pruebas, el catálogo de señales y la guía de vídeo. Un subagente leyó las condiciones de Mapillary y el BOE.
+- **Errores de la IA corregidos en la sesión:** contaba rotondas dos veces y apuntaba pasos inferiores como túneles.
