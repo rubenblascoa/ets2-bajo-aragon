@@ -27,5 +27,10 @@ Capturas (fuera de git): `C:/Users/Ruben/ets2-mcp/data/ba11juego/fotos/ruben_v0*
 | 20 | réplica 1:1 | Avenida Zaragoza | La gasolinera va integrada en la avenida | La ciudad a tamaño real acababa 420 m antes de la gasolinera real, y se puso una pieza suelta | **En curso** |
 | 21 | réplica 1:1 | Toda la ciudad | Se atraviesan las casas | El juego no usa el archivo de choque de un modelo suelto, solo el de una señal | 29.037 cajas de choque en señales invisibles: probado contra 4 casas y el camión se para en las 4. **Falta que Rubén lo pruebe** |
 | 22 | réplica 1:1 | Toda la ciudad | Las calles son estrechas | Iban a su ancho real | Un 30 % más anchas donde caben entre las casas (decisión 029). **Falta que Rubén lo pruebe** |
+| 23 | réplica 1:1 | Toda la ciudad | Parece una maqueta | Paredes de color liso, calles vacías y el mismo suelo en todas partes | **En curso** (decisión 031) |
+| 24 | réplica 1:1 | Avenida Zaragoza | Tiene 3 gasolineras; la avenida Aragón, ninguna | En los datos libres solo salían 2 en la avenida Zaragoza; faltaba la del número 75 | **En curso**: las 3 localizadas en `data/gasolineras_alcaniz.csv`. En la avenida Aragón no hay ninguna puesta |
+| 25 | réplica 1:1 | Entrada de la N-232 por el oeste | Escalón de 26 m donde empieza la ciudad (visto por `estorbos.py`, no por Rubén) | El borde de la ciudad pasaba 22 m del límite de los datos de altura | Corregido: borde a 2.370 m en vez de 2.430. Visto en el juego de pruebas |
+| 26 | réplica 1:1 | Avenida Aragón | «No es así, es todo tiendas casi» (Rubén, 2026-12-30) | Los bajos se repartían al azar entre casas, garajes y tiendas | Todos los bajos que dan a la avenida son escaparates y 39 llevan su nombre real en su portal (directorios de comercios y CartoCiudad). Puede haber alguno ya cerrado. **Falta que Rubén lo compruebe** |
+
 
 Valoración de Rubén: «es muy pobre», no se ubica ni en el pueblo ni en la autopista. **La v0.2 no está aprobada.**

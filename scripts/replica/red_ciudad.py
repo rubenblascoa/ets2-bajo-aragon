@@ -20,9 +20,11 @@ def grafo():
         if t.get("junction") == "roundabout": [rot.setdefault(k, True) for k in K]; continue
         un = {"yes": 1, "-1": -1}.get(t.get("oneway"), 0); ca = int(float((t.get("lanes") or "0").split(";")[0])); w_ = e.ANCHOS[w["id"]]
         for a, b in zip(K, K[1:]):
-            fa, fb = np.hypot(*P[a]) >= R, np.hypot(*P[b]) >= R
+            fa, fb = e.rad(P[a]) >= R, e.rad(P[b]) >= R
             if a != b and fa != fb:                                  # tramo que sale de la ciudad: se corta justo en el borde
-                i, o = (P[b], P[a]) if fa else (P[a], P[b]); v = o-i; q2, q1, q0 = v@v, i@v, i@i-R*R; c = ("borde", *(a if fa else b), *(b if fa else a)); P[c] = i+v*((-q1+np.sqrt(q1*q1-q2*q0))/q2)
+                i, o = (P[b], P[a]) if fa else (P[a], P[b]); v = o-i; t0, t1 = 0., 1.
+                for _ in range(40): tm = (t0+t1)/2; t0, t1 = (tm, t1) if e.rad(i+v*tm) < R else (t0, tm)
+                c = ("borde", *(a if fa else b), *(b if fa else a)); P[c] = i+v*t0
                 a, b, fa, fb = (c, b, False, False) if fa else (a, c, False, False)
             if a != b and not fa and not fb: d = dict(hw=hw, n=t.get("name", ""), w=w_, ca=ca); A[a].append((b, un, d)); A[b].append((a, -un, d))
     # cada rotonda, un solo nudo
@@ -55,7 +57,7 @@ def tramos(P, B):
 def centra(q):
     """Aparta la linea de las fachadas cercanas (hasta 1,6 m) y la deja en medio del hueco."""
     g = np.gradient(q, axis=0); g /= np.hypot(*g.T)[:, None]+1e-9; n = np.column_stack([-g[:, 1], g[:, 0]]); r = np.arange(0, 6.1, .25); D = []
-    for s in (1, -1): X = np.clip(e.px((q[:, None]+n[:, None]*s*r[None, :, None]).reshape(-1, 2), .5), 0, 5999).astype(int); h = e.EDI[X[:, 1], X[:, 0]].reshape(len(q), -1) > 0; D.append(np.where(h.any(1), r[h.argmax(1)], 6.))
+    for s in (1, -1): X = np.clip(e.px((q[:, None]+n[:, None]*s*r[None, :, None]).reshape(-1, 2), .5), 0, (2*e.LX-1, 2*e.LY-1)).astype(int); h = e.EDI[X[:, 1], X[:, 0]].reshape(len(q), -1) > 0; D.append(np.where(h.any(1), r[h.argmax(1)], 6.))
     a, b = D; m = np.where(np.minimum(a, b) < 3.2, np.clip((a-b)/2, -1.6, 1.6), 0.); m = e.nd.gaussian_filter1d(m, 1.5, mode="nearest"); return q+n*m[:, None]
 def curva(p, dp, q, dq, n=17):
     """Curva entre dos puntos con sus rumbos, como la traza el juego (cubica); puntos y largo."""
@@ -238,12 +240,12 @@ def montar():
     ent = sum(1 for z in pz for c in z["curvas"] if c["t"] == "e"); print(len(pz), "piezas;", collections.Counter(len(z["nodos"]) for z in pz), ";", sum(z["rot"] for z in pz), "rotondas;", len(vias), "calles,", round(sum(largo(np.array(v["p"])[:, :2]) for v in vias)/1000, 1), "km; giradas", giro, "; en contra del sentido", sum(v["un"] < 0 for v in vias), "; pegados sin juntar", aviso, "; entradas", ent)
     print("cruces por pieza: curvas max", max(len(z["curvas"]) for z in pz), "cortes max", max(len(z["cortes"]) for z in pz)); return dict(piezas=pz, vias=vias)
 # donde sigue cada carretera fuera de la ciudad (sitio aproximado en el juego); data/salidas_ciudad.json lo usa scripts/red
-SALIDAS = {"s_zaragoza": (-50021, 47803), "s_tev7032": (-49680, 47330), "s_caspe": (-47703, 47676), "s_morella": (-47552, 48137), "s_ronda_sur": (-48678, 49582), "s_n232_este": (-48876, 49590), "s_a1409": (-49310, 49499), "s_n232_oeste": (-50081, 48621)}
+SALIDAS = {"s_zaragoza": (-51133, 47737), "s_tev7032": (-49680, 47330), "s_caspe": (-47703, 47676), "s_morella": (-47552, 48137), "s_ronda_sur": (-48678, 49582), "s_n232_este": (-48876, 49590), "s_a1409": (-49310, 49499), "s_n232_oeste": (-51176, 47926)}
 def salidas(R):
     c = json.load(open("data/ciudad_1a1.json", encoding="utf-8")); g = np.radians(c["giro"]); C, S = np.cos(g), np.sin(g); gira = lambda x, y: np.array([C*x+S*y, S*x-C*y]); O = {}
     F = [(i, l, gira(*v["p"][l][:2])+[c["x"], c["z"]]) for i, v in enumerate(R["vias"]) for k, l in (("a", 0), ("b", -1)) if v[k] is None]
     for n, q in SALIDAS.items():
-        i, l, p = min(F, key=lambda f: np.hypot(*(f[2]-q))); assert np.hypot(*(p-q)) < 25, (n, p.tolist()); v = R["vias"][i]; d = gira(*v["d"][l])*(1 if l == -1 else -1)
+        i, l, p = min(F, key=lambda f: np.hypot(*(f[2]-q))); assert np.hypot(*(p-q)) < 25, (n, p.tolist(), [f[2].round().tolist() for f in F if np.hypot(*(f[2]-q)) < 400]); v = R["vias"][i]; d = gira(*v["d"][l])*(1 if l == -1 else -1)
         O[n] = dict(calle=i, punta="b" if l == -1 else "a", p=p.round(3).tolist(), fuera=d.round(6).tolist(), alt=round(v["p"][l][2], 3))
     return O
 if __name__ == "__main__":

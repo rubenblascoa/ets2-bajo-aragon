@@ -1,0 +1,4 @@
+id;direccion;lat;lon;lado;forma;fuente;nombre_en_el_mod
+gas_75;avenida Zaragoza 75;41.052389;-0.148361;sur, esquina camino del Batan;marquesina larga y estrecha, perpendicular a la avenida, con caseta detras;Rubén 2026-12-30 y Google Maps (solo mirado);por poner
+gas_100;avenida Zaragoza 100, junto a la primera rotonda;41.052500;-0.152722;norte;marquesina y tienda en la esquina de la calle Bajo Aragon;OSM n839472366 y Google Maps (solo mirado);por poner
+gas_hiper;carretera de Zaragoza km 117, junto a la segunda rotonda;41.051296;-0.156575;sur;surtidores delante del hipermercado, junto a los aparcamientos con placas solares;OSM w915850285 y Google Maps (solo mirado);por poner

@@ -33,6 +33,9 @@ Si algún día el repositorio se hace público, hay que quitar antes `referencia
 | Archivo | Origen | Licencia |
 |---|---|---|
 | `mod/icono.jpg` | propio, dibujado con `scripts/datos/icono.py` | GPL v2 |
+| `mod/model/ba11/*.dds` | propias, dibujadas con `scripts/replica/texturas.py`; colores medidos en la ortofoto PNOA (CC BY 4.0 scne.es) | GPL v2 |
+| `mod/model/ba11/rotulo.dds` | propia: nombres reales de comercios en letra DejaVu, sin copiar logos (decisión 032). Sitios: OpenStreetMap (ODbL), portales de CartoCiudad (IGN, CC BY 4.0 scne.es), directorios de comercios y visita a mapas públicos solo para mirar | GPL v2; los nombres son de sus dueños |
+| `mod/model/ba11/*.mat` | propios; varios usan por su nombre texturas del juego base y de Iberia, sin copiarlas | GPL v2 |
 
 El mod usa modelos del juego base y del DLC Iberia por su nombre, sin copiarlos. El `.scs` sí lleva dos sectores del mapa de Iberia modificados (son de SCS Software): se generan en cada PC a partir de su propio juego y no están en git.
 
@@ -40,6 +43,7 @@ El mod usa modelos del juego base y del DLC Iberia por su nombre, sin copiarlos.
 | Programa | Licencia | Uso |
 |---|---|---|
 | [TruckLib](https://github.com/sk-zk/TruckLib) 0.1.7 | GPL v2 | leer y escribir el mapa |
+| [ConverterPIX](https://github.com/mwl4/ConverterPIX) | ver su repositorio | solo consulta: formato de los modelos |
 | [xUnit](https://xunit.net) | Apache 2.0 | pruebas |
 | DejaVu Sans Bold (incluida en matplotlib) | Bitstream Vera / DejaVu, libre | letra de los nombres del mapa (`road_ba11_*.dds`) |
 | [map-docs](https://github.com/sk-zk/map-docs/wiki) | documentación, solo consulta | formato del mapa |

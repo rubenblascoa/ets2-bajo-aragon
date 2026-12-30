@@ -5,7 +5,7 @@ sign_board_template : _nameless.ba11.0300 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 17
+ items: 18
  items[0]: _nameless.ba11.0301
  items[1]: _nameless.ba11.0302
  items[2]: _nameless.ba11.0303
@@ -23,6 +23,7 @@ sign_board_template : _nameless.ba11.0300 {
  items[14]: _nameless.ba11.030f
  items[15]: _nameless.ba11.0310
  items[16]: _nameless.ba11.0311
+ items[17]: _nameless.ba11.0312
  dynamic_attributes: 0
 }
 
@@ -301,8 +302,8 @@ sign_template_frame : _nameless.ba11.030f {
  area_idx: nil
  coords_l: &3f8e147b
  coords_r: &4009999a
- coords_t: &4071eb85
- coords_b: &405e147b
+ coords_t: &407d70a4
+ coords_b: &4069999a
  z_order: 15
  tag: ""
 }
@@ -322,8 +323,8 @@ sign_template_text : _nameless.ba11.0310 {
  area_idx: nil
  coords_l: &3f8e147b
  coords_r: &4009999a
- coords_t: &4071eb85
- coords_b: &405e147b
+ coords_t: &407d70a4
+ coords_b: &4069999a
  z_order: 16
  tag: ""
 }
@@ -343,9 +344,30 @@ sign_template_text : _nameless.ba11.0311 {
  area_idx: nil
  coords_l: &3e19999a
  coords_r: &40470a3d
- coords_t: &405a3d71
- coords_b: &4043d70a
+ coords_t: &4065c28f
+ coords_b: &404f5c29
  z_order: 17
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0312 {
+ text: "centro ciudad"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1018
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &404eb852
+ coords_b: &403851ec
+ z_order: 18
  tag: ""
 }
 

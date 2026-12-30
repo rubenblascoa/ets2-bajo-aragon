@@ -37,6 +37,10 @@ class CiudadReal
         }
     }
 
+    // Puntos de repostaje que cuelgan de un cruce (scripts/replica/gasolineras.py): van en el fichero de la pieza y en el mapa
+    List<JsonElement> gasolineras; int repostar;
+    List<(Vector3 p, Vector3 d)> Surtidores(string t) => (gasolineras ??= [.. JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "gasolineras.json"))).RootElement.EnumerateArray()])
+        .Where(g => g.GetProperty("pieza").GetString() == t).Select(g => (Pun(g.GetProperty("p")), Dir(g.GetProperty("d")))).ToList();
     public PrefabDescriptor Pieza(JsonElement z)
     {
         var o = Pun(z.GetProperty("centro")); var d = new PrefabDescriptor(); var C = z.GetProperty("curvas").EnumerateArray().ToList(); var B = z.GetProperty("nodos").EnumerateArray().ToList();
@@ -58,6 +62,7 @@ class CiudadReal
         int nb = B.Count, centros = (nb + 3) / 5; int[] Seis(IEnumerable<int> v) { var a = v.ToList(); while (a.Count < 6) a.Add(0); return [.. a]; }
         for (int i = 0; i < nb; i++) d.MapPoints.Add(new MapPoint { Position = d.Nodes[i].Position, Neighbours = Seis([nb + Math.Min(i / 5, centros - 1)]), RoadSize = RoadSize.OneLane, Outline = true });
         for (int k = 0; k < centros; k++) d.MapPoints.Add(new MapPoint { Position = new(k * .5f, 0, 0), Neighbours = Seis(Enumerable.Range(0, nb).Where(i => Math.Min(i / 5, centros - 1) == k).Concat(k > 0 ? [nb + k - 1] : []).Concat(k < centros - 1 ? [nb + k + 1] : [])), RoadSize = RoadSize.OneLane, Outline = true, ExtValue = 255 });
+        foreach (var g in Surtidores(z.GetProperty("t").GetString())) d.SpawnPoints.Add(new SpawnPoint { Position = g.p - o, Rotation = Rumbo(g.d), Type = SpawnPointType.GasStation });
         d.Unknown.AddRange(Nudos(d)); return d;
     }
 
@@ -130,7 +135,11 @@ class CiudadReal
         var P = new Dictionary<string, Prefab>(); int nr = 0, np = 0; float peor = 0; var Calles = new List<List<Road>>(); Corridas(); var antes = m.Nodes.Values.ToHashSet();
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
         {
-            var t = z.GetProperty("t").GetString(); var d = Pieza(z); var o = Pun(z.GetProperty("centro")); var p = Prefab.Add(m, o + d.Nodes[0].Position, t, d, Rumbo(d.Nodes[0].Direction)); p.Variant = "default"; p.Look = "default"; p.Boundary = false;
+            var t = z.GetProperty("t").GetString(); var d = Pieza(z); var o = Pun(z.GetProperty("centro"));
+            var gas = Surtidores(t);
+            var p = Prefab.Add(m, o + d.Nodes[0].Position, t, d, Rumbo(d.Nodes[0].Direction)); p.Variant = "default"; p.Look = "default"; p.Boundary = false;
+            var serv = p.SlaveItems.Select(s => m.MapItems[s.Uid]).OfType<Service>().ToList(); if (serv.Count != gas.Count) throw new InvalidDataException($"{t}: {gas.Count} surtidores y {serv.Count} puntos de repostaje");
+            for (int i = 0; i < gas.Count; i++) { serv[i].Node.Position = gas[i].p; serv[i].Node.Rotation = Rumbo(gas[i].d); repostar++; }
             // TruckLib solo gira bien las piezas cuya primera boca mira al este: aqui se pone cada boca en su punto y su rumbo
             for (int i = 0; i < d.Nodes.Count; i++) { p.Nodes[i].Position = o + d.Nodes[i].Position; p.Nodes[i].FreeRotation = true; p.Nodes[i].Rotation = Rumbo(d.Nodes[i].Direction); }
             for (int i = 0; i < d.Nodes.Count; i++) peor = Math.Max(peor, Vector3.Distance(p.Nodes[i].Position, o + d.Nodes[i].Position)); foreach (var n in p.PrefabNodes) n.Terrain.Size = 0; P[t] = p;
@@ -175,20 +184,36 @@ class CiudadReal
                 var z = TrafficArea.Add(m, [.. q.Select(x => x.p + x.n), .. q.AsEnumerable().Reverse().Select(x => x.p - x.n)], "limit_50"); Comun.Caja(z, 120); limites++;
             }
         }
-        Console.WriteLine($"ciudad: {unidas} salidas unidas a las carreteras; {limites} pasillos a 50");
+        Console.WriteLine($"ciudad: {unidas} salidas unidas a las carreteras; {limites} pasillos a 50; {repostar} puntos de repostaje");
         if (peor > .05f) throw new InvalidDataException($"una boca de cruce queda a {peor:F2} m de su sitio");
         int nm = 0, fuera = 0; foreach (var f in new[] { "colocacion.json", "suelo.json" }) foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, f))).RootElement.EnumerateArray())
         {
-            if (new Vector2(N(q.GetProperty("x")), N(q.GetProperty("z"))).Length() > (f == "suelo.json" ? 1400 : 1295)) { fuera++; continue; }
+            if (Borde(N(q.GetProperty("x")), -N(q.GetProperty("z"))) > (f == "suelo.json" ? 1400 : 1295)) { fuera++; continue; }
             var o = Model.Add(m, Dir(N(q.GetProperty("x")), -N(q.GetProperty("z"))) + new Vector3(tx, N(q.GetProperty("y")) - baja, tz), q.GetProperty("t").GetString(), "default", "default"); o.Node.Rotation = giro; o.ViewDistance = 1400; Comun.Caja(o, N(q.GetProperty("r")) + 10); nm++;
         }
         // choque de fachadas y troncos: el juego solo usa el .pmc de las senales, asi que va en senales invisibles, una por cuadro de 64 m
         int nc = 0; foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "choque.json"))).RootElement.EnumerateArray())
         { var o = TruckLib.ScsMap.Sign.Add(m, Dir(N(q.GetProperty("x")), N(q.GetProperty("y"))) + new Vector3(tx, N(q.GetProperty("z")) - baja, tz), q.GetProperty("t").GetString(), ""); o.Node.Rotation = giro; Comun.Caja(o, N(q.GetProperty("r")) + 5); nc++; }
         Console.WriteLine($"ciudad: {nc} cuadros con choque");
-        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m, zona); Arboles(m, juegoDir);
+        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m, zona); Arboles(m, juegoDir); Mobiliario(m);
         // la ciudad se anade despues del repaso general: aqui recibe su pais y su caja
-        foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
+        foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound or Service && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
+    }
+
+    // Coches aparcados, farolas, contenedores, bancos, señales... (scripts/replica/mobiliario.py). Cada uno trae sitio, rumbo (el -Z del modelo) y la normal del suelo
+    void Mobiliario(Map m)
+    {
+        var f = Path.Combine(dir, "mobiliario.json"); if (!File.Exists(f)) return; var G = new Dictionary<(int, int), Compound>(); int k = 0;
+        foreach (var o in JsonDocument.Parse(File.ReadAllText(f)).RootElement.EnumerateArray())
+        {
+            var p = Pun(o.GetProperty("p")); var F = Dir(o.GetProperty("f")); var u = o.GetProperty("u"); var arriba = Vector3.Normalize(Dir(N(u[0]), N(u[1])) + new Vector3(0, N(u[2]), 0)); var der = Vector3.Normalize(Vector3.Cross(F, arriba)); var atras = Vector3.Cross(der, arriba);
+            var giro = Quaternion.CreateFromRotationMatrix(new Matrix4x4(der.X, der.Y, der.Z, 0, arriba.X, arriba.Y, arriba.Z, 0, atras.X, atras.Y, atras.Z, 0, 0, 0, 0, 1)); string t = o.GetProperty("t").GetString(), look = o.GetProperty("l").GetString(), var_ = o.GetProperty("v").GetString(); float caja = N(o.GetProperty("r")) + 2; k++;
+            if (o.GetProperty("c").GetString() == "S") { var s = TruckLib.ScsMap.Sign.Add(m, p, t); s.Look = look; s.Variant = var_; s.Node.Rotation = giro; s.ViewDistance = 400; Comun.Caja(s, caja); continue; }
+            if (t is "1097" or "1206" or "1068" or "1069" or "1070") { var c = Model.Add(m, p, t, var_, look); c.Node.Rotation = giro; c.ViewDistance = 250; Comun.Caja(c, caja); continue; }      // los que mueve el juego van sueltos, como en SCS
+            var cg = ((int)MathF.Floor(p.X / 40), (int)MathF.Floor(p.Z / 40)); if (!G.TryGetValue(cg, out var gr)) { G[cg] = gr = Compound.Add(m, p); gr.ViewDistance = 250; }
+            var q = Model.Add(gr, p, t, var_, look); q.Node.Rotation = giro; q.ViewDistance = 250; ((Node)q.Node).ForwardCountry = ((Node)q.Node).BackwardCountry = 42; Comun.Caja(q, caja);
+        }
+        Console.WriteLine($"ciudad: {k} objetos de calle, {G.Count} grupos");
     }
 
     // Un arbol del juego en el sitio de cada copa real. El tamano sale de la copa medida en la foto
@@ -197,12 +222,19 @@ class CiudadReal
         var f = Path.Combine(dir, "arboles.json"); if (!File.Exists(f)) return; using var j = new Juego(juegoDir); var r = JsonDocument.Parse(File.ReadAllText(f)).RootElement; var M = r.GetProperty("modelos").EnumerateObject().Select(x => (n: x.Name, v: Bulto(j, x.Value[0].GetString()))).ToList(); int k = 0; var S = new List<float>(); var G = new Dictionary<(int, int), Compound>();      // en grupos de 40 m: el juego avisa si hay miles de objetos sueltos a la vista
         foreach (var a in r.GetProperty("arboles").EnumerateArray())
         {
-            if (new Vector2(N(a[0]), N(a[1])).Length() > 1295) continue;
+            if (Borde(N(a[0]), N(a[1])) > 1295) continue;
             var L = M.Where(x => x.n[5] == "hpc"[a[4].GetInt32()]).ToList(); var (n, v) = L[(k * 7 + a[5].GetInt32()) % L.Count]; float e = Math.Clamp(N(a[3]) * 1.35f / v.X, .55f, 1.35f); S.Add(v.Y * e);
             var pa = Pun(a) - new Vector3(0, .1f, 0); var cg = ((int)MathF.Floor(pa.X / 40), (int)MathF.Floor(pa.Z / 40)); if (!G.TryGetValue(cg, out var gr)) { G[cg] = gr = Compound.Add(m, pa); gr.ViewDistance = 400; }
             var o = Model.Add(gr, pa, n, "default", "default"); o.Node.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, N(a[5]) * MathF.PI / 180); o.Scale = new(e, e, e); o.ViewDistance = 400; ((Node)o.Node).ForwardCountry = ((Node)o.Node).BackwardCountry = 42; Comun.Caja(o, v.Y * e + 2); k++;
         }
         S.Sort(); Console.WriteLine($"ciudad: {k} arboles en su sitio, en {G.Count} grupos; alto de {S[S.Count / 20]:F1} a {S[S.Count * 19 / 20]:F1} m, el del medio {S[S.Count / 2]:F1}");
+    }
+    // Distancia al centro descontando lo que se alarga el borde al oeste (limite de data/ciudad_1a1.json, igual que tramos_geo.rad_l): menos de 1300, dentro
+    static readonly float[][] Limite = JsonDocument.Parse(File.ReadAllText("data/ciudad_1a1.json")).RootElement.GetProperty("limite").EnumerateArray().Select(q => new[] { q[0].GetSingle(), q[1].GetSingle() }).ToArray();
+    static float Borde(float este, float norte)
+    {
+        float g = MathF.Atan2(norte, -este) * 180 / MathF.PI; int i = 1; while (i < Limite.Length - 1 && Limite[i][0] < g) i++;
+        float r = Limite[i - 1][1] + (Limite[i][1] - Limite[i - 1][1]) * Math.Clamp((g - Limite[i - 1][0]) / (Limite[i][0] - Limite[i - 1][0]), 0, 1); return MathF.Sqrt(este * este + norte * norte) - r + 1300;
     }
     // radio de copa y alto de un modelo del juego
     static Vector2 Bulto(Juego j, string pmd)
@@ -217,7 +249,7 @@ class CiudadReal
         var uso = File.ReadAllBytes(Path.Combine(dir, "suelos_uso.bin"));      // suelo de cada cuadro (scripts/replica/suelos_uso.py)
         using var r = new BinaryReader(File.OpenRead(Path.Combine(dir, "terreno.bin"))); int nl = r.ReadInt32(), ny = r.ReadInt32(), nx = r.ReadInt32(); float x0 = r.ReadSingle(), y0 = r.ReadSingle(); var Z = new float[ny, nx]; for (int j = 0; j < ny; j++) for (int i = 0; i < nx; i++) Z[j, i] = r.ReadSingle(); const int F = 9, K = 16;
         // pasado el borde de la ciudad el terreno se hunde: alli sigue el de fuera
-        float A(int j, int i) { j = Math.Clamp(j, 0, ny - 1); i = Math.Clamp(i, 0, nx - 1); float d = new Vector2(x0 + i * 4, y0 + j * 4).Length() - 1302; return Z[j, i] - (d > 0 ? .4f + d * .8f : 0); } Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
+        float A(int j, int i) { j = Math.Clamp(j, 0, ny - 1); i = Math.Clamp(i, 0, nx - 1); float d = Borde(x0 + i * 4, y0 + j * 4) - 1302; return Z[j, i] - (d > 0 ? .4f + d * .8f : 0); } Vector3 V(int j, int i) => Dir(x0 + i * 4, y0 + j * 4) + new Vector3(tx, A(j, i) - baja, tz);
         for (int k = 0; k < nl; k++)
         {
             int j0 = r.ReadInt32(), i0 = r.ReadInt32(); var o = V(j0, i0); var t = TruckLib.ScsMap.Terrain.Add(m, o, o + Dir(0, 63.99f), "ibe_19", 47, 47); t.StepSize = StepSize.Meters4; t.AdaptiveTessellation = false; t.Boundary = false; t.ViewDistance = 950; t.Recalculate(); Vector3 lo = new(1e9f), hi = new(-1e9f);

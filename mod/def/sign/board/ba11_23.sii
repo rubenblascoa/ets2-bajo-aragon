@@ -89,7 +89,7 @@ sign_template_text : _nameless.ba11.1704 {
 }
 
 sign_template_text : _nameless.ba11.1705 {
- text: "Calanda"
+ text: "Alca\xc3\xb1iz"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -110,7 +110,7 @@ sign_template_text : _nameless.ba11.1705 {
 }
 
 sign_template_text : _nameless.ba11.1706 {
- text: "Teruel"
+ text: "Zaragoza"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -135,14 +135,14 @@ sign_template_image : _nameless.ba11.1707 {
  image_idx: 0
  color: 0
  opacity: 1
- hflip: true
+ hflip: false
  vflip: false
  image_overridable: false
  id: 1007
  area_name: ""
  area_idx: nil
- coords_l: &3f23d70a
- coords_r: &3f9eb852
+ coords_l: &40000000
+ coords_r: &40266666
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
  z_order: 7
@@ -156,8 +156,8 @@ sign_template_frame : _nameless.ba11.1708 {
  id: 1008
  area_name: ""
  area_idx: nil
- coords_l: &3e3851ec
- coords_r: &3f9c28f6
+ coords_l: &40033333
+ coords_r: &4045c28f
  coords_t: &3f970a3d
  coords_b: &3f5eb852
  z_order: 8
@@ -177,8 +177,8 @@ sign_template_text : _nameless.ba11.1709 {
  id: 1009
  area_name: ""
  area_idx: nil
- coords_l: &3e3851ec
- coords_r: &3f9c28f6
+ coords_l: &40033333
+ coords_r: &4045c28f
  coords_t: &3f970a3d
  coords_b: &3f5eb852
  z_order: 9

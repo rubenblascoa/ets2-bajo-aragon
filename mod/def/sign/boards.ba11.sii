@@ -128,8 +128,4 @@ sign_board_def : sign_board.ba11_31 {
  path: "/def/sign/board/ba11_31.sii"
 }
 
-sign_board_def : sign_board.ba11_32 {
- path: "/def/sign/board/ba11_32.sii"
-}
-
 }

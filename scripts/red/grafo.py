@@ -9,7 +9,7 @@ import numpy as np
 sys.path[:0] = ["scripts/datos"]
 from tramos_geo import plano
 
-VENTANA = (-50900, 46000, -47000, 50300)           # x0, z0, x1, z1: termino de Alcañiz y enlace con Zaragoza
+VENTANA = (-51950, 46000, -47000, 50300)           # x0, z0, x1, z1: termino de Alcañiz y enlace con Zaragoza
 # Carreteras de la v0.1. Lo que no entra, con su motivo, en docs/carreteras.md
 REFS = "N-232 N-232a N-211 N-211a N-420 A-1415 TE-35 TE-V-7033 TE-V-7032 A-2405 A-1409 A-1408 A-1410 A-2407 TE-V-1336".split()
 NOMBRES = ["Avenida Aragón", "Avenida Galán Bergua", "Ronda Belchite", "Ronda de Caspe", "Camino de la Vía", "Camino San Antonio"]

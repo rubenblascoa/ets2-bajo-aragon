@@ -4,6 +4,7 @@ Estructura: ConverterPIX (structs/pmc.h), comprobada con los del juego (`ba11 pm
 Uso: python scripts/replica/choque.py   (despues de fabrica.py, suelo_real.py, arboles.py y red_ciudad.py). Las cajas que pisan un carril se quitan; sale con 1 si son mas del 1,5 %."""
 import json, os, struct, sys
 import numpy as np
+sys.path[:0] = ["scripts/datos"]; from tramos_geo import rad_l
 from scipy.spatial import cKDTree
 DEFAULT = 0x1573c3e700                                               # token de "default", leido en los archivos del juego
 def caja(k, c, dx, dy, l, h, g):
@@ -29,15 +30,15 @@ def main():
     for a in json.load(open("salida/replica/arboles.json"))["arboles"]: j = np.round((np.array(a[:2])-X0)/4).astype(int); L.append([a[0], a[1], float(Z[j[1], j[0]])+2, 1., 0., .5, 6., .5])
     q, h = carriles(); K = cKDTree(q); G, mal, n = {}, [], 0
     for x, y, z, dx, dy, l, al, g in L:
-        if np.hypot(x, y) > 1290: continue
+        if rad_l((x, y)) > 1290: continue
         k = np.array(K.query_ball_point([x, y], l/2+1.5), int)
         if len(k):
             u = (q[k]-(x, y))@np.array([dx, dy]); v = abs((q[k]-(x, y))@np.array([-dy, dx]))
             if ((abs(u) < l/2+.3) & (v < g/2+.55) & (h[k] < z+al/2) & (h[k]+3 > z-al/2)).any(): mal.append((round(x, 1), round(y, 1))); continue      # esquina metida en un callejon: sin choque, para que nadie se quede atascado
-        G.setdefault((int((x+1408)//64), int((y+1408)//64)), []).append((x, y, z, dx, dy, l, al, g)); n += 1
+        G.setdefault((int((x+2688)//64), int((y+1408)//64)), []).append((x, y, z, dx, dy, l, al, g)); n += 1
     os.makedirs("salida/replica/choque", exist_ok=True); [os.remove(f"salida/replica/choque/{f}") for f in os.listdir("salida/replica/choque")]; S = []
     for (i, j), C in sorted(G.items()):
-        t = f"ch_{i:02d}{j:02d}"; o = i*64-1376, j*64-1376, float(np.median([c[2] for c in C])); S.append(dict(t=t, x=o[0], y=o[1], z=o[2], r=round(max(np.hypot(c[0]-o[0], c[1]-o[1])+c[5]/2 for c in C), 1)))
+        t = f"ch_{i:02d}{j:02d}"; o = i*64-2656, j*64-1376, float(np.median([c[2] for c in C])); S.append(dict(t=t, x=o[0], y=o[1], z=o[2], r=round(max(np.hypot(c[0]-o[0], c[1]-o[1])+c[5]/2 for c in C), 1)))
         open(f"salida/replica/choque/{t}.pmc", "wb").write(pmc([((x-o[0], y-o[1], z-o[2]), dx, dy, l, al, g) for x, y, z, dx, dy, l, al, g in C]))
     json.dump(S, open("salida/replica/choque.json", "w")); print(f"{len(S)} cuadros de 64 m con {n} cajas de choque (el que mas, {max(map(len, G.values()))}); quitadas por pisar un carril: {len(mal)}", mal[:8]); return len(mal) > .015*n
 if __name__ == "__main__": sys.exit(bool(main()))

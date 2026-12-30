@@ -5,20 +5,35 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 sys.path[:0] = ["scripts/datos"]; from geo import utm
 Image.MAX_IMAGE_PIXELS = None
-O = np.array([741000., 4548300.]); X0, L = np.array([739600., 4546900.])-O, 3000.
+O = np.array([741000., 4548300.]); X0, LX, LY = np.array([738592., 4546900.])-O, 4008, 3000      # el oeste, hasta pasar la segunda rotonda de la avenida Zaragoza
+from tramos_geo import rad_l as rad
 def ll(la, lo): return np.array(utm(la, lo))-O
 J = lambda f: json.load(open(f, encoding="utf-8"))["elements"]
 # --- suelo y foto -----------------------------------------------------------------------------------
-_m = nd.gaussian_filter(np.array(Image.open("data/grande/ign/mdt05_alcaniz.tif")).astype(float), 1.4)      # el dato va en metros enteros
+_m = nd.gaussian_filter(np.array(Image.open("data/grande/ign/mdt05_alcaniz_w.tif")).astype(float), 1.4)      # el dato va en metros enteros
 _niv = np.load("salida/replica/nivel.npy") if os.path.exists("salida/replica/nivel.npy") else None      # terreno allanado bajo las calles (nivelar.py)
 def alt(p):
-    p = np.asarray(p, float); c = (p[..., 0]+O[0]-739400)/5-.5; r = (4550100-p[..., 1]-O[1])/5-.5
+    p = np.asarray(p, float); c = (p[..., 0]+O[0]-738392)/5-.5; r = (4550100-p[..., 1]-O[1])/5-.5
     z = nd.map_coordinates(_m, [r.ravel(), c.ravel()], order=1, mode="nearest").reshape(c.shape)
     return z if _niv is None else z+nd.map_coordinates(_niv, [((p[..., 1]-X0[1])/4).ravel(), ((p[..., 0]-X0[0])/4).ravel()], order=1, mode="nearest").reshape(c.shape)
 def foto(n):
     F = Image.new("RGB", (2*n, 2*n)); [F.paste(Image.open(f"data/grande/pnoa/{i}{j}.jpg").resize((n, n), Image.BOX), (i*n, (1-j)*n)) for i in (0, 1) for j in (0, 1)]
-    return np.array(F)[::-1]                                       # fila 0 = sur
-F1 = foto(1500).astype(np.float32)/255                              # 1 m por pixel
+    W = round(n*1008/1500); G = Image.new("RGB", (W+2*n, 2*n)); G.paste(F, (W, 0)); [G.paste(Image.open(f"data/grande/pnoa/w{j}.jpg").resize((W, n), Image.BOX), (0, (1-j)*n)) for j in (0, 1)]
+    return np.array(G)[::-1]                                       # fila 0 = sur
+def guardado(n, hacer, *fuentes):
+    """Mapa grande guardado en disco y compartido por todos los procesos: asi no hay una copia en la memoria de cada uno. Se rehace si cambia lo que lo produce."""
+    import hashlib, glob
+    k = hashlib.md5("".join(f"{f}{os.stat(f).st_size}{os.stat(f).st_mtime_ns}" for f in fuentes).encode()).hexdigest()[:10]; f = f"salida/replica/{n}_{k}.npy"
+    if not os.path.exists(f):
+        t = f"{f}.{os.getpid()}.npy"; np.save(t, hacer())
+        try: os.replace(t, f)
+        except PermissionError: os.remove(t)                         # otro proceso lo ha hecho a la vez
+        for v in glob.glob(f"salida/replica/{n}_*.npy"):
+            if os.path.abspath(v) != os.path.abspath(f) and v.count(".") == 1:
+                try: os.remove(v)
+                except PermissionError: pass
+    return np.asarray(np.load(f, mmap_mode="r"))
+F1 = guardado("foto1", lambda: foto(1500).astype(np.float32)/255, __file__, *[f"data/grande/pnoa/{n}.jpg" for n in ("00", "01", "10", "11", "w0", "w1")])                              # 1 m por pixel
 def px(p, r=1.): return ((np.asarray(p)-X0)/r).astype(int)
 # --- edificios --------------------------------------------------------------------------------------
 E = json.load(open("salida/replica_edificios.json"))
@@ -53,17 +68,23 @@ TOROS = "1687801YL4418F"
 ALTO = {"1687801YL4418F": 6.5, "1086604YL4418E": 24.}               # el Catastro dice "1 planta": alto estimado a ojo por la foto
 ERRATAS = {"0589811YL4408N": 2}                                     # el Catastro dice 22 plantas en 36 m2 de 1940: errata, por comprobar
 B, _d = [], None
-_im = Image.new("1", (6000, 6000)); _dr = ImageDraw.Draw(_im)
+def sobra(r, c):
+    global _so
+    if _so is None: import gasolineras; _so = gasolineras.sobra
+    return _so(r, c)
+_so = None
+_im = Image.new("1", (2*LX, 2*LY)); _dr = ImageDraw.Draw(_im)
 for r, e in E.items():
     for c in e["cuerpos"]:
         q = [limpia(p) for p in c["p"]]
-        if len(q[0]) < 3 or np.any(q[0] < X0+3) or np.any(q[0] > X0+L-3): continue
+        if len(q[0]) > 2 and sobra(r, q[0].mean(0)): continue
+        if len(q[0]) < 3 or np.any(q[0] < X0+3) or np.any(q[0] > X0+(LX-3, LY-3)): continue
         B.append((r, e, ERRATAS.get(r, c["n"]), q))
         _dr.polygon([tuple(v) for v in (q[0]-X0)*2], fill=1)
         for a in q[1:]:
             if len(a) > 2: _dr.polygon([tuple(v) for v in (a-X0)*2], fill=0)
-EDI = np.array(_im); DE = nd.distance_transform_edt(~EDI)/2          # medio metro por pixel; distancia al edificio mas cercano
-def hay(p): i, j = px(p, .5); return EDI[min(max(j, 0), 5999), min(max(i, 0), 5999)]
+EDI = guardado("edi", lambda: np.array(_im), __file__, "salida/replica_edificios.json", "scripts/replica/gasolineras.py"); DE = guardado("de", lambda: (nd.distance_transform_edt(~EDI)/2).astype(np.float32), __file__, "salida/replica_edificios.json", "scripts/replica/gasolineras.py")          # medio metro por pixel; distancia al edificio mas cercano
+def hay(p): i, j = px(p, .5); return EDI[min(max(j, 0), 2*LY-1), min(max(i, 0), 2*LX-1)]
 
 class Malla:
     def __init__(s): s.t, s.n, s.u, s.k, s.c, s.c2, s.c3, s.d = ([] for _ in range(8))
@@ -173,7 +194,7 @@ for e in J("data/osm/alcaniz_vias.json"):
 def tira(p, paso=2.):
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; k = max(2, int(s[-1]/paso)+1); q = np.linspace(0, s[-1], k); return np.stack([np.interp(q, s, p[:, 0]), np.interp(q, s, p[:, 1])], 1), q
 for v in VIAS:
-    q, s = tira(v["p"]); g = np.gradient(q, axis=0); g /= np.hypot(*g.T)[:, None]+1e-9; i, j = np.clip(px(q, .5), 0, 5999).T
+    q, s = tira(v["p"]); g = np.gradient(q, axis=0); g /= np.hypot(*g.T)[:, None]+1e-9; i, j = np.clip(px(q, .5), 0, (2*LX-1, 2*LY-1)).T
     libre = nd.minimum_filter1d(DE[j, i], 5); v.update(q=q, s=s, g=g, nn=np.stack([-g[:, 1], g[:, 0]], 1), m=nd.gaussian_filter1d(np.clip(np.maximum(np.minimum(v["w"]/2, libre-.9), np.minimum(v["w"]/2*(1 if v["rot"] or v["hw"] == "track" else ANCHA), libre-1.5)), 1.2 if v["w"] else 0, 9), 2) if len(q) > 3 else np.full(len(q), v["w"]/2))
 ANCHOS = {v["id"]: 2*float(np.percentile(v["m"], 30)) for v in VIAS if v["w"]}      # ancho que queda de verdad en cada calle
 NOD = [(ll(e["lat"], e["lon"]), e["tags"]) for e in J("data/osm/inv_nodos.json") if e["tags"].get("highway") in ("crossing", "stop", "give_way")]
@@ -182,18 +203,18 @@ PAL = np.array([(0, 0, 0), (.225, .228, .235), (.60, .55, .49), (.42, .41, .39),
 AGUA = [np.array([ll(g["lat"], g["lon"]) for g in e["geometry"]]) for e in (lambda d: d.get("elements", d) if isinstance(d, dict) else d)(json.load(open("data/grande/osm/inv_lineas.json", encoding="utf-8"))) if e.get("tags", {}).get("natural") == "water" and "geometry" in e]
 _g2 = lambda d: d.get("elements", d) if isinstance(d, dict) else d
 PISTAS = [(np.array([ll(g["lat"], g["lon"]) for g in z["geometry"]]), z["tags"]) for z in _g2(json.load(open("data/grande/osm/inv_zonas.json", encoding="utf-8"))) if z.get("tags", {}).get("leisure") in ("pitch", "swimming_pool") and len(z.get("geometry") or []) > 3]
-_urb = nd.gaussian_filter((nd.distance_transform_edt(DE < 22)/2 > 13).astype(np.float32), 2)       # manzanas y sus huecos, sin salir al campo
+_urb = guardado("urb", lambda: nd.gaussian_filter((nd.distance_transform_edt(DE < 22)/2 > 13).astype(np.float32), 2), __file__, "salida/replica_edificios.json", "scripts/replica/gasolineras.py")       # manzanas y sus huecos, sin salir al campo
 def suelo(c, r, res):
     """Plano de materiales de un cuadrado de lado 2r a `res` metros por pixel."""
     n = int(2*r/res); o = np.asarray(c, float)-r; im = Image.new("L", (n, n)); D = ImageDraw.Draw(im); P = lambda p: [tuple(v) for v in ((np.asarray(p)-o)/res)]
-    y, x = np.mgrid[0:n, 0:n]; i, j = [np.clip(((k+.5)*res+o[a]-X0[a]), 0, 2999).astype(int) for a, k in ((0, x), (1, y))]
+    y, x = np.mgrid[0:n, 0:n]; i, j = [np.clip(((k+.5)*res+o[a]-X0[a]), 0, (LX, LY)[a]-1).astype(int) for a, k in ((0, x), (1, y))]
     verde = nd.gaussian_filter((F1[..., 1] > F1[..., 0]*1.02) & (F1.mean(2) < .55), 1.6, output=np.float32)
     f = lambda A, k: nd.zoom(A, 1) if k is None else nd.map_coordinates(A, [((np.arange(n)+.5)*res+o[1]-X0[1])[:, None].repeat(n, 1)/k-.5, ((np.arange(n)+.5)*res+o[0]-X0[0])[None].repeat(n, 0)/k-.5], order=1, mode="nearest", output=np.float32)
     base = np.where(f(verde, 1.) > .5, 5, np.where(f(_urb, .5) > .5, 2, 0)).astype(np.uint8); im = Image.fromarray(base); D = ImageDraw.Draw(im)
     for a in AGUA:
         if np.all(a.max(0) > o) and np.all(a.min(0) < o+2*r) and len(a) > 2: D.polygon(P(a), fill=6)
     for a, t in PISTAS:                                              # pistas y piscinas; el color, el de la foto
-        if not (np.all(a.max(0) > o-20) and np.all(a.min(0) < o+2*r+20)) or np.any(np.abs(a) > 1300) or t.get("sport") == "bullfighting": continue
+        if not (np.all(a.max(0) > o-20) and np.all(a.min(0) < o+2*r+20)) or np.any(rad(a) > 1300) or t.get("sport") == "bullfighting": continue
         if t["leisure"] == "swimming_pool": D.polygon(P(a), fill=6); continue
         I_ = px(a); m = F1[I_[:, 1].min():I_[:, 1].max()+1, I_[:, 0].min():I_[:, 0].max()+1].mean((0, 1)); ver = m[1] > m[0]; q = P(np.r_[a, a[:2]])
         if ver and abs(area(a)) > 3000: D.line(q, fill=8, width=int(16/res), joint="curve")          # la pista de atletismo rodea al campo

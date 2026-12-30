@@ -1,6 +1,6 @@
 """Texturas propias de los edificios de Alcañiz (dibujadas aqui, sin fotos ni archivos de nadie). -> mod/model/ba11/*.dds, .tobj y .mat
 Uso: python scripts/replica/texturas.py"""
-import os, struct, numpy as np
+import os, struct, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 D = "mod/model/ba11"; rng = np.random.default_rng(11)
@@ -39,6 +39,29 @@ def mat(n, efecto="eut2.dif.spec.rfx", spec=.02, brillo=8, tex=None):
 	}}
 }}
 ''')
+def scs(n, efecto, tex, spec=1., brillo=65, refl=0., mas=""):
+    """Material que usa las texturas del propio juego por su ruta (decision 031): efectos, brillos y nombres, los de los edificios de SCS (ba11 materiales)."""
+    T = "".join(f'''	texture : "texture_{k}" {{
+		source : "{v}"
+{"		mip_filter : none" + chr(10) + "".join(f"		{q}_address : clamp" + chr(10) for q in "uvw") if k == "reflection" else "		sampler : default" + chr(10)}	}}
+''' for k, v in tex.items())
+    open(f"{D}/{n}.mat", "w", newline="\n").write(f'''effect : "{efecto}" {{
+	additional_ambient : 0.000000
+	diffuse : {{ 1.000000 , 1.000000 , 1.000000 }}
+{mas or f"	reflection : {refl:.6f}" + chr(10)}	shininess : {brillo:.6f}
+	specular : {{ {spec:.6f} , {spec:.6f} , {spec:.6f} }}
+{T}}}
+''')
+def materiales_scs():
+    t, e = "/material/tiled/", "/material/special/"; tres = "eut2.dif.spec.mult.dif.spec.iamod.dif.spec"; I = {"iamod": t+"iamod_building_01.tobj"}
+    scs("muro", tres+".tsnmapuv.rfx", {"base": t+"plaster_gs_01.tobj", **I, "mult": t+"plaster_over_01.tobj", "nmap": t+"plaster_gs_01_nrm.tobj"})
+    scs("chapa", tres+".tsnmapuv.rfx", {"base": t+"metal_gs_01.tobj", **I, "mult": t+"metal_over_01.tobj", "nmap": t+"metal_gs_01_nrm.tobj"}, refl=.1)
+    scs("sillar", tres+".rfx", {"base": "/model/ba11/piedra.tobj", **I, "mult": t+"plaster_over_01.tobj"}, .05); scs("tejado", tres+".rfx", {"base": "/model/ba11/teja.tobj", **I, "mult": t+"roof_over_01.tobj"}, .05)
+    scs("maderas", "eut2.dif.spec.tsnmapuv.rfx", {"base": e+"shutters_doors_01.tobj", "nmap": e+"shutters_doors_01_nrm.tobj"}); scs("puertas", "eut2.dif.spec.rfx", {"base": e+"doors_00.tobj"}, .3)
+    scs("clima", "eut2.dif.spec.tsnmapuv.rfx", {"base": e+"electro_00.tobj", "nmap": e+"electro_00_nrm.tobj"}); scs("persiana", "eut2.dif.spec.rfx", {"base": e+"blinds_01.tobj"}, .2)
+    scs("baranda", "eut2.dif.spec.a.rfx", {"base": t+"balcony_railing_ibe.tobj"}, 0., 4); scs("toldo", "eut2.dif.spec.a.rfx", {"base": e+"awning_01.tobj"}, .1)
+    scs("marcos", "eut2.dif.spec.decal.over.rfx", {"base": e+"window_frames_01.tobj"}, 0., 4, mas="	reflection : 0.000000\n	queue_bias : 0\n"); scs("cables", "eut2.dif.spec.decal.over.rfx", {"base": t+"wires_01.tobj"}, .08, 60, mas="	reflection : 0.000000\n	queue_bias : 0\n")
+    v = e+"window_interior_01.tobj"; scs("vidrio", "eut2.window.day.rfx", {"base": v, "lightmap": v, "reflection": "/material/environment/building_reflection/building_ref.tobj"}, .258545, mas="	fresnel : { 0.200000 , 0.900000 }\n")
 def rgb(g, tono=(1, 1, 1)): return np.clip(np.dstack([g*t for t in tono])*255, 0, 255)
 # --- lisas: gris claro; el color lo pone cada edificio en sus vertices
 def enlucido(): return rgb(np.clip(.86+.018*nube(512, 512, 14)+.016*nube(512, 512, 2)+.012*nube(512, 512, .7), 0, 1))
@@ -109,6 +132,11 @@ def cesped(): n = 512; g = .36+.03*nube(n, n, 30)+.035*nube(n, n, 4)+.05*nube(n,
 def rio(): n = 512; g = .30+.02*nube(n, n, 40)+.02*nube(n, n, 9)+.012*nube(n, n, 2); return rgb(np.clip(g, .1, .6), (.80, 1.0, .82))
 if __name__ == "__main__":
     os.makedirs(D, exist_ok=True)
+    materiales_scs()
+    if "solo-mat" in __import__("sys").argv: raise SystemExit
+    sys.path[:0] = ["scripts/replica"]; from tiendas import lamina as rotulo
+    f = rotulo; dds("rotulo", f()); mat("rotulo", spec=.1, brillo=30)
+    if "solo-rotulos" in sys.argv: raise SystemExit
     for f in (enlucido, piedra, teja, huecos, barandilla, lejos, asfalto, acera, adoquin, cesped, rio): dds(f.__name__, f())
     for n in ("enlucido", "piedra", "teja", "lejos", "asfalto", "acera", "adoquin", "cesped"): mat(n)
     mat("rio", spec=.55, brillo=90); mat("huecos", spec=.25, brillo=60); mat("barandilla", "eut2.dif.spec.a.rfx", .1, 30)

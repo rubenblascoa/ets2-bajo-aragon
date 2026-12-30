@@ -5,7 +5,7 @@ sign_board_template : _nameless.ba11.0e00 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 13
+ items: 12
  items[0]: _nameless.ba11.0e01
  items[1]: _nameless.ba11.0e02
  items[2]: _nameless.ba11.0e03
@@ -18,7 +18,6 @@ sign_board_template : _nameless.ba11.0e00 {
  items[9]: _nameless.ba11.0e0a
  items[10]: _nameless.ba11.0e0b
  items[11]: _nameless.ba11.0e0c
- items[12]: _nameless.ba11.0e0d
  dynamic_attributes: 0
 }
 
@@ -80,14 +79,14 @@ sign_template_image : _nameless.ba11.0e04 {
  image_idx: 0
  color: 0
  opacity: 1
- hflip: false
+ hflip: true
  vflip: false
  image_overridable: false
  id: 1004
  area_name: ""
  area_idx: nil
- coords_l: &40000000
- coords_r: &40266666
+ coords_l: &3f23d70a
+ coords_r: &3f9eb852
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
  z_order: 4
@@ -101,16 +100,16 @@ sign_template_frame : _nameless.ba11.0e05 {
  id: 1005
  area_name: ""
  area_idx: nil
- coords_l: &40080000
- coords_r: &4040f5c3
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
+ coords_l: &3e3851ec
+ coords_r: &3f9c28f6
+ coords_t: &3fae147b
+ coords_b: &3f866666
  z_order: 5
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.0e06 {
- text: "N-232"
+ text: "N-232a"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e8a3d71
  text_halign: center
@@ -122,18 +121,18 @@ sign_template_text : _nameless.ba11.0e06 {
  id: 1006
  area_name: ""
  area_idx: nil
- coords_l: &40080000
- coords_r: &4040f5c3
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
+ coords_l: &3e3851ec
+ coords_r: &3f9c28f6
+ coords_t: &3fae147b
+ coords_b: &3f866666
  z_order: 6
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.0e07 {
- text: "Castell\xc3\xb3n"
+ text: "Alca\xc3\xb1iz"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e6fbefc
+ font_size: &3e9cbc15
  text_halign: center
  text_valign: center
  font_color: 0
@@ -143,70 +142,49 @@ sign_template_text : _nameless.ba11.0e07 {
  id: 1007
  area_name: ""
  area_idx: nil
- coords_l: &3ffd70a4
- coords_r: &404a3d71
- coords_t: &3f95c28f
- coords_b: &3f51eb85
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
+ coords_t: &3f7d70a4
+ coords_b: &3f23d70a
  z_order: 7
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.0e08 {
- text: "Zaragoza"
- font_face: "/font/sign/es_sr.font"
- font_size: &3e86db6e
- text_halign: center
- text_valign: center
- font_color: 0
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
+sign_template_image : _nameless.ba11.0e08 {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
  id: 1008
  area_name: ""
  area_idx: nil
- coords_l: &3ffd70a4
- coords_r: &404a3d71
- coords_t: &3f4f5c29
- coords_b: &3eeb851f
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
  z_order: 8
  tag: ""
 }
 
-sign_template_image : _nameless.ba11.0e09 {
- atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
- image_idx: 0
- color: 0
+sign_template_frame : _nameless.ba11.0e09 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
  opacity: 1
- hflip: true
- vflip: false
- image_overridable: false
  id: 1009
  area_name: ""
  area_idx: nil
- coords_l: &3f23d70a
- coords_r: &3f9eb852
- coords_t: &3ffd70a4
- coords_b: &3fcb851f
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
  z_order: 9
  tag: ""
 }
 
-sign_template_frame : _nameless.ba11.0e0a {
- frame_path: "/def/sign/frame/frame_red_es.sii"
- color: 16777215
- opacity: 1
- id: 1010
- area_name: ""
- area_idx: nil
- coords_l: &3e828f5c
- coords_r: &3f928f5c
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
- z_order: 10
- tag: ""
-}
-
-sign_template_text : _nameless.ba11.0e0b {
+sign_template_text : _nameless.ba11.0e0a {
  text: "N-211"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e8a3d71
@@ -216,19 +194,40 @@ sign_template_text : _nameless.ba11.0e0b {
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
+ id: 1010
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
+ z_order: 10
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0e0b {
+ text: "Caspe"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
  id: 1011
  area_name: ""
  area_idx: nil
- coords_l: &3e828f5c
- coords_r: &3f928f5c
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &4065c28f
+ coords_b: &404f5c29
  z_order: 11
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.0e0c {
- text: "Caspe"
+ text: "Lleida"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -240,32 +239,11 @@ sign_template_text : _nameless.ba11.0e0c {
  id: 1012
  area_name: ""
  area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
- coords_t: &3f95c28f
- coords_b: &3f51eb85
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &404eb852
+ coords_b: &403851ec
  z_order: 12
- tag: ""
-}
-
-sign_template_text : _nameless.ba11.0e0d {
- text: "Lleida"
- font_face: "/font/sign/es_sr.font"
- font_size: &3ea3d70a
- text_halign: center
- text_valign: center
- font_color: 0
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
- id: 1013
- area_name: ""
- area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
- coords_t: &3f4f5c29
- coords_b: &3eeb851f
- z_order: 13
  tag: ""
 }
 

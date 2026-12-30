@@ -47,7 +47,7 @@ sign_template_frame : _nameless.ba11.1e02 {
 }
 
 sign_template_text : _nameless.ba11.1e03 {
- text: "N-232"
+ text: "N-211"
  font_face: "/font/sign/es_sr.font"
  font_size: &3f000000
  text_halign: center
@@ -68,7 +68,7 @@ sign_template_text : _nameless.ba11.1e03 {
 }
 
 sign_template_text : _nameless.ba11.1e04 {
- text: "Zaragoza"
+ text: "Alca\xc3\xb1iz"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: left
@@ -89,7 +89,7 @@ sign_template_text : _nameless.ba11.1e04 {
 }
 
 sign_template_text : _nameless.ba11.1e05 {
- text: "104"
+ text: "6"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right
@@ -110,7 +110,7 @@ sign_template_text : _nameless.ba11.1e05 {
 }
 
 sign_template_text : _nameless.ba11.1e06 {
- text: "Teruel"
+ text: "Zaragoza"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: left
@@ -131,7 +131,7 @@ sign_template_text : _nameless.ba11.1e06 {
 }
 
 sign_template_text : _nameless.ba11.1e07 {
- text: "153"
+ text: "104"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right

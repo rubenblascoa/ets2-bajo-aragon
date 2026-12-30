@@ -5,7 +5,7 @@ sign_board_template : _nameless.ba11.0100 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 17
+ items: 18
  items[0]: _nameless.ba11.0101
  items[1]: _nameless.ba11.0102
  items[2]: _nameless.ba11.0103
@@ -23,6 +23,7 @@ sign_board_template : _nameless.ba11.0100 {
  items[14]: _nameless.ba11.010f
  items[15]: _nameless.ba11.0110
  items[16]: _nameless.ba11.0111
+ items[17]: _nameless.ba11.0112
  dynamic_attributes: 0
 }
 
@@ -204,8 +205,8 @@ sign_template_frame : _nameless.ba11.010a {
  area_idx: nil
  coords_l: &40033333
  coords_r: &4045c28f
- coords_t: &3fae147b
- coords_b: &3f866666
+ coords_t: &3fc51eb8
+ coords_b: &3f9d70a4
  z_order: 10
  tag: ""
 }
@@ -225,8 +226,8 @@ sign_template_text : _nameless.ba11.010b {
  area_idx: nil
  coords_l: &40033333
  coords_r: &4045c28f
- coords_t: &3fae147b
- coords_b: &3f866666
+ coords_t: &3fc51eb8
+ coords_b: &3f9d70a4
  z_order: 11
  tag: ""
 }
@@ -246,13 +247,34 @@ sign_template_text : _nameless.ba11.010c {
  area_idx: nil
  coords_l: &3ffd70a4
  coords_r: &404a3d71
- coords_t: &3f7d70a4
- coords_b: &3f23d70a
+ coords_t: &3f95c28f
+ coords_b: &3f51eb85
  z_order: 12
  tag: ""
 }
 
-sign_template_image : _nameless.ba11.010d {
+sign_template_text : _nameless.ba11.010d {
+ text: "centro ciudad"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e25fa60
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1013
+ area_name: ""
+ area_idx: nil
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
+ coords_t: &3f4f5c29
+ coords_b: &3eeb851f
+ z_order: 13
+ tag: ""
+}
+
+sign_template_image : _nameless.ba11.010e {
  atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
  image_idx: 0
  color: 0
@@ -260,42 +282,21 @@ sign_template_image : _nameless.ba11.010d {
  hflip: true
  vflip: false
  image_overridable: false
- id: 1013
+ id: 1014
  area_name: ""
  area_idx: nil
  coords_l: &3f23d70a
  coords_r: &3f9eb852
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
- z_order: 13
- tag: ""
-}
-
-sign_template_frame : _nameless.ba11.010e {
- frame_path: "/def/sign/frame/frame_red_es.sii"
- color: 16777215
- opacity: 1
- id: 1014
- area_name: ""
- area_idx: nil
- coords_l: &3e828f5c
- coords_r: &3f928f5c
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
  z_order: 14
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.010f {
- text: "N-211"
- font_face: "/font/sign/es_sr.font"
- font_size: &3e8a3d71
- text_halign: center
- text_valign: center
- font_color: 16777215
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
+sign_template_frame : _nameless.ba11.010f {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
  id: 1015
  area_name: ""
  area_idx: nil
@@ -308,30 +309,30 @@ sign_template_text : _nameless.ba11.010f {
 }
 
 sign_template_text : _nameless.ba11.0110 {
- text: "Calanda"
+ text: "N-211"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e9cbc15
+ font_size: &3e8a3d71
  text_halign: center
  text_valign: center
- font_color: 0
+ font_color: 16777215
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
  id: 1016
  area_name: ""
  area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
- coords_t: &3f95c28f
- coords_b: &3f51eb85
+ coords_l: &3e828f5c
+ coords_r: &3f928f5c
+ coords_t: &3fc51eb8
+ coords_b: &3f9d70a4
  z_order: 16
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.0111 {
- text: "Teruel"
+ text: "Calanda"
  font_face: "/font/sign/es_sr.font"
- font_size: &3ea3d70a
+ font_size: &3e9cbc15
  text_halign: center
  text_valign: center
  font_color: 0
@@ -343,9 +344,30 @@ sign_template_text : _nameless.ba11.0111 {
  area_idx: nil
  coords_l: &3dcccccd
  coords_r: &3fa66666
+ coords_t: &3f95c28f
+ coords_b: &3f51eb85
+ z_order: 17
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.0112 {
+ text: "Teruel"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1018
+ area_name: ""
+ area_idx: nil
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
  coords_t: &3f4f5c29
  coords_b: &3eeb851f
- z_order: 17
+ z_order: 18
  tag: ""
 }
 

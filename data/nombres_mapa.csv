@@ -1,7 +1,7 @@
 nombre;rotulo;tipo;sitio
 Las Horcas;Pol.|Las|Horcas;zona;pieza:las_horcas
-La Estación;Pol. La|Estación;zona;pieza:poligono_norte
-Entrada oeste;Entrada|OESTE;entrada;pieza:acceso_oeste
+La Estación;Pol. La|Estación;zona;41.0540,-0.1560
+Entrada oeste;Entrada|OESTE;entrada;salida:s_zaragoza
 Entrada este;Entrada|ESTE;entrada;pieza:acceso_este
 Entrada norte;Entrada|NORTE;entrada;salida:s_caspe
 Entrada sur;Entrada|SUR;entrada;salida:s_a1409

@@ -10,7 +10,7 @@ for _ in range(n):
 assert o == len(b); P = np.concatenate(P); A = np.array(json.load(open("salida/paisaje.json"))["agua"]); s = np.arange(7)/7
 E = np.concatenate([A[i]+(A[i+1]-A[i])*s[:, None] for i in range(len(A)-1)]); E[:, 1] = np.repeat(A[1:, 1], 7)
 sys.path[:0] = ["scripts/red"]; import ciudad as CI                                 # dentro de la ciudad el fondo es su propio terreno
-E = E[np.hypot(*(E[:, [0, 2]]-CI.ALC).T) > CI.C1+20]
+E = E[CI.rad(E[:, [0, 2]]) > CI.C1+20]
 d, k = cKDTree(P[:, [0, 2]]).query(E[:, [0, 2]], k=3); f = P[k, 1].max(1)-E[:, 1]; salto = A[:-1][np.diff(A[:, 1]) != 0][:, [0, 2]]
 malo = (f > -.3) & (cKDTree(salto).query(E[:, [0, 2]])[0] > 12)      # el salto del azud asoma, como debe
 print(f"rio: {len(f)} puntos del eje; fondo respecto al agua de {f.min():.1f} a {f.max():.1f} m; sin agua {malo.sum()}", [[int(q[0]), int(q[2]), round(float(u), 1)] for q, u in zip(E[malo], f[malo])][::8][:12]); sys.exit(bool(malo.any()))

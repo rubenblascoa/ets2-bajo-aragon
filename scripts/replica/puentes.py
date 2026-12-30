@@ -9,7 +9,7 @@ def _todos():
         t = w["tags"]
         if not t.get("bridge") or t.get("highway") not in COCHES or "geometry" not in w: continue
         q = np.array([e.ll(g["lat"], g["lon"]) for g in w["geometry"]])
-        if np.hypot(*np.diff(q, axis=0).T).sum() > 25 and np.hypot(*q.T).min() < 1290: O[w["id"]] = q
+        if np.hypot(*np.diff(q, axis=0).T).sum() > 25 and e.rad(q).min() < 1290: O[w["id"]] = q
     return O
 PUENTES = _todos()
 def en_via(q):
@@ -18,10 +18,10 @@ def en_via(q):
     def donde(p):
         a, b = q[:-1], q[1:]; v = b-a; t = np.clip(((p-a)*v).sum(1)/np.maximum((v*v).sum(1), 1e-9), 0, 1); d = np.hypot(*(a+v*t[:, None]-p).T); k = int(d.argmin()); return s[k]+t[k]*(s[k+1]-s[k]), d[k]
     for b in PUENTES.values():
-        r = np.hypot(*b.T)
+        r = e.rad(b)
         if r.max() > 1300:                                           # el puente cruza el borde: en el borde, la altura que le toca al tablero
             if r[0] > r[-1]: b = b[::-1]
-            t = np.r_[0, np.cumsum(np.hypot(*np.diff(b, axis=0).T))]; f = np.linspace(0, t[-1], 400); p = np.c_[np.interp(f, t, b[:, 0]), np.interp(f, t, b[:, 1])]; k = int((np.hypot(*p.T) < 1300).sum())-1
+            t = np.r_[0, np.cumsum(np.hypot(*np.diff(b, axis=0).T))]; f = np.linspace(0, t[-1], 400); p = np.c_[np.interp(f, t, b[:, 0]), np.interp(f, t, b[:, 1])]; k = int((e.rad(p) < 1300).sum())-1
             z = e.alt(b[[0, -1]]); A = [donde(p[0]), donde(p[k//2]), donde(p[k])]
             if max(d for _, d in A) > 9: continue
             y = float(z[0]+(z[1]-z[0])*f[k]/t[-1]); o.append((0., A[0][0], y) if A[2][0] < A[0][0] else (A[0][0], float(s[-1]), y)); continue

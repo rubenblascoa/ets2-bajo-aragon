@@ -79,14 +79,14 @@ sign_template_image : _nameless.ba11.0f04 {
  image_idx: 0
  color: 0
  opacity: 1
- hflip: true
+ hflip: false
  vflip: false
  image_overridable: false
  id: 1004
  area_name: ""
  area_idx: nil
- coords_l: &3f23d70a
- coords_r: &3f9eb852
+ coords_l: &40000000
+ coords_r: &40266666
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
  z_order: 4
@@ -100,8 +100,8 @@ sign_template_frame : _nameless.ba11.0f05 {
  id: 1005
  area_name: ""
  area_idx: nil
- coords_l: &3e3851ec
- coords_r: &3f9c28f6
+ coords_l: &40033333
+ coords_r: &4045c28f
  coords_t: &3fae147b
  coords_b: &3f866666
  z_order: 5
@@ -121,8 +121,8 @@ sign_template_text : _nameless.ba11.0f06 {
  id: 1006
  area_name: ""
  area_idx: nil
- coords_l: &3e3851ec
- coords_r: &3f9c28f6
+ coords_l: &40033333
+ coords_r: &4045c28f
  coords_t: &3fae147b
  coords_b: &3f866666
  z_order: 6
@@ -132,7 +132,7 @@ sign_template_text : _nameless.ba11.0f06 {
 sign_template_text : _nameless.ba11.0f07 {
  text: "Alca\xc3\xb1iz"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e9cbc15
+ font_size: &3e9a1f59
  text_halign: center
  text_valign: center
  font_color: 0
@@ -142,8 +142,8 @@ sign_template_text : _nameless.ba11.0f07 {
  id: 1007
  area_name: ""
  area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
  coords_t: &3f7d70a4
  coords_b: &3f23d70a
  z_order: 7
@@ -185,7 +185,7 @@ sign_template_frame : _nameless.ba11.0f09 {
 }
 
 sign_template_text : _nameless.ba11.0f0a {
- text: "N-211"
+ text: "N-232"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e8a3d71
  text_halign: center
@@ -206,7 +206,7 @@ sign_template_text : _nameless.ba11.0f0a {
 }
 
 sign_template_text : _nameless.ba11.0f0b {
- text: "Caspe"
+ text: "Castell\xc3\xb3n"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -227,7 +227,7 @@ sign_template_text : _nameless.ba11.0f0b {
 }
 
 sign_template_text : _nameless.ba11.0f0c {
- text: "Lleida"
+ text: "Zaragoza"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center

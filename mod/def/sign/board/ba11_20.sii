@@ -67,7 +67,7 @@ sign_template_frame : _nameless.ba11.1403 {
 }
 
 sign_template_text : _nameless.ba11.1404 {
- text: "N-232"
+ text: "N-211"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e8a3d71
  text_halign: center
@@ -88,7 +88,7 @@ sign_template_text : _nameless.ba11.1404 {
 }
 
 sign_template_text : _nameless.ba11.1405 {
- text: "Alca\xc3\xb1iz"
+ text: "Caspe"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -109,7 +109,7 @@ sign_template_text : _nameless.ba11.1405 {
 }
 
 sign_template_text : _nameless.ba11.1406 {
- text: "Castell\xc3\xb3n"
+ text: "Lleida"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -134,14 +134,14 @@ sign_template_image : _nameless.ba11.1407 {
  image_idx: 0
  color: 0
  opacity: 1
- hflip: true
+ hflip: false
  vflip: false
  image_overridable: false
  id: 1007
  area_name: ""
  area_idx: nil
- coords_l: &3f23d70a
- coords_r: &3f9eb852
+ coords_l: &40000000
+ coords_r: &40266666
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
  z_order: 7
@@ -151,7 +151,7 @@ sign_template_image : _nameless.ba11.1407 {
 sign_template_text : _nameless.ba11.1408 {
  text: "Las Horcas"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e5b6db7
+ font_size: &3e57c57c
  text_halign: center
  text_valign: center
  font_color: 0
@@ -161,8 +161,8 @@ sign_template_text : _nameless.ba11.1408 {
  id: 1008
  area_name: ""
  area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
  coords_t: &3f970a3d
  coords_b: &3f547ae1
  z_order: 8

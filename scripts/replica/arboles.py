@@ -18,7 +18,7 @@ def calles():
         for a, b in zip(p, p[1:]): k = max(2, int(np.hypot(*(b-a)))+1); q.append(a+(b-a)*np.linspace(0, 1, k)[:, None]); w += [v["w"]/2]*k
     return np.vstack(q), np.array(w)
 def main(R):
-    Z = np.load("salida/replica/alturas.npy"); P, r, C = e.arboles(); m = np.hypot(*P.T) < R; P, r, C = P[m], r[m], C[m]
+    Z = np.load("salida/replica/alturas.npy"); P, r, C = e.arboles(); m = e.rad(P) < R; P, r, C = P[m], r[m], C[m]
     import monumentos; m = np.hypot(*(P-monumentos.FU).T) > 0; b = P-monumentos.FU; m &= ~((abs(b@monumentos.FD) < 13) & (abs(b@np.array([-monumentos.FD[1], monumentos.FD[0]])) < 2.6)); P, r, C = P[m], r[m], C[m]
     # fuera de la calzada y de las casas; en espesura, una copa cada 4,5 m
     q = np.concatenate([v["q"] for v in e.VIAS if v["hw"] not in ("track", "pedestrian")]); w = np.concatenate([v["m"] for v in e.VIAS if v["hw"] not in ("track", "pedestrian")]); d, i = cKDTree(q).query(P); j = e.px(P, .5)

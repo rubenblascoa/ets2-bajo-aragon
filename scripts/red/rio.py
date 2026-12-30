@@ -5,7 +5,7 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 sys.path[:0] = ["scripts/datos", "scripts/red"]
-from tramos_geo import ALC, C1, plano
+from tramos_geo import ALC, C1, plano, rad
 def _g(la, lo): return plano(la, lo)
 def eje(radio=1700., paso=6.):
     """Eje del rio cada 'paso' metros, de aguas arriba (suroeste) a aguas abajo."""
@@ -39,10 +39,10 @@ def al_fondo(G, alt, ancho=44, paso=2):
     return G+n*gaussian_filter1d(o[i[::-1]].astype(float), 2)[:, None]
 def rio(R):
     """Eje del rio. Dentro de la ciudad, el real; fuera se separa de rotondas, cruces y carreteras que no cruza."""
-    G = eje(); k = np.flatnonzero(np.hypot(*(G-ALC).T) < C1); G = G[k[0]:k[-1]+1]       # al este sale unos metros del circulo y vuelve a entrar
-    import ciudad as CI; d = np.hypot(*(G-ALC).T) < C1; G = np.where(d[:, None], al_fondo(G, CI.alt), G)
+    G = eje(); k = np.flatnonzero(rad(G) < C1); G = G[k[0]:k[-1]+1]       # al este sale unos metros del circulo y vuelve a entrar
+    import ciudad as CI; d = rad(G) < C1; G = np.where(d[:, None], al_fondo(G, CI.alt), G)
     P = np.vstack([ARRIBA, G, ABAJO]); s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; q = np.arange(0, s[-1], 6.); G = np.c_[np.interp(q, s, P[:, 0]), np.interp(q, s, P[:, 1])]
-    L = [np.array(e["eje"], float) for e in R["enlaces"]]; C = [(np.array(p["centro"]), {"R": 62., "G": 80., "E": 80.}.get(p["tipo"][0], 48.)) for p in R["piezas"]]; fuera = np.hypot(*(G-ALC).T) > C1+20; lado = {}
+    L = [np.array(e["eje"], float) for e in R["enlaces"]]; C = [(np.array(p["centro"]), {"R": 62., "G": 80., "E": 80.}.get(p["tipo"][0], 48.)) for p in R["piezas"]]; fuera = rad(G) > C1+20; lado = {}
     for k, x in enumerate(L):
         if len(corte(x, G)) % 2: continue                          # la cruza de verdad: ahi va un puente
         d, j = cKDTree(x).query(G); c = d < 60

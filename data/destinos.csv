@@ -1,11 +1,8 @@
 cruce;hacia;carretera;destinos
 acceso_oeste;tev7033;N-232;Híjar|Zaragoza
-acceso_oeste;poligono_norte;N-232a;Alcañiz
+acceso_oeste;s_zaragoza;N-232a;Alcañiz|centro ciudad
 acceso_oeste;s_n232_oeste;N-232;Castellón|Tarragona
 acceso_oeste;a2405;N-211;Calanda|Teruel
-poligono_norte;acceso_oeste;N-232;Zaragoza|Teruel
-poligono_norte;gasolinera;N-232a;Alcañiz|centro ciudad
-poligono_norte;corte;;polígono industrial
 tev7033;te35;N-232;Híjar|Zaragoza
 tev7033;te35_tev7033;A-2404;Puigmoreno|Valmuel
 tev7033;acceso_oeste;N-232;Alcañiz|Castellón

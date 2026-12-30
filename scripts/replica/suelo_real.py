@@ -5,30 +5,34 @@ Visto en el juego el 2026-12-29: a la izquierda del eje de una loseta el cuadro 
 Uso: python scripts/replica/suelo_real.py x y radio"""
 import sys, json, struct, numpy as np, numba as nb
 from scipy import ndimage as nd
-sys.path[:0] = ["scripts/replica"]; import escena as e; from puentes import PUENTES
+sys.path[:0] = ["scripts/replica"]; import escena as e, gasolineras; from puentes import PUENTES
 MAT = ["asfalto", "acera", "cesped", "adoquin", "enlucido", "rio"]; AS, AC, CE, AD, EN, RI = range(6)
 BORDE_C = 1300.
-N = 3000; ALZA, BORDE = .03, .11                                    # sobre el terreno, y alto del bordillo
+NX, NY = e.LX, e.LY; ALZA, BORDE = .03, .11                                    # sobre el terreno, y alto del bordillo
 @nb.njit(cache=True)
 def tramos(D, Q, W, x0, y0, tope):
     """D = min(D, distancia al tramo - medio ancho)."""
-    n = D.shape[0]
+    ny, nx = D.shape
     for i in range(len(Q)-1):
         ax, ay, bx, by = Q[i, 0]-x0, Q[i, 1]-y0, Q[i+1, 0]-x0, Q[i+1, 1]-y0; r = max(W[i], W[i+1])+tope; dx, dy = bx-ax, by-ay; L = dx*dx+dy*dy+1e-9
-        for y in range(max(0, int(min(ay, by)-r)), min(n, int(max(ay, by)+r)+2)):
-            for x in range(max(0, int(min(ax, bx)-r)), min(n, int(max(ax, bx)+r)+2)):
+        for y in range(max(0, int(min(ay, by)-r)), min(ny, int(max(ay, by)+r)+2)):
+            for x in range(max(0, int(min(ax, bx)-r)), min(nx, int(max(ax, bx)+r)+2)):
                 t = ((x-ax)*dx+(y-ay)*dy)/L; t = 0. if t < 0 else 1. if t > 1 else t; d = np.hypot(x-ax-t*dx, y-ay-t*dy)-(W[i]+t*(W[i+1]-W[i]))
                 if d < D[y, x]: D[y, x] = d
 def campos():
-    g = lambda: np.full((N+1, N+1), 9., np.float32); A, S, P = g(), g(), g()
+    g = lambda: np.full((NY+1, NX+1), 9., np.float32); A, S, P = g(), g(), g()
     for v in e.VIAS:
         if v["hw"] == "track" or len(v["q"]) < 2 or v["id"] in PUENTES: continue      # el tablero de un puente lo pone la carretera
         if v["hw"] == "pedestrian": tramos(P, v["q"], np.minimum(np.full(len(v["q"]), 3.), 3.), *e.X0, 4.); continue
         tramos(A, v["q"], v["m"], *e.X0, 4.)
         if v["hw"] != "service": tramos(S, v["q"], v["m"]+2.2, *e.X0, 4.)
-    y, x = np.mgrid[0:N+1, 0:N+1].astype(np.float32); m = lambda a, r: nd.map_coordinates(a, [y/r-.5, x/r-.5], order=1, mode="nearest", output=np.float32)
+    y, x = np.mgrid[0:NY+1, 0:NX+1].astype(np.float32)
+    for cx, cy, g_, l, a in gasolineras.suelos(): d_, n_ = gasolineras.dirs(g_); u, v = x+e.X0[0]-cx, y+e.X0[1]-cy; A = np.minimum(A, np.maximum(abs(u*d_[0]+v*d_[1])-l/2, abs(u*n_[0]+v*n_[1])-a/2)).astype(np.float32)      # explanada de cada gasolinera
+    import mobiliario                                                # franjas de aparcamiento
+    for _, _, c_, _ in mobiliario.bahias(): tramos(A, c_, np.full(len(c_), mobiliario.FONDO/2+.1), *e.X0, 4.)
+    m = lambda a, r: nd.map_coordinates(a, [y/r-.5, x/r-.5], order=1, mode="nearest", output=np.float32)
     dens = nd.zoom(nd.gaussian_filter(e.EDI[::8, ::8].astype(np.float32), 9), 8, order=1)      # parte construida en unos 35 m a la redonda: en las afueras solo se enlosa junto a las casas
-    U = (.5-m(e._urb, .5))*6; S = np.minimum(S, np.where(m(dens, .5) < .17, np.maximum(U, m(e.DE.astype(np.float32), .5)-2.5), U)); verde = nd.gaussian_filter((e.F1[..., 1] > e.F1[..., 0]*1.02) & (e.F1.mean(2) < .55), 3., output=np.float32); G = (.5-m(verde, 1.))*8; K = g(); W = g()
+    U = (.5-m(e._urb, .5))*6; S = np.minimum(S, np.where(m(dens, .5) < .17, np.maximum(U, m(e.DE, .5)-2.5), U)); verde = nd.gaussian_filter((e.F1[..., 1] > e.F1[..., 0]*1.02) & (e.F1.mean(2) < .55), 3., output=np.float32); G = (.5-m(verde, 1.))*8; K = g(); W = g()
     for ce, ra in e.anillos():
         d = np.hypot(x+e.X0[0]-ce[0], y+e.X0[1]-ce[1]); z = d < ra; tipo = next((t for q, t in e.CENTROS if np.hypot(*(q-ce)) < 12), None)
         G[z] = 9.
@@ -37,17 +41,17 @@ def campos():
         else: G = np.where(z, d-(ra-4.6), G)
         S = np.where(z, np.minimum(S, d-ra), S)
     from PIL import Image, ImageDraw
-    im = Image.new("1", (N, N)); dr = ImageDraw.Draw(im)
+    im = Image.new("1", (NX, NY)); dr = ImageDraw.Draw(im)
     for z in e._g2(json.load(open("data/grande/osm/inv_zonas.json", encoding="utf-8"))):
         t = z.get("tags", {})
         if (t.get("leisure") in ("park", "garden") or t.get("landuse") in ("grass", "village_green")) and len(z.get("geometry") or []) > 3: dr.polygon([tuple(e.ll(g["lat"], g["lon"])-e.X0) for g in z["geometry"]], fill=1)
-    parque = np.zeros((N+1, N+1), bool); parque[:N, :N] = np.array(im); lejos = m(e.DE.astype(np.float32), .5) > 5.; isla = np.zeros_like(parque)
+    parque = np.zeros((NY+1, NX+1), bool); parque[:NY, :NX] = np.array(im); lejos = m(e.DE, .5) > 5.; isla = np.zeros_like(parque)
     for ce, ra in e.anillos(): isla |= np.hypot(x+e.X0[0]-ce[0], y+e.X0[1]-ce[1]) < ra
     lum = e.F1.mean(2); claro = nd.gaussian_filter(nd.binary_opening((lum > .55) & (e.F1[..., 1] < e.F1[..., 0]*1.03), iterations=1).astype(np.float32), .8); cam = np.where(parque, (.45-m(claro, 1.))*4, 9.); P = np.minimum(P, cam); G = np.where(parque, np.minimum(G, np.maximum(-1., -cam)), G)
     S = np.where(parque, np.minimum(S, -1.), S)                      # un parque se hace entero: cesped, y tierra clara en los caminos
     G = np.where(parque | lejos | isla, G, np.maximum(G, .5))
     G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
-    F = np.stack([A, W, K, P, G, S]).astype(np.float32); r = np.hypot(x+e.X0[0], y+e.X0[1]).astype(np.float32); F[0] = np.maximum(F[0], r-BORDE_C-1.5); F[1:] = np.maximum(F[1:], r-BORDE_C); return F      # la ciudad acaba en un circulo; fuera sigue scripts/red
+    F = np.stack([A, W, K, P, G, S]).astype(np.float32); r = e.rad(np.stack([x+e.X0[0], y+e.X0[1]], -1)).astype(np.float32); F[0] = np.maximum(F[0], r-BORDE_C-1.5); F[1:] = np.maximum(F[1:], r-BORDE_C); return F      # la ciudad acaba en un circulo; fuera sigue scripts/red
 @nb.njit(cache=True)
 def corta(P, n, k, dentro, Q):
     """Deja en Q la parte del poligono con el campo k negativo (o positivo)."""
@@ -123,20 +127,20 @@ def rayas():
         for k in range(len(q)-1):
             if np.hypot(*(C-q[k]).T).min() < 5: continue
             if w[k] > 2.7 and not v["un"] and k % 4 < 2: r(q[k], q[k+1], .13)
-            if v["ref"] and w[k] > 2.5: [r(q[k]+nn[k]*s*(w[k]-.35), q[k+1]+nn[k+1]*s*(w[k+1]-.35), .13) for s in (1, -1) if np.abs(q[k]).max() < 1450]
-    V = [v for v in e.VIAS if v["hw"] not in ("pedestrian", "track")]
+            if v["ref"] and w[k] > 2.5: [r(q[k]+nn[k]*s*(w[k]-.35), q[k+1]+nn[k+1]*s*(w[k+1]-.35), .13) for s in (1, -1) if e.rad(q[k]) < 1330]
+    import mobiliario; V = [v for v in e.VIAS if v["hw"] not in ("pedestrian", "track")]
     for p, t in e.NOD:
         d, i = min((np.hypot(*(v["q"]-p).T).min(), i) for i, v in enumerate(V))
         if d > 6: continue
-        v = V[i]; k = int(np.hypot(*(v["q"]-p).T).argmin()); g, nn, w, m = v["g"][k], v["nn"][k], v["m"][k], v["q"][k]; cuenta[t["highway"]] += 1
+        v = V[i]; k = int(np.hypot(*(v["q"]-p).T).argmin()); g, nn, w, m = v["g"][k], v["nn"][k], v["m"][k], v["q"][k]; nn = nn if mobiliario.sentido(p, g, v["un"], t)@g > 0 else -nn; cuenta[t["highway"]] += 1
         if t["highway"] == "crossing": [r(m+nn*(u+.25)-g*2, m+nn*(u+.25)+g*2, .5) for u in np.arange(-w+.25, w-.4, 1.)]
         elif t["highway"] == "stop": r(m-nn*w, m, .45)
         else: [r(m+nn*u, m+nn*(u+.45), .4) for u in np.arange(-w+.2, 0, .8)]
-    o = np.array(o); return o[np.hypot(*o.mean(1).T) < BORDE_C-1], cuenta
+    o = np.array(o); return o[e.rad(o.mean(1)) < BORDE_C-1], cuenta
 def rio(Z):
     """Lamina de agua del Guadalope: cuadros de 6 m de largo, de orilla a orilla, con la pendiente real y siempre bajando."""
     sys.path[:0] = ["scripts/datos", "scripts/red"]; import rio as RIO, ciudad as CI
-    G = RIO.rio(json.load(open("data/red.json", encoding="utf-8"))); G = G[np.hypot(*(G-CI.ALC).T) < BORDE_C-3]-(CI.CIU["x"], CI.CIU["z"]); q = np.column_stack([CI._C*G[:, 0]+CI._S*G[:, 1], CI._S*G[:, 0]-CI._C*G[:, 1]])
+    G = RIO.rio(json.load(open("data/red.json", encoding="utf-8"))); G = G[CI.rad(G) < BORDE_C-3]-(CI.CIU["x"], CI.CIU["z"]); q = np.column_stack([CI._C*G[:, 0]+CI._S*G[:, 1], CI._S*G[:, 0]-CI._C*G[:, 1]])
     h = nd.gaussian_filter1d(np.minimum.accumulate(altura(Z, q)), 2)+.18; u = np.gradient(q, axis=0); u /= np.hypot(*u.T)[:, None]; n = np.column_stack([-u[:, 1], u[:, 0]]); W = []
     for s in (1, -1):
         d = np.arange(2, 25, 1.); a = altura(Z, (q[:, None]+n[:, None]*s*d[None, :, None]).reshape(-1, 2)).reshape(len(q), -1) > h[:, None]; w = np.where(a.any(1), d[a.argmax(1)], 24.); W.append(nd.gaussian_filter1d(w, 2)+1.5)      # hasta donde la orilla sobresale
@@ -183,11 +187,11 @@ def una(a):
 def _ini(): global _D, GR; _D = np.load("salida/replica/campos.npy", mmap_mode="r"), np.load("salida/replica/alturas.npy"); _D = np.ascontiguousarray(_D[0]), _D[1]; GR = np.gradient(_D[1], 4.)
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
-    x, y, R = map(float, sys.argv[1:4]); F = campos(); g = np.arange(0, N+1, 4.); Z = e.alt(np.dstack(np.meshgrid(g+e.X0[0], g+e.X0[1]))); np.save("salida/replica/alturas.npy", Z); np.save("salida/replica/campos.npy", F); GR = np.gradient(Z, 4.)
+    x, y, R = map(float, sys.argv[1:4]); F = campos(); Z = e.alt(np.dstack(np.meshgrid(np.arange(0, NX+1, 4.)+e.X0[0], np.arange(0, NY+1, 4.)+e.X0[1]))); np.save("salida/replica/alturas.npy", Z); np.save("salida/replica/campos.npy", F); GR = np.gradient(Z, 4.)
     # losetas de terreno de 72 x 64 m para sostener las ruedas, dentro del radio de la ciudad
-    G = [(j, i) for j in range(0, len(Z)-16, 16) for i in range(9, len(Z)-9, 18) if np.hypot(*(e.X0+(i*4, j*4+32)-(x, y))) < min(R, 1330)]; open("salida/replica/terreno.bin", "wb").write(struct.pack("<3i2f", len(G), *Z.shape, *e.X0)+Z.astype("<f4").tobytes()+np.array(G, "<i4").tobytes())
+    G = [(j, i) for j in range(0, len(Z)-16, 16) for i in range(9, Z.shape[1]-9, 18) if (min(e.rad(e.X0+(i*4+a, j*4+32+b)) for a in (-36, 0, 36) for b in (-32, 0, 32)) < 1304)]; open("salida/replica/terreno.bin", "wb").write(struct.pack("<3i2f", len(G), *Z.shape, *e.X0)+Z.astype("<f4").tobytes()+np.array(G, "<i4").tobytes())
     RR, wr = rio(Z); cr = np.floor((RR[:, :, :2].mean(1)-e.X0)/128).astype(int); print("rio:", len(RR), "cuadros; ancho", np.percentile(wr[0]+wr[1], [5, 50, 95]).round(1), "m"); Q, cuenta = rayas(); cq = np.floor((Q.mean(1)-e.X0)/128).astype(int); out, col = [], []
-    A = [(j, i, RR[(cr == (i, j)).all(1)], Q[(cq == (i, j)).all(1)]) for j in range(N//128) for i in range(N//128) if np.hypot(*(e.X0+(np.array([i, j])+.5)*128-(x, y))) <= R+90]
-    with ProcessPoolExecutor(5, initializer=_ini) as p: out, col = zip(*[r for r in p.map(una, A, chunksize=4) if r])
+    A = [(j, i, RR[(cr == (i, j)).all(1)], Q[(cq == (i, j)).all(1)]) for j in range(NY//128) for i in range(NX//128) if min(e.rad(e.X0+(np.array([i, j])+(a, b))*128) for a in (0, .5, 1) for b in (0, .5, 1)) < 1304]
+    with ProcessPoolExecutor(int(__import__("os").environ.get("BA11_PROCESOS", 5)), initializer=_ini) as p: out, col = zip(*[r for r in p.map(una, A, chunksize=4) if r])
     open("salida/replica/suelo.bin", "wb").write(struct.pack("<i", len(MAT))+b"".join(struct.pack("<i", len(m))+m.encode() for m in MAT)+struct.pack("<i", len(out))+b"".join(out)); json.dump(col, open("salida/replica/suelo.json", "w"), indent=0)
     print(len(out), "losetas;", sum(c["tri"] for c in col), "triangulos; la mayor", max(c["tri"] for c in col), ";", len(Q), "rayas", cuenta, "; MB", round(sum(map(len, out))/1e6))

@@ -1,7 +1,7 @@
 """Edificios reales de Alcañiz (Catastro INSPIRE): cada cuerpo con su planta exacta y su numero de plantas. -> salida/replica_edificios.json
 Uso: python scripts/datos/catastro_alcaniz.py"""
 import json, re, zipfile, numpy as np
-C, R = np.array([741000., 4548300.]), 1500.                        # Plaza de España, UTM 30N
+C, R = np.array([741000., 4548300.]), 2600.                        # Plaza de España, UTM 30N
 z = zipfile.ZipFile("data/grande/catastro/44013.zip"); lee = lambda f: z.read(next(n for n in z.namelist() if n.endswith(f))).decode("utf-8")
 num = lambda t, k: int((re.search(k+r">(\d+)", t) or [0, 0])[1])
 I = {}

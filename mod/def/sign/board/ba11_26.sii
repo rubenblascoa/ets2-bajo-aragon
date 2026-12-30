@@ -89,7 +89,7 @@ sign_template_text : _nameless.ba11.1a04 {
 }
 
 sign_template_text : _nameless.ba11.1a05 {
- text: "70"
+ text: "20"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right
@@ -131,7 +131,7 @@ sign_template_text : _nameless.ba11.1a06 {
 }
 
 sign_template_text : _nameless.ba11.1a07 {
- text: "100"
+ text: "50"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right

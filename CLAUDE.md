@@ -14,7 +14,7 @@ Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](d
 2. Distinguir tres estados: "compila", "carga sin errores en game.log.txt" y "Rubén lo ha probado en el juego". No afirmar que algo se ve bien sin una captura suya.
 3. No modificar la instalación de ETS2 ni las partidas. Trabajar con copias; backup antes de escribir en `Documentos\Euro Truck Simulator 2`.
 4. No subir a git archivos extraídos del juego ni de otros mods.
-5. Sin logos ni marcas reales. Empresas con nombre ficticio.
+5. Comercios y gasolineras de Alcañiz **con su nombre real** (Rubén, 2026-12-30, decisión 032), en letra normal: sin copiar ni descargar logos. Las empresas de carga siguen con nombre ficticio.
 6. Al terminar cada etapa: informe de cierre y seguir con la siguiente (decisión 015).
 7. Si algo no es viable, decirlo pronto con 2 o 3 alternativas.
 8. Nada público. No instalar programas ni borrar archivos ajenos sin decirlo.
@@ -71,5 +71,8 @@ Además:
 - El juego admite 3 alturas de agua a la vez. Rótulos del mapa (`MapOverlay`): cuadrado fijo; los bits 17 a 24 los esconden en los zooms 0 a 7.
 - En Git Bash, las rutas del juego (`/model/...`) necesitan `export MSYS_NO_PATHCONV=1`.
 - Fotos en el juego aislado abierto: `scripts/mirar.sh lista nombre` (comprueba que cada orden entra; con `teclas.ps1` a secas la consola pierde órdenes).
+- Lo pesado, con `python scripts/suave.py ...`: va de uno en uno y no llena la RAM. Si Rubén está jugando, `BA11_SUAVE=1` (RAM total por debajo del 85 %, pedido el 2026-12-30).
 - Medir FPS: `scripts/fps.sh` con el juego aislado abierto. Ver sus límites en `docs/metricas.md`.
+- **Modelos propios con varias capas de textura:** TruckLib deja en 36 los bytes por vértice de cada pieza nueva y el juego los lee mal (paredes estiradas por toda la pantalla). Lo corrige `Pasos` en `Modelos.cs`. Un `.pmc` solo choca si va en una señal.
+- La ciudad se rehace entera con `bash scripts/replica/cadena.sh` (unos 5 min) y se fotografía con `scripts/replica/puntos.py` y `scripts/mirar.sh`. Su borde (`limite` en `data/ciudad_1a1.json`) no puede pasar de 2.370 m al oeste: ahí acaban los datos de altura.
 - Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.
