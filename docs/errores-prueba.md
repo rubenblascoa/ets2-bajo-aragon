@@ -31,6 +31,7 @@ Capturas (fuera de git): `C:/Users/Ruben/ets2-mcp/data/ba11juego/fotos/ruben_v0*
 | 24 | réplica 1:1 | Avenida Zaragoza | Tiene 3 gasolineras; la avenida Aragón, ninguna | En los datos libres solo salían 2 en la avenida Zaragoza; faltaba la del número 75 | Puestas las 3 en su sitio, más la de la avenida Maestrazgo, y ninguna en la avenida Aragón. Se reposta parado en el carril: probado en el juego de pruebas en la del hipermercado. **Falta que Rubén lo pruebe** |
 | 25 | réplica 1:1 | Entrada de la N-232 por el oeste | Escalón de 26 m donde empieza la ciudad (visto por `estorbos.py`, no por Rubén) | El borde de la ciudad pasaba 22 m del límite de los datos de altura | Corregido: borde a 2.370 m en vez de 2.430. Visto en el juego de pruebas |
 | 26 | réplica 1:1 | Avenida Aragón | «No es así, es todo tiendas casi» (Rubén, 2026-12-30) | Los bajos se repartían al azar entre casas, garajes y tiendas | Todos los bajos que dan a la avenida son escaparates y 39 llevan su nombre real en su portal (directorios de comercios y CartoCiudad). Puede haber alguno ya cerrado. **Falta que Rubén lo compruebe** |
+| 27 | réplica 1:1 | Avenida de Zaragoza, vías de servicio | El navegador no marca límite en las calles de sentido único (visto en el juego aislado el 2026-12-31, no por Rubén) | Sin averiguar. La zona de 50 está puesta; centrarla en el carril no lo arregló. En las de doble sentido sí marca 50 | **Abierto** |
 
 
 Valoración de Rubén: «es muy pobre», no se ubica ni en el pueblo ni en la autopista. **La v0.2 no está aprobada.**

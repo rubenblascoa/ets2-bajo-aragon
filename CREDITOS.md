@@ -34,6 +34,7 @@ Si algún día el repositorio se hace público, hay que quitar antes `referencia
 |---|---|---|
 | `mod/icono.jpg` | propio, dibujado con `scripts/datos/icono.py` | GPL v2 |
 | `mod/model/ba11/*.dds` | propias, dibujadas con `scripts/replica/texturas.py`; colores medidos en la ortofoto PNOA (CC BY 4.0 scne.es) | GPL v2 |
+| Portadas de `scripts/replica/portadas.py` y colores de los bloques altos | 38 fotos libres de Wikimedia Commons, solo miradas: ninguna va en el mod. Lista en [docs/fotos-libres.md](docs/fotos-libres.md) | la de cada foto |
 | `mod/model/ba11/rotulo.dds` | propia: nombres reales de comercios en letra DejaVu, sin copiar logos (decisión 032). Sitios: OpenStreetMap (ODbL), portales de CartoCiudad (IGN, CC BY 4.0 scne.es), directorios de comercios y visita a mapas públicos solo para mirar | GPL v2; los nombres son de sus dueños |
 | `mod/model/ba11/*.mat` | propios; varios usan por su nombre texturas del juego base y de Iberia, sin copiarlas | GPL v2 |
 

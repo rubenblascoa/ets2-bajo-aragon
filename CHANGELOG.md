@@ -2,6 +2,12 @@
 
 La versión está en `mod/manifest.sii`.
 
+## Sin publicar (0.4.0)
+- Santa María la Mayor, Lonja, Ayuntamiento y castillo con su forma: arcos, portada, torres, cimborrio de tejas azules, galerías y banderas. Los altos son estimados, mirando fotos libres.
+- Bloques de cinco plantas o más con balcones corridos y toldos, en crema, blanco y ladrillo. En las calles en cuesta ya no hay balcones a ras de acera.
+- Laderas de tierra con el suelo «hillside eroded» del juego.
+- Fuera los bordillos en zigzag entre dos calzadas pegadas (3.363 m²).
+
 ## 0.3.0 (2026-12-30)
 - Alcañiz a tamaño real (1:1), en el suelo y unida a las carreteras de alrededor por 8 salidas: 2.645 edificios del Catastro, 330 cruces propios y todas sus calles, un 30 % más anchas (decisiones 027 a 030).
 - Fachadas con ventanas, balcones, persianas, bajos comerciales y desgaste, con los materiales del juego (031). Los comercios y las gasolineras llevan su nombre real (032): 110 rótulos. La avenida Aragón es casi toda tiendas.

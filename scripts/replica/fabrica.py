@@ -1,7 +1,7 @@
 """Convierte los edificios reales en modelos del juego, uno por manzana del Catastro. -> salida/replica/modelos.bin y colocacion.json
 Cerca: ventanas hundidas, balcones y aleros. Lejos: pared con ventanas dibujadas. Uso: python scripts/replica/fabrica.py x y radio   (m desde la Plaza de España)"""
 import os, sys, json, struct, numpy as np
-sys.path[:0] = ["scripts/replica"]; import escena as e, monumentos, tiendas, gasolineras
+sys.path[:0] = ["scripts/replica"]; import escena as e, monumentos, portadas, tiendas, gasolineras
 from fachada import RO, EN, PI, TE, HU, BA, LE, MAT, PB, H, LIN, Pieza, Muro, fachada
 liso = lambda M, m, P, d, u0, u1, z0, z1, c, k=3.: Muro(M, P, P+d*max(u1, .01)).liso(m, u0, u1, z0, z1, c, k)
 def alero(M, P, Q, zp, zq, c):
@@ -13,9 +13,9 @@ def tejado(r, p, n, H_):
     t = np.median(e.F1[j.min():j.max()+1, i.min():i.max()+1][np.array(k) > 0], 0); teja = t[0] > t[2]*1.12 and n < 7; t = t*max(1., .42/max(.05, t.mean())); t = np.clip(t, .12, .85)**1.7*np.array((1., .93, .88))
     a = np.radians(np.arange(0, 180, 5)); ej = np.stack([np.cos(a), np.sin(a)], 1); pr = (p-c)@ej.T; g = int(np.argmin(np.ptp(pr, 0))); W = np.ptp(pr[:, g]); return t, teja, c, ej[g], (pr[:, g].max()+pr[:, g].min())/2, W, .32 if teja and W < 22 else .12 if teja else 0
 def edificio(L0, L1, r, ed, n, q):
-    p = q[0]; s = (int(r[:7]) if r[:7].isdigit() else sum(map(ord, r))) % 997; z0 = float(np.median(e.alt(p))); v = e.VISTO.get(r); G = e.GAMA; h = e.h
+    p = q[0]; s = (int(r[:7]) if r[:7].isdigit() else sum(map(ord, r))) % 997; z0 = float(np.median(e.alt(p))); v = e.VISTO.get(r); G = e.GAMA_ALTA if n > 4 else e.GAMA; h = e.h
     w, w2, w3, est = (h(v[0]), h(v[1]), h(v[2]), v[3]) if v else (G[s % 10], G[(s*7) % 10], G[(s*3) % 10], 3 if ed["uso"][:3] in ("ind", "agr") and n < 3 else int(s % 5 == 0 and n > 3)); w, w2, w3 = map(LIN, (w, w2, w3) if v else [np.asarray(c)*.62+np.mean(c)*.38*np.array((1.04, 1., .93)) for c in (w, w2, w3)])
-    H_ = e.ALTO.get(r, n*H+.65 if n > 1 else 3.6 if est != 3 else 6.); z1 = z0+H_; t, teja, c, D, mid, W, pen = tejado(r, p, n, H_); za = lambda x: z1+pen*(W/2-np.abs((x-c)@D-mid)); E_ = np.array([-D[1], D[0]]); T = [np.array([p[a] for a in x]) for x in e.orejas(p)]; t = LIN(t, 1.35)*(np.array((1., .88, .74)) if teja else 1.)
+    H_ = e.alto(r, n, p.mean(0), est); z1 = z0+H_; t, teja, c, D, mid, W, pen = tejado(r, p, n, H_); za = lambda x: z1+pen*(W/2-np.abs((x-c)@D-mid)); E_ = np.array([-D[1], D[0]]); T = [np.array([p[a] for a in x]) for x in e.orejas(p)]; t = LIN(t, 1.35)*(np.array((1., .88, .74)) if teja else 1.)
     L0.cx = L1.cx = (z0, H_, .15+.5*((s*17) % 100)/100)            # vejez: unos edificios mas sucios que otros
     for x in T:
         l = (x-c)@D-mid
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     a = tuple(map(float, sys.argv[1:4])); _ini(*a); K = sorted(_G, key=lambda k: -len(_G[k]))
     with ProcessPoolExecutor(int(os.environ.get("BA11_PROCESOS", 8)), initializer=_ini, initargs=a) as p: R = list(p.map(manzana, [(k,) for k in K], chunksize=4))
-    R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", e.hospital, e.ll(41.05898, -.13164)), ("alc_corcho", monumentos.torreones, (-272, 27)), ("alc_fuente72", monumentos.fuente72, monumentos.FU), *((n, gasolineras.hacer(n), g["techos"][0][:2]) for n, g in gasolineras.G.items())) if (e.rad(np.array(c)) if a[0] == a[1] == 0 else np.hypot(*(np.array(c)-np.array(a[:2])))) < a[2]]
+    R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", e.hospital, e.ll(41.05898, -.13164)), ("alc_plaza", portadas.plaza, (0, 32)), ("alc_castillo", portadas.castillo, (-12, -205)), ("alc_corcho", monumentos.torreones, (-272, 27)), ("alc_fuente72", monumentos.fuente72, monumentos.FU), *((n, gasolineras.hacer(n), g["techos"][0][:2]) for n, g in gasolineras.G.items())) if (e.rad(np.array(c)) if a[0] == a[1] == 0 else np.hypot(*(np.array(c)-np.array(a[:2])))) < a[2]]
     out, col = zip(*R); tt = np.sum([c["tri"] for c in col], 0); assert len({c["t"] for c in col}) == len(col) and max(len(c["t"]) for c in col) <= 12, "nombres"
     mal = [(c["t"], round(c["r"])) for c in col if c["r"] > 260 and c["edificios"] > 1]; assert not mal, f"modelos demasiado grandes: {mal}"
     json.dump({c["t"]: c.pop("c") for c in col}, open("salida/replica/cajas.json", "w"))

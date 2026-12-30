@@ -61,11 +61,14 @@ VISTO = {"1785001YL4418F": ("33456B", "D9D9D6", "D9D9D6", 4), "1586102YL4418F": 
  "0686401YL4408N": ("CDBB85", "C3AE76", "7C6E58", 0), "0687220YL4408N": ("E8BC42", "8E3B2C", "E8BC42", 1), "0686402YL4408N": ("DAD3C6", "D2CABB", "C3A58A", 0),
  "0686905YL4408N": ("D6C6A6", "CDBB98", "8E8A80", 0), "0686906YL4408N": ("DCBE88", "DCBE88", "A9A295", 0), "0785113YL4408N": ("7E4F3F", "D8CFB8", "CFC9BC", 1),
  "0687219YL4408N": ("DDD8CC", "D2CCBF", "B7A88C", 0), "0686004YL4408N": ("CDBE9F", "DAD5C9", "D8BE84", 0), "1687801YL4418F": ("EFEDE8", "EFEDE8", "EFEDE8", 2),
- "1086604YL4418E": ("E0BC72", "E0BC72", "E0BC72", 2), "1083205YL4418C": ("C99F58", "C99F58", "C99F58", 2), "1085503YL4418E": ("B79C6E", "B79C6E", "B79C6E", 2),
- "1379802YL4417G": ("BFB08E", "B3A483", "BFA468", 0), "1184201YL4418C": ("B99A5C", "B99A5C", "B99A5C", 2)}
+ "1086604YL4418E": ("D9B685", "D9B685", "D9B685", 2), "1083205YL4418C": ("CDA97A", "CDA97A", "CDA97A", 2), "1085503YL4418E": ("CFAD7E", "CFAD7E", "CFAD7E", 2),
+ "1379802YL4417G": ("BFB08E", "B3A483", "BFA468", 0), "1184201YL4418C": ("C9A677", "C9A677", "C9A677", 2)}
 GAMA = [h(c) for c in "E3D3B0 D9BC82 E8E2D4 D6A866 CFB99A C98F6A DCCFB8 C7A878 E6D8BE B9714F".split()]      # gama vista en 30 fachadas; las demas, provisionales
+GAMA_ALTA = [h(c) for c in "EDE6D6 E4D3AE B5835F EFEAE0 DDBE82 A8745A E8DCC4 C99A72 F0E8D8 D8C3A0".split()]      # bloques altos, mirando fotos libres de la avenida Aragon y Galan Bergua: crema, blanco y ladrillo
 TOROS = "1687801YL4418F"
 ALTO = {"1687801YL4418F": 6.5, "1086604YL4418E": 24.}               # el Catastro dice "1 planta": alto estimado a ojo por la foto
+ALTO_EN = [((-3, 38), 15.7), ((0, 21), 14.), ((-16, -215), 13.4), ((10, -238), 19.5), ((2, -168), 18.5), ((-33, -227), 19.), ((-20, -179), 23.), ((-5, -189), 8.5), ((-5, -174), 10.5)]      # Lonja, Ayuntamiento y castillo, por cuerpos: a ojo por las fotos
+def alto(r, n, c, est=0): return next((H for q, H in ALTO_EN if np.hypot(*(np.asarray(c)-q)) < 1.6), None) or ALTO.get(r, n*3.05+.65 if n > 1 else 3.6 if est != 3 else 6.)
 ERRATAS = {"0589811YL4408N": 2}                                     # el Catastro dice 22 plantas en 36 m2 de 1940: errata, por comprobar
 B, _d = [], None
 def sobra(r, c):
@@ -111,7 +114,7 @@ def edificios(M, cerca=None):
         if r == TOROS or monumentos.es_torre(q[0].mean(0)) or cerca is not None and np.hypot(*(q[0]-cerca).T).min() > 170: continue
         p = q[0]; c = p.mean(0); s = (int(r[:7]) if r[:7].isdigit() else sum(map(ord, r))) % 997; z0 = float(np.median(alt(p))); v = VISTO.get(r)
         w1, w2, w3, est = (h(v[0]), h(v[1]), h(v[2]), v[3]) if v else (GAMA[s % 10], GAMA[(s*7) % 10], GAMA[(s*3) % 10], 3 if e["uso"][:3] in ("ind", "agr") and n < 3 else int(s % 5 == 0 and n > 3))
-        H = ALTO.get(r, n*3.05+.65 if n > 1 else 3.6 if est != 3 else 6.)
+        H = alto(r, n, c, est)
         i, j = px(p).T; k = Image.new("L", (int(np.ptp(i))+1, int(np.ptp(j))+1)); ImageDraw.Draw(k).polygon([(int(a), int(b)) for a, b in zip(i-i.min(), j-j.min())], fill=1, outline=1)
         t = F1[j.min():j.max()+1, i.min():i.max()+1][np.array(k) > 0]; t = np.median(t, 0) if len(t) else np.array((.6, .5, .4)); teja = t[0] > t[2]*1.12 and n < 7
         t = t*max(1., .42/max(.05, t.mean()))                           # si en la foto le daba la sombra, se aclara
@@ -325,13 +328,7 @@ def toros(M):
     def arco(x, y, w, al, col, e):
         s = np.linspace(0, np.pi, 9); p = [q(x-w, y, e), q(x+w, y, e)]+[q(x+w*np.cos(k), y+al+w*np.sin(k), e) for k in s]; M.tri([[p[0], p[i], p[i+1]] for i in range(1, len(p)-1)], 3, col)
     for x, y, w, al in ((0, -.2, 1.45, 2.4), (-2.9, 1.6, .55, 1.1), (2.9, 1.6, .55, 1.1), (-2.9, 4.6, .5, .7), (2.9, 4.6, .5, .7), (0, 4.8, .55, .8)): arco(x, y, w+.28, al, (.60, .17, .12), .04); arco(x, y, w, al, (.36, .10, .08) if y < 0 else (.16, .17, .2), .07)
-def iglesia(M):
-    P = lambda x, y: en(SM_, x-300, y-300, .2333); z = alt(P(270, 180)); P_ = h("E0BC72"); e = esfera(2)
-    def torre(p, d, l, H, cap): M.caja(p, *d, l, l, z-3, z+H, 1, P_, P_); M.d[-2][:] = (l, 1, 5, 2); [m.__setitem__(slice(None), (l, 1, 5, 2)) for m in M.d[-5:]]; M.tri(np.array([*p, z+H])+np.maximum(e, (-9, -9, 0))*np.array((l*.42, l*.42, cap)), 3, (.45, .33, .22), n=e)
-    d = P(440, 185)-P(340, 300); d /= np.hypot(*d); torre(P(343, 292), d, 7, 34, 5); torre(P(432, 190), d, 7, 34, 5); torre(P(195, 215), (1, 0), 11, 36, 1)
-    c = P(270, 110); t = np.linspace(0, 2*np.pi, 25)
-    for i in range(24): M.pared(c+8*np.array([np.cos(t[i]), np.sin(t[i])]), c+8*np.array([np.cos(t[i+1]), np.sin(t[i+1])]), z+18, z+29, 3, P_)
-    M.tri(np.array([*c, z+29])+np.maximum(e, (-9, -9, 0))*np.array((8.3, 8.3, 7.5)), 3, h("6F7F9C"), n=e); M.caja(c, 1, 0, 1.8, 1.8, z+36, z+40, 3, P_)
+def iglesia(M): __import__("portadas").iglesia(M)
 def hospital(M):
     g = next(e["geometry"] for e in J("data/osm/reconocible.json") if e.get("tags", {}).get("name") == "Nuevo Hospital de Alcañiz" and e["tags"].get("building")); p = np.array([ll(q["lat"], q["lon"]) for q in g])[:-1]; p = p if area(p) > 0 else p[::-1]; z = alt(p.mean(0)); H = 4*3.4+.6
     M.tri([[[*p[i], z+H] for i in t] for t in orejas(p)], 3, (.86, .86, .85))

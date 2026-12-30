@@ -11,7 +11,7 @@ def tex(n):
         f = next(p for d in ("salida/tex2", "salida/tex", "mod/model/ba11") if os.path.exists(p := f"{d}/{T[n]}.dds")); _c[n] = np.asarray(abre(f)).astype(np.float32)/255
     return _c[n]
 def lee(nombres):
-    r = open("salida/replica/modelos.bin", "rb"); I = lambda k=1: struct.unpack(f"<{k}i", r.read(4*k)); [r.read(I()[0]) for _ in range(I()[0])]; o = {}
+    r = open(os.environ.get("BA11_MODELOS", "salida/replica/modelos.bin"), "rb"); I = lambda k=1: struct.unpack(f"<{k}i", r.read(4*k)); [r.read(I()[0]) for _ in range(I()[0])]; o = {}
     for _ in range(I()[0]):
         nom = r.read(I()[0]).decode(); P = []
         for l in range(I()[0]):

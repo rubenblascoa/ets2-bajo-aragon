@@ -18,7 +18,7 @@ class Pieza:
     def bytes(s):
         o, n = b"", 0
         for m, L in s.q.items():
-            K = CAPAS[m]; luz = 1.8 if m in (EN, CH) else 1.       # enlucido y chapa de SCS con su suciedad: 0,28 en lineal, frente a 0,72 de las lisas (visto en el juego)
+            K = CAPAS[m]; luz = 1.8 if m in (EN, CH) else 1.5 if m == PI else 1.       # enlucido y chapa de SCS con su suciedad: 0,28 en lineal, frente a 0,72 de las lisas (visto en el juego)
             for i in range(0, len(L), 16000):
                 T = L[i:i+16000]; n_ = np.array([len(t[0]) for t in T]); Z = np.concatenate([t[0] for t in T]); P = Z-s.o; P = np.stack([P[:, 0], P[:, 2], -P[:, 1]], 1); k = np.r_[0, np.cumsum(n_)[:-1]]      # al juego: x este, y arriba, z sur
                 v = np.cross(Z[k+1]-Z[k], Z[k+2]-Z[k]); v /= np.linalg.norm(v, axis=1, keepdims=True)+1e-12; N = np.repeat(np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1), n_, 0); m_ = np.array([len(t[3]) for t in T]); I = np.concatenate([t[3] for t in T])+np.repeat(k, m_)
@@ -83,8 +83,8 @@ def ventana(W, c, g, z0, z1, k, i, p, w, postigos, bal, S):
     else:                                                           # persiana enrollable, cada vecino a su altura
         b = 0 if r < .22 else .25+.35*az(i, p+70, S) if r < .72 else 1.; b *= z1-z0
         if b > .05: W.lam(PE, c-g, c+g, z1-b, z1, .03-R_, [(0, b/1.6), (1, b/1.6), (1, 0), (0, 0)], (1.05, 1.03, .97) if k < 2 else (.45, .28, .17) if k < 4 else (.62, .62, .60))
-def balcon(W, c, l, z, w, S):
-    v = .62 if S % 3 else .95; g = .14; w = np.asarray(w)*.92; a = W.a; u0, u1 = c-l/2, c+l/2; b = BARANDA[int(S) % len(BARANDA)]; col = (.16, .16, .17) if S % 5 else (.55, .56, .55)
+def balcon(W, c, l, z, w, S, v=0.):
+    v = v or (.62 if S % 3 else .95); g = .14; w = np.asarray(w)*.92; a = W.a; u0, u1 = c-l/2, c+l/2; b = BARANDA[int(S) % len(BARANDA)]; col = (.16, .16, .17) if S % 5 else (.55, .56, .55)
     W.caja(EN, u0, u1, z-g, z, 0, v, [(0, 0), (.7, 0), (.7, .05), (0, .05)], w); v -= .03
     for A, B, L in ((a(u0, z, v), a(u1, z, v), l), (a(u0, z, 0), a(u0, z, v), v), (a(u1, z, v), a(u1, z, 0), v)):
         P = [A, B, B+(0, 0, 1.), A+(0, 0, 1.)]; uv = [(0, b[1]), (L/2, b[1]), (L/2, b[0]), (0, b[0])]; W.M.quad(BA, P, uv, col); W.M.quad(BA, [P[1], P[0], P[3], P[2]], [uv[1], uv[0], uv[3], uv[2]], col)
@@ -131,20 +131,34 @@ def fachada(M, P, Q, z0, n, H_, s, est, w, w2, w3, tdas=()):
         return
     k = max(1, round(l/3.1)); b = l/k; pisos = n if n > 1 else 1; Pz(0, l, -4, 0, w3*.8); viejo = s % 5 < 2; postigos = n < 4 and s % 7 < 3; mk = int(s) % 6
     zoc = np.asarray(w3)*(.55 if s % 2 else .75); recer = s % 3 == 0; cb = w3 if pisos > 1 else w; alto = PB if pisos > 1 else H_
+    corrido = n > 4 and s % 10 < 8 and l > 5                        # bloques de los años 60 a 80: balcones de lado a lado con toldo, como en la avenida Aragon
+    sale = [b > 2 and (az(i//3, 5, s) < .62 if corrido else az(i, 5, s) < .45) for i in range(k)]
+    import escena as e; P_, D_ = np.asarray(P, float)[:2], (np.asarray(Q, float)-P)[:2]/l; suelo = e.alt(P_+D_*((np.arange(k)+.5)*b)[:, None]+np.array([D_[1], -D_[0]])*1.2)
+    libre = lambda i, p: z0+PB+p*H > suelo[i]+2.4                   # en cuesta, ningun balcon a la altura de la acera
     for i in range(k):
         c = (i+.5)*b; g, h_ = bajo(W, i, b, z0, cb, zoc, s, pisos > 1, k, any(u0 < c < u1 for u0, u1 in tdas)); lados = ((i*b, c-g), (c+g, (i+1)*b)) if g else ((i*b, (i+1)*b),)
         for u0, u1 in lados: Pz(u0, u1, 0, alto, cb); W.liso(PI if viejo else EN, u0, u1, z0, z0+.85, zoc if not viejo else LIN((.66, .58, .46)), 3., .025)      # zocalo
         if g: Pz(c-g, c+g, h_, alto, cb)
-        col = w2 if est == 1 and az(i, 3, s) < .5 else w; bal = az(i, 5, s) < .45 and b > 2; g = min(.62 if bal else .58, b/2-.2); top = PB+(pisos-1)*H
+        col = w2 if est == 1 and az(i, 3, s) < .5 else w; bal = sale[i]; g = min(.62 if bal else .58, b/2-.2); top = PB+(pisos-1)*H
         if pisos == 1: continue
         Pz(i*b, c-g, PB, top, col); Pz(c+g, (i+1)*b, PB, top, col); y0 = PB      # machones enteros, de abajo arriba
         for p in range(pisos-1):
-            y = PB+p*H; a0, a1 = (.05, 2.25) if bal else (.95, 2.2); ventana(W, c, g, z0+y+a0, z0+y+a1, mk, i, p, col, postigos and b > 4*g-.1, bal, s); Pz(c-g, c+g, y0, y+a0, col); y0 = y+a1
+            y = PB+p*H; bal = sale[i] and libre(i, p); a0, a1 = (.05, 2.25) if bal else (.95, 2.2); ventana(W, c, g, z0+y+a0, z0+y+a1, mk, i, p, col, postigos and b > 4*g-.1, bal, s); Pz(c-g, c+g, y0, y+a0, col); y0 = y+a1
             if recer:                                                # recercado claro alrededor del hueco
                 for u0, u1, v0, v1 in ((c-g-.13, c-g, a0, a1+.13), (c+g, c+g+.13, a0, a1+.13), (c-g, c+g, a1, a1+.13)): W.liso(EN, u0, u1, z0+y+v0, z0+y+v1, np.minimum(np.asarray(w)*1.35, 1.2), 3., .02)
-            if bal: balcon(W, c, min(2.3, b-.3), z0+y, col, s)
+            if bal and corrido:
+                if az(i, p+61, s) < .30: toldo(W, c-b/2+.12, c+b/2-.12, z0+y+2.55, i, s//10)
+            elif bal: balcon(W, c, min(2.3, b-.3), z0+y, col, s)
             elif not postigos and az(i, p+33, s) < .13: W.caja(CL, c-.42, c+.42, z0+y+.12, z0+y+.72, .06, .36, uvr((.190, .250, .078, .166)), (1, 1, 1), EN, (1.1, 1.1, 1.05))      # aire acondicionado
         Pz(c-g, c+g, y0, top, col); Pz(i*b, (i+1)*b, top, H_, w)
+    if corrido and pisos > 1:
+        for p in range(pisos-1):
+            i = 0
+            while i < k:
+                j = i
+                while j < k and sale[j] and libre(j, p): j += 1
+                if j > i: balcon(W, (i+j)*b/2, (j-i)*b-.3, z0+PB+p*H, w, s, 1.05)
+                i = j+1
     if pisos > 1:
         W.caja(EN, 0, l, z0+PB-.14, z0+PB-.02, 0, .05, [(0, 0), (l/3, 0), (l/3, .05), (0, .05)], np.asarray(w)*1.1)                                                                 # imposta sobre la planta baja
         if l > 4: u = .22 if s % 2 else l-.32; W.caja(EN, u, u+.1, z0+.05, z0+H_-.1, 0, .11, [(0, 0), (.03, 0), (.03, 2), (0, 2)], ((.50, .48, .44), (.30, .20, .13), (.72, .70, .66))[int(s) % 3], tapa=False)      # bajante

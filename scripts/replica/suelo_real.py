@@ -30,6 +30,7 @@ def campos():
     for cx, cy, g_, l, a in gasolineras.suelos(): d_, n_ = gasolineras.dirs(g_); u, v = x+e.X0[0]-cx, y+e.X0[1]-cy; A = np.minimum(A, np.maximum(abs(u*d_[0]+v*d_[1])-l/2, abs(u*n_[0]+v*n_[1])-a/2)).astype(np.float32)      # explanada de cada gasolinera
     import mobiliario                                                # franjas de aparcamiento
     for _, _, c_, _ in mobiliario.bahias(): tramos(A, c_, np.full(len(c_), mobiliario.FONDO/2+.1), *e.X0, 4.)
+    hueco = (A > 0) & (nd.distance_transform_edt(A <= .9) > 2.1); print('medianas de menos de 1,8 m rellenas de asfalto:', int(hueco.sum()), 'm2'); A[hueco] = -.3      # entre dos calzadas pegadas no cabe bordillo: salia en zigzag
     m = lambda a, r: nd.map_coordinates(a, [y/r-.5, x/r-.5], order=1, mode="nearest", output=np.float32)
     dens = nd.zoom(nd.gaussian_filter(e.EDI[::8, ::8].astype(np.float32), 9), 8, order=1)      # parte construida en unos 35 m a la redonda: en las afueras solo se enlosa junto a las casas
     U = (.5-m(e._urb, .5))*6; S = np.minimum(S, np.where(m(dens, .5) < .17, np.maximum(U, m(e.DE, .5)-2.5), U)); verde = nd.gaussian_filter((e.F1[..., 1] > e.F1[..., 0]*1.02) & (e.F1.mean(2) < .55), 3., output=np.float32); G = (.5-m(verde, 1.))*8; K = g(); W = g()

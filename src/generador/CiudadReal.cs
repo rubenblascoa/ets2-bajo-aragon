@@ -177,11 +177,11 @@ class CiudadReal
         // 50 en las calles; las travesias de la N-232 y la N-211 siguen a 90. Pasillos de hasta 5 trozos, como fuera
         int cv = 0; foreach (var v in red.GetProperty("vias").EnumerateArray())
         {
-            var l = Calles[cv++]; if (v.GetProperty("hw").GetString().StartsWith("trunk")) continue; float w = MathF.Max(3.5f, N(v.GetProperty("w")) / 2 + .5f); var X = l.Select(r => r.Node).Append(l[^1].ForwardNode).Select(n => (p: n.Position, d: Vector3.Normalize(Vector3.Transform(-Vector3.UnitZ, n.Rotation) with { Y = 0 }))).ToList();
+            var l = Calles[cv++]; if (v.GetProperty("hw").GetString().StartsWith("trunk")) continue; float w = MathF.Max(3.5f, N(v.GetProperty("w")) / 2 + .5f), der = v.GetProperty("un").GetInt32() > 0 ? Unico : 0; var X = l.Select(r => r.Node).Append(l[^1].ForwardNode).Select(n => (p: n.Position, d: Vector3.Normalize(Vector3.Transform(-Vector3.UnitZ, n.Rotation) with { Y = 0 }))).ToList();
             for (int i = 0; i < X.Count - 1; i += 5)
             {
-                int k = Math.Min(i + 5, X.Count - 1); var q = X.GetRange(i, k - i + 1).Select((x, j) => (p: x.p + x.d * (j == 0 && i == 0 ? -9 : j == 0 ? -.5f : i + j == X.Count - 1 ? 9 : 0), n: new Vector3(-x.d.Z, 0, x.d.X) * w)).ToList();
-                var z = TrafficArea.Add(m, [.. q.Select(x => x.p + x.n), .. q.AsEnumerable().Reverse().Select(x => x.p - x.n)], "limit_50"); Comun.Caja(z, 120); limites++;
+                int k = Math.Min(i + 5, X.Count - 1); var q = X.GetRange(i, k - i + 1).Select((x, j) => (p: x.p + x.d * (j == 0 && i == 0 ? -9 : j == 0 ? -.5f : i + j == X.Count - 1 ? 9 : 0), n: new Vector3(-x.d.Z, 0, x.d.X))).ToList();
+                var z = TrafficArea.Add(m, [.. q.Select(x => x.p + x.n * (der + w)), .. q.AsEnumerable().Reverse().Select(x => x.p + x.n * (der - w))], "limit_50"); Comun.Caja(z, 120); limites++;
             }
         }
         Console.WriteLine($"ciudad: {unidas} salidas unidas a las carreteras; {limites} pasillos a 50; {repostar} puntos de repostaje");
