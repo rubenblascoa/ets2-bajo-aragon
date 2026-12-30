@@ -92,6 +92,7 @@ switch (args.FirstOrDefault())
     case "vista": Vista.Crear(args[1], args[2], args[3], args[4], args[5], args[6], args[7], args.ElementAtOrDefault(8), args.ElementAtOrDefault(9)); break;
     case "cabecera": Archivos.Cabecera(args[1]); break;
     case "sector": Consulta.Sector(args[1], args[2], args[3]); break;
+    case "servicios": Servicios.Ver(args[1], args[2..]); break;
     case "pruebaA": PruebaA.Ejecutar(args[1], args[2]); break;
     default: Console.Error.WriteLine("ba11 generar <juego> <ruta.json> <relieve.json> <relieve.bin> <plantilla> <mod> | validar <juego> <mod> | empaquetar <mod> <scs> | registro <sin> <con>; consultas: ver Program.cs"); return 1;
 }

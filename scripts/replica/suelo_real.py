@@ -5,7 +5,7 @@ Visto en el juego el 2026-12-29: a la izquierda del eje de una loseta el cuadro 
 Uso: python scripts/replica/suelo_real.py x y radio"""
 import sys, json, struct, numpy as np, numba as nb
 from scipy import ndimage as nd
-sys.path[:0] = ["scripts/replica"]; import escena as e, gasolineras; from puentes import PUENTES
+sys.path[:0] = ["scripts/replica"]; import escena as e, gasolineras, servicios; from puentes import PUENTES
 MAT = ["asfalto", "acera", "cesped", "adoquin", "enlucido", "rio"]; AS, AC, CE, AD, EN, RI = range(6)
 BORDE_C = 1300.
 NX, NY = e.LX, e.LY; ALZA, BORDE = .03, .11                                    # sobre el terreno, y alto del bordillo
@@ -27,7 +27,7 @@ def campos():
         tramos(A, v["q"], v["m"], *e.X0, 4.)
         if v["hw"] != "service": tramos(S, v["q"], v["m"]+2.2, *e.X0, 4.)
     y, x = np.mgrid[0:NY+1, 0:NX+1].astype(np.float32)
-    for cx, cy, g_, l, a in gasolineras.suelos(): d_, n_ = gasolineras.dirs(g_); u, v = x+e.X0[0]-cx, y+e.X0[1]-cy; A = np.minimum(A, np.maximum(abs(u*d_[0]+v*d_[1])-l/2, abs(u*n_[0]+v*n_[1])-a/2)).astype(np.float32)      # explanada de cada gasolinera
+    for cx, cy, g_, l, a in gasolineras.suelos()+servicios.suelos(): d_, n_ = gasolineras.dirs(g_); u, v = x+e.X0[0]-cx, y+e.X0[1]-cy; A = np.minimum(A, np.maximum(abs(u*d_[0]+v*d_[1])-l/2, abs(u*n_[0]+v*n_[1])-a/2)).astype(np.float32)      # explanada de cada gasolinera, taller, garaje y empresa
     import mobiliario                                                # franjas de aparcamiento
     for _, _, c_, _ in mobiliario.bahias(): tramos(A, c_, np.full(len(c_), mobiliario.FONDO/2+.1), *e.X0, 4.)
     hueco = (A > 0) & (nd.distance_transform_edt(A <= .9) > 2.1); print('medianas de menos de 1,8 m rellenas de asfalto:', int(hueco.sum()), 'm2'); A[hueco] = -.3      # entre dos calzadas pegadas no cabe bordillo: salia en zigzag

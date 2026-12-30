@@ -2,7 +2,8 @@
 
 La versión está en `mod/manifest.sii`.
 
-## Sin publicar (0.4.0)
+## 0.3.1 (2026-12-31)
+- Servicios en su sitio real, sin probar todavía: 2 talleres, garaje comprable, aparcamiento de camiones y 3 empresas de carga más (4 con la almazara).
 - Santa María la Mayor, Lonja, Ayuntamiento y castillo con su forma: arcos, portada, torres, cimborrio de tejas azules, galerías y banderas. Los altos son estimados, mirando fotos libres.
 - Bloques de cinco plantas o más con balcones corridos y toldos, en crema, blanco y ladrillo. En las calles en cuesta ya no hay balcones a ras de acera.
 - Laderas de tierra con el suelo «hillside eroded» del juego.

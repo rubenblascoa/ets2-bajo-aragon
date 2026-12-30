@@ -3,6 +3,7 @@ Densidad medida en las ciudades de SCS (ba11 calles). Sitios supuestos salvo sto
 Regla: nada pisa un carril ni atraviesa una casa. -> salida/replica/mobiliario.json   Uso: python scripts/replica/mobiliario.py   (despues de suelo_real.py)"""
 import collections, json, sys
 import numpy as np
+sys.path[:0] = ["scripts/replica"]; import servicios
 from scipy.spatial import cKDTree
 sys.path[:0] = ["scripts/replica"]; import escena as e, gasolineras
 RED = json.load(open("salida/replica/red_ciudad.json", encoding="utf-8")); CENTRO = np.array([z["centro"][:2] for z in RED["piezas"]]); TC = cKDTree(CENTRO); ROT = {z["t"] for z in RED["piezas"] if z["rot"]}
@@ -25,6 +26,7 @@ def bahias():
         for lado in (1, -1):
             n = izq(d)*lado; m = v["w"]/2; c = q+n*(m+FONDO/2-.05); b = q+n*(m+FONDO)
             ok = (casa(b) > 1.35) & (casa(b) < 13) & (casa(c) > 1.5) & (f > 9) & (f < L-9) & (libre(c, FONDO/2+.4, i) > 0) & (TX.query(c)[0] > 7) & (TC.query(c)[0] > 13) & (e.rad(c) < 1270)
+            ok &= servicios.libra(c, 6.)
             for g in gasolineras.G.values(): ok &= np.hypot(*(c-g["techos"][0][:2]).T) > 38
             k = np.flatnonzero(np.diff(np.r_[0, ok.astype(int), 0])).reshape(-1, 2)
             for a, z in k:

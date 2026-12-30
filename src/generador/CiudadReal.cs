@@ -41,6 +41,28 @@ class CiudadReal
     List<JsonElement> gasolineras; int repostar;
     List<(Vector3 p, Vector3 d)> Surtidores(string t) => (gasolineras ??= [.. JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "gasolineras.json"))).RootElement.EnumerateArray()])
         .Where(g => g.GetProperty("pieza").GetString() == t).Select(g => (Pun(g.GetProperty("p")), Dir(g.GetProperty("d")))).ToList();
+    // Talleres, garaje, aparcamiento y empresas (scripts/replica/servicios.py): igual que el repostaje, cuelgan del cruce mas cercano
+    record Punto(string servicio, string empresa, SpawnPointType tipo, string pieza, Vector3 p, Vector3 d);
+    List<Punto> puntos; List<Punto> Servicios(string t) => (puntos ??= [.. JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "servicios.json"))).RootElement.EnumerateArray().Select(g => new Punto(g.GetProperty("servicio").GetString(), g.GetProperty("empresa").GetString(),
+        Enum.Parse<SpawnPointType>(g.GetProperty("tipo").GetString()), g.GetProperty("pieza").GetString(), Pun(g.GetProperty("p")), Dir(g.GetProperty("d"))))]).Where(q => q.pieza == t).ToList();
+    const string Lugar = "ba11_alcaniz";
+    void Colocar(Map m, Prefab p, string t)
+    {
+        var L = Servicios(t); if (L.Count == 0) return; var libres = L.ToList(); var emp = L[0].empresa;
+        void Pon(INode n, params SpawnPointType[] que) { var q = libres.First(x => que.Contains(x.tipo)); libres.Remove(q); n.Position = q.p; n.Rotation = Rumbo(q.d); }
+        foreach (var i in p.SlaveItems.Select(s => m.MapItems[s.Uid]).ToList()) switch (i)
+        {
+            case Company c:
+                c.CompanyName = emp; c.CityName = Lugar; Pon(c.Node, SpawnPointType.CompanyPoint);
+                var S = c.SpawnPoints.ToList(); foreach (var q in S) { Pon(q.Node, q.Type switch { CompanySpawnPointType.UnloadEasy => SpawnPointType.UnloadEasy, CompanySpawnPointType.UnloadMedium => SpawnPointType.UnloadMedium, CompanySpawnPointType.UnloadHard => SpawnPointType.UnloadHard, _ => SpawnPointType.Trailer }); if (q.Type == CompanySpawnPointType.Trailer) q.Type = CompanySpawnPointType.LoadPoint; q.TrailerLength = 0; }
+                S = [.. S.OrderBy(q => q.Type == CompanySpawnPointType.LoadPoint ? 0 : (int)q.Type)]; for (int k = 0; k < S.Count; k++) c.SpawnPoints[k] = S[k]; break;      // en el orden de SCS
+            case Garage g: g.CityName = Lugar; Pon(g.Node, g.IsBuyPoint ? SpawnPointType.BuyPoint : SpawnPointType.GaragePoint); foreach (var n in g.TrailerSpawnPoints) Pon(n, SpawnPointType.TrailerSpawn); break;
+            case FuelPump f:                                          // SCS pone un Service normal, no el FuelPump de TruckLib (ba11 servicios)
+                var o = L.First(x => x.tipo == SpawnPointType.GasStation); libres.Remove(o); m.Delete(f); var s = PrefabSlaveItem.Add<Service>(m, p, o.p); s.ServiceType = ServiceType.GasStation; s.Node.Rotation = Rumbo(o.d); s.Node.ForwardItem = s; break;
+            case Service v: Pon(v.Node, v.ServiceType switch { ServiceType.Parking => SpawnPointType.Parking, ServiceType.ServiceStation => SpawnPointType.ServiceStation, _ => throw new InvalidDataException($"servicio sin prever: {v.ServiceType}") }); break;
+        }
+        if (libres.Count > 0) throw new InvalidDataException($"{t}: puntos sin colocar: {string.Join(", ", libres.Select(q => q.tipo))}"); Console.WriteLine($"ciudad: {L[0].servicio} en {t}, {L.Count} puntos");
+    }
     public PrefabDescriptor Pieza(JsonElement z)
     {
         var o = Pun(z.GetProperty("centro")); var d = new PrefabDescriptor(); var C = z.GetProperty("curvas").EnumerateArray().ToList(); var B = z.GetProperty("nodos").EnumerateArray().ToList();
@@ -63,6 +85,7 @@ class CiudadReal
         for (int i = 0; i < nb; i++) d.MapPoints.Add(new MapPoint { Position = d.Nodes[i].Position, Neighbours = Seis([nb + Math.Min(i / 5, centros - 1)]), RoadSize = RoadSize.OneLane, Outline = true });
         for (int k = 0; k < centros; k++) d.MapPoints.Add(new MapPoint { Position = new(k * .5f, 0, 0), Neighbours = Seis(Enumerable.Range(0, nb).Where(i => Math.Min(i / 5, centros - 1) == k).Concat(k > 0 ? [nb + k - 1] : []).Concat(k < centros - 1 ? [nb + k + 1] : [])), RoadSize = RoadSize.OneLane, Outline = true, ExtValue = 255 });
         foreach (var g in Surtidores(z.GetProperty("t").GetString())) d.SpawnPoints.Add(new SpawnPoint { Position = g.p - o, Rotation = Rumbo(g.d), Type = SpawnPointType.GasStation });
+        foreach (var q in Servicios(z.GetProperty("t").GetString())) d.SpawnPoints.Add(new SpawnPoint { Position = q.p - o, Rotation = Rumbo(-q.d), Type = q.tipo });      // en el fichero, media vuelta respecto al mapa (PrefabCreator de TruckLib)
         d.Unknown.AddRange(Nudos(d)); return d;
     }
 
@@ -104,6 +127,8 @@ class CiudadReal
     // Ficheros del mod: descriptores, un modelo minimo escondido bajo el suelo y las definiciones de cruces y carreteras
     public void Ficheros(string juegoDir, string mod)
     {
+        Servicios(""); int ne = 0; foreach (var c in puntos.Where(q => q.tipo == SpawnPointType.CompanyPoint))      // alta de cada empresa: sin esto no salen cargas
+        { var f = Directory.CreateDirectory(Path.Combine(mod, "def", "company", c.empresa, "editor")).FullName; File.WriteAllText(Path.Combine(f, Lugar + ".sii"), $"SiiNunit\n{{\ncompany_def : .ba11_e{++ne} {{\n\tcity: {Lugar}\n\tprefab: {c.pieza}\n}}\n}}\n", new UTF8Encoding(false)); }
         Corridas(); var p2 = Directory.CreateDirectory(Path.Combine(mod, "prefab2", "ba11")).FullName; var def = new StringBuilder("SiiNunit\n{\n"); int n = 0;
         foreach (var z in red.GetProperty("piezas").EnumerateArray())
         {
@@ -138,7 +163,7 @@ class CiudadReal
             var t = z.GetProperty("t").GetString(); var d = Pieza(z); var o = Pun(z.GetProperty("centro"));
             var gas = Surtidores(t);
             var p = Prefab.Add(m, o + d.Nodes[0].Position, t, d, Rumbo(d.Nodes[0].Direction)); p.Variant = "default"; p.Look = "default"; p.Boundary = false;
-            var serv = p.SlaveItems.Select(s => m.MapItems[s.Uid]).OfType<Service>().ToList(); if (serv.Count != gas.Count) throw new InvalidDataException($"{t}: {gas.Count} surtidores y {serv.Count} puntos de repostaje");
+            Colocar(m, p, t); var serv = Servicios(t).Count > 0 ? [] : p.SlaveItems.Select(s => m.MapItems[s.Uid]).OfType<Service>().ToList(); if (serv.Count != gas.Count) throw new InvalidDataException($"{t}: {gas.Count} surtidores y {serv.Count} puntos de repostaje");
             for (int i = 0; i < gas.Count; i++) { serv[i].Node.Position = gas[i].p; serv[i].Node.Rotation = Rumbo(gas[i].d); repostar++; }
             // TruckLib solo gira bien las piezas cuya primera boca mira al este: aqui se pone cada boca en su punto y su rumbo
             for (int i = 0; i < d.Nodes.Count; i++) { p.Nodes[i].Position = o + d.Nodes[i].Position; p.Nodes[i].FreeRotation = true; p.Nodes[i].Rotation = Rumbo(d.Nodes[i].Direction); }
@@ -197,7 +222,7 @@ class CiudadReal
         Console.WriteLine($"ciudad: {nc} cuadros con choque");
         Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m, zona); zona.QuitarMuros([.. m.MapItems.Values.OfType<Road>().Where(r => !antes.Contains(r.Node)), .. P.Values]); Arboles(m, juegoDir); Mobiliario(m);
         // la ciudad se anade despues del repaso general: aqui recibe su pais y su caja
-        foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound or Service && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
+        foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound or Service or Garage or Company && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
     }
 
     // Coches aparcados, farolas, contenedores, bancos, señales... (scripts/replica/mobiliario.py). Cada uno trae sitio, rumbo (el -Z del modelo) y la normal del suelo
