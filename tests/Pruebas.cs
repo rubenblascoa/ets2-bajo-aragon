@@ -90,6 +90,19 @@ public class Pruebas
         Assert.Equal(Uno(), Uno());
     }
 
+    // Con 36 siempre, el juego lee mal los vertices de las piezas con varias capas y las paredes salen estiradas
+    [Theory] [InlineData(1, 36)] [InlineData(2, 44)] [InlineData(3, 52)]
+    public void Cada_pieza_lleva_sus_bytes_por_vertice(int capas, int bytes)
+    {
+        var m = new TruckLib.Models.Model(); m.Parts.Clear(); m.Looks.Clear(); m.Variants.Clear(); var parte = new TruckLib.Models.Part { Name = "cuerpo" }; m.Parts.Add(parte);
+        var p = new TruckLib.Models.Piece { UseTextureCoordinates = true, TextureCoordinateWidth = capas, TextureCoordinateMask = capas == 1 ? 0xfffffff0 : capas == 2 ? 0xffffff10 : 0xfffff210 };
+        foreach (var v in new Vector3[] { new(0, 0, 0), new(1, 0, 0), new(0, 0, 1) }) p.Vertices.Add(new(v, Vector3.UnitY) { TextureCoordinates = [.. Enumerable.Repeat(Vector2.Zero, capas)] });
+        p.Triangles.Add(new(0, 1, 2)); parte.Pieces.Add(p); var look = new TruckLib.Models.Look { Name = "default" }; look.Materials.Add("/model/ba11/x.mat"); m.Looks.Add(look);
+        var va = new TruckLib.Models.Variant("default"); va.Attributes.Add(new() { Tag = "visible", Value = 1 }); m.Variants.Add(va);
+        var d = Directory.CreateTempSubdirectory("ba11t").FullName; m.Save(d, "x"); var f = Path.Combine(d, "x.pmg"); Modelos.Pasos(f);
+        var b = File.ReadAllBytes(f); Assert.Equal(bytes, BitConverter.ToInt32(b, BitConverter.ToInt32(b, 84) + 60));
+    }
+
     [Fact] public void Registro_solo_saca_los_errores_nuevos()
     {
         string[] sin = ["00:00:01.000 : <ERROR> a", "00:00:02.000 : normal"], con = ["00:00:09.500 : <ERROR> a", "00:00:09.600 : <ERROR> a", "00:00:10.000 : <ERROR> b"];

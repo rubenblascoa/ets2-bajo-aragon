@@ -195,7 +195,7 @@ class CiudadReal
         int nc = 0; foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "choque.json"))).RootElement.EnumerateArray())
         { var o = TruckLib.ScsMap.Sign.Add(m, Dir(N(q.GetProperty("x")), N(q.GetProperty("y"))) + new Vector3(tx, N(q.GetProperty("z")) - baja, tz), q.GetProperty("t").GetString(), ""); o.Node.Rotation = giro; Comun.Caja(o, N(q.GetProperty("r")) + 5); nc++; }
         Console.WriteLine($"ciudad: {nc} cuadros con choque");
-        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m, zona); Arboles(m, juegoDir); Mobiliario(m);
+        Console.WriteLine($"ciudad: {P.Count} cruces propios (error de encaje {peor * 1000:F0} mm), {nr} carreteras ({np} en puentes) y {nm} modelos"); Terreno(m, zona); zona.QuitarMuros([.. m.MapItems.Values.OfType<Road>().Where(r => !antes.Contains(r.Node)), .. P.Values]); Arboles(m, juegoDir); Mobiliario(m);
         // la ciudad se anade despues del repaso general: aqui recibe su pais y su caja
         foreach (var n in m.Nodes.Values.Except(antes)) n.ForwardCountry = n.BackwardCountry = 42; foreach (var i in m.MapItems.Values) if (i is Road or Prefab or Compound or Service && !Comun.CajaBuena(i)) Comun.Caja(i, i is Compound ? 60 : i is Prefab ? 60 : 30);
     }

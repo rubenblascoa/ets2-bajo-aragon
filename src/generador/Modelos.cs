@@ -65,7 +65,7 @@ static class Modelos
         var va = new Variant("default"); va.Attributes.Add(new PartAttribute { Type = tipo, Tag = "visible", Value = 1 }); m.Variants.Add(va); return m;
     }
     // TruckLib apunta 36 bytes por vertice en las piezas nuevas, sea cual sea su formato; el juego usa ese numero para leerlas (SCS: 36, 44, 52 y 68) y sin el las paredes salen estiradas
-    static void Pasos(string pmg)
+    internal static void Pasos(string pmg)
     {
         var b = File.ReadAllBytes(pmg); int I(int p) => BitConverter.ToInt32(b, p); int n = I(4), o = I(84);
         for (int k = 0; k < n; k++)

@@ -51,11 +51,11 @@ def suelos():
     """Rectangulos asfaltados de cada estacion."""
     return [r for g in G.values() for r in g["suelo"]]
 def puntos(R):
-    """Donde se reposta: el sitio de cada isla y el cruce de la ciudad mas cercano, del que depende el punto en el juego."""
+    """Donde se reposta: un punto a cada lado de la isla (con uno solo en el centro habia que parar muy justo, visto en el juego) y el cruce de la ciudad mas cercano, del que depende el punto en el juego."""
     Z = np.array([z["centro"][:2] for z in R["piezas"]]); o = []
     for nom, g in G.items():
         d, n = dirs(g["techos"][0][2]); g_ = islas(g); k = int(np.hypot(*(Z-np.mean(g_, 0)).T).argmin())
-        for c in g_: o.append(dict(gasolinera=nom, pieza=R["piezas"][k]["t"], p=[round(float(v), 3) for v in (*c, e.alt(c))], d=[round(float(v), 5) for v in d], lejos=round(float(np.hypot(*(Z[k]-c))), 1)))
+        for c in (c+n*s*1.1 for c in g_ for s in (1, -1)): o.append(dict(gasolinera=nom, pieza=R["piezas"][k]["t"], p=[round(float(v), 3) for v in (*c, e.alt(c))], d=[round(float(v), 5) for v in d], lejos=round(float(np.hypot(*(Z[k]-c))), 1)))
     return o
 if __name__ == "__main__":
     o = puntos(json.load(open("salida/replica/red_ciudad.json", encoding="utf-8"))); json.dump(o, open("salida/replica/gasolineras.json", "w"), indent=0); print(len(o), "puntos de repostaje:", [(x["gasolinera"], x["pieza"], x["lejos"]) for x in o])

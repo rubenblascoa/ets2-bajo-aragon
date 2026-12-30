@@ -23,6 +23,12 @@ sealed class Validador
     static string Donde(MapItem i) => Nodos(i).FirstOrDefault() is { } n ? $"en ({n.Position.X:F0}, {n.Position.Y:F0}, {n.Position.Z:F0})" : "sin posicion";
     static bool Vacio(IMapObject o) => o == null || o.Uid == 0;
 
+    // La ciudad lleva sus propios prefijos, siempre con el fichero en una carpeta ba11 (decision 028)
+    string carpeta = "";
+    string EnDisco(string ruta) => Path.Combine(carpeta, ruta.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+    bool Propio(string ruta) => ruta.Contains("/ba11/") && File.Exists(EnDisco(ruta));
+    static readonly Regex DeCiudad = new(@"^(model_def model\.(alc|als)_|prefab_model prefab\.alx_|sign_model sign\.ch_)\w+$");
+
     // 1. Nodos sueltos y referencias rotas
     public void Enlaces(Map mod, IReadOnlySet<ulong> nodosScs, IReadOnlySet<ulong> elementosScs)
     {
@@ -80,9 +86,9 @@ sealed class Validador
             if (ruta == null) return;
             if (!pmd.TryGetValue(ruta, out var v))
             {
-                var fs = juego.Con(ruta);
-                if (fs == null) { Errores.Add($"modelo que falta en el juego base e Iberia: {ruta} ({Nombre(i)} {Donde(i)}){(juego.EnOtroDlc(ruta) is { } d ? $"; es de {d}" : "")}"); pmd[ruta] = (null, null); return; }
-                var m = TruckLib.Models.Model.Open(ruta, fs);
+                var fs = juego.Con(ruta); var propio = fs == null && Propio(ruta);
+                if (fs == null && !propio) { Errores.Add($"modelo que falta en el juego base e Iberia: {ruta} ({Nombre(i)} {Donde(i)}){(juego.EnOtroDlc(ruta) is { } d ? $"; es de {d}" : "")}"); pmd[ruta] = (null, null); return; }
+                var m = propio ? TruckLib.Models.Model.Open(EnDisco(ruta)) : TruckLib.Models.Model.Open(ruta, fs);
                 HashSet<string> Nombres(IEnumerable l) => l.Cast<object>().Select(o => o.GetType().GetProperty("Name")?.GetValue(o)?.ToString() ?? o.ToString()).ToHashSet();
                 pmd[ruta] = v = (Nombres(m.Looks), Nombres(m.Variants));
             }
@@ -90,7 +96,7 @@ sealed class Validador
             if (look is { Length: > 0 } && !v.looks.Contains(look)) Errores.Add($"aspecto inexistente: {look} en {ruta} {Donde(i)}");
             if (variante is { Length: > 0 } && !v.variantes.Contains(variante)) Errores.Add($"variante inexistente: {variante} en {ruta} {Donde(i)}");
         }
-        foreach (var i in mod.MapItems.Values.Where(i => !elementosScs.Contains(i.Uid)))
+        foreach (var i in mod.MapItems.Values.Where(i => !elementosScs.Contains(i.Uid)).SelectMany(i => i is Compound k ? k.MapItems.Values.Prepend(i) : [i]))
             switch (i)
             {
                 case Road r:
@@ -107,7 +113,7 @@ sealed class Validador
                     if (Def("prefab_model", "prefab." + p.Model, i) is { } pb)
                     {
                         Aspecto(Juego.Campo(pb, "model_desc"), p.Look.ToString(), p.Variant.ToString(), i);
-                        if (Juego.Campo(pb, "prefab_desc") is { } pd && !juego.Existe(pd)) Errores.Add($"falta {pd}");
+                        if (Juego.Campo(pb, "prefab_desc") is { } pd && !juego.Existe(pd) && !Propio(pd)) Errores.Add($"falta {pd}");
                     }
                     break;
                 case Model m: if (Def("model_def", "model." + m.Name, i) is { } mb) Aspecto(Juego.Campo(mb, "model_desc"), m.Look.ToString(), m.Variant.ToString(), i); break;
@@ -123,6 +129,7 @@ sealed class Validador
                     break;
                 case Sign s: Def("sign_model", "sign." + s.Model, i); break;
                 case TrafficArea a: Def("traffic_rule_data", "traffic_rule." + a.Rule, i); break;
+                case Compound: break;                                  // los de la ciudad: sus piezas se miran abajo
                 case Service or FuelPump or Garage: break;
                 case MapOverlay o:
                     if (o.Type != OverlayType.RoadName) Errores.Add($"rotulo del mapa de tipo no previsto: {o.Type} {Donde(o)}");
@@ -135,7 +142,7 @@ sealed class Validador
     // 4. Ficheros del mod
     public Dictionary<string, string> Ficheros(string mod)
     {
-        var propias = new Dictionary<string, string>();
+        var propias = new Dictionary<string, string>(); carpeta = mod; var vistos = new HashSet<string>();
         if (File.Exists(Path.Combine(mod, "map", "europe.mbd"))) Errores.Add("el mod lleva europe.mbd: sustituiria la cabecera de Europa");
         var man = Path.Combine(mod, "manifest.sii");
         if (!File.Exists(man)) { Errores.Add("falta manifest.sii"); return propias; }
@@ -150,7 +157,8 @@ sealed class Validador
             foreach (var (k, v) in u)
             {
                 if (!propias.TryAdd(k, v)) Errores.Add($"{nombre}: unidad repetida {k}");
-                if (!k.Contains("ba11") && k != "overlay_def .overlay") Errores.Add($"{nombre}: {k} no lleva el prefijo ba11");
+                if (!k.Contains("ba11") && k != "overlay_def .overlay" && !DeCiudad.IsMatch(k)) Errores.Add($"{nombre}: {k} no lleva el prefijo ba11");
+                foreach (Match r in Regex.Matches(v, "\"(/[^\"|]*/ba11/[^\"|]+)\"")) if (vistos.Add(r.Groups[1].Value) && !File.Exists(EnDisco(r.Groups[1].Value))) Errores.Add($"{nombre}: {k} usa {r.Groups[1].Value}, que no esta en el mod");
                 if (k == "overlay_def .overlay")
                     foreach (Match r in Regex.Matches(v, "road_names\\[\\]:\\s*\"([^\"]+)\""))
                     {

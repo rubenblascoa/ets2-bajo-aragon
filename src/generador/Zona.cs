@@ -340,9 +340,9 @@ sealed class Zona(Map m, Juego juego, string red)
         Console.WriteLine($"replica: {n} modelos propios");
     }
 
-    public void QuitarMuros()
+    public void QuitarMuros(params MapItem[] ciudad)      // se repite al poner la ciudad: sus calles tambien cuentan
     {
-        var L = Muros.Estorban([.. Vias.SelectMany(v => v.trozos), .. piezas.Values.Select(q => q.p)]).OfType<Road>().ToList(); foreach (var r in L) r.Boundary = false;
+        var L = Muros.Estorban([.. ciudad, .. Vias.SelectMany(v => v.trozos), .. piezas.Values.Select(q => q.p)]).OfType<Road>().ToList(); foreach (var r in L) r.Boundary = false;
         Console.WriteLine($"muros laterales quitados porque cortaban otra calzada: {L.Count} de {Vias.Sum(v => v.trozos.Count)} carreteras");
     }
 
