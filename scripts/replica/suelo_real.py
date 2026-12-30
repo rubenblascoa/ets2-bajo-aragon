@@ -27,7 +27,8 @@ def campos():
         tramos(A, v["q"], v["m"], *e.X0, 4.)
         if v["hw"] != "service": tramos(S, v["q"], v["m"]+2.2, *e.X0, 4.)
     y, x = np.mgrid[0:N+1, 0:N+1].astype(np.float32); m = lambda a, r: nd.map_coordinates(a, [y/r-.5, x/r-.5], order=1, mode="nearest", output=np.float32)
-    S = np.minimum(S, (.5-m(e._urb, .5))*6); verde = nd.gaussian_filter((e.F1[..., 1] > e.F1[..., 0]*1.02) & (e.F1.mean(2) < .55), 3., output=np.float32); G = (.5-m(verde, 1.))*8; K = g(); W = g()
+    dens = nd.zoom(nd.gaussian_filter(e.EDI[::8, ::8].astype(np.float32), 9), 8, order=1)      # parte construida en unos 35 m a la redonda: en las afueras solo se enlosa junto a las casas
+    U = (.5-m(e._urb, .5))*6; S = np.minimum(S, np.where(m(dens, .5) < .17, np.maximum(U, m(e.DE.astype(np.float32), .5)-2.5), U)); verde = nd.gaussian_filter((e.F1[..., 1] > e.F1[..., 0]*1.02) & (e.F1.mean(2) < .55), 3., output=np.float32); G = (.5-m(verde, 1.))*8; K = g(); W = g()
     for ce, ra in e.anillos():
         d = np.hypot(x+e.X0[0]-ce[0], y+e.X0[1]-ce[1]); z = d < ra; tipo = next((t for q, t in e.CENTROS if np.hypot(*(q-ce)) < 12), None)
         G[z] = 9.
@@ -46,7 +47,7 @@ def campos():
     S = np.where(parque, np.minimum(S, -1.), S)                      # un parque se hace entero: cesped, y tierra clara en los caminos
     G = np.where(parque | lejos | isla, G, np.maximum(G, .5))
     G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
-    F = np.stack([A, W, K, P, G, S]).astype(np.float32); return np.maximum(F, (np.hypot(x+e.X0[0], y+e.X0[1])-BORDE_C).astype(np.float32))      # la ciudad acaba en un circulo; fuera sigue scripts/red
+    F = np.stack([A, W, K, P, G, S]).astype(np.float32); r = np.hypot(x+e.X0[0], y+e.X0[1]).astype(np.float32); F[0] = np.maximum(F[0], r-BORDE_C-1.5); F[1:] = np.maximum(F[1:], r-BORDE_C); return F      # la ciudad acaba en un circulo; fuera sigue scripts/red
 @nb.njit(cache=True)
 def corta(P, n, k, dentro, Q):
     """Deja en Q la parte del poligono con el campo k negativo (o positivo)."""

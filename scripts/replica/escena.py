@@ -1,6 +1,6 @@
 """Alcañiz a tamaño real en 3D, con datos reales: plantas y alturas (Catastro), tejados y arboles (color de la foto aerea PNOA),
 relieve de 5 m (IGN) y calles, pasos, stops y rotondas (OpenStreetMap). Metros; origen en la Plaza de España."""
-import json, sys, numpy as np
+import json, os, sys, numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 sys.path[:0] = ["scripts/datos"]; from geo import utm
@@ -10,9 +10,11 @@ def ll(la, lo): return np.array(utm(la, lo))-O
 J = lambda f: json.load(open(f, encoding="utf-8"))["elements"]
 # --- suelo y foto -----------------------------------------------------------------------------------
 _m = nd.gaussian_filter(np.array(Image.open("data/grande/ign/mdt05_alcaniz.tif")).astype(float), 1.4)      # el dato va en metros enteros
+_niv = np.load("salida/replica/nivel.npy") if os.path.exists("salida/replica/nivel.npy") else None      # terreno allanado bajo las calles (nivelar.py)
 def alt(p):
     p = np.asarray(p, float); c = (p[..., 0]+O[0]-739400)/5-.5; r = (4550100-p[..., 1]-O[1])/5-.5
-    return nd.map_coordinates(_m, [r.ravel(), c.ravel()], order=1, mode="nearest").reshape(c.shape)
+    z = nd.map_coordinates(_m, [r.ravel(), c.ravel()], order=1, mode="nearest").reshape(c.shape)
+    return z if _niv is None else z+nd.map_coordinates(_niv, [((p[..., 1]-X0[1])/4).ravel(), ((p[..., 0]-X0[0])/4).ravel()], order=1, mode="nearest").reshape(c.shape)
 def foto(n):
     F = Image.new("RGB", (2*n, 2*n)); [F.paste(Image.open(f"data/grande/pnoa/{i}{j}.jpg").resize((n, n), Image.BOX), (i*n, (1-j)*n)) for i in (0, 1) for j in (0, 1)]
     return np.array(F)[::-1]                                       # fila 0 = sur

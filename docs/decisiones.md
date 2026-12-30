@@ -152,3 +152,9 @@
 - **Foto de la prueba:** `docs/pruebas/ciudad-1a1-en-juego.jpg` (juego aislado, ciudad flotando).
 - **Encaje calculado, sin aplicar** (`scripts/replica/ensayo_encaje.py`): 1:1 hasta 1.300 m del centro; lo de fuera se acorta hasta los 2.400 m. La ciudad va girada 13,88° (error máximo 7 cm). El cruce más cercano a algo de SCS queda a 889 m. Hay que separar a mano la gasolinera y el polígono norte (57 m).
 - **Falta, por orden:** 1) aplicar el encaje a la red de fuera; 2) terreno de la ciudad que sostenga las ruedas; 3) carreteras invisibles y unos 450 cruces propios para GPS y tráfico; 4) árboles, señales, farolas, bandera y parques; 5) quitar el casco 1:2 e instalar.
+
+## 029 - Calles de Alcañiz más anchas que las reales (2026-12-29, pedida por Rubén)
+«Haz las carreteras de Alcañiz más anchas». Las calzadas van un 30 % más anchas que las reales, solo donde caben dejando 1,5 m hasta las casas; las rotondas y los caminos siguen igual. Es la única medida de la ciudad que se aparta a propósito del 1:1 de la 027. Se cambia con `ANCHA` en `scripts/replica/escena.py`.
+
+## 030 - La ciudad a tamaño real se alarga por la avenida Zaragoza (2026-12-30, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+Rubén avisa de que la gasolinera va integrada en la avenida Zaragoza. La de verdad está junto a la rotonda, a 1.730 m del centro, y la ciudad acababa a 1.300 m. El 1:1 se alarga por la avenida hasta pasar su segunda rotonda (unos 2.300 m); la nacional se recoloca al oeste, como en la realidad, y desaparecen las piezas sueltas `poligono_norte` y `gasolinera`.

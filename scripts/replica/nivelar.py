@@ -1,0 +1,20 @@
+"""Allana el terreno bajo las calles: a lo ancho, llanas; a lo largo, con su pendiente real. El modelo del IGN (5 m) las deja inclinadas con la ladera.
+-> salida/replica/nivel.npy (metros que se suman en escena.alt, rejilla de 4 m) y alturas.npy. Uso: python scripts/replica/nivelar.py   (antes que red_ciudad.py). Sale con 1 si queda mas del 3 % de calle con peralte de mas del 8 %."""
+import os, sys
+import numpy as np
+sys.path[:0] = ["scripts/replica"]; F = "salida/replica/nivel.npy"
+if os.path.exists(F): os.remove(F)                                   # escena.alt, sin corregir
+import escena as e
+from puentes import PUENTES
+from scipy.spatial import cKDTree
+N = 751; g = np.arange(N)*4.; G = np.dstack(np.meshgrid(g+e.X0[0], g+e.X0[1])); Z = e.alt(G); Q, H, M = [], [], []
+V = [v for v in e.VIAS if v["hw"] not in ("track", "pedestrian") and v["id"] not in PUENTES and len(v["q"]) > 1]
+for v in V: Q.append(v["q"]); H.append(e.nd.gaussian_filter1d(e.alt(v["q"]), 4, mode="nearest")); M.append(v["m"])
+Q, H, M = np.vstack(Q), np.concatenate(H), np.concatenate(M); q = G.reshape(-1, 2); d, i = cKDTree(Q).query(q, k=24, distance_upper_bound=20.); ok = np.isfinite(d); i = np.where(ok, i, 0); ex = np.where(ok, d-M[i], 99.); d = np.where(ok, d, 99.)
+w = np.exp(-(d**2-d.min(1)[:, None]**2)/18)*ok; t = (w*H[i]).sum(1)/np.maximum(w.sum(1), 1e-9); u = np.clip((ex.min(1)-3.5)/7.5, 0, 1); b = 1-u*u*(3-2*u); C = np.where(ok.any(1), b*(t-Z.ravel()), 0.).reshape(N, N).astype(np.float32)
+np.save(F, C); np.save("salida/replica/alturas.npy", Z+C); n_ = Z+C
+def alto(p, A): x = (p-e.X0)/4; return e.nd.map_coordinates(A, x.T[::-1], order=1)
+o = {}; dentro = np.concatenate([np.hypot(*v["q"].T) < 1290 for v in V])      # fuera del mapa todo sale llano: no cuenta
+for nom, A in (("antes", Z), ("ahora", n_)):
+    s = np.concatenate([abs(alto(v["q"]+v["nn"]*v["m"][:, None], A)-alto(v["q"]-v["nn"]*v["m"][:, None], A))/np.maximum(2*v["m"], 2) for v in V])[dentro]; o[nom] = s; print(nom, "peralte medio %.3f; mas del 8 %%: %.3f; mas del 15 %%: %.3f; maximo %.2f" % (s.mean(), (s > .08).mean(), (s > .15).mean(), s.max()))
+print("terreno movido: hasta %.1f m; mas de 1 m en %.1f ha" % (abs(C).max(), (abs(C) > 1).sum()*16/1e4)); sys.exit(bool((o["ahora"] > .08).mean() > .03))
