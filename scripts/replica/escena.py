@@ -70,6 +70,9 @@ ALTO = {"1687801YL4418F": 6.5, "1086604YL4418E": 24.}               # el Catastr
 ALTO_EN = [((-3, 38), 15.7), ((0, 21), 14.), ((-16, -215), 13.4), ((10, -238), 19.5), ((2, -168), 18.5), ((-33, -227), 19.), ((-20, -179), 23.), ((-5, -189), 8.5), ((-5, -174), 10.5)]      # Lonja, Ayuntamiento y castillo, por cuerpos: a ojo por las fotos
 def alto(r, n, c, est=0): return next((H for q, H in ALTO_EN if np.hypot(*(np.asarray(c)-q)) < 1.6), None) or ALTO.get(r, n*3.05+.65 if n > 1 else 3.6 if est != 3 else 6.)
 ERRATAS = {"0589811YL4408N": 2}                                     # el Catastro dice 22 plantas en 36 m2 de 1940: errata, por comprobar
+def nave(ed, n, p):
+    """Se hace como nave: industria y campo, y los locales grandes de una o dos plantas (hipermercado, almacenes)."""
+    x, y = p[:, 0], p[:, 1]; return ed["uso"][:3] in ("ind", "agr") and n < 3 or ed["uso"] in ("2_retail", "1_office") and n < 3 and abs(x@np.roll(y, -1)-y@np.roll(x, -1))/2 > 450
 B, _d = [], None
 def sobra(r, c):
     global _so
@@ -113,7 +116,7 @@ def edificios(M, cerca=None):
     for r, e, n, q in B:
         if r == TOROS or monumentos.es_torre(q[0].mean(0)) or cerca is not None and np.hypot(*(q[0]-cerca).T).min() > 170: continue
         p = q[0]; c = p.mean(0); s = (int(r[:7]) if r[:7].isdigit() else sum(map(ord, r))) % 997; z0 = float(np.median(alt(p))); v = VISTO.get(r)
-        w1, w2, w3, est = (h(v[0]), h(v[1]), h(v[2]), v[3]) if v else (GAMA[s % 10], GAMA[(s*7) % 10], GAMA[(s*3) % 10], 3 if e["uso"][:3] in ("ind", "agr") and n < 3 else int(s % 5 == 0 and n > 3))
+        w1, w2, w3, est = (h(v[0]), h(v[1]), h(v[2]), v[3]) if v else (GAMA[s % 10], GAMA[(s*7) % 10], GAMA[(s*3) % 10], 3 if nave(e, n, q[0]) else int(s % 5 == 0 and n > 3))
         H = alto(r, n, c, est)
         i, j = px(p).T; k = Image.new("L", (int(np.ptp(i))+1, int(np.ptp(j))+1)); ImageDraw.Draw(k).polygon([(int(a), int(b)) for a, b in zip(i-i.min(), j-j.min())], fill=1, outline=1)
         t = F1[j.min():j.max()+1, i.min():i.max()+1][np.array(k) > 0]; t = np.median(t, 0) if len(t) else np.array((.6, .5, .4)); teja = t[0] > t[2]*1.12 and n < 7

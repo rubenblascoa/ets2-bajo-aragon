@@ -2,6 +2,9 @@
 
 La versión está en `mod/manifest.sii`.
 
+## Sin publicar
+- El hipermercado, los almacenes y otros locales grandes son naves, sin balcones de piso.
+
 ## 0.3.1 (2026-12-31)
 - Servicios en su sitio real, sin probar todavía: 2 talleres, garaje comprable, aparcamiento de camiones y 3 empresas de carga más (4 con la almazara).
 - Santa María la Mayor, Lonja, Ayuntamiento y castillo con su forma: arcos, portada, torres, cimborrio de tejas azules, galerías y banderas. Los altos son estimados, mirando fotos libres.

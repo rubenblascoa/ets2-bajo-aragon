@@ -4,7 +4,7 @@ import struct, sys, numpy as np, os
 from PIL import Image
 sys.path[:0] = ["scripts/replica"]; from ver_dds import abre
 from fachada import MAT, CAPAS
-T = dict(muro="plaster_gs_01", sillar="piedra", tejado="teja", huecos="huecos", baranda="balcony_railing_ibe", lejos="lejos", marcos="window_frames_01", vidrio="window_interior_01", maderas="shutters_doors_01", puertas="doors_00", persiana="blinds_01", cables="wires_01", chapa="metal_gs_01", toldo="awning_01", clima="electro_00", iamod="iamod_building_01")
+T = dict(rotulo="rotulo", muro="plaster_gs_01", sillar="piedra", tejado="teja", huecos="huecos", baranda="balcony_railing_ibe", lejos="lejos", marcos="window_frames_01", vidrio="window_interior_01", maderas="shutters_doors_01", puertas="doors_00", persiana="blinds_01", cables="wires_01", chapa="metal_gs_01", toldo="awning_01", clima="electro_00", iamod="iamod_building_01")
 _c = {}
 def tex(n):
     if n not in _c:
