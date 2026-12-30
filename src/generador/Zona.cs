@@ -155,7 +155,7 @@ sealed class Zona(Map m, Juego juego, string red)
             giros.Clear();
             for (int i = 0; i < l.Count; i++)
             {
-                var r = l[i]; r.Right.Look = acera ? "2_ibe" : "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera && !T[i].GetProperty("aire").GetBoolean() ? "ibe_sw_3m_a" : T[i].GetProperty("aire").GetBoolean() ? "ibe_sh_asp" : "ibe_sh_15";
+                var r = l[i]; r.Left.Look = r.Right.Look = acera ? "2_ibe" : "1_ibe"; r.Right.Variant = "broken"; r.Right.LeftEdge = r.Right.RightEdge = acera && !T[i].GetProperty("aire").GetBoolean() ? "ibe_sw_3m_a" : T[i].GetProperty("aire").GetBoolean() ? "ibe_sh_asp" : "ibe_sh_15";
                 if (de == "zaragoza" && Sin("muestra")) Muestra(r, i);
                 r.Resolution = RoadResolution.Normal; r.Recalculate(); bool aire = T[i].GetProperty("aire").GetBoolean();
                 foreach (var (t, lado) in new[] { (r.Right.Terrain, "der"), (r.Left.Terrain, "izq") })

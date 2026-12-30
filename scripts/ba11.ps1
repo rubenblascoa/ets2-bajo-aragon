@@ -28,7 +28,7 @@ function Juntos([hashtable[]]$Pasos) {
 }
 $version = [regex]::Match((Get-Content mod\manifest.sii -Raw -Encoding UTF8), 'package_version:\s*"([^"]+)"').Groups[1].Value
 if (-not $version) { throw 'mod\manifest.sii no tiene package_version' }
-$montado = "$Raiz\salida\bajo_aragon"; $scs = "$Raiz\salida\bajo_aragon.scs"
+$Bash = 'C:\Program Files\Git\bin\bash.exe'; $montado = "$Raiz\salida\bajo_aragon"; $scs = "$Raiz\salida\bajo_aragon.scs"
 New-Item -ItemType Directory -Force "$Raiz\salida" | Out-Null
 
 Paso 'Compilar'   { & $Dotnet build src\generador -c Release -v q -clp:'ErrorsOnly' }
@@ -38,21 +38,23 @@ Juntos @(
   @{ Nombre = 'Red'; Con = 'python'; Arg = 'scripts\red\red.py'; Salida = 'red.txt' }
   @{ Nombre = 'Vecinos'; Con = $Dotnet; Arg = "`"$Ba11`" volcar `"$Juego`" salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012"; Salida = 'volcar.txt' }
 )
-Paso 'Vestir'     { python scripts\tramo\vestir.py > salida\vestir.txt; if (-not $LASTEXITCODE) { python scripts\tramo\casco.py > salida\casco.txt } }
+Paso 'Vestir'     { python scripts\red\vestido.py > salida\vestir.txt }
 Paso 'Rotulos'    { python scripts\red\rotulos.py > salida\rotulos.txt }
 Paso 'Relieve'    { python scripts\red\relieve.py > salida\relieve.txt }
 Juntos @(
   @{ Nombre = 'Solapes'; Con = 'python'; Arg = 'scripts\red\solapes.py' }
   @{ Nombre = 'Huecos'; Con = 'python'; Arg = 'scripts\red\huecos.py' }
   @{ Nombre = 'Matorral'; Con = 'python'; Arg = 'scripts\red\matorral.py' }
+  @{ Nombre = 'Estorbos'; Con = 'python'; Arg = 'scripts\replica\estorbos.py' }
   @{ Nombre = 'Rio'; Con = 'python'; Arg = 'scripts\red\fondo.py' }
   @{ Nombre = 'Velocidad'; Con = 'python'; Arg = 'scripts\red\velocidad.py'; Salida = 'velocidad.txt' }
   @{ Nombre = 'Carteles'; Con = 'python'; Arg = 'scripts\red\carteles.py'; Salida = 'carteles_red.txt' }
 )
-Paso 'Generar'    { & $Dotnet $Ba11 generar $Juego data\ruta_escala.json salida\relieve.json salida\relieve.bin data\velocidades.json mod $montado }
+# La ciudad a tamano real sale de salida\replica: si falta, primero hay que hacerla con scripts/replica/cadena.sh (unos 8 min)
+Paso 'Ciudad'     { if (Test-Path salida\replica\modelos.bin) { $global:LASTEXITCODE = 0 } else { & $Bash scripts/replica/cadena.sh } }
+Paso 'Generar'    { $env:BA11_DESTINO = 'salida/bajo_aragon'; & $Bash scripts/replica/prueba.sh }
 Paso 'Limites'    { & $Dotnet $Ba11 limites $montado salida\relieve.json data\velocidades.json salida\limites.csv }
 Paso 'Validar'    { & $Dotnet $Ba11 validar $Juego $montado }
-Paso 'Empaquetar' { & $Dotnet $Ba11 empaquetar $montado $scs }
 
 if ($SinInstalar) { Write-Host "Listo: $scs (version $version)"; exit 0 }
 Write-Host '== Instalar' -ForegroundColor Cyan

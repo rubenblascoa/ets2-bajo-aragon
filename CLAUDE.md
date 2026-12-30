@@ -41,7 +41,7 @@ Además:
 - Extraídos del juego: `C:/Users/Ruben/ets2-mcp/data/`. Copia de partidas: `C:/Users/Ruben/ets2-mcp/backup-2026-12-28`.
 
 ## Comandos
-- `.\ba11`: compila, prueba, genera, valida, empaqueta e instala en `Documentos\...\mod\bajo_aragon.scs`. `-SinInstalar` lo deja en `salida/`. Unos 95 s.
+- `.\ba11`: compila, prueba, genera, valida, empaqueta e instala en `Documentos\...\mod\bajo_aragon.scs`. `-SinInstalar` lo deja en `salida/`. Monta también la ciudad (sale de `salida/replica`).
 - `scripts/registro.ps1`: errores del juego con y sin el mod. **Abre el juego dos veces: avisar y esperar el OK de Rubén.**
 - `scripts/ver_juego.ps1 -Mapa europe` y `scripts/grabar.ps1`: jugar en la carpeta aislada y hacer capturas. También con aviso previo. El punto de salida se pone con `scripts/datos/salida_europa.py`.
 - Consultas del mapa: `source scripts/net.sh`, `compilar`, `ba11 <comando>` (lista en `src/generador/Program.cs`).

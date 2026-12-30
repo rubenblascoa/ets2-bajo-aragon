@@ -157,10 +157,13 @@
 «Haz las carreteras de Alcañiz más anchas». Las calzadas van un 30 % más anchas que las reales, solo donde caben dejando 1,5 m hasta las casas; las rotondas y los caminos siguen igual. Es la única medida de la ciudad que se aparta a propósito del 1:1 de la 027. Se cambia con `ANCHA` en `scripts/replica/escena.py`.
 
 ## 030 - La ciudad a tamaño real se alarga por la avenida Zaragoza (2026-12-30, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
-Rubén avisa de que la gasolinera va integrada en la avenida Zaragoza. La de verdad está junto a la rotonda, a 1.730 m del centro, y la ciudad acababa a 1.300 m. El 1:1 se alarga por la avenida hasta pasar su segunda rotonda (unos 2.300 m); la nacional se recoloca al oeste, como en la realidad, y desaparecen las piezas sueltas `poligono_norte` y `gasolinera`.
+Rubén avisa de que la gasolinera va integrada en la avenida Zaragoza. La de verdad está junto a la rotonda, a 1.730 m del centro, y la ciudad acababa a 1.300 m. El 1:1 se alarga por la avenida hasta pasar su segunda rotonda (2.370 m, donde acaban los datos de altura); la nacional se recoloca al oeste, como en la realidad, y desaparecen las piezas sueltas `poligono_norte` y `gasolinera`.
 
 ## 031 - Alcañiz más real, no una maqueta (2026-12-30, pedida por Rubén)
 «Haz que la ciudad sea más real, no una réplica; fíjate en la ciudad más real y recreada del juego […] que parece una maqueta». Se mantienen la planta, las calles y las alturas reales (027); los materiales, el desgaste y todo lo que llena la calle (coches aparcados, farolas, señales, contenedores, terrazas, vallas, cables) pasan a hacerse como en las mejores ciudades de Iberia del juego base, con sus propios objetos y su misma densidad, medida.
 
 ## 032 - Comercios con su nombre real (2026-12-30, pedida por Rubén)
 «Intenta recrear hasta las tiendas». Al proponer nombres parecidos pero inventados: «nono los reales». Cada comercio, bar, banco y gasolinera que se conozca lleva en su fachada el nombre real. Sustituye a la regla 5 en esto. Los rótulos se dibujan desde cero, con letra libre y un color parecido; no se copia ni se descarga ningún logo. El mod es privado: **si algún día se publica, hay que volver a nombres inventados**. Los sitios salen de OpenStreetMap (`data/tiendas_alcaniz.csv`), que no los tiene todos: los que falten los puede decir Rubén.
+
+## 033 - La avenida Aragón, casi toda tiendas (2026-12-30, pedida por Rubén)
+«La avenida Aragón no es así, es todo tiendas casi, mira fotos». Todos los bajos que dan a la avenida son escaparates; 39 comercios van con su nombre en su portal. Los nombres salen de directorios de comercios y los portales, de CartoCiudad (IGN, CC BY 4.0). **Dudas para Rubén:** cuáles han cerrado, cuáles faltan y si Ibercaja está en el 26. Las fotos no se han podido mirar: el navegador no estaba conectado.

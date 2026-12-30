@@ -1,6 +1,6 @@
 Bajo Aragón (Teruel) a la escala de ETS2. En desarrollo.
 
-De momento: 22,6 km de juego alrededor de Alcañiz, unidos a Zaragoza por la N-232, con su relieve, una almazara y una gasolinera. Todavía sin edificios ni vegetación.
+De momento: Alcañiz a tamaño real, con sus calles, sus casas, comercios y gasolineras, unida a Zaragoza por la N-232, y las carreteras de alrededor a la escala del juego.
 Requisitos: ETS2 1.52 y DLC Iberia. Todavía no es compatible con ProMods.
 
-Datos: (c) colaboradores de OpenStreetMap (ODbL); relieve: obra derivada de MDT25 CC-BY 4.0 scne.es.
+Datos: (c) colaboradores de OpenStreetMap (ODbL); edificios: Dirección General del Catastro; portales: CartoCiudad; relieve: obra derivada de MDT25 CC-BY 4.0 scne.es.

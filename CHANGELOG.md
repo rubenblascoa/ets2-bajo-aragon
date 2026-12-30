@@ -2,6 +2,14 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.3.0 (2026-12-30)
+- Alcañiz a tamaño real (1:1), en el suelo y unida a las carreteras de alrededor por 8 salidas: 2.645 edificios del Catastro, 330 cruces propios y todas sus calles, un 30 % más anchas (decisiones 027 a 030).
+- Fachadas con ventanas, balcones, persianas, bajos comerciales y desgaste, con los materiales del juego (031). Los comercios y las gasolineras llevan su nombre real (032): 110 rótulos. La avenida Aragón es casi toda tiendas.
+- 4 gasolineras, tres de ellas en la avenida Zaragoza, donde se puede repostar en los dos carriles.
+- 6.700 objetos de calle: coches aparcados, farolas, contenedores, bancos, gente, señales, paradas.
+- Las casas ya no se atraviesan. Fuera los árboles y el terreno que tapaban las calles.
+- `.\ba11` monta también la ciudad. El validador conoce sus archivos.
+
 ## 0.2.9 (2026-12-29)
 - Enlace con la autovía rehecho: 553 m que SCS dejó sin rematar y los 180 m propios llevan ahora líneas de borde, quitamiedos, farolas y arcenes en la bifurcación.
 - Suelo sin huecos: de 57 bordes abiertos a 0. Comprobación nueva `huecos.py`, dentro de `ba11`.
