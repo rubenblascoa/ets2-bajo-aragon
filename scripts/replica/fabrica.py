@@ -15,7 +15,7 @@ def tejado(r, p, n, H_):
 def edificio(L0, L1, r, ed, n, q):
     p = q[0]; s = (int(r[:7]) if r[:7].isdigit() else sum(map(ord, r))) % 997; z0 = float(np.median(e.alt(p))); v = e.VISTO.get(r); G = e.GAMA; h = e.h
     w, w2, w3, est = (h(v[0]), h(v[1]), h(v[2]), v[3]) if v else (G[s % 10], G[(s*7) % 10], G[(s*3) % 10], 3 if ed["uso"][:3] in ("ind", "agr") and n < 3 else int(s % 5 == 0 and n > 3)); w, w2, w3 = map(LIN, (w, w2, w3) if v else [np.asarray(c)*.62+np.mean(c)*.38*np.array((1.04, 1., .93)) for c in (w, w2, w3)])
-    H_ = e.ALTO.get(r, n*H+.65 if n > 1 else 3.6 if est != 3 else 6.); z1 = z0+H_; t, teja, c, D, mid, W, pen = tejado(r, p, n, H_); za = lambda x: z1+pen*(W/2-np.abs((x-c)@D-mid)); E_ = np.array([-D[1], D[0]]); T = [np.array([p[a] for a in x]) for x in e.orejas(p)]; t = LIN(t, 1.35)
+    H_ = e.ALTO.get(r, n*H+.65 if n > 1 else 3.6 if est != 3 else 6.); z1 = z0+H_; t, teja, c, D, mid, W, pen = tejado(r, p, n, H_); za = lambda x: z1+pen*(W/2-np.abs((x-c)@D-mid)); E_ = np.array([-D[1], D[0]]); T = [np.array([p[a] for a in x]) for x in e.orejas(p)]; t = LIN(t, 1.35)*(np.array((1., .88, .74)) if teja else 1.)
     L0.cx = L1.cx = (z0, H_, .15+.5*((s*17) % 100)/100)            # vejez: unos edificios mas sucios que otros
     for x in T:
         l = (x-c)@D-mid

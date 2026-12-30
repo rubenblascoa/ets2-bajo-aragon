@@ -18,11 +18,11 @@ class Pieza:
     def bytes(s):
         o, n = b"", 0
         for m, L in s.q.items():
-            K = CAPAS[m]
+            K = CAPAS[m]; luz = 1.8 if m in (EN, CH) else 1.       # enlucido y chapa de SCS con su suciedad: 0,28 en lineal, frente a 0,72 de las lisas (visto en el juego)
             for i in range(0, len(L), 16000):
                 T = L[i:i+16000]; n_ = np.array([len(t[0]) for t in T]); Z = np.concatenate([t[0] for t in T]); P = Z-s.o; P = np.stack([P[:, 0], P[:, 2], -P[:, 1]], 1); k = np.r_[0, np.cumsum(n_)[:-1]]      # al juego: x este, y arriba, z sur
                 v = np.cross(Z[k+1]-Z[k], Z[k+2]-Z[k]); v /= np.linalg.norm(v, axis=1, keepdims=True)+1e-12; N = np.repeat(np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1), n_, 0); m_ = np.array([len(t[3]) for t in T]); I = np.concatenate([t[3] for t in T])+np.repeat(k, m_)
-                UV = np.concatenate([t[1] for t in T]); C = np.full((len(Z), 4), 255.); C[:, :3] = np.repeat(np.clip(np.array([t[2] for t in T], float)*128, 0, 255), n_, 0)
+                UV = np.concatenate([t[1] for t in T]); C = np.full((len(Z), 4), 255.); C[:, :3] = np.repeat(np.clip(np.array([t[2] for t in T], float)*128*luz, 0, 255), n_, 0)
                 if K == 3:                                          # sombras (sin usar) y suciedad: churretes arriba y humedad abajo; el alfa del vertice dice cuanta
                     cx = np.repeat(np.array([t[4] for t in T], float), n_, 0); r = np.clip((Z[:, 2]-cx[:, 0])/cx[:, 1], 0, 1); C[:, 3] = 255*(1-cx[:, 2])
                     d = (Z[:, 0]*.62+Z[:, 1]*.78)/9. if m == TE else UV[:, 0]*(8/9. if m != PI else .4); UV = np.hstack([UV, np.tile(BLANCO, (len(UV), 1)), np.stack([d, .30+(Z[:, 1]/40 % .05) if m == TE else .425+.178*(1-r)], 1)])

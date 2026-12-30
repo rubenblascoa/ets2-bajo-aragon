@@ -126,7 +126,7 @@ def asfalto(): n = 512; g = .27+.012*nube(n, n, 40)+.016*nube(n, n, 5)+.030*nube
 def losas(k, tono, junta, dado=False):
     n = 512; y, x = np.mgrid[0:n, 0:n]*k/n; f = np.floor(y).astype(int) % k; x = (x+.5*(f % 2)*dado) % k; c = np.floor(x).astype(int) % k; r = rng.normal(0, .025 if not dado else .05, (k, k))
     u, v = np.abs(x % 1-.5), np.abs(y % 1-.5); g = r[f, c]+.63+.018*nube(n, n, 1)+.03*nube(n, n, 30); g = np.where(np.maximum(u, v) > .5-junta, g*.72, g); return rgb(np.clip(g, 0, 1), tono)
-def acera(): return losas(6, (1., .97, .91), .022)
+def acera(): return losas(6, (.8, .77, .72), .022)
 def adoquin(): return losas(16, (.98, .90, .80), .07, True)
 def cesped(): n = 512; g = .36+.03*nube(n, n, 30)+.035*nube(n, n, 4)+.05*nube(n, n, .7); return rgb(np.clip(g, .1, .8), (.86, 1.06, .52))
 def rio(): n = 512; g = .30+.02*nube(n, n, 40)+.02*nube(n, n, 9)+.012*nube(n, n, 2); return rgb(np.clip(g, .1, .6), (.80, 1.0, .82))
