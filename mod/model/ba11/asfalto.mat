@@ -2,10 +2,11 @@ effect : "eut2.dif.spec.rfx" {
 	additional_ambient : 0.000000
 	diffuse : { 1.000000 , 1.000000 , 1.000000 }
 	reflection : 0.000000
-	shininess : 8.000000
-	specular : { 0.020000 , 0.020000 , 0.020000 }
+	shininess : 15.000000
+	specular : { 0.073239 , 0.073239 , 0.073239 }
+	substance : "road"
 	texture : "texture_base" {
-		source : "/model/ba11/asfalto.tobj"
+		source : "/material/terrain/iberia/1_ibe_asphalt.tobj"
 		sampler : default
 	}
 }

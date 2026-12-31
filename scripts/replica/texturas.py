@@ -138,5 +138,6 @@ if __name__ == "__main__":
     f = rotulo; dds("rotulo", f()); mat("rotulo", spec=.1, brillo=30)
     if "solo-rotulos" in sys.argv: raise SystemExit
     for f in (enlucido, piedra, teja, huecos, barandilla, lejos, asfalto, acera, adoquin, cesped, rio): dds(f.__name__, f())
-    for n in ("enlucido", "piedra", "teja", "lejos", "asfalto", "acera", "adoquin", "cesped"): mat(n)
+    for n in ("enlucido", "piedra", "teja", "lejos", "acera", "adoquin", "cesped"): mat(n)
+    # asfalto.mat va escrito a mano: es el asfalto de la N-232 del juego (Ruben, 2026-12-31)
     mat("rio", spec=.55, brillo=90); mat("huecos", spec=.25, brillo=60); mat("barandilla", "eut2.dif.spec.a.rfx", .1, 30)

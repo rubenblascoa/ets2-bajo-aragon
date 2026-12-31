@@ -153,7 +153,7 @@ def altura(Z, p):
 def pieza(T, B, Q, Z, o, RR=()):
     """Vertices del juego: posicion, normal, uv y color."""
     P = []; add = lambda m, X, uv, n, c: P.append((m, X, uv, n, c)); UV = lambda X, k: X[..., :2]/k
-    est = {0: (AS, .0, 4., (1, 1, 1)), 1: (EN, .02, 2., (.10, .19, .20)), 2: (EN, .30, 1., (.55, .25, .18)), 3: (AD, BORDE, 3., (1, 1, 1)), 4: (CE, BORDE, 5., (1, 1, 1)), 5: (AC, BORDE, 2.4, (1, 1, 1))}
+    est = {0: (AS, .0, 8., (1, 1, 1)), 1: (EN, .02, 2., (.10, .19, .20)), 2: (EN, .30, 1., (.55, .25, .18)), 3: (AD, BORDE, 3., (1, 1, 1)), 4: (CE, BORDE, 5., (1, 1, 1)), 5: (AC, BORDE, 2.4, (1, 1, 1))}
     for k, (m, h, s, c) in est.items():
         X = T[T[:, 0] == k][:, 1:].reshape(-1, 3, 3).copy()
         if len(X): X[..., 2] += h+ALZA; X[..., :2] += e.X0; n = np.cross(X[:, 1]-X[:, 0], X[:, 2]-X[:, 0]); g = np.linalg.norm(n, axis=1) > 1e-5; X, n = X[g], n[g]; add(m, X, UV(X, s), n/np.linalg.norm(n, axis=1)[:, None], c)

@@ -21,9 +21,11 @@ sealed class Zona(Map m, Juego juego, string red)
     (string, (string, float)[])[] clases;
 
     // Un lado de terreno solo lleva los suelos que usa: se renumeran. q: suelo, segundo suelo, opacidad (bit 7: sin vegetacion)
+    // Las clases con 12 mas llevan el mismo dibujo pero son asfalto para las ruedas (CiudadReal.Firmes)
+    string Suelo(int c) => c < 12 ? Clases[c].suelo : $"ba11_s{c - 12}";
     public void Suelos(TerrainQuadData d, byte[] q)
     {
-        var usa = new List<byte>(); byte I(byte c) { int k = usa.FindIndex(u => Clases[u].suelo == Clases[c].suelo); if (k < 0) { k = usa.Count; usa.Add(c); } return (byte)k; }
+        var usa = new List<byte>(); byte I(byte c) { int k = usa.FindIndex(u => Suelo(u) == Suelo(c)); if (k < 0) { k = usa.Count; usa.Add(c); } return (byte)k; }
         var L = new List<TerrainQuad>();
         for (int i = 0; i < q.Length; i += 3)
         {
@@ -31,7 +33,7 @@ sealed class Zona(Map m, Juego juego, string red)
             L.Add(new TerrainQuad { MainMaterial = (TruckLib.Nibble)a, BlendMaterial = (TruckLib.Nibble)b, Opacity = (TruckLib.Nibble)(a == b ? 0 : op), Vegetation = (q[i + 2] & 128) != 0 ? QuadVegetation.NoVegetation : QuadVegetation.Normal });
         }
         if (usa.Count > 15) throw new InvalidDataException($"demasiados suelos en un lado: {usa.Count}");
-        d.BrushMaterials = [.. usa.Select(u => new Material(Clases[u].suelo))]; if (L.Count != d.Cols * d.Rows) throw new InvalidDataException($"cuadros {L.Count}, rejilla {d.Cols}x{d.Rows}"); d.Quads = L;
+        d.BrushMaterials = [.. usa.Select(u => new Material(Suelo(u)))]; if (L.Count != d.Cols * d.Rows) throw new InvalidDataException($"cuadros {L.Count}, rejilla {d.Cols}x{d.Rows}"); d.Quads = L;
     }
 
     void Vegetacion(RoadVegetation[] v, int clase, float desde, float hasta)

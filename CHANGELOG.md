@@ -2,7 +2,8 @@
 
 La versión está en `mod/manifest.sii`.
 
-## Sin publicar
+## 0.3.2 (2026-12-31)
+- Las calles de Alcañiz se conducen como la nacional: el suelo bajo las ruedas es asfalto (antes era tierra y vibraba el volante) y se ve el mismo asfalto que en la N-232.
 - El hipermercado, los almacenes y otros locales grandes son naves, sin balcones de piso.
 
 ## 0.3.1 (2026-12-31)

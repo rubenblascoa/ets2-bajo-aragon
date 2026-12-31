@@ -125,8 +125,21 @@ class CiudadReal
     }
 
     // Ficheros del mod: descriptores, un modelo minimo escondido bajo el suelo y las definiciones de cruces y carreteras
+    // Un suelo de asfalto por cada clase de campo: el material del juego, tal cual, con otra sustancia. Se saca del juego de quien compila; no va en el repositorio
+    static void Firmes(string juegoDir, string mod)
+    {
+        using var j = new Juego(juegoDir); var K = JsonDocument.Parse(File.ReadAllText("salida/relieve.json")).RootElement.GetProperty("clases"); var w = Directory.CreateDirectory(Path.Combine(mod, "material", "terrain", "ba11")).FullName; var def = new StringBuilder("SiiNunit\n{\n"); int n = 0;
+        foreach (var c in K.EnumerateArray())
+        {
+            var b = j.Unidades["material_def terrain_mat." + c[0].GetString()]; var ruta = Juego.Campo(b, "path"); var t = Encoding.UTF8.GetString(j.Con(ruta).Extract(ruta)[0]); var s = System.Text.RegularExpressions.Regex.Replace(t, "substance\\s*:\\s*\"[^\"]*\"", "substance : \"road\"");
+            if (!s.Contains("substance : \"road\"")) throw new InvalidDataException($"{ruta}: no declara sustancia"); if (System.Text.RegularExpressions.Regex.IsMatch(s, "source\\s*:\\s*\"[^/]")) throw new InvalidDataException($"{ruta}: textura con ruta relativa");
+            File.WriteAllText(Path.Combine(w, $"s{n}.mat"), s, new UTF8Encoding(false)); var col = System.Text.RegularExpressions.Regex.Match(b, "color:\\s*(\\([^)]*\\))"); def.Append($"material_def : terrain_mat.ba11_s{n}\n{{\n\tpath: \"/material/terrain/ba11/s{n}.mat\"\n{(col.Success ? $"\tcolor: {col.Groups[1].Value}\n" : "")}\tname: \"ba11 firme {n}\"\n}}\n\n"); n++;
+        }
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(mod, "def", "world")).FullName, "terrain_material.ba11.sii"), def.Append("}\n").ToString(), new UTF8Encoding(false)); Console.WriteLine($"ciudad: {n} suelos de asfalto para las ruedas");
+    }
     public void Ficheros(string juegoDir, string mod)
     {
+        Firmes(juegoDir, mod);
         Servicios(""); int ne = 0; foreach (var c in puntos.Where(q => q.tipo == SpawnPointType.CompanyPoint))      // alta de cada empresa: sin esto no salen cargas
         { var f = Directory.CreateDirectory(Path.Combine(mod, "def", "company", c.empresa, "editor")).FullName; File.WriteAllText(Path.Combine(f, Lugar + ".sii"), $"SiiNunit\n{{\ncompany_def : .ba11_e{++ne} {{\n\tcity: {Lugar}\n\tprefab: {c.pieza}\n}}\n}}\n", new UTF8Encoding(false)); }
         Corridas(); var p2 = Directory.CreateDirectory(Path.Combine(mod, "prefab2", "ba11")).FullName; var def = new StringBuilder("SiiNunit\n{\n"); int n = 0;
