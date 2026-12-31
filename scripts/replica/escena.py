@@ -37,6 +37,7 @@ F1 = guardado("foto1", lambda: foto(1500).astype(np.float32)/255, __file__, *[f"
 def px(p, r=1.): return ((np.asarray(p)-X0)/r).astype(int)
 # --- edificios --------------------------------------------------------------------------------------
 E = json.load(open("salida/replica_edificios.json"))
+for r_ in ("44013A05406555",): E.pop(r_, None)      # siguen en el Catastro, pero OpenStreetMap pasa la calle nueva por encima: caseta del Camino de la Via (captura de Ruben, 2026-12-31)
 def area(p): x, y = np.asarray(p).T; return .5*(np.dot(x, np.roll(y, -1))-np.dot(y, np.roll(x, -1)))
 def limpia(p):
     p = np.asarray(p, float)-O; p = p[:-1] if np.allclose(p[0], p[-1]) else p

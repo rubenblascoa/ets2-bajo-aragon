@@ -2,6 +2,11 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.3.3 (sin montar todavia)
+- Puentes de Galán Bergua y de Santo Domingo: asfaltado el trozo de hierba que quedaba entre el puente y la calle, y la calle llega a la altura del tablero. Los demás puentes de la ciudad, repasados.
+- Quitada la casa que estaba en medio del Camino de la Vía.
+- Las rayas de los bordes ya no se cruzan donde se juntan la entrada y la salida de una rotonda.
+
 ## 0.3.2 (2026-12-31)
 - Las calles de Alcañiz se conducen como la nacional: el suelo bajo las ruedas es asfalto (antes era tierra y vibraba el volante) y se ve el mismo asfalto que en la N-232.
 - El hipermercado, los almacenes y otros locales grandes son naves, sin balcones de piso.

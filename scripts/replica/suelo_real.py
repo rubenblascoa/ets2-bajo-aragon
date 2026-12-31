@@ -19,6 +19,22 @@ def tramos(D, Q, W, x0, y0, tope):
             for x in range(max(0, int(min(ax, bx)-r)), min(nx, int(max(ax, bx)+r)+2)):
                 t = ((x-ax)*dx+(y-ay)*dy)/L; t = 0. if t < 0 else 1. if t > 1 else t; d = np.hypot(x-ax-t*dx, y-ay-t*dy)-(W[i]+t*(W[i+1]-W[i]))
                 if d < D[y, x]: D[y, x] = d
+def accesos():
+    """Extremos de los tableros: [(del final del tablero, 1 m adentro, al final del puente en OSM; medio ancho)]. El tablero acaba en el cruce, hasta 8 m antes que el puente de OSM, y ese trozo se quedaba de hierba (Ruben, 2026-12-31)."""
+    o = []; M = {v["id"]: float(np.median(v["m"])) for v in e.VIAS if v["id"] in PUENTES}
+    for v in json.load(open("salida/replica/red_ciudad.json", encoding="utf-8"))["vias"]:
+        k = [j for j, a in enumerate(v["aire"]) if a]
+        if not k: continue
+        p = np.array(v["p"])[:, :2]
+        for a, b in ((p[k[0]], p[k[0]+1]), (p[k[-1]+1], p[k[-1]])):
+            u = (a-b)/np.hypot(*(a-b)); d, i, q = min(((float(np.hypot(*(q-a))), i, q) for i, t in PUENTES.items() for q in (t[0], t[-1])), key=lambda x: x[0])
+            if d < 25 and (q-a)@u > .5 and e.rad(a) < BORDE_C: o.append((np.array([a-u, q]), M[i]))
+    return o
+def sin_asfalto(A):
+    """Metros sin asfalto entre cada tablero y su calle, por el eje. Tiene que dar 0."""
+    r = []
+    for q, _ in accesos(): s = np.linspace(0, 1, 40)[:, None]; p = q[0]+(q[1]-q[0])*s-e.X0; r.append(float((nd.map_coordinates(np.asarray(A), [p[:, 1], p[:, 0]], order=1) > 0).mean()*np.hypot(*(q[1]-q[0]))))
+    return r
 def campos():
     g = lambda: np.full((NY+1, NX+1), 9., np.float32); A, S, P = g(), g(), g()
     for v in e.VIAS:
@@ -26,6 +42,7 @@ def campos():
         if v["hw"] == "pedestrian": tramos(P, v["q"], np.minimum(np.full(len(v["q"]), 3.), 3.), *e.X0, 4.); continue
         tramos(A, v["q"], v["m"], *e.X0, 4.)
         if v["hw"] != "service": tramos(S, v["q"], v["m"]+2.2, *e.X0, 4.)
+    for q, m_ in accesos(): tramos(A, q, np.full(2, m_), *e.X0, 4.); tramos(S, q, np.full(2, m_+2.2), *e.X0, 4.)
     y, x = np.mgrid[0:NY+1, 0:NX+1].astype(np.float32)
     for cx, cy, g_, l, a in gasolineras.suelos()+servicios.suelos(): d_, n_ = gasolineras.dirs(g_); u, v = x+e.X0[0]-cx, y+e.X0[1]-cy; A = np.minimum(A, np.maximum(abs(u*d_[0]+v*d_[1])-l/2, abs(u*n_[0]+v*n_[1])-a/2)).astype(np.float32)      # explanada de cada gasolinera, taller, garaje y empresa
     import mobiliario                                                # franjas de aparcamiento
@@ -52,7 +69,9 @@ def campos():
     S = np.where(parque, np.minimum(S, -1.), S)                      # un parque se hace entero: cesped, y tierra clara en los caminos
     G = np.where(parque | lejos | isla, G, np.maximum(G, .5))
     G = np.maximum(G, S-3.)                                          # el cesped del campo lo pone el terreno, no la malla
-    F = np.stack([A, W, K, P, G, S]).astype(np.float32); r = e.rad(np.stack([x+e.X0[0], y+e.X0[1]], -1)).astype(np.float32); F[0] = np.maximum(F[0], r-BORDE_C-1.5); F[1:] = np.maximum(F[1:], r-BORDE_C); return F      # la ciudad acaba en un circulo; fuera sigue scripts/red
+    F = np.stack([A, W, K, P, G, S]).astype(np.float32); r = e.rad(np.stack([x+e.X0[0], y+e.X0[1]], -1)).astype(np.float32); F[0] = np.maximum(F[0], r-BORDE_C-1.5); F[1:] = np.maximum(F[1:], r-BORDE_C)
+    if max(sin_asfalto(F[0]), default=0) > .3: raise SystemExit(f'puentes: queda suelo sin asfaltar entre el tablero y la calle {sin_asfalto(F[0])}')
+    return F      # la ciudad acaba en un circulo; fuera sigue scripts/red
 @nb.njit(cache=True)
 def corta(P, n, k, dentro, Q):
     """Deja en Q la parte del poligono con el campo k negativo (o positivo)."""
@@ -122,13 +141,20 @@ def loseta(F, Z, cx, cy, n):
 def rayas():
     """Pintura: ejes, bordes, pasos, stops y cedas. Cuadrilateros en planta."""
     o = []; r = lambda a, b, w: o.append([a+(q := np.array([-(b-a)[1], (b-a)[0]])/max(1e-6, np.hypot(*(b-a)))*w/2), a-q, b-q, b+q]); C = np.array([q for q, _ in e.NOD]); cuenta = dict(crossing=0, stop=0, give_way=0)
-    for v in e.VIAS:
+    # calzadas punteadas cada metro: un borde que cae dentro de otra (entrada y salida de una rotonda al juntarse) no se pinta, o salen rayas cruzadas
+    P_, W_, I_ = [], [], []
+    for i, v in enumerate(e.VIAS):
+        if v["hw"] in ("track", "pedestrian", "service") or len(v["q"]) < 2: continue
+        s = np.r_[0, np.cumsum(np.hypot(*np.diff(v["q"], axis=0).T))]; f = np.arange(0, s[-1], 1.); P_.append(np.c_[np.interp(f, s, v["q"][:, 0]), np.interp(f, s, v["q"][:, 1])]); W_.append(np.interp(f, s, v["m"])); I_.append(np.full(len(f), i))
+    from scipy.spatial import cKDTree; P_, W_, I_ = np.vstack(P_), np.concatenate(W_), np.concatenate(I_); T_ = cKDTree(P_)
+    def ajena(p, i): k = np.array(T_.query_ball_point(p, 7.), int); return len(k) > 0 and bool(((I_[k] != i) & (np.hypot(*(P_[k]-p).T) < W_[k]-.7)).any())
+    for i_, v in enumerate(e.VIAS):
         if v["hw"] not in ("trunk", "secondary", "tertiary", "trunk_link") or v["rot"] or v["id"] in PUENTES: continue
         q, nn, w = v["q"], v["nn"], v["m"]
         for k in range(len(q)-1):
             if np.hypot(*(C-q[k]).T).min() < 5: continue
             if w[k] > 2.7 and not v["un"] and k % 4 < 2: r(q[k], q[k+1], .13)
-            if v["ref"] and w[k] > 2.5: [r(q[k]+nn[k]*s*(w[k]-.35), q[k+1]+nn[k+1]*s*(w[k+1]-.35), .13) for s in (1, -1) if e.rad(q[k]) < 1330]
+            if v["ref"] and w[k] > 2.5: [r(a, b, .13) for s in (1, -1) if e.rad(q[k]) < 1330 for a, b in [(q[k]+nn[k]*s*(w[k]-.35), q[k+1]+nn[k+1]*s*(w[k+1]-.35))] if not (ajena(a, i_) or ajena(b, i_) or ajena((a+b)/2, i_))]
     import mobiliario; V = [v for v in e.VIAS if v["hw"] not in ("pedestrian", "track")]
     for p, t in e.NOD:
         d, i = min((np.hypot(*(v["q"]-p).T).min(), i) for i, v in enumerate(V))
