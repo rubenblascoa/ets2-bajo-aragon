@@ -21,11 +21,11 @@ def orilla(p, d):
     return s
 for i, q in PUENTES.items():
     for p, d in ((q[0], q[-1]-q[0]), (q[-1], q[0]-q[-1])): print("apoyo del puente", i, p.round().tolist(), "sube %.1f m" % orilla(p, d/np.hypot(*d)))
-for i, q in PUENTES.items():                                       # el tablero acaba hasta 8 m antes que el puente de OSM: ese trozo, a la altura de la calle
+for i, q in PUENTES.items():                                       # el tablero acaba hasta 8 m antes que el puente de OSM: ese trozo, a la altura de la calle (4 m, y otros 4 que ya cubre el suavizado); lo que quede bajo el tablero lo hunde red_ciudad.py
     m_ = next((float(np.median(v["m"])) for v in e.VIAS if v["id"] == i), 4.)
     for p, d in ((q[0], q[-1]-q[0]), (q[-1], q[0]-q[-1])):
         r, h = min((float(np.hypot(*(v["q"]-p).T).min()), float(h[np.hypot(*(v["q"]-p).T).argmin()])) for v, h in zip(V, A_))
-        if r < 6: f = np.arange(1., 10.); Q.append(p+d/np.hypot(*d)*f[:, None]); H.append(np.full(len(f), h)); M.append(np.full(len(f), m_))
+        if r < 6: f = np.arange(1., 5.); Q.append(p+d/np.hypot(*d)*f[:, None]); H.append(np.full(len(f), h)); M.append(np.full(len(f), m_))
 for v, h in zip(V, A_): Q.append(v["q"]); H.append(h); M.append(v["m"])
 Q, H, M = np.vstack(Q), np.concatenate(H), np.concatenate(M); q = G.reshape(-1, 2); d, i = cKDTree(Q).query(q, k=24, distance_upper_bound=20.); ok = np.isfinite(d); i = np.where(ok, i, 0); ex = np.where(ok, d-M[i], 99.); d = np.where(ok, d, 99.)
 w = np.exp(-(d**2-d.min(1)[:, None]**2)/18)*ok; t = (w*H[i]).sum(1)/np.maximum(w.sum(1), 1e-9); u = np.clip((ex.min(1)-3.5)/7.5, 0, 1); b = 1-u*u*(3-2*u); C = np.where(ok.any(1), b*(t-Z.ravel()), 0.).reshape(Z.shape).astype(np.float32)

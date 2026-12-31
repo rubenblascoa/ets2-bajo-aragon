@@ -248,5 +248,15 @@ def salidas(R):
         i, l, p = min(F, key=lambda f: np.hypot(*(f[2]-q))); assert np.hypot(*(p-q)) < 25, (n, p.tolist(), [f[2].round().tolist() for f in F if np.hypot(*(f[2]-q)) < 400]); v = R["vias"][i]; d = gira(*v["d"][l])*(1 if l == -1 else -1)
         O[n] = dict(calle=i, punta="b" if l == -1 else "a", p=p.round(3).tolist(), fuera=d.round(6).tolist(), alt=round(v["p"][l][2], 3))
     return O
+def hundir(R):
+    """El terreno, medio metro por debajo de cada tablero, para que no asome hierba en el puente; en el estribo (4 m), a ras."""
+    C, Z = np.load("salida/replica/nivel.npy"), np.load("salida/replica/alturas.npy"); G = np.dstack(np.meshgrid(np.arange(Z.shape[1])*4.+e.X0[0], np.arange(Z.shape[0])*4.+e.X0[1])); n = 0
+    for v in R["vias"]:
+        k = [j for j, a in enumerate(v["aire"]) if a]
+        if not k: continue
+        p = np.array(v["p"])[k[0]:k[-1]+2]; s = np.r_[0, np.cumsum(np.hypot(*np.diff(p[:, :2], axis=0).T))]; f = np.arange(4., s[-1]-4+1e-6, 1.); q = np.c_[[np.interp(f, s, p[:, i]) for i in range(3)]].T
+        m = (np.abs(G-q[:, :2].mean(0)).max(2) < s[-1]); ij = np.argwhere(m); d = np.hypot(*(G[m][:, None]-q[None, :, :2]).transpose(2, 0, 1)); a = d.argmin(1); z = q[a, 2]-.5; b = (d.min(1) < 9.5) & (a > 0) & (a < len(q)-1) & (Z[m] > z)
+        for (i, j), z_ in zip(ij[b], z[b]): C[i, j] += z_-Z[i, j]; Z[i, j] = z_; n += 1
+    np.save("salida/replica/nivel.npy", C); np.save("salida/replica/alturas.npy", Z); print("terreno hundido bajo los puentes:", n*16, "m2")
 if __name__ == "__main__":
-    R = montar(); json.dump(R, open("salida/replica/red_ciudad.json", "w", encoding="utf-8"), ensure_ascii=False); json.dump(salidas(R), open("data/salidas_ciudad.json", "w", encoding="utf-8"), indent=1); print("salidas de la ciudad:", len(SALIDAS))
+    R = montar(); hundir(R); json.dump(R, open("salida/replica/red_ciudad.json", "w", encoding="utf-8"), ensure_ascii=False); json.dump(salidas(R), open("data/salidas_ciudad.json", "w", encoding="utf-8"), indent=1); print("salidas de la ciudad:", len(SALIDAS))
