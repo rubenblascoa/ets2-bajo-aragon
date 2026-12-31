@@ -167,3 +167,6 @@ Rubén avisa de que la gasolinera va integrada en la avenida Zaragoza. La de ver
 
 ## 033 - La avenida Aragón, casi toda tiendas (2026-12-30, pedida por Rubén)
 «La avenida Aragón no es así, es todo tiendas casi, mira fotos». Todos los bajos que dan a la avenida son escaparates; 39 comercios van con su nombre en su portal. Los nombres salen de directorios de comercios y los portales, de CartoCiudad (IGN, CC BY 4.0). **Dudas para Rubén:** cuáles han cerrado, cuáles faltan y si Ibercaja está en el 26. Las fotos no se han podido mirar: el navegador no estaba conectado.
+
+## 034 - Sin etapa 5B: de la 5 a la 6 (2026-12-31, pedida por Rubén)
+Tras probar la v0.3.2: «esta perfe la cuidad» y «cuando termines todo esto la 5b no hace faltas esta increible haz directamente la etapa 6». Se cierra lo pendiente de la etapa 5 y se pasa a la Ruta del Silencio (A-1702). Sustituye a la 023. Los fallos que Rubén encuentre en Alcañiz se siguen corrigiendo.
