@@ -2,7 +2,7 @@
 
 La versión está en `mod/manifest.sii`.
 
-## 0.3.5 (sin instalar todavia)
+## 0.3.5 (2027-01-01)
 - Alcañiz, 189 señales más: límites de 30, 40 y 50, calles sin salida, aparcamientos y 40 flechas de dirección (Zaragoza, Teruel, Castellón, Caspe, centro, hospital, estación de autobuses, plaza de toros).
 - El navegador marca el límite de cada calle, el mismo que la señal; antes, 50 en todas.
 

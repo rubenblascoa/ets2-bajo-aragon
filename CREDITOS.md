@@ -21,6 +21,7 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/grande/ign/mdt25.tif` (fuera de git) | MDT25 del IGN | CC BY 4.0, obra derivada de MDT25 CC-BY 4.0 scne.es | sí: relieve |
 | `data/grande/pnoa/*`, `data/grande/ign/mdt05_alcaniz.tif` (fuera de git) | Ortofoto PNOA y MDT05 del IGN, 2026-12-29 | CC BY 4.0 scne.es | todavía no; en `docs/esquemas/17` a `22` |
 | `data/osm/reconocible.json` | OpenStreetMap, 2026-12-29 | ODbL 1.0, © colaboradores de OpenStreetMap | todavía no |
+| `docs/fotos/*` | capturas propias del juego aislado, recortadas con `scripts/datos/fotos_readme.py`; el juego y sus modelos son de SCS Software | capturas propias | no: README |
 | `docs/esquemas/16` a `22` | dibujo propio con Catastro (edificios INSPIRE, transformados), OSM, PNOA y MDT05 | las de cada fuente | no |
 | `data/senales_oficiales.csv` | BOE, Real Decreto 465/2025, anexo I | texto legal | no: consulta |
 | `data/senales_juego.csv` | cálculo propio: nombres de modelos del juego, sin los modelos | GPL v2 | todavía no |

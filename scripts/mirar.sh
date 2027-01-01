@@ -1,6 +1,7 @@
 #!/bin/bash
 # Fotografia puntos con el juego aislado abierto, comprobando en el registro que cada orden ha entrado. Uso: mirar.sh lista nombre   (lista: x;y;z;giro;cabeceo por linea)
-B=C:/Users/Ruben/ets2-mcp/data/ba11juego; G="$B/Euro Truck Simulator 2/game.log.txt"; P=$(tr -d '\r\n ' < $B/pid.txt); D=$B/fotos/$(date +%H%M%S)_$2; mkdir -p $D; k=0
+B=C:/Users/Ruben/ets2-mcp/data/ba11juego; G="$B/Euro Truck Simulator 2/game.log.txt"; P=$(tr -d '\r\n ' < $B/pid.txt); [ "$(powershell -NoProfile -Command "(Get-Process -Id $P -EA SilentlyContinue).ProcessName" | tr -d '\r\n ')" = eurotrucks2 ] || { echo "el juego aislado no esta abierto: no toco nada"; exit 1; }
+D=$B/fotos/$(date +%H%M%S)_$2; mkdir -p $D; k=0
 teclas(){ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/teclas.ps1 -Id $P -Prefijo $D/$2 -Teclas "$1" </dev/null >/dev/null; }
 orden(){ local n; for i in 1 2 3; do n=$(grep -acF "$1" "$G"); teclas "T=$(echo "$1" | sed 's/_/~/g; s/ /_/g') ENTER:80 -:700" x; [ $(grep -acF "$1" "$G") -gt $n ] && return 0; teclas "CONSOLA:100 -:700" x; done; echo "la orden no entra: $1" >&2; return 1; }
 teclas "N0:100 -:300" x
