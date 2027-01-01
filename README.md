@@ -1,188 +1,202 @@
 <div align="center">
 
-<img src="docs/fotos/castillo.jpg" alt="Castillo de Alcañiz dentro de Euro Truck Simulator 2" width="100%" />
-
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/truck.svg?color=white"><img src="https://api.iconify.design/lucide/truck.svg?color=black" alt="" width="32" align="center"></picture> Bajo Aragón · ETS2 <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/mountain.svg?color=white"><img src="https://api.iconify.design/lucide/mountain.svg?color=black" alt="" width="32" align="center"></picture></h1>
+<img src="docs/readme/portada.jpg" alt="Bajo Aragón, Euro Truck Simulator 2" width="100%">
 
 **Español** · [English](README.en.md)
 
----
+<h3>La comarca del Bajo Aragón, para conducirla en Euro Truck Simulator 2</h3>
 
-**Alcañiz a tamaño real y las carreteras del Bajo Aragón, dentro de Euro Truck Simulator 2.**
+<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.5-C4562E?style=for-the-badge" alt="mod-v0.3.5"> <img src="https://img.shields.io/badge/en%20desarrollo-B5261E?style=for-the-badge" alt="en desarrollo"> <img src="https://img.shields.io/badge/licencia-GPL%20v2-6F7A45?style=for-the-badge" alt="licencia-GPL v2">
 
-![ETS2](https://img.shields.io/badge/ETS2-1.52-black?style=flat-square)
-![DLC](https://img.shields.io/badge/DLC-Iberia-black?style=flat-square)
-![Version](https://img.shields.io/badge/mod-v0.3.5-black?style=flat-square)
-![Stack](https://img.shields.io/badge/Stack-C%23%20%7C%20Python-black?style=flat-square)
-[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-lightgrey.svg?style=flat-square)](LICENSE)
-![En desarrollo](https://img.shields.io/badge/En%20desarrollo-orange?style=flat-square)
-
-**Bajo Aragón** es un mod de mapa que añade esta comarca de Teruel a ETS2, en su sitio real y unida por carretera al mapa del juego. La ciudad de Alcañiz está a **escala 1:1**: sus calles, sus cuestas y más de 2.600 edificios salen de datos públicos (Catastro, IGN y OpenStreetMap) y un generador propio los convierte en un mapa que se puede conducir.
-
-[Ver la ciudad](#la-ciudad) · [Cómo funciona](#como-funciona) · [Hoja de ruta](#hoja-de-ruta) · [Avisar de un error](https://github.com/rubenblascoa/ets2-bajo-aragon/issues)
-
----
+[La comarca](#comarca) · [Carreteras](#carreteras) · [Alcañiz](#alcaniz) · [Ruta del Silencio](#silencio) · [Pueblos](#pueblos) · [Cómo está hecho](#dentro) · [Hoja de ruta](#camino) · [Instalar](#instalar)
 
 </div>
 
-<a id="la-ciudad"></a>
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/camera.svg?color=white"><img src="https://api.iconify.design/lucide/camera.svg?color=black" alt="" width="26" align="center"></picture> La ciudad
+<h2 id="comarca"><img src="docs/readme/r-comarca-es.png" alt="La comarca" width="520"></h2>
 
-Son capturas del propio juego con el mod puesto. Solo se han recortado los paneles y el puntero del ratón.
+El juego base pasa de largo por esta parte de Teruel. Este mod la añade **en su hueco real del mapa**, como un territorio continuo y unido por carretera: se sale de Zaragoza por la N-232 y se llega conduciendo, sin ferris ni saltos.
+
+<img src="docs/readme/mapa-es.png" alt="Mapa de la comarca con lo hecho y lo previsto" width="100%">
+
+Las carreteras van a la escala del juego (1:19,9). Alcañiz es la excepción: está a **tamaño real**, calle por calle.
+
+<br>
+
+<h2 id="carreteras"><img src="docs/readme/r-carreteras-es.png" alt="Las carreteras" width="520"></h2>
+
+<img src="docs/readme/n232.jpg" alt="Carretera N-232" width="100%">
+
+**N-232.** La entrada desde Zaragoza, por Híjar. Campos de secano, líneas de borde, hitos y carteles con las distancias reales.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/fotos/santa-maria.jpg" alt="Santa María la Mayor, con su torre gótica y la cúpula"><br><sub>Santa María la Mayor, con su torre gótica y la cúpula</sub></td>
-<td width="50%"><img src="docs/fotos/lonja-y-ayuntamiento.jpg" alt="La Lonja y el Ayuntamiento, en la plaza de España"><br><sub>La Lonja y el Ayuntamiento, en la plaza de España</sub></td>
+<td width="50%" valign="top"><img src="docs/readme/cruce.jpg" alt="Cruce de la N-232 y la N-211"><br><b>Cruce de la N-232 y la N-211</b><br>Aquí se decide: Alcañiz, Calanda y Teruel, o seguir hacia Castellón y Tarragona.</td>
+<td width="50%" valign="top"><img src="docs/readme/olivos.jpg" alt="Olivares"><br><b>Olivares</b><br>El suelo y los cultivos siguen el uso real del terreno.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/fotos/cerro-del-castillo.jpg" alt="El cerro del castillo"><br><sub>El cerro del castillo</sub></td>
-<td width="50%"><img src="docs/fotos/valle-del-guadalope.jpg" alt="La ladera del castillo y la vega"><br><sub>La ladera del castillo y la vega</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/fotos/avenida.jpg" alt="Una avenida del ensanche"><br><sub>Una avenida del ensanche</sub></td>
-<td width="50%"><img src="docs/fotos/calle-en-cuesta.jpg" alt="Las cuestas siguen el relieve real"><br><sub>Las cuestas siguen el relieve real</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/fotos/calle-en-curva.jpg" alt="Bloques en curva, con su planta del Catastro"><br><sub>Bloques en curva, con su planta del Catastro</sub></td>
-<td width="50%"><img src="docs/fotos/ronda.jpg" alt="Salida arbolada"><br><sub>Salida arbolada</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/fotos/senales.jpg" alt="Flechas de dirección en los cruces"><br><sub>Flechas de dirección en los cruces</sub></td>
-<td width="50%"><img src="docs/fotos/noche.jpg" alt="De noche, con farolas y escaparates"><br><sub>De noche, con farolas y escaparates</sub></td>
+<td width="50%" valign="top"><img src="docs/readme/secano.jpg" alt="Campos de secano"><br><b>Campos de secano</b><br>Tierra labrada, pacas y tendidos eléctricos.</td>
+<td width="50%" valign="top"><img src="docs/readme/puente.jpg" alt="Puente a la entrada de Alcañiz"><br><b>Puente a la entrada de Alcañiz</b><br>Con el relieve del Instituto Geográfico Nacional.</td>
 </tr>
 </table>
 
-<div align="center">
-<img src="docs/fotos/desde-el-aire.jpg" alt="Alcañiz desde el aire" width="100%" />
-<sub>Desde el aire: cada manzana es un modelo propio</sub>
-</div>
+Hoy hay unos **22 km de juego** construidos, con sus límites de velocidad y dos radares fijos en su punto kilométrico real. El resto de la red está trazado y se abre por etapas.
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/bar-chart-3.svg?color=white"><img src="https://api.iconify.design/lucide/bar-chart-3.svg?color=black" alt="" width="26" align="center"></picture> En cifras
+<h2 id="alcaniz"><img src="docs/readme/r-alcaniz-es.png" alt="Alcañiz, a escala 1:1" width="520"></h2>
 
-| | |
+La capital de la comarca, a tamaño real: más de **2.600 edificios** con su planta del Catastro, **330 cruces** hechos a medida y unos **35 km de calles**, también las secundarias.
+
+<img src="docs/readme/castillo.jpg" alt="Castillo de los Calatravos" width="100%">
+
+**Castillo de los Calatravos.** En lo alto del cerro, con la ciudad a sus pies.
+
+#### El casco antiguo
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/santa-maria.jpg" alt="Santa María la Mayor"><br><b>Santa María la Mayor</b><br>La torre gótica, la cúpula y las torres de la fachada.</td>
+<td width="50%" valign="top"><img src="docs/readme/plaza-espana.jpg" alt="Plaza de España"><br><b>Plaza de España</b><br>Los arcos de la Lonja y el Ayuntamiento, haciendo esquina.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/torreones.jpg" alt="Torreones del Corcho"><br><b>Torreones del Corcho</b><br>Junto a la Ronda de Belchite, mirando a la vega.</td>
+<td width="50%" valign="top"><img src="docs/readme/guadalope.jpg" alt="Ladera del castillo"><br><b>Ladera del castillo</b><br>La roca del cerro y, abajo, la ciudad.</td>
+</tr>
+</table>
+
+#### Parques y plazas
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/glorieta.jpg" alt="La Glorieta"><br><b>La Glorieta</b><br>El parque entre el Paseo de Andrade y el río.</td>
+<td width="50%" valign="top"><img src="docs/readme/fuente.jpg" alt="Fuente de los 72 caños"><br><b>Fuente de los 72 caños</b><br>Con su pretil y su balaustrada, a la sombra de los árboles.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/toros.jpg" alt="Plaza de toros"><br><b>Plaza de toros</b><br>Junto a la plaza de la Constitución.</td>
+<td width="50%" valign="top"><img src="docs/readme/andrade.jpg" alt="Paseo de Andrade"><br><b>Paseo de Andrade</b><br>La salida arbolada hacia el este.</td>
+</tr>
+</table>
+
+#### Avenidas
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/avenida-aragon.jpg" alt="Avenida Aragón"><br><b>Avenida Aragón</b><br>El eje comercial, con escaparates en casi todos los bajos.</td>
+<td width="50%" valign="top"><img src="docs/readme/galan-bergua.jpg" alt="Avenida Galán Bergua"><br><b>Avenida Galán Bergua</b><br>Las cuestas siguen el relieve real.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/ronda-belchite.jpg" alt="Ronda Belchite"><br><b>Ronda Belchite</b><br>Bloques en curva, como en su planta real.</td>
+<td width="50%" valign="top"><img src="docs/readme/noche.jpg" alt="Avenida Aragón, de noche"><br><b>Avenida Aragón, de noche</b><br>Farolas y escaparates encendidos.</td>
+</tr>
+</table>
+
+También hay gasolineras, talleres, garaje y empresas con carga. Las señales de dirección se calculan con el camino más corto: no copian los carteles reales.
+
+<br>
+
+<h2 id="silencio"><img src="docs/readme/r-silencio-es.png" alt="Ruta del Silencio" width="520"></h2>
+
+**Lo siguiente.** La A-1702, de Gargallo a Cantavieja: 65 km reales de curvas por el Maestrazgo, pasando por los Órganos de Montoro y Villarluengo. Todavía no está construida; este es su perfil real.
+
+<img src="docs/readme/ruta-es.png" alt="Perfil de altitud de la A-1702" width="100%">
+
+<br>
+
+<h2 id="pueblos"><img src="docs/readme/r-pueblos-es.png" alt="Pueblos y alrededores" width="520"></h2>
+
+Previstos, aún sin construir. Cada pueblo que cruza la carretera tendrá su travesía y lo que lo hace reconocible.
+
+| Zona | Qué entra |
 |---|---|
-| **Escala de Alcañiz** | 1:1 (el resto del mapa, a la del juego: 1:19,9) |
-| **Edificios** | más de 2.600, con la planta y las alturas del Catastro |
-| **Calles** | unos 35 km, 158 con nombre, también las secundarias |
-| **Cruces** | 330, hechos a medida uno por uno |
-| **Señales** | más de 470: stops, cedas, pasos, límites y direcciones |
-| **Servicios** | gasolineras, talleres, garaje y empresas con carga |
-| **Carreteras de la comarca** | red principal de unos 608 km reales, a la escala del juego |
+| **Alrededores de Alcañiz** | La Estanca, el circuito de velocidad y el polígono Las Horcas |
+| **Hacia el norte** | Híjar, Albalate del Arzobispo, Andorra, Caspe |
+| **Hacia el oeste** | Calanda, Alcorisa, Mas de las Matas, Castellote |
+| **Hacia el este y el sur** | Valdealgorfa, Castelserás, Monroyo, Morella |
+| **Maestrazgo** | Ejulve, Villarluengo, Cantavieja |
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scale.svg?color=white"><img src="https://api.iconify.design/lucide/scale.svg?color=black" alt="" width="26" align="center"></picture> El problema y la solución
-
-| El problema | Cómo se resuelve aquí |
-|---|---|
-| ETS2 reduce las distancias unas 20 veces: una ciudad se queda en cuatro calles | Alcañiz va a 1:1 en el hueco libre del mapa y se une a las carreteras a escala |
-| Los cruces del juego son piezas fijas que no encajan en calles reales | Un generador crea un cruce propio para cada encuentro de calles |
-| Poner miles de edificios a mano es inviable | Cada manzana se levanta sola a partir de su ficha del Catastro |
-| Un error en el mapa cierra el juego sin explicar nada | Un validador revisa cada elemento antes de empaquetar; si algo falla, no se instala |
-
----
-
-<a id="como-funciona"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/folder-tree.svg?color=white"><img src="https://api.iconify.design/lucide/folder-tree.svg?color=black" alt="" width="26" align="center"></picture> Cómo funciona
+<h2 id="dentro"><img src="docs/readme/r-dentro-es.png" alt="Cómo está hecho" width="520"></h2>
 
 ```mermaid
 flowchart LR
-  A[Catastro<br>edificios y alturas] --> D[Python<br>réplica a 1:1]
-  B[IGN<br>relieve] --> D
-  C[OpenStreetMap<br>calles y señales] --> D
-  D --> E[Generador en C#<br>mapa, cruces y modelos]
-  E --> F{Validador<br>y pruebas}
-  F -->|todo bien| G[bajo_aragon.scs]
-  F -->|algo falla| H[no se instala]
+  A["Catastro: edificios"] --> D["Python: réplica"]
+  B["IGN: relieve"] --> D
+  C["OpenStreetMap: calles y señales"] --> D
+  D --> E["C#: mapa, cruces y modelos"]
+  E --> F["Validador y pruebas"]
+  F --> H["bajo_aragon.scs"]
 ```
 
-### 1. De los datos a la ciudad
-* **`scripts/replica/`**
-  * **Qué hace:** nivela las calles, calcula los cruces, levanta los edificios y coloca árboles, farolas, bancos, coches aparcados y señales.
-  * **Detalle:** el límite de cada calle sale de OpenStreetMap y coincide en la señal y en el navegador. Las flechas se calculan con el camino más corto a cada destino; no copian los carteles reales.
+Nada de colocar miles de casas a mano: un generador propio convierte datos públicos en mapa del juego. Antes de empaquetar, un validador revisa más de **21.000 elementos**; si algo falla, no se instala.
 
-### 2. Del diseño al juego
-* **`src/generador/`**
-  * **Qué hace:** escribe el mapa con [TruckLib](https://github.com/sk-zk/TruckLib) y crea los modelos, los cruces y las colisiones.
-  * **Detalle:** el asfalto que pisan las ruedas es el del propio juego, para que el volante responda igual que en cualquier carretera.
+**Real y réplica.** La plaza de la Constitución y la plaza de toros: a la izquierda, la ortofoto; a la derecha, la simulación con la que se diseñó.
 
-### 3. Comprobaciones
-* **`tests/` y el validador**
-  * **Qué hace:** pasa las pruebas y revisa más de 21.000 elementos en cada montaje.
-  * **Detalle:** se distingue siempre entre «compila», «carga sin errores» y «probado conduciendo».
+<table><tr>
+<td width="50%"><img src="docs/readme/real.jpg" alt="Ortofoto PNOA"><br><sub>PNOA, CC BY 4.0 scne.es</sub></td>
+<td width="50%"><img src="docs/readme/replica.jpg" alt="Simulación"><br><sub>Simulación, no es una captura del juego</sub></td>
+</tr></table>
+
+<details>
+<summary><b>Carpetas del repositorio</b></summary>
 
 | Carpeta | Contenido |
 |---|---|
 | `src/generador` | generador, validador y consultas del mapa (C#) |
-| `scripts` | réplica de la ciudad, montaje y capturas (Python, Bash y PowerShell) |
+| `scripts` | réplica de la ciudad, montaje y capturas |
 | `data` | recortes de datos abiertos y configuración |
-| `mod` | lo escrito a mano: definiciones, texturas propias e icono |
+| `mod` | definiciones, texturas propias e icono |
 | `tests` | pruebas que no necesitan el juego |
 | `docs` | [plan](docs/plan.md), [decisiones](docs/decisiones.md), [errores](docs/errores-prueba.md), [métricas](docs/metricas.md) y [uso de IA](docs/uso-ia.md) |
 
----
+</details>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/eye.svg?color=white"><img src="https://api.iconify.design/lucide/eye.svg?color=black" alt="" width="26" align="center"></picture> Real y réplica
+<br>
 
-<div align="center">
-<img src="docs/esquemas/18-real-y-replica.png" alt="Foto aérea real y réplica de la plaza Constitución y la plaza de toros" width="75%" />
-
-<sub>Plaza Constitución y plaza de toros. Arriba, ortofoto PNOA (CC BY 4.0 scne.es). Abajo, la simulación con la que se diseñó.</sub>
-</div>
-
----
-
-<a id="hoja-de-ruta"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/map.svg?color=white"><img src="https://api.iconify.design/lucide/map.svg?color=black" alt="" width="26" align="center"></picture> Hoja de ruta
-
-<div align="center">
-<img src="docs/esquemas/01-general.png" alt="Esquema general del mapa" width="85%" />
-</div>
+<h2 id="camino"><img src="docs/readme/r-camino-es.png" alt="Hoja de ruta" width="520"></h2>
 
 | Versión | Contenido | Estado |
 |---|---|---|
-| v0.1 | Red de carreteras principales | hecha, falta probarla entera |
+| v0.1 | Carreteras alrededor de Alcañiz y unión con Zaragoza | hecha, falta probarla entera |
 | v0.2 | Tramo de muestra con calidad final | hecha, falta probarla entera |
-| **v0.3 a v0.5** | **Alcañiz a tamaño real, servicios y alrededores** | **en curso** |
-| v0.6 | Ruta del Silencio (A-1702) | siguiente |
-| v0.7 | Pueblos de paso | pendiente |
-| v0.8 a v1.0 | Mapa, tráfico y pulido | pendiente |
+| **v0.3 – v0.5** | **Alcañiz, servicios y alrededores** | **en curso** |
+| v0.6 | Ruta del Silencio | siguiente |
+| v0.7 | Pueblos | pendiente |
+| v0.8 – v1.0 | Mapa, tráfico y pulido | pendiente |
 
-El detalle de cada versión está en el [CHANGELOG](CHANGELOG.md).
+Detalle de cada versión en el [CHANGELOG](CHANGELOG.md). ¿Has visto un fallo? [Cuéntalo aquí](https://github.com/rubenblascoa/ets2-bajo-aragon/issues).
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/hard-drive.svg?color=white"><img src="https://api.iconify.design/lucide/hard-drive.svg?color=black" alt="" width="26" align="center"></picture> Requisitos e instalación
+<h2 id="instalar"><img src="docs/readme/r-instalar-es.png" alt="Requisitos e instalación" width="520"></h2>
 
-* **Para jugar:** ETS2 1.52 y el DLC Iberia, en un perfil sin ProMods (todavía no es compatible).
-* **Para montarlo:** además, Windows, el SDK de .NET 10 y Python.
+**Para jugar:** ETS2 1.52 y el DLC Iberia, en un perfil sin ProMods (todavía no es compatible).<br>
+**Para montarlo:** además, Windows, el SDK de .NET 10 y Python.
 
 ```powershell
 .\ba11                 # compila, prueba, genera, valida, empaqueta e instala
 .\ba11 -SinInstalar    # lo mismo, pero lo deja en salida\bajo_aragon.scs
 ```
 
-La ciudad se prepara antes con `scripts/replica/cadena.sh`. Los [datos grandes](docs/datos-grandes.md) no están en el repositorio. Las rutas del PC se cambian en `scripts/entorno.ps1`.
+La ciudad se prepara antes con `scripts/replica/cadena.sh`. Los [datos grandes](docs/datos-grandes.md) no están en el repositorio y las rutas del PC se cambian en `scripts/entorno.ps1`.
 
-> **No hay descarga del mod ya montado.** El `.scs` incluye dos sectores del mapa de SCS modificados, así que cada uno lo genera a partir de su propia copia del juego.
+> [!NOTE]
+> No hay descarga del mod ya montado: incluye dos sectores del mapa de SCS modificados, así que cada uno lo genera con su propia copia del juego.
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scroll-text.svg?color=white"><img src="https://api.iconify.design/lucide/scroll-text.svg?color=black" alt="" width="26" align="center"></picture> Licencia y créditos
+<h2 id="creditos"><img src="docs/readme/r-creditos-es.png" alt="Licencia y créditos" width="520"></h2>
 
-* **Código:** [GPL v2](LICENSE), por usar TruckLib.
-* **Datos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL); relieve y ortofoto, CC BY 4.0 [scne.es](https://www.scne.es); edificios, Dirección General del Catastro. Lista completa en [CREDITOS.md](CREDITOS.md).
-* **Euro Truck Simulator 2** es de SCS Software. Este proyecto no tiene relación con ellos y no incluye archivos del juego. Los nombres de comercios que aparecen son de sus dueños.
+**Código:** [GPL v2](LICENSE), por usar [TruckLib](https://github.com/sk-zk/TruckLib).<br>
+**Datos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL); relieve y ortofoto, CC BY 4.0 [scne.es](https://www.scne.es); edificios, Dirección General del Catastro. Lista completa en [CREDITOS.md](CREDITOS.md).<br>
+**Fotos:** capturas del juego con el mod, de las versiones 0.2 a 0.3.5; solo se han quitado los paneles y el puntero.
+
+Euro Truck Simulator 2 es de SCS Software. Este proyecto no tiene relación con ellos ni incluye archivos del juego. Los nombres de comercios son de sus dueños.
 
 <div align="center">
-
----
+<br>
 
 Hecho por **[Rubén Blasco Armengod](https://github.com/rubenblascoa)**
 

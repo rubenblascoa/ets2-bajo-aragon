@@ -1,164 +1,202 @@
 <div align="center">
 
-<img src="docs/fotos/castillo.jpg" alt="Alcañiz castle inside Euro Truck Simulator 2" width="100%" />
-
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/truck.svg?color=white"><img src="https://api.iconify.design/lucide/truck.svg?color=black" alt="" width="32" align="center"></picture> Bajo Aragón · ETS2 <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/mountain.svg?color=white"><img src="https://api.iconify.design/lucide/mountain.svg?color=black" alt="" width="32" align="center"></picture></h1>
+<img src="docs/readme/portada.jpg" alt="Bajo Aragón, Euro Truck Simulator 2" width="100%">
 
 [Español](README.md) · **English**
 
----
+<h3>The Bajo Aragón district of Spain, to drive in Euro Truck Simulator 2</h3>
 
-**Alcañiz at full size and the roads of Bajo Aragón, inside Euro Truck Simulator 2.**
+<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.5-C4562E?style=for-the-badge" alt="mod-v0.3.5"> <img src="https://img.shields.io/badge/in%20development-B5261E?style=for-the-badge" alt="in development"> <img src="https://img.shields.io/badge/license-GPL%20v2-6F7A45?style=for-the-badge" alt="license-GPL v2">
 
-![ETS2](https://img.shields.io/badge/ETS2-1.52-black?style=flat-square)
-![DLC](https://img.shields.io/badge/DLC-Iberia-black?style=flat-square)
-![Version](https://img.shields.io/badge/mod-v0.3.5-black?style=flat-square)
-![Stack](https://img.shields.io/badge/Stack-C%23%20%7C%20Python-black?style=flat-square)
-[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-lightgrey.svg?style=flat-square)](LICENSE)
-![In development](https://img.shields.io/badge/In%20development-orange?style=flat-square)
-
-**Bajo Aragón** is a map mod that adds this district of Teruel (Spain) to ETS2, in its real location and connected by road to the game map. The town of Alcañiz is built at **1:1 scale**: its streets, its slopes and more than 2,600 buildings come from public data (Spanish Cadastre, IGN and OpenStreetMap), and a custom generator turns them into a map you can drive.
-
-[See the town](#the-town) · [How it works](#how-it-works) · [Roadmap](#roadmap) · [Report a bug](https://github.com/rubenblascoa/ets2-bajo-aragon/issues)
-
----
+[The district](#comarca) · [Roads](#carreteras) · [Alcañiz](#alcaniz) · [Ruta del Silencio](#silencio) · [Villages](#pueblos) · [How it is made](#dentro) · [Roadmap](#camino) · [Install](#instalar)
 
 </div>
 
-<a id="the-town"></a>
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/camera.svg?color=white"><img src="https://api.iconify.design/lucide/camera.svg?color=black" alt="" width="26" align="center"></picture> The town
+<h2 id="comarca"><img src="docs/readme/r-comarca-en.png" alt="The district" width="520"></h2>
 
-These are screenshots from the game with the mod loaded. Only the game panels and the mouse pointer have been removed.
+The base game drives straight past this part of Teruel. This mod adds it **in its real gap on the map**, as one continuous area connected by road: you leave Zaragoza on the N-232 and drive there, with no ferries or jumps.
+
+<img src="docs/readme/mapa-en.png" alt="Map of the district, built and planned" width="100%">
+
+Roads use the game scale (1:19.9). Alcañiz is the exception: it is **full size**, street by street.
+
+<br>
+
+<h2 id="carreteras"><img src="docs/readme/r-carreteras-en.png" alt="The roads" width="520"></h2>
+
+<img src="docs/readme/n232.jpg" alt="N-232 road" width="100%">
+
+**N-232.** The way in from Zaragoza, through Híjar. Dry farmland, edge lines, marker posts and signs with the real distances.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/fotos/santa-maria.jpg" alt="Santa María la Mayor, with its Gothic tower and dome"><br><sub>Santa María la Mayor, with its Gothic tower and dome</sub></td>
-<td width="50%"><img src="docs/fotos/lonja-y-ayuntamiento.jpg" alt="The Lonja and the Town Hall, in Plaza de España"><br><sub>The Lonja and the Town Hall, in Plaza de España</sub></td>
+<td width="50%" valign="top"><img src="docs/readme/cruce.jpg" alt="N-232 and N-211 junction"><br><b>N-232 and N-211 junction</b><br>Decision point: Alcañiz, Calanda and Teruel, or on towards Castellón and Tarragona.</td>
+<td width="50%" valign="top"><img src="docs/readme/olivos.jpg" alt="Olive groves"><br><b>Olive groves</b><br>Ground and crops follow the real land use.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/fotos/cerro-del-castillo.jpg" alt="Castle hill"><br><sub>Castle hill</sub></td>
-<td width="50%"><img src="docs/fotos/valle-del-guadalope.jpg" alt="The castle slope and the river plain"><br><sub>The castle slope and the river plain</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/fotos/avenida.jpg" alt="An avenue in the newer part of town"><br><sub>An avenue in the newer part of town</sub></td>
-<td width="50%"><img src="docs/fotos/calle-en-cuesta.jpg" alt="Slopes follow the real terrain"><br><sub>Slopes follow the real terrain</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/fotos/calle-en-curva.jpg" alt="Curved blocks, with their footprint from the Cadastre"><br><sub>Curved blocks, with their footprint from the Cadastre</sub></td>
-<td width="50%"><img src="docs/fotos/ronda.jpg" alt="A tree-lined way out of town"><br><sub>A tree-lined way out of town</sub></td>
-</tr>
-<tr>
-<td width="50%"><img src="docs/fotos/senales.jpg" alt="Direction signs at junctions"><br><sub>Direction signs at junctions</sub></td>
-<td width="50%"><img src="docs/fotos/noche.jpg" alt="At night, with street lamps and lit shop windows"><br><sub>At night, with street lamps and lit shop windows</sub></td>
+<td width="50%" valign="top"><img src="docs/readme/secano.jpg" alt="Dry farmland"><br><b>Dry farmland</b><br>Ploughed fields, bales and power lines.</td>
+<td width="50%" valign="top"><img src="docs/readme/puente.jpg" alt="Bridge on the way into Alcañiz"><br><b>Bridge on the way into Alcañiz</b><br>With terrain from the Spanish mapping agency (IGN).</td>
 </tr>
 </table>
 
-<div align="center">
-<img src="docs/fotos/desde-el-aire.jpg" alt="Alcañiz from the air" width="100%" />
-<sub>From the air: every block is a custom model</sub>
-</div>
+About **22 km of in-game road** are built today, with speed limits and two fixed speed cameras at their real kilometre points. The rest of the network is laid out and opens in stages.
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/bar-chart-3.svg?color=white"><img src="https://api.iconify.design/lucide/bar-chart-3.svg?color=black" alt="" width="26" align="center"></picture> In numbers
+<h2 id="alcaniz"><img src="docs/readme/r-alcaniz-en.png" alt="Alcañiz, at 1:1 scale" width="520"></h2>
 
-| | |
+The district capital at full size: more than **2,600 buildings** with their Cadastre footprints, **330 junctions** made to measure and about **35 km of streets**, side streets included.
+
+<img src="docs/readme/castillo.jpg" alt="Castillo de los Calatravos" width="100%">
+
+**Calatrava castle.** On top of the hill, with the town at its feet.
+
+#### The old town
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/santa-maria.jpg" alt="Santa María la Mayor"><br><b>Santa María la Mayor</b><br>The Gothic tower, the dome and the façade towers.</td>
+<td width="50%" valign="top"><img src="docs/readme/plaza-espana.jpg" alt="Plaza de España"><br><b>Plaza de España</b><br>The Lonja arches and the Town Hall, side by side.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/torreones.jpg" alt="Torreones del Corcho"><br><b>Torreones del Corcho</b><br>Above the river plain, by the ring road.</td>
+<td width="50%" valign="top"><img src="docs/readme/guadalope.jpg" alt="Castle slope"><br><b>Castle slope</b><br>The rock of the hill, with the town below.</td>
+</tr>
+</table>
+
+#### Parks and squares
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/glorieta.jpg" alt="La Glorieta"><br><b>La Glorieta</b><br>The park between Paseo de Andrade and the river.</td>
+<td width="50%" valign="top"><img src="docs/readme/fuente.jpg" alt="Fuente de los 72 caños"><br><b>Fuente de los 72 caños</b><br>With its parapet and balustrade, in the shade of the trees.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/toros.jpg" alt="Plaza de toros"><br><b>Plaza de toros</b><br>Next to Plaza de la Constitución.</td>
+<td width="50%" valign="top"><img src="docs/readme/andrade.jpg" alt="Paseo de Andrade"><br><b>Paseo de Andrade</b><br>The tree-lined way out to the east.</td>
+</tr>
+</table>
+
+#### Avenues
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/avenida-aragon.jpg" alt="Avenida Aragón"><br><b>Avenida Aragón</b><br>The main shopping street, with shop windows along most of it.</td>
+<td width="50%" valign="top"><img src="docs/readme/galan-bergua.jpg" alt="Avenida Galán Bergua"><br><b>Avenida Galán Bergua</b><br>Slopes follow the real terrain.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/ronda-belchite.jpg" alt="Ronda Belchite"><br><b>Ronda Belchite</b><br>Curved blocks, as in their real footprint.</td>
+<td width="50%" valign="top"><img src="docs/readme/noche.jpg" alt="Avenida Aragón at night"><br><b>Avenida Aragón at night</b><br>Street lamps and lit shop windows.</td>
+</tr>
+</table>
+
+There are also petrol stations, workshops, a garage and companies with cargo. Direction signs use the shortest route: they do not copy the real panels.
+
+<br>
+
+<h2 id="silencio"><img src="docs/readme/r-silencio-en.png" alt="Ruta del Silencio" width="520"></h2>
+
+**Up next.** The A-1702 from Gargallo to Cantavieja: 65 real km of bends through the Maestrazgo, past Órganos de Montoro and Villarluengo. It is not built yet; this is its real elevation profile.
+
+<img src="docs/readme/ruta-en.png" alt="A-1702 elevation profile" width="100%">
+
+<br>
+
+<h2 id="pueblos"><img src="docs/readme/r-pueblos-en.png" alt="Villages and surroundings" width="520"></h2>
+
+Planned, not built yet. Every village on the road will get its main street and whatever makes it recognisable.
+
+| Area | What is included |
 |---|---|
-| **Scale of Alcañiz** | 1:1 (the rest of the map uses the game's 1:19.9) |
-| **Buildings** | more than 2,600, with footprints and heights from the Cadastre |
-| **Streets** | about 35 km, 158 of them named, side streets included |
-| **Junctions** | 330, each one made to measure |
-| **Signs** | more than 470: stop, give way, crossings, limits and directions |
-| **Services** | petrol stations, workshops, a garage and companies with cargo |
-| **Roads in the district** | main network of about 608 real km, at game scale |
+| **Around Alcañiz** | La Estanca lake, the race circuit and the Las Horcas industrial estate |
+| **North** | Híjar, Albalate del Arzobispo, Andorra, Caspe |
+| **West** | Calanda, Alcorisa, Mas de las Matas, Castellote |
+| **East and south** | Valdealgorfa, Castelserás, Monroyo, Morella |
+| **Maestrazgo** | Ejulve, Villarluengo, Cantavieja |
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scale.svg?color=white"><img src="https://api.iconify.design/lucide/scale.svg?color=black" alt="" width="26" align="center"></picture> The problem and the solution
-
-| The problem | How it is solved here |
-|---|---|
-| ETS2 shrinks distances about 20 times, so a town becomes four streets | Alcañiz sits at 1:1 in a free area of the map and joins the scaled roads |
-| The game's junctions are fixed pieces that do not fit real streets | A generator builds a custom junction wherever streets meet |
-| Placing thousands of buildings by hand is not feasible | Each block is raised automatically from its Cadastre record |
-| A map error closes the game without explanation | A validator checks every item before packaging; if anything fails, nothing is installed |
-
----
-
-<a id="how-it-works"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/folder-tree.svg?color=white"><img src="https://api.iconify.design/lucide/folder-tree.svg?color=black" alt="" width="26" align="center"></picture> How it works
+<h2 id="dentro"><img src="docs/readme/r-dentro-en.png" alt="How it is made" width="520"></h2>
 
 ```mermaid
 flowchart LR
-  A[Cadastre<br>buildings and heights] --> D[Python<br>1:1 replica]
-  B[IGN<br>terrain] --> D
-  C[OpenStreetMap<br>streets and signs] --> D
-  D --> E[C# generator<br>map, junctions and models]
-  E --> F{Validator<br>and tests}
-  F -->|all good| G[bajo_aragon.scs]
-  F -->|something fails| H[not installed]
+  A["Cadastre: buildings"] --> D["Python: replica"]
+  B["IGN: terrain"] --> D
+  C["OpenStreetMap: streets and signs"] --> D
+  D --> E["C#: map, junctions and models"]
+  E --> F["Validator and tests"]
+  F --> H["bajo_aragon.scs"]
 ```
 
-* **`scripts/replica/`** levels the streets, works out the junctions, raises the buildings and places trees, lamps, benches, parked cars and signs. Each street's speed limit comes from OpenStreetMap and matches on the sign and on the GPS. Direction signs use the shortest route to each destination; they do not copy the real panels.
-* **`src/generador/`** writes the map with [TruckLib](https://github.com/sk-zk/TruckLib) and creates models, junctions and collisions. The asphalt under the wheels is the game's own, so the steering wheel responds as on any other road.
-* **`tests/` and the validator** run the tests and check more than 21,000 items on every build.
+No placing thousands of houses by hand: a custom generator turns public data into a game map. Before packaging, a validator checks more than **21,000 items**; if anything fails, nothing is installed.
 
-The code comments and the documents in `docs` are in Spanish.
+**Real and replica.** Plaza de la Constitución and the bullring: the aerial photo on the left, the design simulation on the right.
 
----
+<table><tr>
+<td width="50%"><img src="docs/readme/real.jpg" alt="PNOA aerial photo"><br><sub>PNOA, CC BY 4.0 scne.es</sub></td>
+<td width="50%"><img src="docs/readme/replica.jpg" alt="Simulation"><br><sub>Simulation, not a game screenshot</sub></td>
+</tr></table>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/eye.svg?color=white"><img src="https://api.iconify.design/lucide/eye.svg?color=black" alt="" width="26" align="center"></picture> Real and replica
+<details>
+<summary><b>Repository folders</b></summary>
 
-<div align="center">
-<img src="docs/esquemas/18-real-y-replica.png" alt="Real aerial photo and replica of Plaza Constitución and the bullring" width="75%" />
+| Folder | Contents |
+|---|---|
+| `src/generador` | generator, validator and map queries (C#) |
+| `scripts` | town replica, build and screenshots |
+| `data` | open data extracts and configuration |
+| `mod` | definitions, own textures and icon |
+| `tests` | tests that do not need the game |
+| `docs` | [plan](docs/plan.md), [decisions](docs/decisiones.md), [bugs](docs/errores-prueba.md), [metrics](docs/metricas.md) and [use of AI](docs/uso-ia.md) (in Spanish) |
 
-<sub>Plaza Constitución and the bullring. Top: PNOA orthophoto (CC BY 4.0 scne.es). Bottom: the simulation used to design it.</sub>
-</div>
+</details>
 
----
+<br>
 
-<a id="roadmap"></a>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/map.svg?color=white"><img src="https://api.iconify.design/lucide/map.svg?color=black" alt="" width="26" align="center"></picture> Roadmap
+<h2 id="camino"><img src="docs/readme/r-camino-en.png" alt="Roadmap" width="520"></h2>
 
 | Version | Contents | Status |
 |---|---|---|
-| v0.1 | Main road network | done, full test pending |
+| v0.1 | Roads around Alcañiz and link to Zaragoza | done, full test pending |
 | v0.2 | Sample stretch at final quality | done, full test pending |
-| **v0.3 to v0.5** | **Alcañiz at full size, services and surroundings** | **in progress** |
-| v0.6 | Ruta del Silencio (A-1702) | next |
-| v0.7 | Villages along the roads | pending |
-| v0.8 to v1.0 | Map, traffic and polish | pending |
+| **v0.3 – v0.5** | **Alcañiz, services and surroundings** | **in progress** |
+| v0.6 | Ruta del Silencio | next |
+| v0.7 | Villages | pending |
+| v0.8 – v1.0 | Map, traffic and polish | pending |
 
----
+Details of each version in the [CHANGELOG](CHANGELOG.md). Found a bug? [Report it here](https://github.com/rubenblascoa/ets2-bajo-aragon/issues).
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/hard-drive.svg?color=white"><img src="https://api.iconify.design/lucide/hard-drive.svg?color=black" alt="" width="26" align="center"></picture> Requirements and installation
+<br>
 
-* **To play:** ETS2 1.52 and the Iberia DLC, on a profile without ProMods (not compatible yet).
-* **To build it:** also Windows, the .NET 10 SDK and Python.
+<h2 id="instalar"><img src="docs/readme/r-instalar-en.png" alt="Requirements and installation" width="520"></h2>
+
+**To play:** ETS2 1.52 and the Iberia DLC, on a profile without ProMods (not compatible yet).<br>
+**To build it:** also Windows, the .NET 10 SDK and Python.
 
 ```powershell
 .\ba11                 # compiles, tests, generates, validates, packages and installs
 .\ba11 -SinInstalar    # same, but leaves it in salida\bajo_aragon.scs
 ```
 
-The town is prepared first with `scripts/replica/cadena.sh`. [Large data files](docs/datos-grandes.md) are not in the repository. PC paths are set in `scripts/entorno.ps1`.
+The town is prepared first with `scripts/replica/cadena.sh`. [Large data files](docs/datos-grandes.md) are not in the repository, and PC paths are set in `scripts/entorno.ps1`.
 
-> **There is no ready-made download.** The `.scs` includes two modified sectors of the SCS map, so everyone generates it from their own copy of the game.
+> [!NOTE]
+> There is no ready-made download: the mod includes two modified sectors of the SCS map, so everyone generates it from their own copy of the game.
 
----
+<br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scroll-text.svg?color=white"><img src="https://api.iconify.design/lucide/scroll-text.svg?color=black" alt="" width="26" align="center"></picture> Licence and credits
+<h2 id="creditos"><img src="docs/readme/r-creditos-en.png" alt="Licence and credits" width="520"></h2>
 
-* **Code:** [GPL v2](LICENSE), because it uses TruckLib.
-* **Data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); terrain and orthophoto, CC BY 4.0 [scne.es](https://www.scne.es); buildings, Dirección General del Catastro. Full list in [CREDITOS.md](CREDITOS.md).
-* **Euro Truck Simulator 2** belongs to SCS Software. This project is not affiliated with them and includes no game files. Shop names shown belong to their owners.
+**Code:** [GPL v2](LICENSE), because it uses [TruckLib](https://github.com/sk-zk/TruckLib).<br>
+**Data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); terrain and aerial photo, CC BY 4.0 [scne.es](https://www.scne.es); buildings, Dirección General del Catastro. Full list in [CREDITOS.md](CREDITOS.md).<br>
+**Pictures:** game screenshots with the mod, versions 0.2 to 0.3.5; only the panels and the pointer were removed.
+
+Euro Truck Simulator 2 belongs to SCS Software. This project is not affiliated with them and includes no game files. Shop names belong to their owners.
 
 <div align="center">
-
----
+<br>
 
 Made by **[Rubén Blasco Armengod](https://github.com/rubenblascoa)**
 
