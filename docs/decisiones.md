@@ -170,3 +170,6 @@ Rubén avisa de que la gasolinera va integrada en la avenida Zaragoza. La de ver
 
 ## 034 - Sin etapa 5B: de la 5 a la 6 (2026-12-31, pedida por Rubén)
 Tras probar la v0.3.2: «esta perfe la cuidad» y «cuando termines todo esto la 5b no hace faltas esta increible haz directamente la etapa 6». Se cierra lo pendiente de la etapa 5 y se pasa a la Ruta del Silencio (A-1702). Sustituye a la 023. Los fallos que Rubén encuentre en Alcañiz se siguen corrigiendo.
+
+## 035 - Repositorio público (2027-01-01, pedida por Rubén)
+«No pasa nada, no borres, ponlo público con el nuevo readme». Se publica con todo su historial, avisado antes de tres cosas: el folleto de la Comarca (derechos de terceros), el correo de los commits y los comercios con su nombre real. Los nombres reales se quedan: cambia lo que decía la 032 para el caso de publicarse. El mod montado (`.scs`) no se publica, porque lleva sectores de SCS.

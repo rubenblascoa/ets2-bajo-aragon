@@ -28,7 +28,7 @@ Cada dato, textura o modelo nuevo se apunta aquí **antes** de usarlo.
 | `data/escala_juego.json` | cálculo propio | GPL v2 | sí |
 | `referencias/bajo_aragon.jpg` | folleto turístico de la Comarca, aportado por Rubén | **derechos de terceros, sin licencia** | no: solo para mirar |
 
-Si algún día el repositorio se hace público, hay que quitar antes `referencias/bajo_aragon.jpg`, también del historial.
+El repositorio es público desde el 2027-01-01. `referencias/bajo_aragon.jpg` se queda por decisión de Rubén (035): no es nuestro ni entra en la licencia del proyecto; si su dueño lo pide, se quita.
 
 ## Texturas y modelos
 | Archivo | Origen | Licencia |

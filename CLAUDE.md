@@ -17,7 +17,7 @@ Estándar de calidad, obligatorio desde la etapa 4: [docs/estandar-calidad.md](d
 5. Comercios y gasolineras de Alcañiz **con su nombre real** (Rubén, 2026-12-30, decisión 032), en letra normal: sin copiar ni descargar logos. Las empresas de carga siguen con nombre ficticio.
 6. Al terminar cada etapa: informe de cierre y seguir con la siguiente (decisión 015).
 7. Si algo no es viable, decirlo pronto con 2 o 3 alternativas.
-8. Nada público. No instalar programas ni borrar archivos ajenos sin decirlo.
+8. El repositorio es público desde el 2027-01-01 (decisión 035); el mod montado (`.scs`) no se publica. No instalar programas ni borrar archivos ajenos sin decirlo.
 
 Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).
@@ -50,7 +50,7 @@ Además:
 - Pruebas: `dotnet test tests` y `python -m unittest discover -s tests`. No necesitan el juego y también corren en GitHub Actions.
 
 ## Repositorio
-- GitHub: `rubenblascoa/ets2-bajo-aragon`, **privado**. `gh` está en `C:/Program Files/GitHub CLI`.
+- GitHub: `rubenblascoa/ets2-bajo-aragon`, **público**: lo que se sube lo ve cualquiera. `gh` está en `C:/Program Files/GitHub CLI`.
 - Una rama y un issue por etapa (`etapa-1-repositorio`). Commits pequeños en español.
 - La versión está solo en `mod/manifest.sii`. Cada versión se apunta en `CHANGELOG.md` y cada dato, textura o modelo en `CREDITOS.md` antes de usarlo.
 - Datos grandes: [docs/datos-grandes.md](docs/datos-grandes.md).
