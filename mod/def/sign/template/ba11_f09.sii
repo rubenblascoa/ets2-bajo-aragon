@@ -1,17 +1,17 @@
 SiiNunit
 {
-sign_template : _nameless.ba1e.0901 {
+sign_template : _nameless.e.ba11.0901 {
  template_name: "ba11_f09"
  model_name: ibe_14013
  stand_model_name: ""
  traffic_rule: null
  boards: 1
- boards[0]: _nameless.ba1e.0902
+ boards[0]: _nameless.e.ba11.0902
  items: 0
  dynamic_attributes: 0
 }
 
-sign_template_board_binding : _nameless.ba1e.0902 {
+sign_template_board_binding : _nameless.e.ba11.0902 {
  area_name: _ml1
  linked_board: sign_board.ba11_f09
 }

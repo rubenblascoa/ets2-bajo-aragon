@@ -1,16 +1,16 @@
 SiiNunit
 {
-sign_board_template : _nameless.ba1f.0800 {
+sign_board_template : _nameless.f.ba11.0800 {
  board_name: "ba11_f08"
  width: &40433333
  height: &3f333333
  model_name: ""
  items: 1
- items[0]: _nameless.ba1f.0801
+ items[0]: _nameless.f.ba11.0801
  dynamic_attributes: 0
 }
 
-sign_template_text : _nameless.ba1f.0801 {
+sign_template_text : _nameless.f.ba11.0801 {
  text: "Plaza de toros"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e9eb1a2

@@ -1,17 +1,17 @@
 SiiNunit
 {
-sign_board_template : _nameless.ba1f.1600 {
+sign_board_template : _nameless.f.ba11.1600 {
  board_name: "ba11_f22"
  width: &40433333
  height: &3fb5c28f
  model_name: ""
  items: 2
- items[0]: _nameless.ba1f.1601
- items[1]: _nameless.ba1f.1602
+ items[0]: _nameless.f.ba11.1601
+ items[1]: _nameless.f.ba11.1602
  dynamic_attributes: 0
 }
 
-sign_template_text : _nameless.ba1f.1601 {
+sign_template_text : _nameless.f.ba11.1601 {
  text: "Zaragoza"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ed70a3d
@@ -32,7 +32,7 @@ sign_template_text : _nameless.ba1f.1601 {
  tag: ""
 }
 
-sign_template_text : _nameless.ba1f.1602 {
+sign_template_text : _nameless.f.ba11.1602 {
  text: "Teruel"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ed70a3d

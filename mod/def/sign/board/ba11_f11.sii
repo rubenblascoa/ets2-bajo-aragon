@@ -1,17 +1,17 @@
 SiiNunit
 {
-sign_board_template : _nameless.ba1f.0b00 {
+sign_board_template : _nameless.f.ba11.0b00 {
  board_name: "ba11_f11"
  width: &40433333
  height: &3fb5c28f
  model_name: ""
  items: 2
- items[0]: _nameless.ba1f.0b01
- items[1]: _nameless.ba1f.0b02
+ items[0]: _nameless.f.ba11.0b01
+ items[1]: _nameless.f.ba11.0b02
  dynamic_attributes: 0
 }
 
-sign_template_text : _nameless.ba1f.0b01 {
+sign_template_text : _nameless.f.ba11.0b01 {
  text: "Caspe"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ed70a3d
@@ -32,7 +32,7 @@ sign_template_text : _nameless.ba1f.0b01 {
  tag: ""
 }
 
-sign_template_text : _nameless.ba1f.0b02 {
+sign_template_text : _nameless.f.ba11.0b02 {
  text: "Centro ciudad"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eaae6ae

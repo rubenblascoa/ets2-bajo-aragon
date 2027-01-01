@@ -71,16 +71,17 @@ def plantillas(F):
     for l, T in sorted({(l, T) for *_, l, T in F}):
         k = len(N); n = f"ba11_f{k:02d}"; N[l, T] = n; h = AL[len(T)]; I = []; x0, x1 = (.14, AN-.48) if l > 0 else (.48, AN-.14)
         for q, d in enumerate(T):
-            y = h-.06-q*.69; I.append((f"_nameless.ba1f.{k:02x}{q+1:02x}", f' text: {esc(d)}\n font_face: "/font/sign/es_sr.font"\n font_size: {f(min(.42, (x1-x0)/(.56*len(d))))}\n text_halign: center\n text_valign: center\n font_color: 0\n font_opacity: 1\n line_spacing: {f(.2)}\n letter_spacing: 0\n id: {2000+q}\n area_name: ""\n area_idx: nil\n coords_l: {f(x0)}\n coords_r: {f(x1)}\n coords_t: {f(y)}\n coords_b: {f(y-.58)}\n z_order: {q+1}\n tag: ""\n'))
-        b = f'SiiNunit\n{{\nsign_board_template : _nameless.ba1f.{k:02x}00 {{\n board_name: "{n}"\n width: {f(AN)}\n height: {f(h)}\n model_name: ""\n items: {len(I)}\n'+"".join(f" items[{q}]: {m}\n" for q, (m, _) in enumerate(I))+" dynamic_attributes: 0\n}\n\n"+"".join(f"sign_template_text : {m} {{\n{x}}}\n\n" for m, x in I)+"}\n"
+            y = h-.06-q*.69; I.append((f"_nameless.f.ba11.{k:02x}{q+1:02x}", f' text: {esc(d)}\n font_face: "/font/sign/es_sr.font"\n font_size: {f(min(.42, (x1-x0)/(.56*len(d))))}\n text_halign: center\n text_valign: center\n font_color: 0\n font_opacity: 1\n line_spacing: {f(.2)}\n letter_spacing: 0\n id: {2000+q}\n area_name: ""\n area_idx: nil\n coords_l: {f(x0)}\n coords_r: {f(x1)}\n coords_t: {f(y)}\n coords_b: {f(y-.58)}\n z_order: {q+1}\n tag: ""\n'))
+        b = f'SiiNunit\n{{\nsign_board_template : _nameless.f.ba11.{k:02x}00 {{\n board_name: "{n}"\n width: {f(AN)}\n height: {f(h)}\n model_name: ""\n items: {len(I)}\n'+"".join(f" items[{q}]: {m}\n" for q, (m, _) in enumerate(I))+" dynamic_attributes: 0\n}\n\n"+"".join(f"sign_template_text : {m} {{\n{x}}}\n\n" for m, x in I)+"}\n"
         open(f"mod/def/sign/board/{n}.sii", "w", newline="\n").write(b)
-        open(f"mod/def/sign/template/{n}.sii", "w", newline="\n").write(f'SiiNunit\n{{\nsign_template : _nameless.ba1e.{k:02x}01 {{\n template_name: "{n}"\n model_name: {FLECHA[l, len(T)]}\n stand_model_name: ""\n traffic_rule: null\n boards: 1\n boards[0]: _nameless.ba1e.{k:02x}02\n items: 0\n dynamic_attributes: 0\n}}\n\nsign_template_board_binding : _nameless.ba1e.{k:02x}02 {{\n area_name: _ml1\n linked_board: sign_board.{n}\n}}\n\n}}\n')
+        open(f"mod/def/sign/template/{n}.sii", "w", newline="\n").write(f'SiiNunit\n{{\nsign_template : _nameless.e.ba11.{k:02x}01 {{\n template_name: "{n}"\n model_name: {FLECHA[l, len(T)]}\n stand_model_name: ""\n traffic_rule: null\n boards: 1\n boards[0]: _nameless.e.ba11.{k:02x}02\n items: 0\n dynamic_attributes: 0\n}}\n\nsign_template_board_binding : _nameless.e.ba11.{k:02x}02 {{\n area_name: _ml1\n linked_board: sign_board.{n}\n}}\n\n}}\n')
     for t, u, c in (("board", "sign_board", "sign_board"), ("template", "sign_template", "sign_templ")):
         open(f"mod/def/sign/{t}s.ba11f.sii", "w", newline="\n").write("SiiNunit\n{\n"+"".join(f'{u}_def : {c}.{n} {{\n path: "/def/sign/{t}/{n}.sii"\n}}\n\n' for n in N.values())+"}\n")
     return N
 def poner(R, pon, hueco, ocupa):
     """pon y hueco(p, r) son los de mobiliario.py. Devuelve cuantas de cada clase, y cuantas no caben."""
     L = limites(R); json.dump(L, open("salida/replica/limites.json", "w")); B = rumbos(R); n = collections.Counter(); S = {s["calle"] for s in json.load(open("data/salidas_ciudad.json", encoding="utf-8")).values()}
+    puestas = []
     def junto(i, a, al_reves, tok, lats, r, **k):
         """A la derecha de quien circula, a metros del principio de la calle (en su sentido)."""
         v = R["vias"][i]; q = np.array(v["p"])[:, :2]; q = q[::-1] if al_reves else q; s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; a = a if a >= 0 else s[-1]+a
@@ -89,7 +90,10 @@ def poner(R, pon, hueco, ocupa):
             p, u = (np.array([np.interp(x, s, q[:, 0]), np.interp(x, s, q[:, 1])]) for x in (a_, a_+.5)); u = (u-p)/np.hypot(*(u-p)); der = np.array([u[1], -u[0]])
             for l in lats:
                 x = p+der*(v["w"]/2+l)
-                if hueco(x, r): pon("señal", "S", tok, x, u, r=4, **k); ocupa.append((*x, r+.1)); return True
+                if "plantilla" in k and any(np.hypot(*(x-y)) < 9 and u@w > .7 for y, w in puestas): continue      # taparia a otra flecha
+                if hueco(x, r):
+                    if "plantilla" in k: puestas.append((x, u))
+                    pon("señal", "S", tok, x, u, r=4, **k); ocupa.append((*x, r+.1)); return True
         return False
     def muere(i, al_reves):
         """La calle acaba de verdad: no es el borde del mapa ni sigue por otra via de OSM (camino, acceso o calle peatonal)."""
@@ -110,5 +114,8 @@ def poner(R, pon, hueco, ocupa):
         i, k = K[j]; v = R["vias"][i]; q = np.array(v["p"])[:, :2]; s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; g = q[min(k+1, len(q)-1)]-q[k-1]; rev = v["un"] < 0 or (v["un"] == 0 and (p-q[k])@np.array([g[1], -g[0]]) < 0)
         n["aparcamiento" if junto(i, float(s[-1]-s[k] if rev else s[k]), rev, "ibe_67", U, .35) else "no cabe"] += 1
     F = flechas(R); N = plantillas(F)
-    for i, fin, l, T in F: n["flecha" if junto(i, -7, not fin, FLECHA[l, len(T)], (2.2, 2.8, 3.6, 4.6, 6.), 1.75, plantilla=N[l, T], alza=PIE) else "flecha que no cabe"] += 1
+    ya = collections.Counter()                                       # dos flechas en la misma llegada: la segunda, 14 m antes, para que no se tapen
+    for i, fin, l, T in F:
+        k = ya[i, fin]; ya[i, fin] += 1
+        n["flecha" if junto(i, -7-14*k, not fin, FLECHA[l, len(T)], (2.2, 2.8, 3.6, 4.4), 1.75, plantilla=N[l, T], alza=PIE) else "flecha que no cabe"] += 1
     print("señales:", dict(n), ";", len(N), "textos de flecha:", sorted(" + ".join(T) for _, T in N)); return n

@@ -1,16 +1,16 @@
 SiiNunit
 {
-sign_board_template : _nameless.ba1f.1200 {
+sign_board_template : _nameless.f.ba11.1200 {
  board_name: "ba11_f18"
  width: &40433333
  height: &3f333333
  model_name: ""
  items: 1
- items[0]: _nameless.ba1f.1201
+ items[0]: _nameless.f.ba11.1201
  dynamic_attributes: 0
 }
 
-sign_template_text : _nameless.ba1f.1201 {
+sign_template_text : _nameless.f.ba11.1201 {
  text: "Hospital"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ed70a3d

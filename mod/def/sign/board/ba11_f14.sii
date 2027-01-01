@@ -1,16 +1,16 @@
 SiiNunit
 {
-sign_board_template : _nameless.ba1f.0e00 {
+sign_board_template : _nameless.f.ba11.0e00 {
  board_name: "ba11_f14"
  width: &40433333
  height: &3f333333
  model_name: ""
  items: 1
- items[0]: _nameless.ba1f.0e01
+ items[0]: _nameless.f.ba11.0e01
  dynamic_attributes: 0
 }
 
-sign_template_text : _nameless.ba1f.0e01 {
+sign_template_text : _nameless.f.ba11.0e01 {
  text: "Centro ciudad"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eaae6ae
