@@ -23,7 +23,7 @@ Además:
 - Territorio **único y continuo**, como en la realidad: nada de zonas sueltas. Carreteras y distancias reales en [docs/ambito.md](docs/ambito.md).
 - Rubén puede ir a la zona a hacer fotos y medir.
 - **Alcañiz ciudad a tamaño real, 1:1 (decisión 027).** El resto, **a la escala del juego (1:19,9), en su hueco real y unido por carretera, sin ferris ni pasos** (decisión 007, sustituye al 1:1 del plan). Conversión: `data/escala_juego.json`. Entran todas sus carreteras reales ([docs/enlaces.md](docs/enlaces.md)).
-- **Obligatorio:** todas las calles de Alcañiz, también las secundarias (012); todos los pueblos que cruza la carretera, como son en la realidad (013); La Estanca, MotorLand (con nombre ficticio) y los alrededores de Alcañiz (011).
+- **Obligatorio:** todas las calles de Alcañiz, también las secundarias (012); todos los pueblos que cruza la carretera, como son en la realidad (013); La Estanca, MotorLand Aragón (con su nombre real, decisión 037) y los alrededores de Alcañiz (011).
 - Radares fijos en su sitio real, con su sentido y su límite ([docs/radares.md](docs/radares.md)).
 - Misma escala en toda la zona. Edificios y anchos de carretera a tamaño real, como hace SCS.
 - Requisito único: juego base + DLC Iberia. Compatible con ProMods, sin incluir archivos suyos.

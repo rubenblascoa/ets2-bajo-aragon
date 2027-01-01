@@ -1,7 +1,7 @@
 """Convierte los edificios reales en modelos del juego, uno por manzana del Catastro. -> salida/replica/modelos.bin y colocacion.json
 Cerca: ventanas hundidas, balcones y aleros. Lejos: pared con ventanas dibujadas. Uso: python scripts/replica/fabrica.py x y radio   (m desde la Plaza de España)"""
 import os, sys, json, struct, numpy as np
-sys.path[:0] = ["scripts/replica"]; import escena as e, monumentos, portadas, tiendas, gasolineras
+sys.path[:0] = ["scripts/replica"]; import escena as e, monumentos, portadas, tiendas, gasolineras, propios
 from fachada import RO, EN, PI, TE, HU, BA, LE, MAT, PB, H, LIN, Pieza, Muro, fachada
 liso = lambda M, m, P, d, u0, u1, z0, z1, c, k=3.: Muro(M, P, P+d*max(u1, .01)).liso(m, u0, u1, z0, z1, c, k)
 def alero(M, P, Q, zp, zq, c):
@@ -35,12 +35,13 @@ def edificio(L0, L1, r, ed, n, q):
             d = (Q-P)/l; f = np.array([d[1], -d[0]]); libre = not e.hay((P+Q)/2+f); lp, lq = (P-c)@D-mid, (Q-c)@D-mid; medio = [P+(Q-P)*lp/(lp-lq)] if pen and lp*lq < 0 else []
             ciego = LIN((.62, .52, .42)); col = w if libre else ciego
             if libre and l > .3: L0.c.append([*map(float, (P+Q)/2-f*.25), z0+1, *map(float, d), l, 10., .5])
-            patio = libre and PATIO[tuple(np.clip(e.px((P+Q)/2+f, .5), 0, (2*e.LX-1, 2*e.LY-1))[::-1])]      # patio interior: no se ve desde la calle
-            if patio and est in (0, 1) and n > 1: a_ = lambda u, z: np.array([*(P+d*u), z]); k = max(1, round(l/3.1)); L0.quad(LE, [a_(0, z0), a_(l, z0), a_(l, z1), a_(0, z1)], [(0, n), (k, n), (k, 0), (0, 0)], w); liso(L0, EN, P, d, 0, l, z0-4, z0, w3)
+            fondo = float(min(e.alt(P), e.alt(Q), e.alt((P+Q)/2)))-1.; zb = min(z0-4, fondo); col_ = fondo < z0-3.6      # en ladera el muro baja hasta el suelo (las casas del castillo quedaban en el aire); si cae mas de 2,6 m, sin puertas ni tiendas
+            patio = libre and (col_ or PATIO[tuple(np.clip(e.px((P+Q)/2+f, .5), 0, (2*e.LX-1, 2*e.LY-1))[::-1])])      # patio interior: no se ve desde la calle
+            if patio and est in (0, 1) and n > 1: a_ = lambda u, z: np.array([*(P+d*u), z]); k = max(1, round(l/3.1)); L0.quad(LE, [a_(0, z0), a_(l, z0), a_(l, z1), a_(0, z1)], [(0, n), (k, n), (k, 0), (0, 0)], w); liso(L0, EN, P, d, 0, l, zb, z0, w3)
             elif libre: fachada(L0, P, Q, z0, n, H_, s, est, w, w2, w3, tiendas.tramo(P, Q)); tiendas.pon(L0, L1, Muro(L0, P, Q), z0, n, H_, RO, EN)
-            else: liso(L0, EN, P, d, 0, l, z0-4, z1, ciego)
-            if libre and est in (0, 1) and n > 1: a_ = lambda u, z: np.array([*(P+d*u), z]); k = max(1, round(l/3.1)); L1.quad(LE, [a_(0, z0), a_(l, z0), a_(l, z1), a_(0, z1)], [(0, n), (k, n), (k, 0), (0, 0)], w); liso(L1, EN, P, d, 0, l, z0-4, z0, w3)
-            else: liso(L1, PI if est == 2 and libre else EN, P, d, 0, l, z0-4, z1, col)
+            else: liso(L0, EN, P, d, 0, l, zb, z1, ciego)
+            if libre and est in (0, 1) and n > 1: a_ = lambda u, z: np.array([*(P+d*u), z]); k = max(1, round(l/3.1)); L1.quad(LE, [a_(0, z0), a_(l, z0), a_(l, z1), a_(0, z1)], [(0, n), (k, n), (k, 0), (0, 0)], w); liso(L1, EN, P, d, 0, l, zb, z0, w3)
+            else: liso(L1, PI if est == 2 and libre else EN, P, d, 0, l, zb, z1, col)
             pts = [P]+medio+[Q]                                      # hastial: lo que sube hasta el tejado
             for A, B in zip(pts, pts[1:]):
                 hA, hB = float(za(A)), float(za(B)); m = PI if est == 2 and libre else EN; g = np.hypot(*(B-A))/3
@@ -54,7 +55,7 @@ PATIO = ~_v[_l] & ~e.EDI
 def grupos(x, y, R):
     E, G, C = {}, {}, np.array([x, y])
     for r, ed, n, q in e.B:
-        if r != e.TOROS and not monumentos.es_torre(q[0].mean(0)): E.setdefault(r, []).append((r, ed, n, q))          # un edificio nunca se reparte entre dos modelos
+        if r not in (e.TOROS, propios.COMARCAL) and not monumentos.es_torre(q[0].mean(0)): E.setdefault(r, []).append((r, ed, n, q))          # un edificio nunca se reparte entre dos modelos
     for r, L in E.items():
         c = np.vstack([q[0] for *_, q in L]).mean(0)
         if (e.rad(c) if x == y == 0 else np.hypot(*(c-C))) < R: G.setdefault("alc_"+r[:5].lower(), []).append((c, L))
@@ -76,17 +77,16 @@ def manzana(a):
     return empaqueta(nom, A, L0, L1, len({x[0] for x in L}))
 def hito(nom, f):
     """Los que tienen forma propia: los mismos de la simulacion (escena.py)."""
-    M = e.Malla(); f(M); T, N, U, K, C, *_ = M.junta(); A = T[..., :2].reshape(-1, 2); o = origen(A); L = Pieza(o); q = {1: LE if nom == "alc_hospital" else PI, 2: TE, 7: RO}
+    M = e.Malla(); f(M); T, N, U, K, C, *_ = M.junta(); A = T[..., :2].reshape(-1, 2); o = origen(A); L = Pieza(o); q = {1: PI, 2: TE, 7: RO}
     for t, u, k, c in zip(T, U, K, C):
         n = np.cross(t[1]-t[0], t[2]-t[0]); m = q.get(int(k), EN)
         if np.linalg.norm(n) < 1e-6: continue
         if m == RO: L.tri(m, t, u, c); continue
         if abs(n[2]) > .5*np.linalg.norm(n): uv = t[:, :2]/2.
         else: d = np.array([-n[1], n[0]])/np.hypot(n[0], n[1]); uv = np.stack([t[:, :2]@d/3., -t[:, 2]/3.], 1)
-        if m == LE: uv = np.stack([u[:, 0]/3.1, -u[:, 1]/3.4], 1)
         L.tri(m, t, uv, LIN(c, 1.6))
     vis = set()
-    for t in T:                                                      # choque: las caras de pie que llegan al suelo
+    for t in T[np.asarray(K) != propios.VEN]:                          # choque: las caras de pie que llegan al suelo
         n = np.cross(t[1]-t[0], t[2]-t[0]); g = np.linalg.norm(n)
         if g < 1e-6 or abs(n[2]) > .4*g or t[:, 2].min() > e.alt(t[:, :2]).min()+2.5: continue
         d = np.array([-n[1], n[0]])/np.hypot(n[0], n[1]); u = t[:, :2]@d; c = t[:, :2].mean(0); c = c+d*((u.max()+u.min())/2-c@d); l = u.max()-u.min(); k = (*np.round(c*2).astype(int), round(l*2))
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
     a = tuple(map(float, sys.argv[1:4])); _ini(*a); K = sorted(_G, key=lambda k: -len(_G[k]))
     with ProcessPoolExecutor(int(os.environ.get("BA11_PROCESOS", 8)), initializer=_ini, initargs=a) as p: R = list(p.map(manzana, [(k,) for k in K], chunksize=4))
-    R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", e.hospital, e.ll(41.05898, -.13164)), ("alc_plaza", portadas.plaza, (0, 32)), ("alc_castillo", portadas.castillo, (-12, -205)), ("alc_corcho", monumentos.torreones, (-272, 27)), ("alc_fuente72", monumentos.fuente72, monumentos.FU), *((n, gasolineras.hacer(n), g["techos"][0][:2]) for n, g in gasolineras.G.items())) if (e.rad(np.array(c)) if a[0] == a[1] == 0 else np.hypot(*(np.array(c)-np.array(a[:2])))) < a[2]]
+    R += [hito(n, f) for n, f, c in (("alc_toros", e.toros, e.TO), ("alc_iglesia", e.iglesia, e.SM_), ("alc_hospital", propios.nuevo, e.ll(41.05898, -.13164)), ("alc_comarcal", propios.comarcal, (225, -563)), ("alc_estacion", propios.estacion, propios.EC), ("alc_plaza", portadas.plaza, (0, 32)), ("alc_castillo", portadas.castillo, (-12, -205)), ("alc_corcho", monumentos.torreones, (-272, 27)), ("alc_fuente72", monumentos.fuente72, monumentos.FU), *((n, gasolineras.hacer(n), g["techos"][0][:2]) for n, g in gasolineras.G.items())) if (e.rad(np.array(c)) if a[0] == a[1] == 0 else np.hypot(*(np.array(c)-np.array(a[:2])))) < a[2]]
     out, col = zip(*R); tt = np.sum([c["tri"] for c in col], 0); assert len({c["t"] for c in col}) == len(col) and max(len(c["t"]) for c in col) <= 12, "nombres"
     mal = [(c["t"], round(c["r"])) for c in col if c["r"] > 260 and c["edificios"] > 1]; assert not mal, f"modelos demasiado grandes: {mal}"
     json.dump({c["t"]: c.pop("c") for c in col}, open("salida/replica/cajas.json", "w"))

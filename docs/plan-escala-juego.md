@@ -9,7 +9,7 @@ El plan original ([plan.md](plan.md)) no se toca. Esto recoge solo lo que cambia
 - **Pueblos de paso: entran todos (decisión 013).** Pero no caben enteros. Entre Alcañiz y Calanda hay 17,5 km reales, que son 880 m de juego. En cada pueblo se eligen la travesía, las calles que llevan a sitios útiles y los hitos.
 
 ## Alcance propuesto
-1. **Alcañiz, con todas sus calles (decisión 012):** cruces de la N-232 y la N-211, travesía, castillo, plaza de España, puente sobre el Guadalope, un polígono con empresas, gasolinera, taller y descanso. **Con sus alrededores (decisión 011):** La Estanca, el circuito de MotorLand (con nombre ficticio), las saladas y los accesos.
+1. **Alcañiz, con todas sus calles (decisión 012):** cruces de la N-232 y la N-211, travesía, castillo, plaza de España, puente sobre el Guadalope, un polígono con empresas, gasolinera, taller y descanso. **Con sus alrededores (decisión 011):** La Estanca, el circuito de MotorLand Aragón (con su nombre real), las saladas y los accesos.
 2. **Red continua** con las seis salidas reales de [enlaces.md](enlaces.md) y todas las carreteras principales entre pueblos.
 3. **Ruta del Silencio (A-1702)** entera, de Gargallo hacia Cantavieja, conservando sus curvas más conocidas.
 4. **Calanda, Alcorisa, Híjar, Caspe, Andorra, Monroyo, Valdealgorfa, Castelserás y Mas de las Matas:** travesía e hitos.

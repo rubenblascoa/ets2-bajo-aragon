@@ -25,7 +25,7 @@ La planta es el rectángulo que encierra la parcela edificada: puede incluir edi
 | Hito | Lat, lon | Datos | Prioridad |
 |---|---|---|---|
 | La Estanca | 41,0625, -0,1950 | lámina a 342 m [M]; unos 2,1 × 1,5 km en total [O]; dos observatorios de aves [O] | 1 |
-| Circuito (nombre ficticio) | 41,0785, -0,2005 | 5,344 km en versión larga y 5,077 en la de motos; 50 m de desnivel [W5]; recinto de 2,0 × 0,6 km [C] | 1 |
+| MotorLand Aragón | 41,0785, -0,2005 | 5,344 km en versión larga y 5,077 en la de motos; 50 m de desnivel [W5]; recinto de 2,0 × 0,6 km [C] | 1 |
 | Ermita de Pueyos | 41,0662, -0,1480 | 387 m [M]; 64 × 24 m [C] | 2 |
 | Cabezo del Cuervo | 41,0416, -0,1237 | mirador [O], 411 m [M] | 3 |
 | Salada entre Alcañiz y Calanda | 40,9918, -0,2118 | [O]; color de la costra SV | 2 |

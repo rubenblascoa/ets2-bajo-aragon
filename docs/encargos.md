@@ -95,7 +95,7 @@ v0.5 SERVICIOS
 - Polígonos con al menos 4 empresas y cargas propias de la zona: aceite,
  cereal, porcino, cerámica o materiales de construcción. Verifica cuáles
  tienen sentido.
-- Circuito genérico a las afueras, con entrega y sin marcas reales.
+- MotorLand Aragón a las afueras, recreado como el real, con su nombre y con entrega (decisión 037; el encargo original pedía un circuito genérico sin marcas).
 - Todo con su icono en el mapa y el GPS.
 - Ubicaciones reales solo si las verificas. Si no, márcalas como ficticias.
 PRUEBAS: reparar, repostar, dormir, comprar el garaje, recoger y entregar en
