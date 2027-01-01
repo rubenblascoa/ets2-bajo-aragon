@@ -51,18 +51,18 @@ La capital de la comarca, a tamaño real: más de **2.600 edificios** con su pla
 
 <img src="docs/readme/castillo.jpg" alt="Castillo de los Calatravos" width="100%">
 
-**Castillo de los Calatravos.** En lo alto del cerro, con la ciudad a sus pies.
+**Castillo de los Calatravos.** En lo alto del cerro, sobre los tejados del casco antiguo.
 
 #### El casco antiguo
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/santa-maria.jpg" alt="Santa María la Mayor"><br><b>Santa María la Mayor</b><br>La torre gótica, la cúpula y las torres de la fachada.</td>
+<td width="50%" valign="top"><img src="docs/readme/santa-maria.jpg" alt="Santa María la Mayor"><br><b>Santa María la Mayor</b><br>La portada, las torres y la cúpula azul, por encima del casco antiguo.</td>
 <td width="50%" valign="top"><img src="docs/readme/plaza-espana.jpg" alt="Plaza de España"><br><b>Plaza de España</b><br>Los arcos de la Lonja y el Ayuntamiento, haciendo esquina.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/torreones.jpg" alt="Torreones del Corcho"><br><b>Torreones del Corcho</b><br>Junto a la Ronda de Belchite, mirando a la vega.</td>
-<td width="50%" valign="top"><img src="docs/readme/guadalope.jpg" alt="Ladera del castillo"><br><b>Ladera del castillo</b><br>La roca del cerro y, abajo, la ciudad.</td>
+<td width="50%" valign="top"><img src="docs/readme/torreones.jpg" alt="Torreones del Corcho"><br><b>Torreones del Corcho</b><br>Entre la Ronda de Belchite y la Glorieta, con Santa María al fondo.</td>
+<td width="50%" valign="top"><img src="docs/readme/calle-mayor.jpg" alt="Calle Mayor"><br><b>Calle Mayor</b><br>Calle estrecha y en cuesta, con sus portales y comercios.</td>
 </tr>
 </table>
 
@@ -71,7 +71,7 @@ La capital de la comarca, a tamaño real: más de **2.600 edificios** con su pla
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/glorieta.jpg" alt="La Glorieta"><br><b>La Glorieta</b><br>El parque entre el Paseo de Andrade y el río.</td>
-<td width="50%" valign="top"><img src="docs/readme/fuente.jpg" alt="Fuente de los 72 caños"><br><b>Fuente de los 72 caños</b><br>Con su pretil y su balaustrada, a la sombra de los árboles.</td>
+<td width="50%" valign="top"><img src="docs/readme/fuente.jpg" alt="Fuente de los 72 caños"><br><b>Fuente de los 72 caños</b><br>Con sus 72 caños echando agua.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/toros.jpg" alt="Plaza de toros"><br><b>Plaza de toros</b><br>Junto a la plaza de la Constitución.</td>
@@ -89,6 +89,14 @@ La capital de la comarca, a tamaño real: más de **2.600 edificios** con su pla
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/ronda-belchite.jpg" alt="Ronda Belchite"><br><b>Ronda Belchite</b><br>Bloques en curva, como en su planta real.</td>
 <td width="50%" valign="top"><img src="docs/readme/noche.jpg" alt="Avenida Aragón, de noche"><br><b>Avenida Aragón, de noche</b><br>Farolas y escaparates encendidos.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/zaragoza.jpg" alt="Carretera de Zaragoza"><br><b>Carretera de Zaragoza</b><br>La travesía de entrada, con sus talleres y comercios.</td>
+<td width="50%" valign="top"><img src="docs/readme/senales.jpg" alt="Señales"><br><b>Señales</b><br>Flechas hacia el centro, la estación y las demás ciudades.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/hospital.jpg" alt="Hospital nuevo"><br><b>Hospital nuevo</b><br>A las afueras, junto a su propia avenida.</td>
+<td width="50%" valign="top"><img src="docs/readme/ciudad.jpg" alt="Alcañiz desde el sur"><br><b>Alcañiz desde el sur</b><br>El ensanche y, al fondo, el castillo y Santa María.</td>
 </tr>
 </table>
 

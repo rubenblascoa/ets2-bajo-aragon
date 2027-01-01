@@ -51,18 +51,18 @@ The district capital at full size: more than **2,600 buildings** with their Cada
 
 <img src="docs/readme/castillo.jpg" alt="Castillo de los Calatravos" width="100%">
 
-**Calatrava castle.** On top of the hill, with the town at its feet.
+**Calatrava castle.** On top of the hill, above the roofs of the old town.
 
 #### The old town
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/santa-maria.jpg" alt="Santa María la Mayor"><br><b>Santa María la Mayor</b><br>The Gothic tower, the dome and the façade towers.</td>
+<td width="50%" valign="top"><img src="docs/readme/santa-maria.jpg" alt="Santa María la Mayor"><br><b>Santa María la Mayor</b><br>The façade, the towers and the blue dome, above the old town.</td>
 <td width="50%" valign="top"><img src="docs/readme/plaza-espana.jpg" alt="Plaza de España"><br><b>Plaza de España</b><br>The Lonja arches and the Town Hall, side by side.</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/readme/torreones.jpg" alt="Torreones del Corcho"><br><b>Torreones del Corcho</b><br>Above the river plain, by the ring road.</td>
-<td width="50%" valign="top"><img src="docs/readme/guadalope.jpg" alt="Castle slope"><br><b>Castle slope</b><br>The rock of the hill, with the town below.</td>
+<td width="50%" valign="top"><img src="docs/readme/torreones.jpg" alt="Torreones del Corcho"><br><b>Torreones del Corcho</b><br>Between Ronda de Belchite and the Glorieta, with Santa María behind.</td>
+<td width="50%" valign="top"><img src="docs/readme/calle-mayor.jpg" alt="Calle Mayor"><br><b>Calle Mayor</b><br>A narrow, steep street with its doorways and shops.</td>
 </tr>
 </table>
 
@@ -71,7 +71,7 @@ The district capital at full size: more than **2,600 buildings** with their Cada
 <table>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/glorieta.jpg" alt="La Glorieta"><br><b>La Glorieta</b><br>The park between Paseo de Andrade and the river.</td>
-<td width="50%" valign="top"><img src="docs/readme/fuente.jpg" alt="Fuente de los 72 caños"><br><b>Fuente de los 72 caños</b><br>With its parapet and balustrade, in the shade of the trees.</td>
+<td width="50%" valign="top"><img src="docs/readme/fuente.jpg" alt="Fuente de los 72 caños"><br><b>Fuente de los 72 caños</b><br>With water running from its 72 spouts.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/toros.jpg" alt="Plaza de toros"><br><b>Plaza de toros</b><br>Next to Plaza de la Constitución.</td>
@@ -89,6 +89,14 @@ The district capital at full size: more than **2,600 buildings** with their Cada
 <tr>
 <td width="50%" valign="top"><img src="docs/readme/ronda-belchite.jpg" alt="Ronda Belchite"><br><b>Ronda Belchite</b><br>Curved blocks, as in their real footprint.</td>
 <td width="50%" valign="top"><img src="docs/readme/noche.jpg" alt="Avenida Aragón at night"><br><b>Avenida Aragón at night</b><br>Street lamps and lit shop windows.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/zaragoza.jpg" alt="Carretera de Zaragoza"><br><b>Carretera de Zaragoza</b><br>The way into town, with its workshops and shops.</td>
+<td width="50%" valign="top"><img src="docs/readme/senales.jpg" alt="Signs"><br><b>Signs</b><br>Arrows to the centre, the bus station and other towns.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/hospital.jpg" alt="New hospital"><br><b>New hospital</b><br>On the outskirts, by its own avenue.</td>
+<td width="50%" valign="top"><img src="docs/readme/ciudad.jpg" alt="Alcañiz from the south"><br><b>Alcañiz from the south</b><br>The newer town, with the castle and Santa María behind.</td>
 </tr>
 </table>
 
