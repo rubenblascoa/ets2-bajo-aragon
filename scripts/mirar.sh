@@ -4,6 +4,7 @@ B=C:/Users/Ruben/ets2-mcp/data/ba11juego; G="$B/Euro Truck Simulator 2/game.log.
 teclas(){ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/teclas.ps1 -Id $P -Prefijo $D/$2 -Teclas "$1" </dev/null >/dev/null; }
 orden(){ local n; for i in 1 2 3; do n=$(grep -acF "$1" "$G"); teclas "T=$(echo "$1" | sed 's/_/~/g; s/ /_/g') ENTER:80 -:700" x; [ $(grep -acF "$1" "$G") -gt $n ] && return 0; teclas "CONSOLA:100 -:700" x; done; echo "la orden no entra: $1" >&2; return 1; }
 teclas "N0:100 -:300" x
+[ -n "$HORA" ] && orden "g_set_time $HORA 0"      # HORA=22: de noche
 while IFS= read -r l; do [ -z "$l" ] && continue; k=$((k+1)); orden "goto $l" && teclas "-:3500 FOTO" "$(printf 'f%02d_' $k)"; done < <(tr -d '\r' < $1; echo)
 ls $D/f*.png | wc -l; python - $D <<'P'
 import glob,sys

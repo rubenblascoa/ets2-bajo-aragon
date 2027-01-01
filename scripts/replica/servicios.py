@@ -12,7 +12,7 @@ S = {
  "taller_sur": dict(nota="Renault, ronda sur", suelo=[(553, -1097, -41, 40, 18)], puntos=[("ServiceStation", 553, -1097, 139)]),
  "camiones": dict(nota="explanada de la avenida de Zaragoza", suelo=[(-1669, 229, -10, 46, 32), calle((-1703, 238), (-1680, 232), 11)], puntos=[("Parking", -1674, 236, 180), ("Parking", -1664, 222, 180)]),
  "supercesta": dict(empresa="supercesta", nota="muelle trasero del hipermercado", suelo=[(-1960, -80, 0, 72, 32), calle((-1968, 88), (-1934, -66), 14)],
-   puntos=[("CompanyPoint", -1960, -80, 0), ("UnloadEasy", -1939, -48, -76), ("UnloadMedium", -1962, -72, 0), ("UnloadHard", -1984, -76, 0), ("Trailer", -1962, -80, 0), ("Trailer", -1962, -88, 0)]),
+   puntos=[("CompanyPoint", -1934, -82, 0), ("UnloadEasy", -1939, -48, -76), ("UnloadMedium", -1962, -72, 0), ("UnloadHard", -1984, -76, 0), ("Trailer", -1962, -80, 0), ("Trailer", -1962, -88, 0)]),
  "log_atlan": dict(empresa="log_atlan", nota="nave blanca del oeste", suelo=[(-2078, -43, 17, 64, 40), calle((-2065, 74), (-2050, 0), 12), calle((-2050, 0), (-2046, -40), 14)],
    puntos=[("CompanyPoint", -2076, -44, 0), ("UnloadEasy", -2062, -46, 197), ("UnloadMedium", -2086.2, -28.9, -70), ("UnloadHard", -2093.7, -31.6, -70), ("Trailer", -2078.7, -26.2, -70), ("Trailer", -2071.2, -23.5, -70)]),
  "domdepo": dict(empresa="domdepo", nota="almacen de materiales", suelo=[(-1740, 275, -60, 30, 34)],

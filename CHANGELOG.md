@@ -2,6 +2,9 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.3.4 (sin instalar todavia)
+- SuperCesta: el punto de ofertas de trabajo estaba pegado a un remolque que empujaba al camión. Movido a un sitio libre.
+
 ## 0.3.3 (2026-12-31)
 - Puentes de Galán Bergua y de Santo Domingo: asfaltado el trozo de hierba que quedaba entre el puente y la calle, y la calle llega a la altura del tablero. Los demás puentes de la ciudad, repasados.
 - Quitada la casa que estaba en medio del Camino de la Vía.
