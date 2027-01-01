@@ -1,0 +1,56 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba1f.0f00 {
+ board_name: "ba11_f15"
+ width: &40433333
+ height: &3fb5c28f
+ model_name: ""
+ items: 2
+ items[0]: _nameless.ba1f.0f01
+ items[1]: _nameless.ba1f.0f02
+ dynamic_attributes: 0
+}
+
+sign_template_text : _nameless.ba1f.0f01 {
+ text: "Centro ciudad"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3eaae6ae
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 2000
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e0f5c29
+ coords_r: &40247ae1
+ coords_t: &3fae147b
+ coords_b: &3f47ae14
+ z_order: 1
+ tag: ""
+}
+
+sign_template_text : _nameless.ba1f.0f02 {
+ text: "Hospital"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ed70a3d
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 2001
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e0f5c29
+ coords_r: &40247ae1
+ coords_t: &3f2b851f
+ coords_b: &3db851ec
+ z_order: 2
+ tag: ""
+}
+
+}

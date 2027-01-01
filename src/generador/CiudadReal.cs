@@ -213,16 +213,17 @@ class CiudadReal
             if (L50.GetProperty(s.Name).GetInt32() is var lim && lim < 90) { var f = s.Value.GetProperty("fuera"); var h = -new Vector3(N(f[0]), 0, N(f[1])); Zona.Limitar(m, otro.Position + h * 6 + new Vector3(-h.Z, 0, h.X) * 6.4f, h, lim); }
         }
         // 50 en las calles; las travesias de la N-232 y la N-211 siguen a 90. Pasillos de hasta 5 trozos, como fuera
+        var lims = JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, "limites.json"))).RootElement.EnumerateArray().Select(x => x.ValueKind == JsonValueKind.Null ? 50 : x.GetInt32()).ToList();      // scripts/replica/senales.py: el mismo limite que la señal
         int cv = 0; foreach (var v in red.GetProperty("vias").EnumerateArray())
         {
             var l = Calles[cv++]; if (v.GetProperty("hw").GetString().StartsWith("trunk")) continue; float w = MathF.Max(3.5f, N(v.GetProperty("w")) / 2 + .5f), der = v.GetProperty("un").GetInt32() > 0 ? Unico : 0; var X = l.Select(r => r.Node).Append(l[^1].ForwardNode).Select(n => (p: n.Position, d: Vector3.Normalize(Vector3.Transform(-Vector3.UnitZ, n.Rotation) with { Y = 0 }))).ToList();
             for (int i = 0; i < X.Count - 1; i += 5)
             {
                 int k = Math.Min(i + 5, X.Count - 1); var q = X.GetRange(i, k - i + 1).Select((x, j) => (p: x.p + x.d * (j == 0 && i == 0 ? -9 : j == 0 ? -.5f : i + j == X.Count - 1 ? 9 : 0), n: new Vector3(-x.d.Z, 0, x.d.X))).ToList();
-                var z = TrafficArea.Add(m, [.. q.Select(x => x.p + x.n * (der + w)), .. q.AsEnumerable().Reverse().Select(x => x.p + x.n * (der - w))], "limit_50"); Comun.Caja(z, 120); limites++;
+                var z = TrafficArea.Add(m, [.. q.Select(x => x.p + x.n * (der + w)), .. q.AsEnumerable().Reverse().Select(x => x.p + x.n * (der - w))], $"limit_{lims[cv - 1]}"); Comun.Caja(z, 120); limites++;
             }
         }
-        Console.WriteLine($"ciudad: {unidas} salidas unidas a las carreteras; {limites} pasillos a 50; {repostar} puntos de repostaje");
+        Console.WriteLine($"ciudad: {unidas} salidas unidas a las carreteras; {limites} pasillos con su limite; {repostar} puntos de repostaje");
         if (peor > .05f) throw new InvalidDataException($"una boca de cruce queda a {peor:F2} m de su sitio");
         int nm = 0, fuera = 0; foreach (var f in new[] { "colocacion.json", "suelo.json" }) foreach (var q in JsonDocument.Parse(File.ReadAllText(Path.Combine(dir, f))).RootElement.EnumerateArray())
         {
@@ -246,7 +247,7 @@ class CiudadReal
         {
             var p = Pun(o.GetProperty("p")); var F = Dir(o.GetProperty("f")); var u = o.GetProperty("u"); var arriba = Vector3.Normalize(Dir(N(u[0]), N(u[1])) + new Vector3(0, N(u[2]), 0)); var der = Vector3.Normalize(Vector3.Cross(F, arriba)); var atras = Vector3.Cross(der, arriba);
             var giro = Quaternion.CreateFromRotationMatrix(new Matrix4x4(der.X, der.Y, der.Z, 0, arriba.X, arriba.Y, arriba.Z, 0, atras.X, atras.Y, atras.Z, 0, 0, 0, 0, 1)); string t = o.GetProperty("t").GetString(), look = o.GetProperty("l").GetString(), var_ = o.GetProperty("v").GetString(); float caja = N(o.GetProperty("r")) + 2; k++;
-            if (o.GetProperty("c").GetString() == "S") { var s = TruckLib.ScsMap.Sign.Add(m, p, t); s.Look = look; s.Variant = var_; s.Node.Rotation = giro; s.ViewDistance = 400; Comun.Caja(s, caja); continue; }
+            if (o.GetProperty("c").GetString() == "S") { var s = TruckLib.ScsMap.Sign.Add(m, p, t, o.TryGetProperty("m", out var pl) ? "sign_templ." + pl.GetString() : ""); s.Look = look; s.Variant = var_; s.Node.Rotation = giro; s.ViewDistance = 400; Comun.Caja(s, caja); continue; }
             if (t is "1097" or "1206" or "1068" or "1069" or "1070") { var c = Model.Add(m, p, t, var_, look); c.Node.Rotation = giro; c.ViewDistance = 250; Comun.Caja(c, caja); continue; }      // los que mueve el juego van sueltos, como en SCS
             var cg = ((int)MathF.Floor(p.X / 40), (int)MathF.Floor(p.Z / 40)); if (!G.TryGetValue(cg, out var gr)) { G[cg] = gr = Compound.Add(m, p); gr.ViewDistance = 250; }
             var q = Model.Add(gr, p, t, var_, look); q.Node.Rotation = giro; q.ViewDistance = 250; ((Node)q.Node).ForwardCountry = ((Node)q.Node).BackwardCountry = 42; Comun.Caja(q, caja);

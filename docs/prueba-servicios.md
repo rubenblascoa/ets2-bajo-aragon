@@ -9,7 +9,7 @@ Con `scripts/replica/servir.sh`. Es una prueba de Claude en la carpeta aislada; 
 | Garaje | A la venta por 180.000 €; Intro pide confirmación. No se ha llegado a comprar |
 | Logística Atlântica | Ofrece trabajos |
 | Domdepo (almacén de materiales) | Ofrece trabajos |
-| SuperCesta | No los ofrecía: un remolque empujaba al camión. Corregido en la v0.3.4, sin probar |
+| SuperCesta | En la v0.3.3 no los ofrecía: un remolque empujaba al camión. Corregido en la v0.3.4: ofrece trabajos |
 | Aparcamiento de camiones | No ofrece dormir. El aparcamiento de SCS usado de control tampoco, ni descansado ni cansado, con el motor apagado o encendido. **Sin aclarar: probarlo conduciendo** |
 | Noche | Farolas, escaparates y ventanas encendidos en tres avenidas; de 34 a 60 FPS en la foto |
 

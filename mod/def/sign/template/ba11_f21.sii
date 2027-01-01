@@ -1,0 +1,19 @@
+SiiNunit
+{
+sign_template : _nameless.ba1e.1501 {
+ template_name: "ba11_f21"
+ model_name: ibe_14015
+ stand_model_name: ""
+ traffic_rule: null
+ boards: 1
+ boards[0]: _nameless.ba1e.1502
+ items: 0
+ dynamic_attributes: 0
+}
+
+sign_template_board_binding : _nameless.ba1e.1502 {
+ area_name: _ml1
+ linked_board: sign_board.ba11_f21
+}
+
+}

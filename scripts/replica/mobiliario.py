@@ -46,9 +46,9 @@ def main():
     def cae(p):
         """Altura y normal del suelo bajo un punto."""
         h = lambda a, b: float(altura(Z, (np.asarray(p)+(a, b))[None])[0]); u = np.array([h(-1.2, 0)-h(1.2, 0), h(0, -1.2)-h(0, 1.2), 2.4]); return h(0, 0), u/np.linalg.norm(u)
-    def pon(que, clase, tok, p, f, look="default", var="default", r=3., inclina=False, sube=None):
+    def pon(que, clase, tok, p, f, look="default", var="default", r=3., inclina=False, sube=None, plantilla=None, alza=0.):
         z, u = cae(p); s = (ALZA+(BORDE if campo(0, p) > 0 else 0)) if sube is None else sube
-        O.append(dict(c=clase, t=tok, l=look, v=var, p=[round(float(a), 3) for a in (*p, z+s)], f=[round(float(a), 4) for a in f], u=[round(float(a), 4) for a in (u if inclina else (0, 0, 1))], r=r)); n[que] += 1
+        O.append(dict(c=clase, t=tok, l=look, v=var, p=[round(float(a), 3) for a in (*p, z+s)], f=[round(float(a), 4) for a in f], u=[round(float(a), 4) for a in (u if inclina else (0, 0, 1))], r=r, **(dict(m=plantilla) if plantilla else {}))); O[-1]["p"][2] = round(O[-1]["p"][2]+alza, 3); n[que] += 1
     ocupa = []                                                       # lo que ya hay en la acera, para no poner dos cosas en el mismo sitio
     def cabe(p, r): return all((p[0]-a)**2+(p[1]-b)**2 > (r+c)**2 for a, b, c in ocupa[-400:])
     B = bahias(); conB = collections.defaultdict(list); aparc = 0
@@ -113,6 +113,7 @@ def main():
             for lat in (.55, 1., 2.7, 1.8):
                 x = o+s*a+der*(w+lat)
                 if casa(x) > .35 and libre(x, .3) > 0 and campo(0, x) > .1 and cabe(x, .5): pon("señal", "S", {"crossing": "ibe_40", "stop": "ibe_73", "give_way": "ibe_68"}[t["highway"]], x, s, r=4); ocupa.append((*x, .5)); break
+    import senales; senales.poner(RED, pon, lambda p, r: casa(p) > r and libre(p, r-.05) > 0 and campo(0, p) > .1 and cabe(p, r), ocupa)
     for x in e.J("data/osm/inv_nodos.json"):                         # paradas de autobus
         if x["tags"].get("highway") != "bus_stop": continue
         p = e.ll(x["lat"], x["lon"]); c, k = TV.query(p)

@@ -1,0 +1,34 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba1f.0e00 {
+ board_name: "ba11_f14"
+ width: &40433333
+ height: &3f333333
+ model_name: ""
+ items: 1
+ items[0]: _nameless.ba1f.0e01
+ dynamic_attributes: 0
+}
+
+sign_template_text : _nameless.ba1f.0e01 {
+ text: "Centro ciudad"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3eaae6ae
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 2000
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e0f5c29
+ coords_r: &40247ae1
+ coords_t: &3f23d70a
+ coords_b: &3d75c28f
+ z_order: 1
+ tag: ""
+}
+
+}
