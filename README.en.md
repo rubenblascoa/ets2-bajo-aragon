@@ -120,15 +120,7 @@ Planned, not built yet. Every village on the road will get its main street and w
 
 <h2 id="dentro"><img src="docs/readme/r-dentro-en.png" alt="How it is made" width="520"></h2>
 
-```mermaid
-flowchart LR
-  A["Cadastre: buildings"] --> D["Python: replica"]
-  B["IGN: terrain"] --> D
-  C["OpenStreetMap: streets and signs"] --> D
-  D --> E["C#: map, junctions and models"]
-  E --> F["Validator and tests"]
-  F --> H["bajo_aragon.scs"]
-```
+<img src="docs/readme/proceso-en.png" alt="From open data to the mod" width="100%">
 
 No placing thousands of houses by hand: a custom generator turns public data into a game map. Before packaging, a validator checks more than **21,000 items**; if anything fails, nothing is installed.
 

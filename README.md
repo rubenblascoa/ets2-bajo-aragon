@@ -120,15 +120,7 @@ Previstos, aún sin construir. Cada pueblo que cruza la carretera tendrá su tra
 
 <h2 id="dentro"><img src="docs/readme/r-dentro-es.png" alt="Cómo está hecho" width="520"></h2>
 
-```mermaid
-flowchart LR
-  A["Catastro: edificios"] --> D["Python: réplica"]
-  B["IGN: relieve"] --> D
-  C["OpenStreetMap: calles y señales"] --> D
-  D --> E["C#: mapa, cruces y modelos"]
-  E --> F["Validador y pruebas"]
-  F --> H["bajo_aragon.scs"]
-```
+<img src="docs/readme/proceso-es.png" alt="De los datos abiertos al mod" width="100%">
 
 Nada de colocar miles de casas a mano: un generador propio convierte datos públicos en mapa del juego. Antes de empaquetar, un validador revisa más de **21.000 elementos**; si algo falla, no se instala.
 

@@ -36,7 +36,7 @@ def dibuja():
             else: c.save(f"{SAL}/{n}", optimize=True)
 # --- portada
 PIEZAS.append(("portada.jpg", 1600, 800, f"""<img src="{uri(foto('222116_n232/f02_1'))}" style="position:absolute;width:1600px;top:-8px"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,42,74,.62),rgba(18,42,74,.12) 52%,rgba(0,0,0,0) 62%)"></div>
-<div style="position:absolute;left:80px;top:50px;color:#fff"><div style="font-size:184px;font-weight:700;line-height:.86;letter-spacing:-4px;text-shadow:0 3px 22px rgba(10,30,60,.45)">BAJO<br>ARAGÓN</div><div style="font-size:39px;font-weight:400;margin-top:24px">Euro Truck Simulator 2</div></div>
+<div style="position:absolute;left:80px;top:44px;color:#fff"><div style="font-size:168px;font-weight:700;line-height:.86;letter-spacing:-4px;text-shadow:0 3px 22px rgba(10,30,60,.45)">BAJO<br>ARAGÓN</div><div style="font-size:39px;font-weight:600;margin-top:14px;text-shadow:0 2px 12px rgba(10,30,60,.7)">Euro Truck Simulator 2</div></div>
 <div style="position:absolute;right:80px;top:84px;text-align:right"><span class=esc style="background:{ROJ}">N-232</span><br><br><span class=esc style="background:{ROJ}">N-211</span><br><br><span class=esc style="background:{ROJ}">N-420</span></div>"""))
 # --- fotos con placa
 for n, (f, t) in FOTOS.items(): PIEZAS.append((n+".jpg", 1470, 827, f'<img src="{uri(foto(f))}" style="display:block"><div class=placa>{t}</div>'))
@@ -108,6 +108,14 @@ ROT = [("comarca", "La comarca", "The district", ROJ, "N-232"), ("carreteras", "
 for n, es, en, col, et in ROT:
     for idi, t in (("es", es), ("en", en)):
         w = 980; PIEZAS.append((f"r-{n}-{idi}.png", w, 104, f'<svg width="{w}" height="104"><path d="M12 6 H{w-70} L{w-12} 52 L{w-70} 98 H12 Q6 98 6 92 V12 Q6 6 12 6 Z" fill="#fff" stroke="{TIN}" stroke-width="6"/><rect x="26" y="25" width="{48+22*len(et)}" height="54" rx="8" fill="{col}"/><text x="{50+11*len(et)}" y="64" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">{et}</text><text x="{98+22*len(et)}" y="68" font-size="46" font-weight="600" fill="{TIN}">{t}</text></svg>'))
+# --- de los datos al mod
+def proceso(idi):
+    C3 = [("Catastro", "edificios", "buildings"), ("IGN", "relieve", "terrain"), ("OpenStreetMap", "calles y señales", "streets and signs")]; P4 = [("Python", "réplica de la ciudad", "town replica", OLI), ("C#", "mapa, cruces y modelos", "map, junctions, models", TEJ), ("Validador" if idi == "es" else "Validator", "pruebas y avisos", "tests and warnings", ROJ), (".scs", "listo para el juego", "ready for the game", ASF)]
+    k = 1 if idi == "es" else 2; S = f'<path d="M330 190 H1520" stroke="{ASF}" stroke-width="58" stroke-linecap="round"/><path d="M345 190 H1520" stroke="#fff" stroke-width="5" stroke-dasharray="34 26"/>'
+    for i, c in enumerate(C3): y = 40+i*106; S += f'<path d="M300 {y+44} C350 {y+44} 330 190 380 190" stroke="{ASF}" stroke-width="10" fill="none"/><rect x="30" y="{y}" width="276" height="88" rx="10" fill="#fff" stroke="{TIN}" stroke-width="4"/><text x="52" y="{y+40}" font-size="29" font-weight="700" fill="{TIN}">{c[0]}</text><text x="52" y="{y+71}" font-size="22" fill="#6B6252">{c[k]}</text>'
+    for i, c in enumerate(P4): x = 412+i*292; S += f'<rect x="{x}" y="118" width="262" height="144" rx="12" fill="{c[3]}" stroke="#fff" stroke-width="5"/><text x="{x+131}" y="186" font-size="42" font-weight="700" fill="#fff" text-anchor="middle">{c[0]}</text><text x="{x+131}" y="226" font-size="22" fill="#fff" text-anchor="middle">{c[k]}</text>'
+    PIEZAS.append((f"proceso-{idi}.png", 1600, 380, f'<svg width="1600" height="380" style="background:{PAP};border-radius:14px;display:block">{S}</svg>'))
+proceso("es"); proceso("en")
 RR = Image.open("docs/esquemas/18-real-y-replica.png").convert("RGB")     # comparacion, sin los rotulos de la lamina
 for n, y in (("real", 182), ("replica", 1094)): RR.crop((0, y, 1600, y+830)).save(f"{SAL}/{n}.jpg", quality=87)
 dibuja(); print(len(PIEZAS), "imagenes en", SAL)
