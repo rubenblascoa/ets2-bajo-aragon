@@ -2,7 +2,7 @@
 
 <img src="docs/fotos/castillo.jpg" alt="Castillo de Alcañiz dentro de Euro Truck Simulator 2" width="100%" />
 
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:truck.svg?color=white"><img src="https://api.iconify.design/lucide:truck.svg?color=black" alt="" width="32" align="center"></picture> Bajo Aragón · ETS2 <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:mountain.svg?color=white"><img src="https://api.iconify.design/lucide:mountain.svg?color=black" alt="" width="32" align="center"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/truck.svg?color=white"><img src="https://api.iconify.design/lucide/truck.svg?color=black" alt="" width="32" align="center"></picture> Bajo Aragón · ETS2 <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/mountain.svg?color=white"><img src="https://api.iconify.design/lucide/mountain.svg?color=black" alt="" width="32" align="center"></picture></h1>
 
 **Español** · [English](README.en.md)
 
@@ -27,7 +27,7 @@
 
 <a id="la-ciudad"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:camera.svg?color=white"><img src="https://api.iconify.design/lucide:camera.svg?color=black" alt="" width="26" align="center"></picture> La ciudad
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/camera.svg?color=white"><img src="https://api.iconify.design/lucide/camera.svg?color=black" alt="" width="26" align="center"></picture> La ciudad
 
 Son capturas del propio juego con el mod puesto. Solo se han recortado los paneles y el puntero del ratón.
 
@@ -61,7 +61,7 @@ Son capturas del propio juego con el mod puesto. Solo se han recortado los panel
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:bar-chart-3.svg?color=white"><img src="https://api.iconify.design/lucide:bar-chart-3.svg?color=black" alt="" width="26" align="center"></picture> En cifras
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/bar-chart-3.svg?color=white"><img src="https://api.iconify.design/lucide/bar-chart-3.svg?color=black" alt="" width="26" align="center"></picture> En cifras
 
 | | |
 |---|---|
@@ -75,7 +75,7 @@ Son capturas del propio juego con el mod puesto. Solo se han recortado los panel
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:scale.svg?color=white"><img src="https://api.iconify.design/lucide:scale.svg?color=black" alt="" width="26" align="center"></picture> El problema y la solución
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scale.svg?color=white"><img src="https://api.iconify.design/lucide/scale.svg?color=black" alt="" width="26" align="center"></picture> El problema y la solución
 
 | El problema | Cómo se resuelve aquí |
 |---|---|
@@ -88,7 +88,7 @@ Son capturas del propio juego con el mod puesto. Solo se han recortado los panel
 
 <a id="como-funciona"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:folder-tree.svg?color=white"><img src="https://api.iconify.design/lucide:folder-tree.svg?color=black" alt="" width="26" align="center"></picture> Cómo funciona
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/folder-tree.svg?color=white"><img src="https://api.iconify.design/lucide/folder-tree.svg?color=black" alt="" width="26" align="center"></picture> Cómo funciona
 
 ```mermaid
 flowchart LR
@@ -127,7 +127,7 @@ flowchart LR
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:eye.svg?color=white"><img src="https://api.iconify.design/lucide:eye.svg?color=black" alt="" width="26" align="center"></picture> Real y réplica
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/eye.svg?color=white"><img src="https://api.iconify.design/lucide/eye.svg?color=black" alt="" width="26" align="center"></picture> Real y réplica
 
 <div align="center">
 <img src="docs/esquemas/18-real-y-replica.png" alt="Foto aérea real y réplica de la plaza Constitución y la plaza de toros" width="75%" />
@@ -139,7 +139,7 @@ flowchart LR
 
 <a id="hoja-de-ruta"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:map.svg?color=white"><img src="https://api.iconify.design/lucide:map.svg?color=black" alt="" width="26" align="center"></picture> Hoja de ruta
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/map.svg?color=white"><img src="https://api.iconify.design/lucide/map.svg?color=black" alt="" width="26" align="center"></picture> Hoja de ruta
 
 <div align="center">
 <img src="docs/esquemas/01-general.png" alt="Esquema general del mapa" width="85%" />
@@ -158,7 +158,7 @@ El detalle de cada versión está en el [CHANGELOG](CHANGELOG.md).
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:hard-drive.svg?color=white"><img src="https://api.iconify.design/lucide:hard-drive.svg?color=black" alt="" width="26" align="center"></picture> Requisitos e instalación
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/hard-drive.svg?color=white"><img src="https://api.iconify.design/lucide/hard-drive.svg?color=black" alt="" width="26" align="center"></picture> Requisitos e instalación
 
 * **Para jugar:** ETS2 1.52 y el DLC Iberia, en un perfil sin ProMods (todavía no es compatible).
 * **Para montarlo:** además, Windows, el SDK de .NET 10 y Python.
@@ -174,7 +174,7 @@ La ciudad se prepara antes con `scripts/replica/cadena.sh`. Los [datos grandes](
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:scroll-text.svg?color=white"><img src="https://api.iconify.design/lucide:scroll-text.svg?color=black" alt="" width="26" align="center"></picture> Licencia y créditos
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scroll-text.svg?color=white"><img src="https://api.iconify.design/lucide/scroll-text.svg?color=black" alt="" width="26" align="center"></picture> Licencia y créditos
 
 * **Código:** [GPL v2](LICENSE), por usar TruckLib.
 * **Datos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL); relieve y ortofoto, CC BY 4.0 [scne.es](https://www.scne.es); edificios, Dirección General del Catastro. Lista completa en [CREDITOS.md](CREDITOS.md).

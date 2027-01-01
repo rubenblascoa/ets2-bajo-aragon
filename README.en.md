@@ -2,7 +2,7 @@
 
 <img src="docs/fotos/castillo.jpg" alt="Alcañiz castle inside Euro Truck Simulator 2" width="100%" />
 
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:truck.svg?color=white"><img src="https://api.iconify.design/lucide:truck.svg?color=black" alt="" width="32" align="center"></picture> Bajo Aragón · ETS2 <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:mountain.svg?color=white"><img src="https://api.iconify.design/lucide:mountain.svg?color=black" alt="" width="32" align="center"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/truck.svg?color=white"><img src="https://api.iconify.design/lucide/truck.svg?color=black" alt="" width="32" align="center"></picture> Bajo Aragón · ETS2 <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/mountain.svg?color=white"><img src="https://api.iconify.design/lucide/mountain.svg?color=black" alt="" width="32" align="center"></picture></h1>
 
 [Español](README.md) · **English**
 
@@ -27,7 +27,7 @@
 
 <a id="the-town"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:camera.svg?color=white"><img src="https://api.iconify.design/lucide:camera.svg?color=black" alt="" width="26" align="center"></picture> The town
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/camera.svg?color=white"><img src="https://api.iconify.design/lucide/camera.svg?color=black" alt="" width="26" align="center"></picture> The town
 
 These are screenshots from the game with the mod loaded. Only the game panels and the mouse pointer have been removed.
 
@@ -61,7 +61,7 @@ These are screenshots from the game with the mod loaded. Only the game panels an
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:bar-chart-3.svg?color=white"><img src="https://api.iconify.design/lucide:bar-chart-3.svg?color=black" alt="" width="26" align="center"></picture> In numbers
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/bar-chart-3.svg?color=white"><img src="https://api.iconify.design/lucide/bar-chart-3.svg?color=black" alt="" width="26" align="center"></picture> In numbers
 
 | | |
 |---|---|
@@ -75,7 +75,7 @@ These are screenshots from the game with the mod loaded. Only the game panels an
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:scale.svg?color=white"><img src="https://api.iconify.design/lucide:scale.svg?color=black" alt="" width="26" align="center"></picture> The problem and the solution
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scale.svg?color=white"><img src="https://api.iconify.design/lucide/scale.svg?color=black" alt="" width="26" align="center"></picture> The problem and the solution
 
 | The problem | How it is solved here |
 |---|---|
@@ -88,7 +88,7 @@ These are screenshots from the game with the mod loaded. Only the game panels an
 
 <a id="how-it-works"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:folder-tree.svg?color=white"><img src="https://api.iconify.design/lucide:folder-tree.svg?color=black" alt="" width="26" align="center"></picture> How it works
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/folder-tree.svg?color=white"><img src="https://api.iconify.design/lucide/folder-tree.svg?color=black" alt="" width="26" align="center"></picture> How it works
 
 ```mermaid
 flowchart LR
@@ -109,7 +109,7 @@ The code comments and the documents in `docs` are in Spanish.
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:eye.svg?color=white"><img src="https://api.iconify.design/lucide:eye.svg?color=black" alt="" width="26" align="center"></picture> Real and replica
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/eye.svg?color=white"><img src="https://api.iconify.design/lucide/eye.svg?color=black" alt="" width="26" align="center"></picture> Real and replica
 
 <div align="center">
 <img src="docs/esquemas/18-real-y-replica.png" alt="Real aerial photo and replica of Plaza Constitución and the bullring" width="75%" />
@@ -121,7 +121,7 @@ The code comments and the documents in `docs` are in Spanish.
 
 <a id="roadmap"></a>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:map.svg?color=white"><img src="https://api.iconify.design/lucide:map.svg?color=black" alt="" width="26" align="center"></picture> Roadmap
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/map.svg?color=white"><img src="https://api.iconify.design/lucide/map.svg?color=black" alt="" width="26" align="center"></picture> Roadmap
 
 | Version | Contents | Status |
 |---|---|---|
@@ -134,7 +134,7 @@ The code comments and the documents in `docs` are in Spanish.
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:hard-drive.svg?color=white"><img src="https://api.iconify.design/lucide:hard-drive.svg?color=black" alt="" width="26" align="center"></picture> Requirements and installation
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/hard-drive.svg?color=white"><img src="https://api.iconify.design/lucide/hard-drive.svg?color=black" alt="" width="26" align="center"></picture> Requirements and installation
 
 * **To play:** ETS2 1.52 and the Iberia DLC, on a profile without ProMods (not compatible yet).
 * **To build it:** also Windows, the .NET 10 SDK and Python.
@@ -150,7 +150,7 @@ The town is prepared first with `scripts/replica/cadena.sh`. [Large data files](
 
 ---
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide:scroll-text.svg?color=white"><img src="https://api.iconify.design/lucide:scroll-text.svg?color=black" alt="" width="26" align="center"></picture> Licence and credits
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.iconify.design/lucide/scroll-text.svg?color=white"><img src="https://api.iconify.design/lucide/scroll-text.svg?color=black" alt="" width="26" align="center"></picture> Licence and credits
 
 * **Code:** [GPL v2](LICENSE), because it uses TruckLib.
 * **Data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); terrain and orthophoto, CC BY 4.0 [scne.es](https://www.scne.es); buildings, Dirección General del Catastro. Full list in [CREDITOS.md](CREDITOS.md).
