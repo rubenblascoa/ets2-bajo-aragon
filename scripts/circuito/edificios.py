@@ -149,10 +149,10 @@ def main():
         o = *(b.X0+(np.array([i, j])+.5)*64), float(np.median([c[2] for c in C])); t = f"cm_{i:02d}{j:02d}"; S.append(dict(t=t, x=o[0], y=o[1], z=o[2], r=round(max(np.hypot(c[0]-o[0], c[1]-o[1])+c[5]/2 for c in C), 1))); open(f"{dd}/{t}.pmc", "wb").write(CH.pmc([((c[0]-o[0], c[1]-o[1], c[2]-o[2]), c[3], c[4], c[5], c[6], c[7]) for c in C]))
     json.dump(S, open(f"{b.SAL}/choque.json", "w")); print(len(S), "cuadros con", sum(map(len, G.values())), "cajas de choque; quitadas por pisar calzada:", mal, "; arboles:", len(A))
     # coches en las plazas pintadas
-    az = np.random.default_rng(44600); O = []
+    az = np.random.default_rng(44600); O = []; SITIO = cKDTree([np.array(q[1:3], float)+T for _, _, L in PUNTOS for q in L])
     for P in b.PLAZAS:
         c = P[:-1].mean(0)
-        if _en(D, c) > 8 or az.random() > .16 or via.query(c)[0] < 5: continue
+        if _en(D, c) > 8 or az.random() > .16 or via.query(c)[0] < 5 or SITIO.query(c)[0] < 16: continue      # ni donde paran los camiones
         l = np.diff(P, axis=0); k = np.hypot(*l.T).argmax(); d = l[k]/np.hypot(*l[k])*(1 if az.random() < .5 else -1)
         if np.hypot(*l[k]) < 3.5: continue
         g = np.array([_en(Z, c+np.array(x))-_en(Z, c-np.array(x)) for x in ((2, 0), (0, 2))])/4; u = np.array([-g[0], -g[1], 1.]); u /= np.linalg.norm(u); r = lambda v: [round(float(a), 4) for a in v]

@@ -175,3 +175,15 @@ Mismo método y mismo PC; 6 s por punto, cámara a la altura del camión. Datos:
 - Causa: la vegetación, no los edificios. El valor de densidad de la librería es la superficie por planta y se había usado al revés.
 - La media tiene techo en 60, así que el casco puede no ser más rápido que Lleida, solo igual de fluido. Zaragoza no se midió en esta tanda.
 - Medido de día y con la cámara parada. Faltan la noche y la conducción.
+
+## FPS de la v0.3.6 frente a la v0.3.5 (2027-01-02)
+Mismo método y mismo PC; 6 s por punto, cámara quieta, sin tráfico controlado. La Estanca y el terreno a 2.100 m no bajan los FPS de la ciudad: la diferencia queda dentro del margen de la medida (1,5 FPS).
+
+| Sitio | v0.3.5 | v0.3.6 |
+|---|---|---|
+| Avenida Aragón, mitad | 51,0 | 49,9 |
+| Avenida Aragón, un cuarto | 50,2 | 48,7 |
+| Avenida Maestrazgo | 54,7 | 54,5 |
+| Paseo de Andrade | 50,4 | 50,0 |
+| Camping de La Estanca | – | 57,0 |
+| MotorLand, rotonda sur | – | 59,9 |

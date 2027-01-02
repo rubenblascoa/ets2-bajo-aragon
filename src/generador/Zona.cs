@@ -389,13 +389,14 @@ sealed class Zona(Map m, Juego juego, string red)
     public void Terreno(string fichero)
     {
         if (Sin("losetas")) return;
-        using var b = new BinaryReader(File.OpenRead(fichero)); int n = b.ReadInt32();
+        using var b = new BinaryReader(File.OpenRead(fichero)); int n = b.ReadInt32(), orillas = 0;
         for (int k = 0; k < n; k++)
         {
             float x = b.ReadSingle(), y = b.ReadSingle(), z = b.ReadSingle(); b.ReadSingle(); int largo = b.ReadInt32(), paso = b.ReadInt32(), filas = b.ReadInt32(), cols = b.ReadInt32();
             // los dos nodos a la misma altura: el largo queda exacto y la rejilla tambien; la forma la dan los vertices
             float ancho = filas == 9 ? 47 : 207; var t = Terrain.Add(m, new(x, y, z), new(x, y, z - largo), Clases[0].suelo, ancho, ancho);
-            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ t.ViewDistance = (ushort)(paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
+            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ bool orilla = MathF.Max(MathF.Abs(x + 51529), MathF.Abs(z - 50285)) < 2300; if (orilla) orillas++;      // alrededor de La Estanca no hay relieve que tape: si la loseta deja de verse, se ve el cielo
+            t.ViewDistance = (ushort)(orilla ? 2100 : paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
             var lados = new[] { t.Right.Terrain, t.Left.Terrain }; Vector3 lo = new(1e9f), hi = new(-1e9f), o = t.Node.Position;
             foreach (var s in lados)
             {
@@ -413,6 +414,6 @@ sealed class Zona(Map m, Juego juego, string red)
             if (Sin("brocha")) foreach (var s in lados) for (int q = 0; q < s.QuadData.Quads.Count; q++) s.QuadData.Quads[q] = new TerrainQuad();
             Comun.Caja(t, lo, hi);
         }
-        Console.WriteLine($"terreno: {n} losetas");
+        Console.WriteLine($"terreno: {n} losetas, {orillas} con vista larga por La Estanca");
     }
 }

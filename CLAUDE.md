@@ -76,5 +76,5 @@ Además:
 - **Modelos propios con varias capas de textura:** TruckLib deja en 36 los bytes por vértice de cada pieza nueva y el juego los lee mal (paredes estiradas por toda la pantalla). Lo corrige `Pasos` en `Modelos.cs`. Un `.pmc` solo choca si va en una señal.
 - La ciudad se rehace entera con `bash scripts/replica/cadena.sh` (unos 5 min) y se fotografía con `scripts/replica/puntos.py` y `scripts/mirar.sh`. Su borde (`limite` en `data/ciudad_1a1.json`) no puede pasar de 2.370 m al oeste: ahí acaban los datos de altura.
 - MotorLand y La Estanca se rehacen con `bash scripts/circuito/cadena.sh` (unos 3 min; si faltan los datos grandes, antes `python scripts/circuito/descargar.py`). `.\ba11` solo la lanza si no existe `salida/circuito/modelos.bin`: tras tocar `scripts/circuito`, lanzarla a mano. En `puntos.py`, el prefijo `m:` usa metros reales de esa zona.
-- El juego no admite más de 2.120 m en `ViewDistance`. El color del agua es un parámetro del material (`water_near_color`).
+- Si una loseta de terreno deja de verse antes que la de detrás, se ve el cielo por el hueco (pasó sobre La Estanca). El juego no admite más de 2.120 m en `ViewDistance`. El color del agua es un parámetro del material (`water_near_color`).
 - Los identificadores salen de `Identificador.cs`: si se cambia la fórmula, cambian todos y se pierde la continuidad entre versiones.
