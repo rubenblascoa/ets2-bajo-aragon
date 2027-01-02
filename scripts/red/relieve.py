@@ -12,7 +12,9 @@ from scipy.sparse.linalg import spsolve
 sys.path[:0] = ["scripts/datos", "scripts/red"]
 from geo import utm
 import usos as US, rio as RI, ciudad as CI
-from tramos_geo import ALC, C1, J, K, RF, encoge, r1, rad
+from tramos_geo import ALC, C1, J, K, RF, encoge, r1
+from tramos_geo import rad as _rad
+import hueco as CM
 sys.stdout.reconfigure(encoding="utf-8")
 ENLACE = np.array([-50126.4, 45997.4])                  # punto de referencia del desnivel general
 P0, Y0 = np.array([-50243.39, 45960.73]), 1.3007812     # donde acaba la autovia cortada de SCS y su altura
@@ -21,6 +23,7 @@ MEDIA6 = 16.                                            # del eje al borde de ib
 GENERAL, FFUERA = .06, .13                              # escala vertical fuera: desnivel general 1:17 (como la horizontal) y cerros 1:8. La ciudad, 1:1
 PEND, GALIBO = .06, 6.8                                # pendiente maxima y altura libre + tablero en el paso a distinto nivel
 suave = lambda t: (lambda c: c*c*(3-2*c))(np.clip(t, 0, 1))
+rad = lambda p: np.minimum(_rad(p), C1+CM.lejos(p))          # el borde del circuito se trata igual que el de la ciudad
 
 # --- campo de relieve -------------------------------------------------------------------------------------------
 def _ajuste():
@@ -53,6 +56,7 @@ def campo(p, ciudad=True):
     y = Y0+((g-GENLACE)*GENERAL+(h-g)*FFUERA)*suave((np.hypot(*(p-LLANO).T).T-190)/500)        # junto al enlace, llano y a la altura de SCS
     if not ciudad: return y
     y = y+CI.en_borde(p, SALTO)*(1-suave((n-C1)/(RF-C1)))       # en el borde de la ciudad, su altura real; la diferencia se reparte hacia fuera
+    hr, w = CM.real(p); y = np.where(w > 0, y*(1-w)+(hr-CI.BAJA)*w, y)      # alrededor del circuito, sus alturas reales
     return np.where(n < C1, CI.alt(p)-CI.BAJA, y)
 _u, _n = a_real(ENLACE[None]); GENLACE = float(map_coordinates(TL, [(4570000-_u[:, 1])/25, (_u[:, 0]-700000)/25], order=1)[0])
 SALTO = CI.alt(CI.BORDE)-CI.BAJA-campo(CI.BORDE, False)
@@ -213,7 +217,7 @@ def paisaje(H, X, R):
         if e["via"] in ("calle",) or e["via"][0] not in "NAT" or e["via"].startswith("Av") or e["via"].endswith("a"): continue
         s = np.r_[0, np.cumsum(np.hypot(*np.diff(x, axis=0).T))]; en = lambda t: np.stack([np.interp(t, s, x[:, k]) for k in (0, 1)], -1); no = lambda t: (lambda d: np.stack([-d[:, 1], d[:, 0]], -1)/np.hypot(*d.T)[:, None])(en(t+2)-en(t-2))
         if e["via"][0] == "N" and s[-1] > 400:                     # linea de media tension a 34 m; se corta donde pisaria otra carretera
-            t = np.arange(60, s[-1]-60, 55.); p = en(t)-no(t)*34; h, d = H(p); ok = (d > 26) & (OCUPA.query(p)[0] > 40) & (PLANTAS.query(p)[0] > 45); q = []
+            t = np.arange(60, s[-1]-60, 55.); p = en(t)-no(t)*34; h, d = H(p); ok = (d > 26) & (CM.lejos(p) > 15) & (OCUPA.query(p)[0] > 40) & (PLANTAS.query(p)[0] > 45); q = []
             for a, b, o in [*zip(p, h, ok), (None, None, False)]:
                 if o: q.append([round(float(a[0]), 2), round(float(b), 2), round(float(a[1]), 2)])
                 else:
@@ -221,7 +225,7 @@ def paisaje(H, X, R):
                     q = []
         for t in np.arange(90, s[-1]-60, 130.):                    # cada 130 m, algo a un lado
             t = np.array([t+g.uniform(-30, 30)]); la = g.choice([-1, 1]); sep = g.uniform(38, 75); p = en(t)+no(t)*la*sep; h, d = H(p); z = np.array([[-10, -10], [10, -10], [10, 10], [-10, 10]])+p; hz = H(z)[0]
-            if d[0] < 32 or np.ptp(hz) > 2.2 or OCUPA.query(p)[0][0] < 45 or PLANTAS.query(p)[0][0] < 50 or VIAS.query(p)[0][0] < 40 or any(math.hypot(o[1]-p[0, 0], o[3]-p[0, 1]) < 60 for o in obj): continue
+            if d[0] < 32 or CM.lejos(p)[0] < 15 or np.ptp(hz) > 2.2 or OCUPA.query(p)[0][0] < 45 or PLANTAS.query(p)[0][0] < 50 or VIAS.query(p)[0][0] < 40 or any(math.hypot(o[1]-p[0, 0], o[3]-p[0, 1]) < 60 for o in obj): continue
             m = g.choice(masia) if g.random() < .45 else g.choice(["381", "382"]); obj.append([str(m), round(float(p[0, 0]), 2), round(float(hz.min()), 2), round(float(p[0, 1]), 2), round(float(g.uniform(0, 6.28)), 2)])
     json.dump(dict(tendidos=lin, objetos=obj, agua=[[round(float(v), 2) for v in (a[0], y, a[1])] for a, y in zip(RIO["eje"][::4], RIO["y"][::4]) if rad(a) > C1-20]), open("salida/paisaje.json", "w")); print("paisaje:", len(lin), "tendidos y", len(obj), "objetos")
 
@@ -256,13 +260,14 @@ def una(g):
     H, scs, corte, cerca, medio = (CTX[k] for k in ("H", "scs", "corte", "cerca", "medio"))
     x, z, L, paso, nf, i, j, hund = g; out = io.BytesIO()
     lat = np.array([-v for v in FILAS[nf:0:-1]]+FILAS[:nf+1], float); nc = int(L/paso); al = np.arange(nc+1)*paso
-    p = np.stack(np.broadcast_arrays(x+lat[None], z-al[:, None]), -1); h, dd0 = H(p); n = normales(H, p)
+    p = np.stack(np.broadcast_arrays(x+lat[None], z-al[:, None]), -1); h, dd0 = H(p); dd0 = np.minimum(dd0, CM.lejos(p)+60); n = normales(H, p)
     ds = np.full(h.shape, 1e9)
     if hund:
         techo, ds = bajo_scs(p); h = np.minimum(h-hund*(1-suave((dd0-380)/160)), techo)
     elif paso == 4:                                            # al lado de una loseta gruesa, el borde sigue su recta
         for col, di in ((0, -1), (-1, 1)):
             if 0 <= i+di < cerca.shape[0] and medio[i+di, j] and not cerca[i+di, j]: h[:, col] = np.interp(al, al[::4], h[::4, col])
+    if not hund and x < -51990: techo, ds = bajo_scs(p); h = np.where(CM.lejos(p) > 0, np.minimum(h, techo), h)      # al oeste del circuito hay carreteras de SCS
     s0 = (p-P0)@DIR0; h = h-1.2*(1-suave((scs.query(p)[0]-250)/60))      # por debajo del terreno ancho de SCS...
     dc = corte.query(p)[0]; h = np.minimum(h, Y0+np.maximum(0, dc-257)*.35+np.maximum(0, s0)*.35); h = h-(1-suave((dc-250)/60))*(.1*suave((12-s0)/8)+1.1*suave((-s0-4)/16)); nr = rad(p); h = h-np.where(nr < C1+10, 9., 0.) if paso == 32 else h-np.where(nr < C1+1, .1, 0.)-np.maximum(0, C1-4-nr)*.8; inc = n[..., 1]; o = np.array([x, h[0, nf], z])
     v = np.concatenate([np.stack([p[..., 0], h, p[..., 1]], -1)-o, n], -1).astype("<f4")
@@ -279,17 +284,18 @@ def una(g):
 def losetas(H, scs, corte, x0, x1, z0, z1):
     """Cuadricula de losetas de 94 x 64 m: vertices cada 4 m junto a la carretera y cada 16 mas lejos; alrededor, grandes de 414 x 256."""
     r = FILAS[:10]; lat = np.array([-v for v in r[:0:-1]]+r, float); G = []; X, Z = np.meshgrid(np.arange(x0, x1, 94.), np.arange(z1, z0, -64.), indexing="ij")
-    c = np.stack([X, Z-32], -1); q = np.stack(np.meshgrid([-47, -23, 0, 23, 47], [-32, -16, 0, 16, 32], indexing="ij"), -1).reshape(-1, 2); d = H.t.query(c[:, :, None]+q)[0].min(2)
+    c = np.stack([X, Z-32], -1); q = np.stack(np.meshgrid([-47, -23, 0, 23, 47], [-32, -16, 0, 16, 32], indexing="ij"), -1).reshape(-1, 2); d = np.minimum(H.t.query(c[:, :, None]+q)[0], CM.lejos(c[:, :, None]+q)+60).min(2)
     rr = RIO["t"].query(c[:, :, None]+q)[0].min(2); cerca, medio = (d < 95) | (rr < 40) & (d < 420), d < 420
     rc = rad(c[:, :, None]+q); dentro = rc.max(2) < C1-8; anillo = (rc.min(2) < C1+45) & ~dentro      # dentro de la ciudad, nada de fuera; en su borde, losetas finas
     cerca, medio = (cerca | anillo) & ~dentro, (medio | anillo) & ~dentro
-    for i, j in np.argwhere(medio & (X > -51990)): G.append((X[i, j], Z[i, j], 64., 4 if cerca[i, j] else 16, 9, i, j, 0.))
-    XX, ZZ = np.meshgrid(np.arange(-51985., x1+1656, 414.), np.arange(z1+1536, z0-1300, -256.), indexing="ij"); cc = np.stack([XX, ZZ-128], -1)
-    qq = np.stack(np.meshgrid(np.linspace(-207, 207, 7), np.linspace(-128, 128, 5), indexing="ij"), -1).reshape(-1, 2); dd = H.t.query(cc[:, :, None]+qq)[0]
-    for i, j in np.argwhere((dd.min(2) < 1500) & (dd.max(2) > 360) & (XX > -51990) & (ZZ < 51990)):      # sin salirse de los 4 sectores del mod: la primera columna, pegada al limite, tapa 200 m mas alla
+    for i, j in np.argwhere(medio & ((X > -51990) | (CM.lejos(c) < 900))): G.append((X[i, j], Z[i, j], 64., 4 if cerca[i, j] else 16, 9, i, j, 0.))
+    XX, ZZ = np.meshgrid(np.arange(-51985.-414*5, x1+1656, 414.), np.arange(z1+1536, z0-1300, -256.), indexing="ij"); cc = np.stack([XX, ZZ-128], -1)
+    qq = np.stack(np.meshgrid(np.linspace(-207, 207, 7), np.linspace(-128, 128, 5), indexing="ij"), -1).reshape(-1, 2); dd = np.minimum(H.t.query(cc[:, :, None]+qq)[0], CM.lejos(cc[:, :, None]+qq)+60)
+    for i, j in np.argwhere((dd.min(2) < 1500) & (dd.max(2) > 360) & ((XX > -51990) | (CM.lejos(cc) < 900)) & (ZZ < 51990)):      # sin salirse de los 4 sectores del mod: la primera columna, pegada al limite, tapa 200 m mas alla
         G.append((XX[i, j], ZZ[i, j], 256., 32, 13, -1, -1, 5.))
     fondo = lambda g: rad(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]]).max() > C1-8
-    lejos = lambda g: g[3] != 32 or fondo(g) and OCUPA.query(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
+    libre = lambda g: g[0] > -51990 or g[3] == 32 or OCUPA.query(np.stack(np.meshgrid(np.linspace(-47, 47, 5), np.linspace(-64, 0, 4), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
+    lejos = lambda g: libre(g) and g[3] != 32 or g[3] == 32 and fondo(g) and OCUPA.query(np.stack(np.meshgrid(np.linspace(-207, 207, 9), np.linspace(-256, 0, 7), indexing="ij"), -1).reshape(-1, 2)+[g[0], g[1]])[0].max() > 110
     n0 = len(G); G = [g for g in G if lejos(g)]; print("losetas grandes quitadas por estar dentro de lo de SCS:", n0-len(G))
     out = open("salida/relieve.bin", "wb"); out.write(struct.pack("<i", len(G))); nv = 0
     with ProcessPoolExecutor(int(os.environ.get("BA11_PROCESOS", 5)), initializer=preparar, initargs=(dict(H=H, scs=scs, corte=corte, cerca=cerca, medio=medio), dict(RIO=RIO, OCUPA=OCUPA, OCUPA_Y=OCUPA_Y, VIAS=VIAS))) as h_:      # no dependen unas de otras; se escriben en su orden
@@ -306,9 +312,9 @@ if __name__ == "__main__":
     COSIDAS = ("35358868340f0001", "353583508c0f0001"); scs = cKDTree(np.vstack([pt(a) for a in anchas if a["uid"] not in COSIDAS])); corte = cKDTree(np.vstack([pt(a) for a in anchas if a["uid"] in COSIDAS]))      # ...menos donde acaba la autovia cortada: alli se cose a ras
     xe = P0+DIR0*np.arange(0, AUTOVIA+.1, 2.)[:, None]; EMP = trocear([xe], [np.full(len(xe), Y0)], dict(enlaces=[dict(de="", a="")]), H, dict(variante=-1), MEDIA6, [])[0]
     from solapes import puntos_scs; from matorral import empalme
-    VIAS = cKDTree(np.vstack([np.vstack([puntos_scs()[0], empalme()])[:, [0, 2]], *X]))              # todas las calzadas, puentes incluidos: debajo no crece nada
+    VIAS = cKDTree(np.vstack([np.vstack([puntos_scs()[0], empalme()])[:, [0, 2]], *X, CM.EJES]))              # todas las calzadas, puentes incluidos: debajo no crece nada
     oc = np.vstack([puntos_scs()[0][::3], *[np.array(a["nodos"], float) for a in json.load(open("salida/scs.json")) if a["tipo"] in ("Buildings", "Curve", "Company", "Service") and a["nodos"]]]); OCUPA, OCUPA_Y = cKDTree(oc[:, [0, 2]]), oc[:, 1]
     paisaje(H, X, R)
-    print(sum(len(t["trozos"]) for t in T_), "carreteras"); A = np.vstack(X); losetas(H, scs, corte, round(A[:, 0].min())-470, A[:, 0].max()+470, min(A[:, 1].min()-200, P0[1]-330), round(A[:, 1].max())+450)
+    print(sum(len(t["trozos"]) for t in T_), "carreteras"); A = np.vstack(X); losetas(H, scs, corte, round(min(A[:, 0].min(), CM.EJES[:, 0].min()))-467, A[:, 0].max()+470, min(A[:, 1].min()-200, P0[1]-330), round(A[:, 1].max())+450)
     from solapes import leer; M = list(leer()); coser(T_, M); coser([EMP], M)
     json.dump(dict(clases=US.CLASES, empalme=EMP, alturas_edificios=R['alt_ed'], piezas=[dict(p, y=h[p["nombre"]]) for p in R["piezas"]], enlaces=[dict(via=e["via"], de=e["de"], a=e["a"], nodo_de=e["nodo_de"], nodo_a=e["nodo_a"], **t) for e, t in zip(R["enlaces"], T_)]), open("salida/relieve.json", "w", encoding="utf-8"), ensure_ascii=False)

@@ -12,7 +12,7 @@ static class Generador
     // Lo que cierra el enlace de Zaragoza con la N-232: "direction blocker" (scheme30) e "invisible wall" (scheme29).
     // Por orden: rampa desde la Z-40 (2), rampa de la ciudad a la glorieta, glorieta a la N-232 y N-232 a la glorieta (vuelta)
     static readonly ulong[] Muros = [0x32f0667c91cf0001, 0x3959e794f54b0001, 0x3989317430cb0000, 0x395482b8510b0000, 0x32f066cc610f0001];
-    public static readonly string[] Sectores = ["sec-0013+0011", "sec-0013+0012", "sec-0012+0011", "sec-0012+0012"];
+    public static readonly string[] Sectores = ["sec-0013+0011", "sec-0013+0012", "sec-0012+0011", "sec-0012+0012", "sec-0014+0011", "sec-0014+0012"];
 
     public static void Ejecutar(string carpetaJuego, string json, string red, string vertices, string velocidades, string plantilla, string mod)
     {
@@ -58,7 +58,7 @@ static class Generador
         foreach (var u in Muros) { var w = (Buildings)antes.MapItems[u]; Retoques.Hundir(Donde(w), [w.Node, w.ForwardNode], u); }
 
         // montanas de fondo que pisan la carretera: se hunden y se ponen iguales al lado, a 60 m o mas del eje
-        var eje = new List<Vector3>(); for (float t = 0; t < 1; t += .05f) eje.Add(Vector3.Lerp(p0, b, t)); eje.AddRange(zona.Eje);
+        var eje = new List<Vector3>(); for (float t = 0; t < 1; t += .05f) eje.Add(Vector3.Lerp(p0, b, t)); eje.AddRange(zona.Eje); var circuito = Environment.GetEnvironmentVariable("BA11_CIRCUITO") is { Length: > 0 } cir ? new CiudadReal(cir) : null; if (circuito != null) eje.AddRange(circuito.Ejes);
         var otras = antes.MapItems.Values.OfType<Road>().SelectMany(r => Enumerable.Range(0, 11).Select(i => Vector3.Lerp(r.Node.Position, r.ForwardNode.Position, i / 10f))).ToList();
         foreach (var mo in antes.MapItems.Values.OfType<Model>().Where(x => x.Name == "1143"))
         {
@@ -78,7 +78,7 @@ static class Generador
         foreach (var n in m.Nodes.Values) n.ForwardCountry = n.BackwardCountry = 42;
         ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0;
         foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 1500, Model mm when mm.Name == "1143" => 700, _ => 40 });
-        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m, carpetaJuego, zona);
+        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m, carpetaJuego, zona); circuito?.Poner(m, carpetaJuego, zona);
 
         var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false); Insercion.RepartirNodos(Path.Combine(tmp, "t"), m);
         var fijos = Identificador.Tabla(m);

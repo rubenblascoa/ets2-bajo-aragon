@@ -5,6 +5,7 @@ from scipy.optimize import linear_sum_assignment
 sys.path[:0] = ["scripts/replica"]; import escena as e; from suelo_real import altura; from puentes import en_via
 TIPOS = "trunk trunk_link secondary secondary_link tertiary tertiary_link unclassified residential living_street".split(); RANGO = {t: i for i, t in enumerate(TIPOS)}
 R = float(sys.argv[1]) if len(sys.argv) > 1 else 1300.; JUNTA, BOCA = 13., 8.
+ISLETA = [60., 45.]                                                    # ramales que entran y salen de una rotonda por la misma calle: hasta aqui son una sola boca
 u = lambda v: v/(np.hypot(*v)+1e-9)
 def largo(q): return float(np.hypot(*np.diff(q, axis=0).T).sum())
 def corta(q, a, b):
@@ -167,8 +168,9 @@ def tablero(z, f, T):
         if y is not None: z[i if a == 0 else j] = y
         z[i:j+1] = np.interp(f[i:j+1], [f[i], f[j]], [z[i], z[j]])
     return z
-def montar():
-    Z = np.load("salida/replica/alturas.npy"); P, B, an = grafo(); nudo, E = tramos(P, B); print(len(nudo), "nudos,", len(E), "tramos,", len(an), "rotondas")
+def montar(Z=None, g=None, pref="alx_"):
+    """Sin argumentos, la ciudad. El circuito pasa sus alturas y su grafo (scripts/circuito/red_circuito.py)."""
+    Z = np.load("salida/replica/alturas.npy") if Z is None else Z; P, B, an = g or grafo(); nudo, E = tramos(P, B); print(len(nudo), "nudos,", len(E), "tramos,", len(an), "rotondas")
     grupo = {k: k for k in nudo}
     def raiz(k):
         while grupo[k] != k: k = grupo[k]
@@ -177,7 +179,7 @@ def montar():
     brazos = {k: gr[k] for k in nudo}; aviso = 0
     par = collections.defaultdict(list)                              # isleta de entrada a una rotonda: el ramal que entra y el que sale son la misma calle
     for x in E:
-        if x["b"] in nudo and x["a"] in nudo and "rot" in (x["a"][0], x["b"][0]) and x["a"][0] != x["b"][0] and largo(x["q"]) < 60: par[tuple(sorted((x["a"], x["b"]), key=lambda k: k[0] != "rot"))].append(x)
+        if x["b"] in nudo and x["a"] in nudo and "rot" in (x["a"][0], x["b"][0]) and x["a"][0] != x["b"][0] and largo(x["q"]) < ISLETA[0]: par[tuple(sorted((x["a"], x["b"]), key=lambda k: k[0] != "rot"))].append(x)
     for (a, k), L in par.items():
         if len(L) > 1 and raiz(k) == k: grupo[k] = a; brazos[a] += brazos[k]-2*len(L)
     for x in sorted(E, key=lambda x: largo(x["q"])):                 # cruces casi pegados: una sola pieza
@@ -195,7 +197,7 @@ def montar():
             if len(L) < 2 or max(L) > 30 or a not in nudo or b not in nudo or raiz(a) != a or raiz(b) != b or a[0] == b[0] == "rot" or br[a]+br[b]-2*len(L) > 6: continue
             if b[0] == "rot": a, b = b, a
             grupo[b] = a; br[a] += br[b]-2*len(L)
-    E = [x for x in E if x["b"] not in nudo or x["a"] not in nudo or raiz(x["a"]) != raiz(x["b"]) or largo(x["q"]) > 45]; bocas = collections.defaultdict(list); S = []
+    E = [x for x in E if x["b"] not in nudo or x["a"] not in nudo or raiz(x["a"]) != raiz(x["b"]) or largo(x["q"]) > ISLETA[1]]; bocas = collections.defaultdict(list); S = []
     for x in E:
         q = x["q"]; L = largo(q); ka = raiz(x["a"]) if x["a"] in nudo else x["a"]; kb = raiz(x["b"]) if x["b"] in nudo else x["b"]; x["ka"], x["kb"] = ka, kb
         x["da"], x["db"] = [min(BOCA, L*.36) for _ in (0, 1)]
@@ -203,7 +205,7 @@ def montar():
         if gan[0] == 1: x["da"] = 0.
         if gan[1] == 1: x["db"] = 0.
         x["t"] = corta(q, x["da"], L-x["db"])
-    ids = {k: f"alx_{i:03d}" for i, k in enumerate(sorted({t for x in E for t, g in ((x["ka"], x["gr"][0]), (x["kb"], x["gr"][1])) if g > 1}, key=str))}
+    ids = {k: f"{pref}{i:03d}" for i, k in enumerate(sorted({t for x in E for t, g in ((x["ka"], x["gr"][0]), (x["kb"], x["gr"][1])) if g > 1}, key=str))}
     off = lambda x: 0. if x["un"] else .45 if x["w"] < 5. else 1.35 if x["w"] < 6.6 else 1.7
     for i, x in enumerate(E):
         t = x["t"]; m = max(3, int(largo(t)/2)+1); s = np.linspace(0, largo(t), m); s0 = np.r_[0, np.cumsum(np.hypot(*np.diff(t, axis=0).T))]; t = np.column_stack([np.interp(s, s0, t[:, 0]), np.interp(s, s0, t[:, 1])])

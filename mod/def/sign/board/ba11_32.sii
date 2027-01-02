@@ -47,7 +47,7 @@ sign_template_frame : _nameless.ba11.2002 {
 }
 
 sign_template_text : _nameless.ba11.2003 {
- text: "N-211"
+ text: "N-232"
  font_face: "/font/sign/es_sr.font"
  font_size: &3f000000
  text_halign: center
@@ -68,7 +68,7 @@ sign_template_text : _nameless.ba11.2003 {
 }
 
 sign_template_text : _nameless.ba11.2004 {
- text: "Alca\xc3\xb1iz"
+ text: "H\xc3\xadjar"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: left
@@ -89,7 +89,7 @@ sign_template_text : _nameless.ba11.2004 {
 }
 
 sign_template_text : _nameless.ba11.2005 {
- text: "9"
+ text: "24"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right
@@ -131,7 +131,7 @@ sign_template_text : _nameless.ba11.2006 {
 }
 
 sign_template_text : _nameless.ba11.2007 {
- text: "107"
+ text: "96"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right

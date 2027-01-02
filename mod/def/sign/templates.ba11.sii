@@ -128,4 +128,20 @@ sign_template_def : sign_templ.ba11_31 {
  path: "/def/sign/template/ba11_31.sii"
 }
 
+sign_template_def : sign_templ.ba11_32 {
+ path: "/def/sign/template/ba11_32.sii"
+}
+
+sign_template_def : sign_templ.ba11_33 {
+ path: "/def/sign/template/ba11_33.sii"
+}
+
+sign_template_def : sign_templ.ba11_34 {
+ path: "/def/sign/template/ba11_34.sii"
+}
+
+sign_template_def : sign_templ.ba11_35 {
+ path: "/def/sign/template/ba11_35.sii"
+}
+
 }

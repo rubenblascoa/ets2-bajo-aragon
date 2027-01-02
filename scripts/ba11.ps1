@@ -36,7 +36,7 @@ Paso 'Pruebas'    { & $Dotnet test tests -c Release -v q }
 $env:PYTHONIOENCODING = 'utf-8'
 Juntos @(
   @{ Nombre = 'Red'; Con = 'python'; Arg = 'scripts\red\red.py'; Salida = 'red.txt' }
-  @{ Nombre = 'Vecinos'; Con = $Dotnet; Arg = "`"$Ba11`" volcar `"$Juego`" salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012"; Salida = 'volcar.txt' }
+  @{ Nombre = 'Vecinos'; Con = $Dotnet; Arg = "`"$Ba11`" volcar `"$Juego`" salida\scs.json sec-0013+0011 sec-0013+0012 sec-0012+0011 sec-0012+0012 sec-0014+0011 sec-0014+0012"; Salida = 'volcar.txt' }
 )
 Paso 'Vestir'     { python scripts\red\vestido.py > salida\vestir.txt }
 Paso 'Rotulos'    { python scripts\red\rotulos.py > salida\rotulos.txt }
@@ -52,6 +52,8 @@ Juntos @(
 )
 # La ciudad a tamano real sale de salida\replica: si falta, primero hay que hacerla con scripts/replica/cadena.sh (unos 8 min)
 Paso 'Ciudad'     { if (Test-Path salida\replica\modelos.bin) { $global:LASTEXITCODE = 0 } else { & $Bash scripts/replica/cadena.sh } }
+# MotorLand sale de salida\circuito: si falta, se hace con scripts/circuito/cadena.sh
+Paso 'Circuito'   { if (Test-Path salida\circuito\modelos.bin) { $global:LASTEXITCODE = 0 } else { & $Bash scripts/circuito/cadena.sh } }
 Paso 'Generar'    { $env:BA11_DESTINO = 'salida/bajo_aragon'; & $Bash scripts/replica/prueba.sh }
 Paso 'Limites'    { & $Dotnet $Ba11 limites $montado salida\relieve.json data\velocidades.json salida\limites.csv }
 Paso 'Validar'    { & $Dotnet $Ba11 validar $Juego $montado }

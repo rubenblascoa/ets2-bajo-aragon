@@ -5,14 +5,13 @@ sign_board_template : _nameless.ba11.1f00 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 7
+ items: 6
  items[0]: _nameless.ba11.1f01
  items[1]: _nameless.ba11.1f02
  items[2]: _nameless.ba11.1f03
  items[3]: _nameless.ba11.1f04
  items[4]: _nameless.ba11.1f05
  items[5]: _nameless.ba11.1f06
- items[6]: _nameless.ba11.1f07
  dynamic_attributes: 0
 }
 
@@ -47,7 +46,7 @@ sign_template_frame : _nameless.ba11.1f02 {
 }
 
 sign_template_text : _nameless.ba11.1f03 {
- text: "N-211"
+ text: "N-232"
  font_face: "/font/sign/es_sr.font"
  font_size: &3f000000
  text_halign: center
@@ -89,7 +88,7 @@ sign_template_text : _nameless.ba11.1f04 {
 }
 
 sign_template_text : _nameless.ba11.1f05 {
- text: "9"
+ text: "10"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: right
@@ -110,7 +109,7 @@ sign_template_text : _nameless.ba11.1f05 {
 }
 
 sign_template_text : _nameless.ba11.1f06 {
- text: "Zaragoza"
+ text: "Castell\xc3\xb3n"
  font_face: "/font/sign/es_sr.font"
  font_size: &3eeb851f
  text_halign: left
@@ -127,27 +126,6 @@ sign_template_text : _nameless.ba11.1f06 {
  coords_t: &3fcccccd
  coords_b: &3f733333
  z_order: 6
- tag: ""
-}
-
-sign_template_text : _nameless.ba11.1f07 {
- text: "107"
- font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: right
- text_valign: center
- font_color: 0
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
- id: 1007
- area_name: ""
- area_idx: nil
- coords_l: &40033333
- coords_r: &40451eb8
- coords_t: &3fcccccd
- coords_b: &3f733333
- z_order: 7
  tag: ""
 }
 

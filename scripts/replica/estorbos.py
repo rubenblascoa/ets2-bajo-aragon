@@ -4,15 +4,17 @@ import json, struct, sys
 import numpy as np
 from scipy.spatial import cKDTree
 sys.path[:0] = ["scripts/red", "scripts/datos"]
-import ciudad as CI
+import ciudad as CI, hueco as CM
+CI_juego = lambda q: np.c_[CI._C*q[:, 0]+CI._S*q[:, 1]+CI.CIU["x"], CI._S*q[:, 0]-CI._C*q[:, 1]+CI.CIU["z"]]
 from solapes import FILAS
 from tramos_geo import rad_l
 F = np.array(FILAS, float); q, w, lat = [], [], []
-for v in json.load(open("salida/replica/red_ciudad.json", encoding="utf-8"))["vias"]:
+CIR = json.load(open("salida/circuito/red_ciudad.json", encoding="utf-8"))["vias"]      # MotorLand usa los mismos metros que la ciudad
+for v in json.load(open("salida/replica/red_ciudad.json", encoding="utf-8"))["vias"]+CIR:
     p = np.array(v["p"]); g = np.gradient(p[:, :2], axis=0) if len(p) > 2 else np.tile(p[-1, :2]-p[0, :2], (len(p), 1)); g = g/(np.hypot(*g.T)[:, None]+1e-9); nn = np.column_stack([-g[:, 1], g[:, 0], np.zeros(len(p))])*v["w"]/2*.9
     for a, b, m, m2 in zip(p, p[1:], nn, nn[1:]): k = max(2, int(np.hypot(*(b-a)[:2]))+1); q.append(a+(b-a)*np.linspace(0, 1, k)[:, None]); w += [v["w"]/2]*k; lat.append(np.repeat(np.array([q[-1]+(m+(m2-m)*np.linspace(0, 1, k)[:, None])*s for s in (1, -1)]), 1, 0).reshape(-1, 3))
-q = np.vstack(q); w = np.array(w); AL = np.vstack(lat); AL = AL[rad_l(AL[:, :2]) < CI.C1]; mundo = lambda q: np.c_[CI._C*q[:, 0]+CI._S*q[:, 1]+CI.CIU["x"], q[:, 2]-CI.BAJA, CI._S*q[:, 0]-CI._C*q[:, 1]+CI.CIU["z"]]; X0 = mundo(q); X = np.vstack([X0, mundo(AL)])      # el eje y los dos bordes
-A = np.array([a[:2] for a in json.load(open("salida/replica/arboles.json"))["arboles"]]); d, i = cKDTree(q[:, :2]).query(A); mal = int((d < w[i]+.6).sum())
+q = np.vstack(q); w = np.array(w); AL = np.vstack(lat); AL = AL[(rad_l(AL[:, :2]) < CI.C1) | (AL[:, 0] < -2375) & (CM.lejos(CI_juego(AL)) < -4)]; mundo = lambda q: np.c_[CI._C*q[:, 0]+CI._S*q[:, 1]+CI.CIU["x"], q[:, 2]-CI.BAJA, CI._S*q[:, 0]-CI._C*q[:, 1]+CI.CIU["z"]]; X0 = mundo(q); X = np.vstack([X0, mundo(AL)])      # el eje y los dos bordes
+A = np.array([a[:2] for a in json.load(open("salida/replica/arboles.json"))["arboles"]+json.load(open("salida/circuito/arboles.json"))["arboles"]]); d, i = cKDTree(q[:, :2]).query(A); mal = int((d < w[i]+.6).sum())
 b = open("salida/relieve.bin", "rb").read(); n, = struct.unpack_from("<i", b); o = 4; V = []; tapa = 0; peor = []; T = cKDTree(X[:, [0, 2]]); TE = cKDTree(X0[:, [0, 2]])
 for _ in range(n):
     x, y, z, _h = struct.unpack_from("<4f", b, o); L, paso, nf, nc = struct.unpack_from("<4i", b, o+16); o += 32; lat = F[:nf+1]

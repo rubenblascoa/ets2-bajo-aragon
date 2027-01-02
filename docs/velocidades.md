@@ -27,8 +27,8 @@ Lo escribe `scripts/red/velocidad.py`; no se edita a mano. `ba11 limites` lee el
 | N-232a | 90 | 90 | 80 | ambos | 759 | norma: carretera convencional (RGC art. 48) |
 | N-420 | 90 | 90 | 80 | ambos | 361 | OSM |
 | TE-35 | 90 | 90 | 80 | ambos | 1419 | norma: carretera convencional (RGC art. 48) |
-| TE-V-1336 | 90 | 90 | 80 | ambos | 2188 | norma: carretera convencional (RGC art. 48) |
+| TE-V-1336 | 90 | 90 | 80 | ambos | 2156 | norma: carretera convencional (RGC art. 48) |
 | TE-V-7032 | 90 | 90 | 80 | ambos | 948 | norma: carretera convencional (RGC art. 48) |
 | TE-V-7033 | 90 | 90 | 80 | ambos | 1019 | norma: carretera convencional (RGC art. 48) |
-| calle | 30 | 30 | 30 | ambos | 116 | norma: calle de un carril por sentido (RGC art. 50) |
+| calle | 30 | 30 | 30 | ambos | 196 | norma: calle de un carril por sentido (RGC art. 50) |
 | enlace | 90 | 90 | 80 | ambos | 111 | norma: carretera convencional (RGC art. 48) |

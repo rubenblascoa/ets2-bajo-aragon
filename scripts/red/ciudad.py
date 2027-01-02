@@ -9,7 +9,7 @@ _b = open("salida/replica/terreno.bin", "rb").read(); _, _ny, _nx = struct.unpac
 def alt(p):
     """Altitud real (m) de un punto del juego dentro de la ciudad."""
     p = np.asarray(p, float); X, Z = p[..., 0]-CIU["x"], p[..., 1]-CIU["z"]; return map_coordinates(_Z, [(_S*X-_C*Z-_y0)/4, (_C*X+_S*Z-_x0)/4], order=1, mode="nearest")
-SALIDAS = {k: dict(v, y=v["alt"]-BAJA) for k, v in json.load(open("data/salidas_ciudad.json", encoding="utf-8")).items()}
+SALIDAS = {k: dict(v, y=v["alt"]-BAJA) for k, v in (json.load(open("data/salidas_ciudad.json", encoding="utf-8")) | json.load(open("data/salida_circuito.json", encoding="utf-8"))).items()}
 _a = np.linspace(-np.pi, np.pi, 1441); _u = np.c_[np.cos(_a), np.sin(_a)]; BORDE = ALC+(r1(_u)-2)[:, None]*_u
 def en_borde(p, v):
     """Valor en el borde de la ciudad en la direccion de cada punto."""

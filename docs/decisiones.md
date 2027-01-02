@@ -175,7 +175,31 @@ Tras probar la v0.3.2: «esta perfe la cuidad» y «cuando termines todo esto la
 «No pasa nada, no borres, ponlo público con el nuevo readme». Se publica con todo su historial, avisado antes de tres cosas: el folleto de la Comarca (derechos de terceros), el correo de los commits y los comercios con su nombre real. Los nombres reales se quedan: cambia lo que decía la 032 para el caso de publicarse. El mod montado (`.scs`) no se publica, porque lleva sectores de SCS.
 
 ## 036 - El circuito, a tamaño real (2027-01-02, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
-La 007 dejaba todo lo de fuera de Alcañiz a la escala del juego (1:19,9). A esa escala la pista de 5,4 km se quedaría en unos 270 m y no se podría conducir. Al oeste hay un hueco libre de sobra, así que el circuito va 1:1 y con su orientación real, a 140 m o más de cualquier elemento de SCS y de nuestras carreteras (medido sobre el trazado de OpenStreetMap, sin contar todavía gradas ni edificios). **Lo que no es exacto:** en la realidad está a unos 6,7 km al oeste-noroeste del centro y en el juego queda a unos 3,2 km al oeste, porque más al noroeste está la autovía de SCS. Nombre real (037). La Estanca irá al sur, como en la realidad. Posición: `data/circuito.json`. **Estado (2027-01-02): geometría hecha en `scripts/circuito/geometria.py` y comparada con la ortofoto (5.314 m de pista; oficial, 5.344; desnivel 50,1 m); sin meter en el mod.**
+La 007 dejaba todo lo de fuera de Alcañiz a la escala del juego (1:19,9). A esa escala la pista de 5,4 km se quedaría en unos 270 m y no se podría conducir. Al oeste hay un hueco libre de sobra, así que el circuito va 1:1 y con su orientación real, a 140 m o más de cualquier elemento de SCS y de nuestras carreteras (medido sobre el trazado de OpenStreetMap, sin contar todavía gradas ni edificios). **Lo que no es exacto:** en la realidad está a unos 6,7 km al oeste-noroeste del centro y en el juego queda a unos 3,2 km al oeste, porque más al noroeste está la autovía de SCS. Nombre real (037). La Estanca irá al sur, como en la realidad. Posición: `data/circuito.json`. **Estado (2027-01-02): geometría hecha en `scripts/circuito/geometria.py` y comparada con la ortofoto (5.314 m de pista; oficial, 5.344; desnivel 50,1 m); sin meter en el mod.** **Metido en la v0.3.6 (2027-01-02):** pista, boxes, gradas, paddock, vallas, anillo y entrada desde la TE-V-1336; carga sin errores propios y se ha mirado en el juego aislado; Rubén no lo ha probado.
+
+Lo que no es como en la realidad, y por qué:
+- **Altura:** todo el circuito baja 36 m, para empalmar con las carreteras de fuera.
+- **Túnel bajo la pista:** el vial cruza a nivel. Bajarlo daba cuestas del 30 %.
+- **Fuera del mod:** la segunda rotonda, el parque tecnológico, el karting y el motocross. Su sitio lo ocupan nuestras TE-V-1336 y N-211.
+- **TE-V-7033:** acaba en las rotondas del anillo.
+- **Entrada:** por un ramal propio desde la TE-V-1336, no por el acceso real.
+- **Estimado, sin medir:** alturas de edificios y gradas, colores y diseño de los rótulos.
+- **Sin tráfico en la pista.** En el paddock hay una empresa de carga (`tradeaux`, del juego) y dos plazas para dormir, puestas para que el sitio sirva en el juego.
 
 ## 037 - MotorLand Aragón, con su nombre real y recreado como es (2027-01-02, pedida por Rubén)
 «Tienes que recrearlo perfectamente […] el circuito tiene que tener su nombre real». Sustituye a la condición de la 011 (nombre ficticio). Trazado, desniveles, boxes, torre, gradas, paddock, karting y accesos, como los reales. Los rótulos se dibujan desde cero, como los de los comercios (032): el nombre va en letra propia y no se meten en el mod archivos de logos ni fotos ajenas.
+
+## 038 - La Estanca, a tamaño real y pegada a MotorLand (2027-01-02, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+Cabe a 1:1 justo al sur del circuito, con la misma posición entre los dos que en la realidad: SCS no tiene nada ahí y nuestras carreteras pasan a más de 50 m. Usa el mismo recinto y los mismos programas que el circuito (`scripts/circuito`). Lámina a 342 m (MDT05) y 136,7 ha según el contorno de OpenStreetMap. Lleva la presa, el camping, La Perca, los dos observatorios de aves, la CHE-0904 y el camino que rodea todo el embalse.
+
+Lo que no es como en la realidad, y por qué:
+- **Entrada:** la carretera real sigue al este y choca con nuestra A-1408. Se baja desde la rotonda sur de MotorLand por una pista de tierra que se ve en la ortofoto; su enlace con la rotonda es inventado (unos 160 m).
+- **N-232:** en la realidad pasa por el sur del embalse; aquí no, porque nuestra N-232 va a la escala del juego. Los dos caminos que salían a ella están cortados.
+- **Caminos de tierra:** se ven de tierra, pero ruedan como asfalto, para que no vibre el volante.
+- **Estimado, sin medir:** fondo del embalse, alto de la presa sobre el agua, alturas de edificios y rótulos.
+
+## 039 - Pasos elevados pintados, sin resalto (2027-01-02, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+Los pasos de peatones elevados del paseo Andrade se quedan a ras de calle. No hay datos libres de cuáles lo son ni de su altura, y un resalto haría vibrar el volante, lo que Rubén pidió quitar el 2026-12-31. Si Rubén dice cuáles son, se pueden poner.
+
+## 040 - Calles de Alcañiz a las que no se puede llegar (2027-01-02, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+Hay 10 trozos de red sueltos. Siete quedan junto al borde de la ciudad: son caminos cuyo enlace cae fuera, y el camino de la Estanca, que solo enlaza por una pista de servicio. Los otros tres (90 m) son de la calle de los Toros y del pasaje Belmonte: en la realidad se entra por **pasadizos bajo los edificios** y aquí las casas son macizas. Están dibujados, pero sin acceso. Abrir los pasadizos queda como mejora posible.

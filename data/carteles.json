@@ -144,6 +144,50 @@
 },
 {
 "plantilla": "ba11_13",
+"cruce": "a1415_tev1336",
+"viene": "a1415",
+"x": -51486.81,
+"z": 47309.47,
+"rumbo": [
+-0.7229,
+0.6909
+]
+},
+{
+"plantilla": "ba11_14",
+"cruce": "motorland",
+"viene": "a1415_tev1336",
+"x": -51643.73,
+"z": 47766.99,
+"rumbo": [
+-0.293,
+0.9561
+]
+},
+{
+"plantilla": "ba11_15",
+"cruce": "motorland",
+"viene": "a1408",
+"x": -51638.58,
+"z": 47925.75,
+"rumbo": [
+-0.2042,
+-0.9789
+]
+},
+{
+"plantilla": "ba11_16",
+"cruce": "motorland",
+"viene": "s_motorland",
+"x": -51713.06,
+"z": 47844.49,
+"rumbo": [
+0.9534,
+0.3016
+]
+},
+{
+"plantilla": "ba11_17",
 "cruce": "acceso_este",
 "viene": "s_ronda_sur",
 "x": -48348.26,
@@ -154,7 +198,7 @@
 ]
 },
 {
-"plantilla": "ba11_14",
+"plantilla": "ba11_18",
 "cruce": "acceso_este",
 "viene": "n232_n211",
 "x": -48248.3,
@@ -165,7 +209,7 @@
 ]
 },
 {
-"plantilla": "ba11_15",
+"plantilla": "ba11_19",
 "cruce": "acceso_este",
 "viene": "las_horcas",
 "x": -48238.01,
@@ -176,7 +220,7 @@
 ]
 },
 {
-"plantilla": "ba11_16",
+"plantilla": "ba11_20",
 "cruce": "n232_n211",
 "viene": "s_n232_este",
 "x": -48331.65,
@@ -187,7 +231,7 @@
 ]
 },
 {
-"plantilla": "ba11_17",
+"plantilla": "ba11_21",
 "cruce": "n232_n211",
 "viene": "a2407_n232",
 "x": -48173.35,
@@ -198,7 +242,7 @@
 ]
 },
 {
-"plantilla": "ba11_18",
+"plantilla": "ba11_22",
 "cruce": "n232_n211",
 "viene": "acceso_este",
 "x": -48268.0,
@@ -209,7 +253,7 @@
 ]
 },
 {
-"plantilla": "ba11_19",
+"plantilla": "ba11_23",
 "cruce": "las_horcas",
 "viene": "s_morella",
 "x": -47948.09,
@@ -220,7 +264,7 @@
 ]
 },
 {
-"plantilla": "ba11_20",
+"plantilla": "ba11_24",
 "cruce": "las_horcas",
 "viene": "acceso_este",
 "x": -48010.28,
@@ -231,7 +275,7 @@
 ]
 },
 {
-"plantilla": "ba11_21",
+"plantilla": "ba11_25",
 "cruce": "las_horcas",
 "viene": "almazara",
 "x": -47895.81,
@@ -242,7 +286,7 @@
 ]
 },
 {
-"plantilla": "ba11_22",
+"plantilla": "ba11_26",
 "cruce": "a2405",
 "viene": "acceso_oeste",
 "x": -50616.79,
@@ -253,7 +297,7 @@
 ]
 },
 {
-"plantilla": "ba11_23",
+"plantilla": "ba11_27",
 "cruce": "a2405",
 "viene": "a1408",
 "x": -50510.46,
@@ -264,7 +308,7 @@
 ]
 },
 {
-"plantilla": "ba11_24",
+"plantilla": "ba11_28",
 "cruce": "a2405",
 "viene": "a2405_a1409",
 "x": -50484.2,
@@ -275,7 +319,7 @@
 ]
 },
 {
-"plantilla": "ba11_25",
+"plantilla": "ba11_29",
 "cruce": "a1415",
 "viene": "zaragoza",
 "x": -50104.4,
@@ -286,7 +330,7 @@
 ]
 },
 {
-"plantilla": "ba11_26",
+"plantilla": "ba11_30",
 "cruce": "a1415",
 "viene": "zaragoza",
 "x": -50313.19,
@@ -297,7 +341,7 @@
 ]
 },
 {
-"plantilla": "ba11_27",
+"plantilla": "ba11_31",
 "cruce": "tev7033",
 "viene": "te35",
 "x": -50934.36,
@@ -308,7 +352,7 @@
 ]
 },
 {
-"plantilla": "ba11_28",
+"plantilla": "ba11_32",
 "cruce": "tev7033",
 "viene": "te35",
 "x": -50989.51,
@@ -319,7 +363,7 @@
 ]
 },
 {
-"plantilla": "ba11_29",
+"plantilla": "ba11_33",
 "cruce": "s_n232_este",
 "viene": "n232_n211",
 "x": -48531.95,
@@ -330,7 +374,7 @@
 ]
 },
 {
-"plantilla": "ba11_30",
+"plantilla": "ba11_34",
 "cruce": "a2405",
 "viene": "acceso_oeste",
 "x": -51266.95,
@@ -341,7 +385,7 @@
 ]
 },
 {
-"plantilla": "ba11_31",
+"plantilla": "ba11_35",
 "cruce": "corte",
 "viene": "a1408",
 "x": -50360.54,

@@ -27,7 +27,7 @@ sealed class Validador
     string carpeta = "";
     string EnDisco(string ruta) => Path.Combine(carpeta, ruta.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
     bool Propio(string ruta) => ruta.Contains("/ba11/") && File.Exists(EnDisco(ruta));
-    static readonly Regex DeCiudad = new(@"^(model_def model\.(alc|als)_|prefab_model prefab\.alx_|sign_model sign\.ch_)\w+$");
+    static readonly Regex DeCiudad = new(@"^(model_def model\.(alc|als|ml[esgtv])_|prefab_model prefab\.(alx|mlx)_|sign_model sign\.(ch|cm)_)\w+$");
 
     // 1. Nodos sueltos y referencias rotas
     public void Enlaces(Map mod, IReadOnlySet<ulong> nodosScs, IReadOnlySet<ulong> elementosScs)

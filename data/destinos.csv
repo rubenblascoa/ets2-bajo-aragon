@@ -24,3 +24,7 @@ las_horcas;acceso_este;N-232;Alcañiz|Castellón
 a2405;acceso_oeste;N-211;Alcañiz|Zaragoza
 a2405;a1408;N-211;Calanda|Teruel
 a2405;a2405_a1409;A-2405;
+motorland;s_motorland;;MotorLand|Aragón
+motorland;a1415_tev1336;TE-V-1336;A-1415
+motorland;a1408;TE-V-1336;N-211
+a1415_tev1336;motorland;TE-V-1336;MotorLand

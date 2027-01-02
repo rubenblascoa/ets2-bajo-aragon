@@ -36,7 +36,7 @@ sign_template_frame : _nameless.ba11.1501 {
 }
 
 sign_template_image : _nameless.ba11.1502 {
- atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
  image_idx: 0
  color: 0
  opacity: 1
@@ -46,10 +46,10 @@ sign_template_image : _nameless.ba11.1502 {
  id: 1002
  area_name: ""
  area_idx: nil
- coords_l: &40000000
- coords_r: &40266666
- coords_t: &3ffd70a4
- coords_b: &3fcb851f
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
  z_order: 2
  tag: ""
 }
@@ -61,16 +61,16 @@ sign_template_frame : _nameless.ba11.1503 {
  id: 1003
  area_name: ""
  area_idx: nil
- coords_l: &40080000
- coords_r: &4040f5c3
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
  z_order: 3
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.1504 {
- text: "N-211"
+ text: "N-232"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e8a3d71
  text_halign: center
@@ -82,16 +82,16 @@ sign_template_text : _nameless.ba11.1504 {
  id: 1004
  area_name: ""
  area_idx: nil
- coords_l: &40080000
- coords_r: &4040f5c3
- coords_t: &3fc51eb8
- coords_b: &3f9d70a4
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
  z_order: 4
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.1505 {
- text: "Caspe"
+ text: "Zaragoza"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -103,16 +103,16 @@ sign_template_text : _nameless.ba11.1505 {
  id: 1005
  area_name: ""
  area_idx: nil
- coords_l: &3ffd70a4
- coords_r: &404a3d71
- coords_t: &3f95c28f
- coords_b: &3f51eb85
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &4065c28f
+ coords_b: &404f5c29
  z_order: 5
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.1506 {
- text: "Lleida"
+ text: "Teruel"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -124,10 +124,10 @@ sign_template_text : _nameless.ba11.1506 {
  id: 1006
  area_name: ""
  area_idx: nil
- coords_l: &3ffd70a4
- coords_r: &404a3d71
- coords_t: &3f4f5c29
- coords_b: &3eeb851f
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &404eb852
+ coords_b: &403851ec
  z_order: 6
  tag: ""
 }
@@ -137,14 +137,14 @@ sign_template_image : _nameless.ba11.1507 {
  image_idx: 0
  color: 0
  opacity: 1
- hflip: true
+ hflip: false
  vflip: false
  image_overridable: false
  id: 1007
  area_name: ""
  area_idx: nil
- coords_l: &3f23d70a
- coords_r: &3f9eb852
+ coords_l: &40000000
+ coords_r: &40266666
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
  z_order: 7
@@ -158,8 +158,8 @@ sign_template_frame : _nameless.ba11.1508 {
  id: 1008
  area_name: ""
  area_idx: nil
- coords_l: &3e828f5c
- coords_r: &3f928f5c
+ coords_l: &40033333
+ coords_r: &4045c28f
  coords_t: &3fc51eb8
  coords_b: &3f9d70a4
  z_order: 8
@@ -167,7 +167,7 @@ sign_template_frame : _nameless.ba11.1508 {
 }
 
 sign_template_text : _nameless.ba11.1509 {
- text: "N-232"
+ text: "N-232a"
  font_face: "/font/sign/es_sr.font"
  font_size: &3e8a3d71
  text_halign: center
@@ -179,8 +179,8 @@ sign_template_text : _nameless.ba11.1509 {
  id: 1009
  area_name: ""
  area_idx: nil
- coords_l: &3e828f5c
- coords_r: &3f928f5c
+ coords_l: &40033333
+ coords_r: &4045c28f
  coords_t: &3fc51eb8
  coords_b: &3f9d70a4
  z_order: 9
@@ -190,7 +190,7 @@ sign_template_text : _nameless.ba11.1509 {
 sign_template_text : _nameless.ba11.150a {
  text: "Alca\xc3\xb1iz"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e9cbc15
+ font_size: &3e9a1f59
  text_halign: center
  text_valign: center
  font_color: 0
@@ -200,8 +200,8 @@ sign_template_text : _nameless.ba11.150a {
  id: 1010
  area_name: ""
  area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
  coords_t: &3f95c28f
  coords_b: &3f51eb85
  z_order: 10
@@ -209,9 +209,9 @@ sign_template_text : _nameless.ba11.150a {
 }
 
 sign_template_text : _nameless.ba11.150b {
- text: "Castell\xc3\xb3n"
+ text: "Caspe"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e73cf3d
+ font_size: &3ea3d70a
  text_halign: center
  text_valign: center
  font_color: 0
@@ -221,8 +221,8 @@ sign_template_text : _nameless.ba11.150b {
  id: 1011
  area_name: ""
  area_idx: nil
- coords_l: &3dcccccd
- coords_r: &3fa66666
+ coords_l: &3ffd70a4
+ coords_r: &404a3d71
  coords_t: &3f4f5c29
  coords_b: &3eeb851f
  z_order: 11
