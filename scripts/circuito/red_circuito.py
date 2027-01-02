@@ -9,13 +9,12 @@ UNE = [((-5766, 3111), (-5736, 3148)), ((-5524, 2908), (-5559, 2861)), ((-5306, 
 CABOS = {55805765, 55805766, 55801974, 55801975, 1560637201, 1560637202, 55606514, 55805761}      # la TE-V-7033 sigue fuera del mapa: la boca se ve, pero no se circula
 def circulo(Q): A = np.c_[2*Q, np.ones(len(Q))]; x = np.linalg.lstsq(A, (Q**2).sum(1), rcond=None)[0]; return x[:2], float(np.sqrt(x[2]+x[:2]@x[:2]))
 def grafo():
-    P, A, rot, usa = {}, collections.defaultdict(dict), [], {v[0] for v in b.VIALES}; kar = lambda p: p[0]-b.T[0] > -5000 and p[1]-b.T[1] > 2560
+    P, A, rot, usa = {}, collections.defaultdict(dict), [], {v[0] for v in b.VIALES}; kar = lambda p: p[0]-b.T[0] > -5000 and p[1]-b.T[1] > 2560 and np.hypot(*(p-b.T-b._a)) > 400
     for w in b.E:
         t = w["tags"]; hw = t.get("highway")
         if w["type"] != "way" or hw not in ("raceway", "service", "tertiary", "unclassified") or w["id"] in CABOS or t.get("service") == "parking_aisle": continue
         q = [b.ll(g) for g in w["geometry"]]; K = [(round(g["lat"], 7), round(g["lon"], 7)) for g in w["geometry"]]
         if hw == "raceway" and t.get("sport") == "karting" or hw != "raceway" and w["id"] not in usa or any(kar(p) for p in q): continue
-        if w["id"] in b.RECORTA: m = [bool(b.RECORTA[w["id"]](p)) for p in q]; q, K = [x for x, y in zip(q, m) if y], [x for x, y in zip(K, m) if y]
         P.update(zip(K, q))
         if t.get("junction") == "roundabout": rot.append((K, np.array(q))); continue
         un = 1 if hw == "raceway" else {"yes": 1, "-1": -1}.get(t.get("oneway"), 0); d = dict(hw=hw, n="", w=8. if hw == "tertiary" else 6.6, ca=0)
@@ -53,7 +52,7 @@ def grafo():
     V = collections.defaultdict(set)
     for x in A:
         for y in A[x]: V[f(x)].add(f(y)); V[f(y)].add(f(x))
-    bo = next(k for k in V if k[0] == "borde"); v, p = {bo}, [bo]
+    sur = min((k for k in V if k[0] != "borde" and len(V[k]) == 1 and np.hypot(*(P[k]-b.T-b._a)) < 400), key=lambda k: P[k][1]); p = [max((k for k in V if k[0] == "borde"), key=lambda k: P[k][1]), sur]; v = set(p)      # las dos entradas: la de MotorLand y la de La Estanca
     while p:
         for y in V[p.pop()]-v: v.add(y); p.append(y)
     print("nudos que no llegan a la entrada:", len(set(V)-v)); B = collections.defaultdict(list)
@@ -65,9 +64,12 @@ if __name__ == "__main__":
     S.e = types.SimpleNamespace(X0=b.X0); Z = np.load(f"{b.SAL}/alturas.npy"); R = RC.montar(Z, grafo(), "mlx_")
     for v in R["vias"]: h = np.array(v["p"]); g = np.abs(np.diff(h[:, 2]))/np.hypot(*np.diff(h[:, :2], axis=0).T); v["cuesta"] = round(float(g.max()), 3)
     print("cuesta maxima:", sorted(((v["cuesta"], v["hw"], (np.array(v["p"][0][:2])-b.T).round().tolist()) for v in R["vias"]), reverse=True)[:6])
-    c = [(i, k) for i, v in enumerate(R["vias"]) for k in "ab" if v[k] is None]; p = lambda c: np.array(R["vias"][c[0]]["p"][0 if c[1] == "a" else -1]); i, k = next(x for x in c if abs(p(x)[0]-b.CORTE) < 3); v = R["vias"][i]; d = np.array(v["d"][0 if k == "a" else -1])*(-1 if k == "a" else 1)
-    o = lambda d: np.array([b.CO*d[0]+b.SE*d[1], b.SE*d[0]-b.CO*d[1]]); json.dump({"s_motorland": dict(calle=i, punta=k, p=b.juego(p((i, k))[:2]).round(3).tolist(), fuera=o(d).round(6).tolist(), alt=round(float(p((i, k))[2]), 3))}, open("data/salida_circuito.json", "w"), indent=1)
-    json.dump(R, open(f"{b.SAL}/red_ciudad.json", "w", encoding="utf-8"), ensure_ascii=False); json.dump([({"tertiary": 50}.get(v["hw"], 30) if v["p"][0][1]-b.T[1] < 2330 else {"tertiary": 80}.get(v["hw"], 30)) for v in R["vias"]], open(f"{b.SAL}/limites.json", "w"))
+    c = [(i, k) for i, v in enumerate(R["vias"]) for k in "ab" if v[k] is None]; p = lambda c: np.array(R["vias"][c[0]]["p"][0 if c[1] == "a" else -1]); o = lambda d: np.array([b.CO*d[0]+b.SE*d[1], b.SE*d[0]-b.CO*d[1]]); SA = {}
+    for n, es in (("s_motorland", lambda q: abs(q[0]-b.CORTE) < 3 and q[1]-b.T[1] > 3600), ("s_estanca", lambda q: np.hypot(*(q[:2]-b.T-b._a)) < 400)):
+        i, k = next(x for x in c if es(p(x))); d = np.array(R["vias"][i]["d"][0 if k == "a" else -1])*(-1 if k == "a" else 1)
+        SA[n] = dict(calle=i, punta=k, p=b.juego(p((i, k))[:2]).round(3).tolist(), fuera=o(d).round(6).tolist(), alt=round(float(p((i, k))[2]), 3))
+    json.dump(SA, open("data/salida_circuito.json", "w"), indent=1)
+    json.dump(R, open(f"{b.SAL}/red_ciudad.json", "w", encoding="utf-8"), ensure_ascii=False); json.dump([({"tertiary": 50}.get(v["hw"], 30) if np.hypot(*(np.array(v["p"][0][:2])-b.T-b._a)) < 400 else {"tertiary": 80}.get(v["hw"], 30)) for v in R["vias"]], open(f"{b.SAL}/limites.json", "w"))
     print("finales sueltos:", [(p(x)[:2]-b.T).round().tolist() for x in c]); print(open("data/salida_circuito.json").read())
     from PIL import Image, ImageDraw
     im = Image.new("RGB", (1600, 1792), "white"); D = ImageDraw.Draw(im); f = lambda q: [tuple(((np.array(x[:2])-b.X0)*(.5, -.5)+(0, 1792)).tolist()) for x in q]

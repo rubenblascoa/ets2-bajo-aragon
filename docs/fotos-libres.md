@@ -42,3 +42,16 @@ De Wikimedia Commons, para ver cómo son los sitios. No van en el mod ni en el r
 | [Saliendo de alcañiz a vinaros - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Saliendo_de_alca%C3%B1iz_a_vinaros_-_panoramio.jpg) | zejijunto | CC BY 3.0 |
 | [Vista urbana de Alcañiz.jpg](https://commons.wikimedia.org/wiki/File:Vista_urbana_de_Alca%C3%B1iz.jpg) | Juan Emilio Prades Bel | CC BY-SA 4.0 |
 | [West - panoramio (1).jpg](https://commons.wikimedia.org/wiki/File:West_-_panoramio_(1).jpg) | zejijunto | CC BY 3.0 |
+
+## Órganos de Montoro (etapa 6)
+
+Miradas para dar forma al modelo propio; no se copia ninguna.
+
+| Foto | Autoría | Licencia |
+|---|---|---|
+| [Monumento natural Órganos de Montoro, Teruel.jpg](https://commons.wikimedia.org/wiki/File:Monumento_natural_%C3%93rganos_de_Montoro,_Teruel.jpg) | Juan Emilio Prades Bel | CC BY 4.0 |
+| [Organos de Montoro, Teruel.jpg](https://commons.wikimedia.org/wiki/File:Organos_de_Montoro,_Teruel.jpg) | Teo Romera | CC BY-SA 2.0 |
+| [Organos de Montoro.jpg](https://commons.wikimedia.org/wiki/File:Organos_de_Montoro.jpg) | Teo Romera | CC BY-SA 2.0 |
+| [Organos de montoro - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Organos_de_montoro_-_panoramio.jpg) | Olga Gairin | CC BY-SA 3.0 |
+| [Paisaje, monumento natural Órganos de Montoro.jpg](https://commons.wikimedia.org/wiki/File:Paisaje,_monumento_natural_%C3%93rganos_de_Montoro.jpg) | Juan Emilio Prades Bel | CC BY 4.0 |
+| [Órganos de Montoro.jpg](https://commons.wikimedia.org/wiki/File:%C3%93rganos_de_Montoro.jpg) | Juan Emilio Prades Bel | CC BY 4.0 |

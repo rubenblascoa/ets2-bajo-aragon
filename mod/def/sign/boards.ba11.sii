@@ -144,4 +144,72 @@ sign_board_def : sign_board.ba11_35 {
  path: "/def/sign/board/ba11_35.sii"
 }
 
+sign_board_def : sign_board.ba11_36 {
+ path: "/def/sign/board/ba11_36.sii"
+}
+
+sign_board_def : sign_board.ba11_37 {
+ path: "/def/sign/board/ba11_37.sii"
+}
+
+sign_board_def : sign_board.ba11_38 {
+ path: "/def/sign/board/ba11_38.sii"
+}
+
+sign_board_def : sign_board.ba11_39 {
+ path: "/def/sign/board/ba11_39.sii"
+}
+
+sign_board_def : sign_board.ba11_40 {
+ path: "/def/sign/board/ba11_40.sii"
+}
+
+sign_board_def : sign_board.ba11_41 {
+ path: "/def/sign/board/ba11_41.sii"
+}
+
+sign_board_def : sign_board.ba11_42 {
+ path: "/def/sign/board/ba11_42.sii"
+}
+
+sign_board_def : sign_board.ba11_43 {
+ path: "/def/sign/board/ba11_43.sii"
+}
+
+sign_board_def : sign_board.ba11_44 {
+ path: "/def/sign/board/ba11_44.sii"
+}
+
+sign_board_def : sign_board.ba11_45 {
+ path: "/def/sign/board/ba11_45.sii"
+}
+
+sign_board_def : sign_board.ba11_46 {
+ path: "/def/sign/board/ba11_46.sii"
+}
+
+sign_board_def : sign_board.ba11_47 {
+ path: "/def/sign/board/ba11_47.sii"
+}
+
+sign_board_def : sign_board.ba11_48 {
+ path: "/def/sign/board/ba11_48.sii"
+}
+
+sign_board_def : sign_board.ba11_49 {
+ path: "/def/sign/board/ba11_49.sii"
+}
+
+sign_board_def : sign_board.ba11_50 {
+ path: "/def/sign/board/ba11_50.sii"
+}
+
+sign_board_def : sign_board.ba11_51 {
+ path: "/def/sign/board/ba11_51.sii"
+}
+
+sign_board_def : sign_board.ba11_52 {
+ path: "/def/sign/board/ba11_52.sii"
+}
+
 }

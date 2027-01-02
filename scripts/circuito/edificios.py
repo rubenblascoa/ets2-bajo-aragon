@@ -77,7 +77,7 @@ def presa(M):
         for s in (1, -1): M.caja(m+n*s*2.4, *d, l, .2, zt, zt+1., 3, GRIS)
 def tamborilero(M):
     """Monumento al tambor, en la orilla de La Estanca: la misma figura que la estatua del teatro, en piedra gris, sobre bloques y un pedestal blanco. A ojo, mirando fotos."""
-    import monumentos as MO; c = np.array([-5257., 949.])+T; z = float(alt(c)); az = np.random.default_rng(1968)
+    import monumentos as MO; c = b.a_lago((-5257., 890.))+T; c = c+(c-b._a-T)/np.hypot(*(c-b._a-T))*max(0, 30-float(b.lago(c[None])[0])); z = float(alt(c)); az = np.random.default_rng(1968)
     M.caja(c, 1, 0, 3.4, 3.4, z-1., z+.2, 3, HORM); M.caja(c, 1, 0, 1.6, 1.6, z+.2, z+1.6, 3, BLANCO); M.caja(c, 1, 0, 1.5, 1.5, z+1.5, z+3.4, 3, (.30, .28, .26))
     for k in range(3):      # bloques salidos a distinta medida
         for e_, n in ((-.45, -.45), (.45, -.45), (-.45, .45), (.45, .45)): o = az.uniform(-.07, .07, 2); M.caja(c+(e_, n)+o, 1, 0, .93, .93, z+1.6+.6*k, z+2.16+.6*k, 3, tuple(np.array([.37, .35, .32])*az.uniform(.85, 1.15)))
@@ -153,7 +153,7 @@ def main():
         g = np.array([_en(Z, c+np.array(x))-_en(Z, c-np.array(x)) for x in ((2, 0), (0, 2))])/4; u = np.array([-g[0], -g[1], 1.]); u /= np.linalg.norm(u); r = lambda v: [round(float(a), 4) for a in v]
         O.append(dict(c="M", t="1097" if az.random() < .6 else "1206", l="default", v="default", p=r([*c, alt(c)+.06]), f=r(d), u=r(u), r=4))
     json.dump(O, open(f"{b.SAL}/mobiliario.json", "w")); print(len(O), "coches aparcados"); json.dump([], open(f"{b.SAL}/gasolineras.json", "w")); servicios()
-TOTEMS = [((-5926., 3556.), (1, .3), "MotorLand Aragón", 9.), ((-5910., 3581.), (1, 0), "MotorLand Aragón", 14.), ((-6711., 3099.), (1, .6), "MotorLand Aragón", 14.), ((-4895., 2474.), (1, .4), "MotorLand Aragón", 16.), ((-4156., 2246.), (1, .3), "LA ESTANCA", 12.), ((-4640., 1822.), (0, -1), "CAMPING", 7.)]
+TOTEMS = [((-5926., 3556.), (1, .3), "MotorLand Aragón", 9.), ((-5910., 3581.), (1, 0), "MotorLand Aragón", 14.), ((-6711., 3099.), (1, .6), "MotorLand Aragón", 14.), ((-4895., 2474.), (1, .4), "MotorLand Aragón", 16.), (tuple(b.a_lago((-4130., 560.))), (.3, -1), "LA ESTANCA", 8.)]
 def arboles(via, med):
     """Copas oscuras y verdosas de la ortofoto (arbolado de las carreteras, el paddock y las rotondas)."""
     import suelo as S; from scipy import ndimage as nd

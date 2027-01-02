@@ -5,7 +5,7 @@ sign_board_template : _nameless.ba11.1d00 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 7
+ items: 10
  items[0]: _nameless.ba11.1d01
  items[1]: _nameless.ba11.1d02
  items[2]: _nameless.ba11.1d03
@@ -13,6 +13,9 @@ sign_board_template : _nameless.ba11.1d00 {
  items[4]: _nameless.ba11.1d05
  items[5]: _nameless.ba11.1d06
  items[6]: _nameless.ba11.1d07
+ items[7]: _nameless.ba11.1d08
+ items[8]: _nameless.ba11.1d09
+ items[9]: _nameless.ba11.1d0a
  dynamic_attributes: 0
 }
 
@@ -31,68 +34,66 @@ sign_template_frame : _nameless.ba11.1d01 {
  tag: ""
 }
 
-sign_template_frame : _nameless.ba11.1d02 {
- frame_path: "/def/sign/frame/frame_red_es.sii"
- color: 16777215
+sign_template_image : _nameless.ba11.1d02 {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
  opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
  id: 1002
  area_name: ""
  area_idx: nil
- coords_l: &3f5d70a4
- coords_r: &401a8f5c
- coords_t: &40733333
- coords_b: &404ccccd
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
  z_order: 2
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.1d03 {
- text: "N-232"
+sign_template_frame : _nameless.ba11.1d03 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &4071eb85
+ coords_b: &405e147b
+ z_order: 3
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1d04 {
+ text: "N-211"
  font_face: "/font/sign/es_sr.font"
- font_size: &3f000000
+ font_size: &3e8a3d71
  text_halign: center
  text_valign: center
  font_color: 16777215
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
- id: 1003
- area_name: ""
- area_idx: nil
- coords_l: &3f5d70a4
- coords_r: &401a8f5c
- coords_t: &40733333
- coords_b: &404ccccd
- z_order: 3
- tag: ""
-}
-
-sign_template_text : _nameless.ba11.1d04 {
- text: "H\xc3\xadjar"
- font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: left
- text_valign: center
- font_color: 0
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
  id: 1004
  area_name: ""
  area_idx: nil
- coords_l: &3e4ccccd
- coords_r: &4009999a
- coords_t: &40300000
- coords_b: &40066666
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &4071eb85
+ coords_b: &405e147b
  z_order: 4
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.1d05 {
- text: "70"
+ text: "Teruel"
  font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: right
+ font_size: &3ea3d70a
+ text_halign: center
  text_valign: center
  font_color: 0
  font_opacity: 1
@@ -101,53 +102,108 @@ sign_template_text : _nameless.ba11.1d05 {
  id: 1005
  area_name: ""
  area_idx: nil
- coords_l: &40033333
- coords_r: &40451eb8
- coords_t: &40300000
- coords_b: &40066666
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &405a3d71
+ coords_b: &4043d70a
  z_order: 5
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.1d06 {
- text: "Alca\xc3\xb1iz"
- font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: left
- text_valign: center
- font_color: 0
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
+sign_template_image : _nameless.ba11.1d06 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: true
+ vflip: false
+ image_overridable: false
  id: 1006
  area_name: ""
  area_idx: nil
- coords_l: &3e4ccccd
- coords_r: &4009999a
- coords_t: &3fcccccd
- coords_b: &3f733333
+ coords_l: &3f23d70a
+ coords_r: &3f9eb852
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
  z_order: 6
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.1d07 {
- text: "100"
+sign_template_frame : _nameless.ba11.1d07 {
+ frame_path: "/def/sign/frame/frame_orange_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1007
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e3851ec
+ coords_r: &3f9c28f6
+ coords_t: &3fc51eb8
+ coords_b: &3f9d70a4
+ z_order: 7
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1d08 {
+ text: "A-1702"
  font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: right
+ font_size: &3e8a3d71
+ text_halign: center
  text_valign: center
  font_color: 0
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
- id: 1007
+ id: 1008
  area_name: ""
  area_idx: nil
- coords_l: &40033333
- coords_r: &40451eb8
- coords_t: &3fcccccd
- coords_b: &3f733333
- z_order: 7
+ coords_l: &3e3851ec
+ coords_r: &3f9c28f6
+ coords_t: &3fc51eb8
+ coords_b: &3f9d70a4
+ z_order: 8
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1d09 {
+ text: "Ejulve"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3ea3d70a
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1009
+ area_name: ""
+ area_idx: nil
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
+ coords_t: &3f95c28f
+ coords_b: &3f51eb85
+ z_order: 9
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.1d0a {
+ text: "Cantavieja"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3e5b6db7
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1010
+ area_name: ""
+ area_idx: nil
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
+ coords_t: &3f4f5c29
+ coords_b: &3eeb851f
+ z_order: 10
  tag: ""
 }
 

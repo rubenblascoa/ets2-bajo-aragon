@@ -9,17 +9,20 @@ Lo escribe `scripts/red/velocidad.py`; no se edita a mano. `ba11 limites` lee el
 
 | Vía | Límite real | Coche en el juego | Camión en el juego | Sentido | Metros de juego | Fuente |
 |---|---|---|---|---|---|---|
-| A-1408 | 90 | 90 | 80 | ambos | 1503 | norma: carretera convencional (RGC art. 48) |
+| A-1408 | 90 | 90 | 80 | ambos | 1505 | norma: carretera convencional (RGC art. 48) |
 | A-1409 | 90 | 90 | 80 | ambos | 866 | norma: carretera convencional (RGC art. 48) |
 | A-1409 | 50 | 50 | 50 | ambos | 321 | OSM |
 | A-1410 | 90 | 90 | 80 | ambos | 1588 | norma: carretera convencional (RGC art. 48) |
 | A-1415 | 90 | 90 | 80 | ambos | 1302 | norma: carretera convencional (RGC art. 48) |
+| A-1702 | 90 | 90 | 80 | ambos | 1351 | norma: carretera convencional (RGC art. 48) |
+| A-1702 | 50 | 50 | 50 | ambos | 894 | norma: travesía (RGC art. 50), señal sin ver |
+| A-2403 | 90 | 90 | 80 | ambos | 184 | norma: carretera convencional (RGC art. 48) |
 | A-2405 | 90 | 90 | 80 | ambos | 1380 | norma: carretera convencional (RGC art. 48) |
 | A-2407 | 90 | 90 | 80 | ambos | 717 | OSM |
 | A-2407 | 90 | 90 | 80 | ambos | 166 | norma: carretera convencional (RGC art. 48) |
-| N-211 | 90 | 90 | 80 | ambos | 2172 | norma: carretera convencional (RGC art. 48) |
-| N-211 | 90 | 90 | 80 | ambos | 2691 | OSM |
-| N-211 | 90 | 90 | 80 | ambos | 787 | OSM; OSM dice 100, pero desde 2019 el maximo sin separacion fisica es 90 |
+| N-211 | 90 | 90 | 80 | ambos | 2247 | norma: carretera convencional (RGC art. 48) |
+| N-211 | 90 | 90 | 80 | ambos | 3192 | OSM |
+| N-211 | 90 | 90 | 80 | ambos | 1135 | OSM; OSM dice 100, pero desde 2019 el maximo sin separacion fisica es 90 |
 | N-232 | 90 | 90 | 80 | ambos | 1675 | norma: carretera convencional (RGC art. 48) |
 | N-232 | 90 | 90 | 80 | ambos | 1787 | OSM |
 | N-232 | 80 | 80 | 80 | ambos | 342 | OSM |
@@ -30,5 +33,6 @@ Lo escribe `scripts/red/velocidad.py`; no se edita a mano. `ba11 limites` lee el
 | TE-V-1336 | 90 | 90 | 80 | ambos | 2156 | norma: carretera convencional (RGC art. 48) |
 | TE-V-7032 | 90 | 90 | 80 | ambos | 948 | norma: carretera convencional (RGC art. 48) |
 | TE-V-7033 | 90 | 90 | 80 | ambos | 1019 | norma: carretera convencional (RGC art. 48) |
+| acceso | 90 | 90 | 80 | ambos | 125 | norma: carretera convencional (RGC art. 48) |
 | calle | 30 | 30 | 30 | ambos | 196 | norma: calle de un carril por sentido (RGC art. 50) |
 | enlace | 90 | 90 | 80 | ambos | 111 | norma: carretera convencional (RGC art. 48) |

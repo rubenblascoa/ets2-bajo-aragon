@@ -130,14 +130,19 @@ def acera(): return losas(6, (.8, .77, .72), .022)
 def adoquin(): return losas(16, (.98, .90, .80), .07, True)
 def cesped(): n = 512; g = .36+.03*nube(n, n, 30)+.035*nube(n, n, 4)+.05*nube(n, n, .7); return rgb(np.clip(g, .1, .8), (.86, 1.06, .52))
 def rio(): n = 512; g = .30+.02*nube(n, n, 40)+.02*nube(n, n, 9)+.012*nube(n, n, 2); return rgb(np.clip(g, .1, .6), (.80, 1.0, .82))
+def roca():
+    """Caliza de los Organos de Montoro: vetas y grietas verticales."""
+    n = 1024; an = lambda a, b: (lambda q: q/q.std())(nd.gaussian_filter(rng.standard_normal((n, n)), (a, b), mode="wrap")); g = .62+.035*an(60, 14)+.035*an(40, 3)+.03*an(9, 1.6)+.022*an(2, 2)+.018*nube(n, n, .8)
+    v = an(48, 2.2); g -= .20*np.clip(v-1.5, 0, 1); g -= .10*np.clip(an(3, 26)-1.9, 0, 1); return rgb(np.clip(g, .08, .95), (1., .965, .90))
 if __name__ == "__main__":
     os.makedirs(D, exist_ok=True)
     materiales_scs()
     if "solo-mat" in __import__("sys").argv: raise SystemExit
+    if "solo-roca" in sys.argv: dds("roca", roca()); mat("roca"); raise SystemExit
     sys.path[:0] = ["scripts/replica"]; from tiendas import lamina as rotulo
     f = rotulo; dds("rotulo", f()); mat("rotulo", spec=.1, brillo=30)
     if "solo-rotulos" in sys.argv: raise SystemExit
-    for f in (enlucido, piedra, teja, huecos, barandilla, lejos, asfalto, acera, adoquin, cesped, rio): dds(f.__name__, f())
-    for n in ("enlucido", "piedra", "teja", "lejos", "acera", "adoquin", "cesped"): mat(n)
+    for f in (enlucido, piedra, teja, huecos, barandilla, lejos, asfalto, acera, adoquin, cesped, rio, roca): dds(f.__name__, f())
+    for n in ("enlucido", "piedra", "teja", "lejos", "acera", "adoquin", "cesped", "roca"): mat(n)
     # asfalto.mat va escrito a mano: es el asfalto de la N-232 del juego (Ruben, 2026-12-31)
     mat("rio", spec=.55, brillo=90); mat("huecos", spec=.25, brillo=60); mat("barandilla", "eut2.dif.spec.a.rfx", .1, 30)

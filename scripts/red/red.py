@@ -14,6 +14,9 @@ PIEZA = {"T": ("ibe87", [(-18, 0), (0, -18), (0, 18)]), "X": ("ibe85", [(-18, 0)
 SALE = {"G": [(1, 0), (-1, 0)], "E": [(0, 1)]}          # rumbo de salida de cada nodo; en los cruces es el del propio brazo
 _g = math.radians(CIU["giro"]); loc = lambda x, y: (round(math.cos(_g)*x+math.sin(_g)*y+CIU["x"], 1), round(math.sin(_g)*x-math.cos(_g)*y+CIU["z"], 1))      # metros reales desde la Plaza de España -> juego
 OESTE = lambda *q: tuple(loc(*p) for p in q)
+# La Ruta del Silencio, con su forma real a escala (decision 041)
+_S = json.load(open("data/silencio.json", encoding="utf-8"))
+def SIL(t): return [(round(x+_S["mueve"][0], 1), round(z+_S["mueve"][1], 1)) for x, z in _S[t]]
 # nombre: tipo, centro. En las T, el primer brazo de BRAZOS es el que acaba (la via que cede el paso)
 # Los de dentro de Alcañiz los pone la ciudad a tamano real (scripts/replica/red_ciudad.py); aqui, las afueras
 CRUCES = {
@@ -21,6 +24,7 @@ CRUCES = {
  "te35_tev7033": ("T", -50087, 47034), "te35_tev7032": ("T", -49536, 46693), "a1415_tev1336": ("T", *loc(-2860, 260)), "motorland": ("T", *loc(-2845, -236)),
  "acceso_este": ("R3", -48258, 49704), "n232_n211": ("T", -48253, 49869), "a2407_n232": ("T", -47990, 49864), "valdealgorfa": ("R4", -47758, 49893),
  "las_horcas": ("T", -47961, 49469), "almazara": ("E", -47833, 49586),
+ "estanca": ("T", -50485, 49538), "gargallo": ("T", *SIL("gargallo_ejulve")[0]), "ejulve": ("T", *SIL("ejulve_villarluengo")[0]), "cantavieja": ("E", *SIL("villarluengo_cantavieja")[-1]),
  "a2405": ("T", *loc(-1600, -740)), "a1408": ("X", -50388, 48865), "a2405_a1409": ("T", -49632, 49569), "castelseras": ("R4", -49341, 49902), "a2407_a1410": ("X", -48605, 50113)}
 SALIDAS = json.load(open("data/salidas_ciudad.json", encoding="utf-8")) | json.load(open("data/salida_circuito.json", encoding="utf-8"))          # donde empiezan la ciudad y el circuito: punto y rumbo fijos
 v2 = lambda *p: tuple(float(round(a, 1)) for a in de_v02(p))                     # extremos elegidos sobre el mapa de la v0.2
@@ -29,13 +33,16 @@ E_ = [("N-232", "zaragoza", "a1415", OESTE((-1715, 1650), (-1810, 1400), (-1920,
  ("N-232", "s_n232_oeste", "acceso_oeste", ()), ("N-232", "n232_n211", "s_n232_este", ((-48408, 49884), (-48572, 49884), (-48708, 49852), (-48795, 49780))), ("N-232", "n232_n211", "a2407_n232", ()), ("N-232", "a2407_n232", "valdealgorfa", ()), ("N-232", "valdealgorfa", (-47598, 50094), ((-47688, 49983),)), ("N-420", "valdealgorfa", v2(-47900, 49238), []),
  ("N-232a", "acceso_oeste", "s_zaragoza", ()), ("N-232a", "acceso_este", "s_ronda_sur", ((-48395, 49744), (-48498, 49769), (-48583, 49763), (-48636, 49728))), ("enlace", "acceso_este", "n232_n211", []),
  ("N-211", "s_morella", "las_horcas", []), ("N-211", "las_horcas", "acceso_este", ((-48065, 49547), (-48202, 49588), (-48253, 49634))), ("calle", "las_horcas", "almazara", []), ("N-211", (-48628, 46776), "s_caspe", ((-48433, 46831), (-48183, 46914), (-47933, 47075), (-47733, 47292), (-47623, 47488), (-47615, 47607))),
- ("N-211", "acceso_oeste", "a2405", OESTE((-2745, -250), (-2640, -430), (-2300, -580), (-1900, -670))), ("N-211", "a2405", "a1408", ()), ("N-211", "a1408", v2(-49815, 49150), []),
+ ("N-211", "acceso_oeste", "a2405", OESTE((-2745, -250), (-2640, -430), (-2300, -580), (-1900, -670))), ("N-211", "a2405", "a1408", ()), ("N-211", "a1408", "estanca", ((-50375, 48965), (-50342, 49090), (-50285, 49280), (-50232, 49430), (-50232, 49510), (-50290, 49565), (-50385, 49565))),
+ ("N-211", "estanca", "gargallo", ((-50600, 49505), (-50720, 49495), (-50850, 49465))), ("N-211", "gargallo", (-51170, 49470), ((-51080, 49448),)), ("acceso", "s_estanca", "estanca", ()),
+ ("A-1702", "gargallo", "ejulve", tuple(SIL("gargallo_ejulve")[1:-1])), ("A-1702", "ejulve", "cantavieja", tuple(SIL("ejulve_villarluengo")[1:]+SIL("villarluengo_cantavieja")[1:-1])), ("A-2403", "ejulve", SIL("majalinos")[-1], tuple(SIL("majalinos")[1:-1])),
  ("TE-V-7033", "tev7033", "te35_tev7033", OESTE((-2100, 510), (-1800, 660))), ("TE-35", "te35", "te35_tev7033", OESTE((-2050, 680), (-1800, 800))), ("TE-35", "te35_tev7033", "te35_tev7032", []), ("TE-V-7032", "te35_tev7032", "s_tev7032", []), ("TE-V-7032", "te35_tev7032", (-49293, 46524), ((-49423, 46614),)),
  ("A-1415", "a1415", "a1415_tev1336", OESTE((-2380, 740), (-2680, 530))), ("A-1415", "a1415_tev1336", loc(-2990, -60), ()), ("TE-V-1336", "a1415_tev1336", "motorland", OESTE((-2835, 60),)), ("TE-V-1336", "motorland", "a1408", OESTE((-2740, -480), (-2400, -700), (-1900, -850))), ("calle", "s_motorland", "motorland", ()), ("A-2405", "a2405", "a2405_a1409", []), ("A-1409", "a2405_a1409", "s_a1409", []), ("A-1409", "a2405_a1409", "castelseras", []), ("A-1409", "castelseras", v2(-48900, 49519), []), ("A-1408", "a1408", "castelseras", []), ("A-1410", "castelseras", "a2407_a1410", []), ("A-1410", "a2407_a1410", "valdealgorfa", ((-48403, 50124), (-48151, 50084), (-47919, 50004))), ("A-2407", "a2407_n232", "a2407_a1410", ((-47992, 49939), (-48060, 49979), (-48202, 49989), (-48456, 49989), (-48577, 50013))), ("A-2407", "a2407_a1410", (-48612, 50294), ())]
 def _sentido(e):                                  # donde la calle de la ciudad llega al borde, nuestra carretera sale; donde sale, llega
     v, a, b, q = e; g = a in SALIDAS and SALIDAS[a]["punta"] == "a" or b in SALIDAS and SALIDAS[b]["punta"] == "b"; return (v, b, a, q[::-1]) if g else e
 E_ = [_sentido(e) for e in E_]
-CEDE = {"a1415": "A-1415", "te35": "TE-35", "tev7033": "TE-V-7033", "te35_tev7033": "TE-V-7033", "te35_tev7032": "TE-35", "a1415_tev1336": "TE-V-1336", "motorland": "calle", "n232_n211": "enlace", "las_horcas": "calle", "a2407_n232": "A-2407", "a2405": "A-2405", "a2405_a1409": "A-1409>s_a1409"}
+CEDE = {"a1415": "A-1415", "te35": "TE-35", "tev7033": "TE-V-7033", "te35_tev7033": "TE-V-7033", "te35_tev7032": "TE-35", "a1415_tev1336": "TE-V-1336", "motorland": "calle", "n232_n211": "enlace", "las_horcas": "calle", "a2407_n232": "A-2407", "a2405": "A-2405", "estanca": "acceso", "gargallo": "A-1702", "ejulve": "A-2403", "a2405_a1409": "A-1409>s_a1409"}
+RADIOS = {"A-1702": 30., "A-2403": 30.}             # las de montaña conservan sus curvas cerradas: a 30 m un trailer pasa pisando la linea
 RADIO = 60.                                       # m: por debajo, un trailer invade el otro carril
 u = lambda v: v/np.hypot(*v)
 
@@ -64,13 +71,13 @@ def remuestrear(q, paso):
 def radio(q):
     a, b, c = q[:-2], q[1:-1], q[2:]; A2 = abs((b[:, 0]-a[:, 0])*(c[:, 1]-a[:, 1])-(b[:, 1]-a[:, 1])*(c[:, 0]-a[:, 0]))
     return np.hypot(*(a-b).T)*np.hypot(*(b-c).T)*np.hypot(*(a-c).T)/(2*np.maximum(A2, 1e-9))
-def suavizar(q, a, da, b, db):
+def suavizar(q, a, da, b, db, RADIO=RADIO):
     """Prueba varias longitudes de salida recta y se queda con la curva mas abierta."""
     d = np.hypot(*((q[-1] if b is None else b)-(q[0] if a is None else a)))
-    if d > 110: return _suavizar(q, a, da, b, db, 30.)
-    return max((_suavizar(q, a, da, b, db, d*f) for f in (.08, .15, .22, .3, .38, .45)), key=lambda r: min(r[1], RADIO)-.001*len(r[0]))
+    if d > 110: return _suavizar(q, a, da, b, db, 30., RADIO)
+    return max((_suavizar(q, a, da, b, db, d*f, RADIO) for f in (.08, .15, .22, .3, .38, .45)), key=lambda r: min(r[1], RADIO)-.001*len(r[0]))
 
-def _suavizar(q, a, da, b, db, k0):
+def _suavizar(q, a, da, b, db, k0, RADIO=RADIO):
     """Curva suave del nodo a (rumbo de salida da) al b (rumbo de llegada db) lo mas parecida a q.
 
     Minimos cuadrados: parecerse al trazado real + poca curvatura, con extremos y rumbos fijos.
@@ -165,7 +172,7 @@ def montar():
         da, pa = (sa[1], sa[0]) if sa else (u(z1-z0), z0) if a == "zaragoza" else (None, None)
         if sa: T[i][0] = sa[0]                                       # de boca a boca, no de centro a centro: en un tramo corto daria marcha atras
         if sb: T[i][-1] = sb[0]
-        q, r, sig = suavizar(T[i], pa, da, sb[0] if sb else None, sb[1] if sb else None)
+        q, r, sig = suavizar(T[i], pa, da, sb[0] if sb else None, sb[1] if sb else None, RADIOS.get(via, RADIO))
         enl.append(dict(via=via, de=a if isinstance(a, str) else "corte", a=b if isinstance(b, str) else "corte", nodo_de=sa[2] if sa else None, nodo_a=sb[2] if sb else None, radio=round(float(r), 1), alisado=sig, largo=round(float(np.hypot(*np.diff(q, axis=0).T).sum()), 1), eje=q.round(3).tolist()))
     orientar(piezas, enl)
     return dict(piezas=piezas, enlaces=enl)
@@ -176,7 +183,7 @@ if __name__ == "__main__":
     for p in R["piezas"]:
         if p["desvio"] > 25: print("brazo torcido", p["nombre"], p["desvio"], "grados")
     for e in R["enlaces"]:
-        if e["radio"] < RADIO : print(f"{e['via']:20} {e['de']} -> {e['a']}: radio {e['radio']:.0f} m, {e['largo']:.0f} m")
+        if e["radio"] < RADIOS.get(e["via"], RADIO): print(f"{e['via']:20} {e['de']} -> {e['a']}: radio {e['radio']:.0f} m, {e['largo']:.0f} m")
     # tramos que no se tocan pero pasan demasiado cerca
     from scipy.spatial import cKDTree
     S = [np.array(e["eje"]) for e in R["enlaces"]]

@@ -1,6 +1,6 @@
 effect : "ui.rfx" {
 	texture : "texture" {
-		source : "road_ba11_25.tobj"
+		source : "road_ba11_27.tobj"
 		u_address : clamp
 		v_address : clamp
 		mip_filter : none

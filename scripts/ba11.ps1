@@ -41,6 +41,7 @@ Juntos @(
 Paso 'Vestir'     { python scripts\red\vestido.py > salida\vestir.txt }
 Paso 'Rotulos'    { python scripts\red\rotulos.py > salida\rotulos.txt }
 Paso 'Relieve'    { python scripts\red\relieve.py > salida\relieve.txt }
+Paso 'Silencio'   { python scripts\silencio\montar.py > salida\silencio.log }
 Juntos @(
   @{ Nombre = 'Solapes'; Con = 'python'; Arg = 'scripts\red\solapes.py' }
   @{ Nombre = 'Huecos'; Con = 'python'; Arg = 'scripts\red\huecos.py' }
@@ -54,6 +55,7 @@ Juntos @(
 Paso 'Ciudad'     { if (Test-Path salida\replica\modelos.bin) { $global:LASTEXITCODE = 0 } else { & $Bash scripts/replica/cadena.sh } }
 # MotorLand sale de salida\circuito: si falta, se hace con scripts/circuito/cadena.sh
 Paso 'Circuito'   { if (Test-Path salida\circuito\modelos.bin) { $global:LASTEXITCODE = 0 } else { & $Bash scripts/circuito/cadena.sh } }
+Paso 'Zonas'      { python scripts\red\zonas.py > salida\zonas.txt }
 Paso 'Generar'    { $env:BA11_DESTINO = 'salida/bajo_aragon'; & $Bash scripts/replica/prueba.sh }
 Paso 'Limites'    { & $Dotnet $Ba11 limites $montado salida\relieve.json data\velocidades.json salida\limites.csv }
 Paso 'Validar'    { & $Dotnet $Ba11 validar $Juego $montado }

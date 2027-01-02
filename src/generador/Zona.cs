@@ -76,7 +76,7 @@ sealed class Zona(Map m, Juego juego, string red)
                 if (Vector3.Distance(p.Nodes[k].Position, nodos[(p.Origin + k) % nodos.Length]) > .3f) throw new InvalidDataException($"{nombre}: orden de nodos equivocado con origen {p.Origin}");
             foreach (var c in p.SlaveItems.OfType<Company>())
             {
-                c.CompanyName = "casa_olivera"; c.CityName = "ba11_alcaniz";
+                c.CompanyName = "casa_olivera"; c.CityName = nombre == "cantavieja" ? "ba11_cantav" : "ba11_alcaniz";
                 // como SCS: primero los puntos de carga (LoadPoint), luego facil, medio y dificil, y sin limite de largo
                 var l = c.SpawnPoints.ToList(); foreach (var q in l) { if (q.Type == CompanySpawnPointType.Trailer) q.Type = CompanySpawnPointType.LoadPoint; q.TrailerLength = 0; }
                 l = [.. l.OrderBy(q => q.Type == CompanySpawnPointType.LoadPoint ? 0 : (int)q.Type)];
@@ -198,6 +198,30 @@ sealed class Zona(Map m, Juego juego, string red)
     }
 
     // Nombres de calles, poligonos y entradas en el mapa del juego (data/rotulos.json). Las marcas dicen con que zoom se esconden
+    // Color de las carreteras de cada zona en el mapa del juego, y sus nombres (scripts/red/zonas.py). Van encima de la carretera
+    public const int ColoresScs = 4;
+    public void Manchas(string fichero)
+    {
+        int n = 0;
+        foreach (var z in JsonDocument.Parse(File.ReadAllText(fichero)).RootElement.GetProperty("zonas").EnumerateArray())
+        {   // cada mancha a su altura: dos nodos en el mismo sitio darian el mismo identificador
+            float y = 1 + n % 997 * .05f; var a = MapArea.Add(m, [.. z.GetProperty("puntos").EnumerateArray().Select(q => new Vector3(q[0].GetSingle(), y, q[1].GetSingle()))], MapAreaType.Visual);
+            a.Color = (uint)(ColoresScs + z.GetProperty("color").GetInt32()); a.DrawOver = true; a.DrawOutline = false; n++;
+        }
+        Console.WriteLine($"cintas de color y letras en el mapa: {n}");
+    }
+    // Copia de def/map_data.sii del juego con nuestros colores al final de la lista. Se escribe al montar: no va a git
+    public static void Colores(byte[] scs, string fichero, string mod)
+    {
+        var t = System.Text.Encoding.UTF8.GetString(scs); var hay = System.Text.RegularExpressions.Regex.Matches(t, @"map_area_discovered_color\[\]:[^\n]*\n"); if (hay.Count != ColoresScs) throw new InvalidDataException($"map_data.sii: {hay.Count} colores de zona, se esperaban {ColoresScs}");
+        var s = new System.Text.StringBuilder(); int k = 0;
+        foreach (var c in JsonDocument.Parse(File.ReadAllText(fichero)).RootElement.GetProperty("colores").EnumerateArray())
+        {   // el juego los escribe como alfa, azul, verde, rojo; sin descubrir, el mismo tono mas apagado
+            int[] v = [.. c.EnumerateArray().Select(q => q.GetInt32())]; string H(Func<int, int> f) => $"0xFF{f(v[2]):X2}{f(v[1]):X2}{f(v[0]):X2}";
+            s.Append($"\n\tmap_area_color_name[]: \"ba11_{k++}\"\n\tmap_area_color[]: {H(q => (q * 55 + 80 * 45) / 100)}\n\tmap_area_discovered_color[]: {H(q => q)}\n");
+        }
+        int fin = hay[^1].Index + hay[^1].Length; File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(mod, "def")).FullName, "map_data.sii"), t[..fin] + s + t[fin..], new System.Text.UTF8Encoding(false));
+    }
     public void Nombres(string fichero)
     {
         int n = 0;
@@ -395,7 +419,7 @@ sealed class Zona(Map m, Juego juego, string red)
             float x = b.ReadSingle(), y = b.ReadSingle(), z = b.ReadSingle(); b.ReadSingle(); int largo = b.ReadInt32(), paso = b.ReadInt32(), filas = b.ReadInt32(), cols = b.ReadInt32();
             // los dos nodos a la misma altura: el largo queda exacto y la rejilla tambien; la forma la dan los vertices
             float ancho = filas == 9 ? 47 : 207; var t = Terrain.Add(m, new(x, y, z), new(x, y, z - largo), Clases[0].suelo, ancho, ancho);
-            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ bool orilla = MathF.Max(MathF.Abs(x + 51529), MathF.Abs(z - 50285)) < 2300; if (orilla) orillas++;      // alrededor de La Estanca no hay relieve que tape: si la loseta deja de verse, se ve el cielo
+            t.StepSize = paso == 4 ? StepSize.Meters4 : StepSize.Meters16; t.AdaptiveTessellation = paso == 32; t.Boundary = false;       /* si no, cada borde de loseta es un muro invisible y el camion se queda clavado en la carretera */ bool orilla = MathF.Max(MathF.Abs(x + 50605), MathF.Abs(z - 49150)) < 1000; if (orilla) orillas++;      // alrededor de La Estanca no hay relieve que tape: si la loseta deja de verse, se ve el cielo
             t.ViewDistance = (ushort)(orilla ? 2100 : paso == 4 ? 600 : paso == 16 ? 950 : 1500); t.Recalculate();
             var lados = new[] { t.Right.Terrain, t.Left.Terrain }; Vector3 lo = new(1e9f), hi = new(-1e9f), o = t.Node.Position;
             foreach (var s in lados)

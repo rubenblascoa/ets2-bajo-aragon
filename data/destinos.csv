@@ -28,3 +28,13 @@ motorland;s_motorland;;MotorLand|Aragón
 motorland;a1415_tev1336;TE-V-1336;A-1415
 motorland;a1408;TE-V-1336;N-211
 a1415_tev1336;motorland;TE-V-1336;MotorLand
+a1408;estanca;N-211;Gargallo|Teruel
+estanca;s_estanca;;La Estanca
+estanca;gargallo;N-211;Gargallo|Teruel
+estanca;a1408;N-211;Alcañiz|Calanda
+gargallo;ejulve;A-1702;Ejulve|Cantavieja
+gargallo;estanca;N-211;Alcorisa|Alcañiz
+gargallo;corte;N-211;Teruel
+ejulve;cantavieja;A-1702;Villarluengo|Cantavieja
+ejulve;corte;A-2403;Aliaga
+ejulve;gargallo;A-1702;Gargallo

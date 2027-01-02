@@ -25,28 +25,33 @@ def clase(t, i):
     if lu in ("grass", "village_green", "allotments") or t.get("leisure") in ("park", "garden") or t.get("crop") in ("alfalfa", "rice"): return HIERBA
     if lu == "farmland": return LABRADO if i % 5 < 2 else RASTROJO        # el dato no dice en que fase esta el campo: dos de cada cinco, labrados
     if na == "grassland": return PASTO
-def _raster():
-    im = Image.new("L", (NX, NY), 255); d = ImageDraw.Draw(im); L = []
-    q = lambda e: [((x-X0)/PASO, (Y1-y)/PASO) for x, y in (utm(p["lat"], p["lon"]) for p in e["geometry"])]
-    for e in json.load(open("data/grande/osm/suelo.json", encoding="utf-8"))["elements"]:
-        if e["type"] != "way" or len(e.get("geometry", [])) < 4: continue
-        c = clase(e["tags"], e["id"])
-        if c is not None: L.append((c, q(e)))
-    for c, p in sorted(L, key=lambda a: (a[0] == URBANO, a[0] == HIERBA)): d.polygon(p, fill=c)
+# dos zonas: la de Alcañiz a 10 m y la de la Ruta del Silencio a 20 m. (archivos, x0, x1, y0, y1, metros por punto)
+ZONAS = [("data/grande/osm/suelo.json", X0, X1, Y0, Y1, PASO), ("data/grande/osm/suelo_silencio.json", 698000., 722000., 4485000., 4526000., 20.)]
+def _raster(f, x0, x1, y0, y1, paso):
+    im = Image.new("L", (int((x1-x0)/paso), int((y1-y0)/paso)), 255); d = ImageDraw.Draw(im); L = []
+    q = lambda e: [((x-x0)/paso, (y1-y)/paso) for x, y in (utm(p["lat"], p["lon"]) for p in e["geometry"])]
+    for e in json.load(open(f, encoding="utf-8"))["elements"]:
+        W = [e] if e["type"] == "way" else [m for m in e.get("members", []) if m["type"] == "way" and m.get("role") == "outer" and "geometry" in m and m["geometry"][0] == m["geometry"][-1]]      # de las relaciones, los contornos cerrados
+        for w in W:
+            if len(w.get("geometry", [])) < 4 or e["tags"].get("natural") == "cliff": continue
+            c = clase(e["tags"], e["id"])
+            if c is not None: L.append((c, q(w), e["type"] == "way"))
+        if e["tags"].get("natural") == "cliff" and "geometry" in e: L.append((ROCA, q(e), None))
+    for c, p, v in sorted(L, key=lambda a: (a[2] is not False, a[0] == URBANO, a[0] == HIERBA, a[2] is None)): d.line(p, fill=c, width=3) if v is None else d.polygon(p, fill=c)
     for e in json.load(open("data/osm/agua.json", encoding="utf-8"))["elements"]:
-        if e.get("tags", {}).get("waterway") == "river" and "geometry" in e: d.line(q(e), fill=RIBERA, width=11)
+        if e.get("tags", {}).get("waterway") == "river" and "geometry" in e: d.line(q(e), fill=RIBERA, width=int(110/paso))
     return np.array(im)
 n = len(CLASES)
-def _capas():
+def _capas(z):
     """Las 10 capas de uso suavizadas a 12 y 50 m. Es lo que mas tarda: se guardan y se rehacen si cambian los datos o este archivo."""
+    if not os.path.exists(z[0]): return None                          # dato grande sin descargar: campos inventados, como antes
     h = hashlib.sha1()
-    for f in (__file__, "data/grande/osm/suelo.json", "data/osm/agua.json"): h.update(open(f, "rb").read())
+    for f in (__file__, z[0], "data/osm/agua.json"): h.update(open(f, "rb").read())
     c = f"salida/usos_{h.hexdigest()[:12]}.npy"
     if not os.path.exists(c):
-        M = _raster(); t = f"{c}.{os.getpid()}.npy"; np.save(t, np.stack([gaussian_filter((M == k).astype(np.float32), s) for s in (1.2, 5.) for k in range(10)])); os.replace(t, c)
+        M = _raster(*z); t = f"{c}.{os.getpid()}.npy"; np.save(t, np.stack([gaussian_filter((M == k).astype(np.float32), s/z[5]) for s in (12., 50.) for k in range(10)])); os.replace(t, c)
     return np.load(c, mmap_mode="r")
-CAPAS = _capas()
-def _capa(c, s): return CAPAS[c+(10 if s == 5. else 0)]
+CAPAS = [(z, c) for z in ZONAS if (c := _capas(z)) is not None]
 _r = np.random.default_rng(7); _R = gaussian_filter(_r.standard_normal((1024, 1024)), 3, mode="wrap"); _R /= _R.std()
 def ruido(p, k): return map_coordinates(_R, [p[..., 1]/k % 1023, p[..., 0]/k % 1023], order=1)
 def parcela(p):
@@ -56,9 +61,11 @@ def parcela(p):
     return np.select([h < 42, h < 60, h < 74, h < 86], [RASTROJO, LABRADO, PASTO, OLIVAR], MATORRAL)
 def pesos(U, p, dentro):
     """U: UTM; p: posicion en el juego; dentro: 1 en el casco (1:2), 0 fuera (1:20). -> peso de cada clase, sumando 1."""
-    rc = [(Y1-U[..., 1])/PASO-.5, (U[..., 0]-X0)/PASO-.5]; W = np.zeros(p.shape[:-1]+(n,), np.float32)
-    for c in range(10):
-        W[..., c] = map_coordinates(_capa(c, 1.2), rc, order=1, cval=0)*dentro+map_coordinates(_capa(c, 5.), rc, order=1, cval=0)*(1-dentro)
+    W = np.zeros(p.shape[:-1]+(n,), np.float32)
+    for (_, x0, x1, y0, y1, paso), C in CAPAS:
+        rc = [(y1-U[..., 1])/paso-.5, (U[..., 0]-x0)/paso-.5]
+        if not ((U[..., 0] > x0) & (U[..., 0] < x1) & (U[..., 1] > y0) & (U[..., 1] < y1)).any(): continue
+        for c in range(10): W[..., c] += map_coordinates(C[c], rc, order=1, cval=0)*dentro+map_coordinates(C[c+10], rc, order=1, cval=0)*(1-dentro)
     f = 1-np.clip(W.sum(-1), 0, 1); np.put_along_axis(W, (c := parcela(p))[..., None], np.take_along_axis(W, c[..., None], -1)+f[..., None], -1); return W
 def cuadros(W):
     """Suelo principal, segundo suelo y opacidad 0-15 del juego: en el limite entre dos, mitad y mitad por los dos lados."""

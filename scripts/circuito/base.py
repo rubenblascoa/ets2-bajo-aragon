@@ -18,19 +18,42 @@ _A = np.linalg.lstsq(np.c_[_p, np.ones(len(_p))], _u, rcond=None)[0]; assert np.
 a_utm = lambda p: (np.asarray(p, float)-T)@_A[:2]+_A[2]
 X0 = np.array([-7060., 410.])+T; NX, NY = 25*128, 28*128              # recuadro: la malla va en losetas de 128 m y el terreno en cuadros de 4
 suave = lambda t: (lambda c: c*c*(3-2*c))(np.clip(t, 0, 1))
-# La Estanca, al sur y pegada, como en la realidad
-LAGO, ROT_SUR, ACCESO = 18080567, 55801983, 1
-TIERRA = {386347300, 386349404, 386347090, 449457190, 449457191, 386347089, ACCESO}      # caminos sin asfaltar que rodean el embalse
-LAGO_VIAS = TIERRA | {55801987, ROT_SUR, 232367069, 232367075, 386349403, 232367064, 232367065, 232367066, 232367067, 232367068, 1060445417, 1069383810, 1329438738}
-RECORTA = {232367069: lambda q: q[..., 1]-T[1] > 985, 386349404: lambda q: ~((q[..., 0]-T[0] < -5745) & (q[..., 1]-T[1] < 1275))}      # los dos cabos que salian a la N-232 real, que aqui no pasa
+# La Estanca: su forma real, reducida, entre MotorLand y la N-211, que es donde esta (decision 041). Edificios a tamano real
+LE = J["estanca"]; _de, _a, KL = np.array(LE["de"]), np.array(LE["a"]), LE["k"]
+a_lago = lambda p: (np.asarray(p, float)-_de)*KL+_a                   # metros reales del circuito (sin T) -> su sitio en el lago reducido
+LAGO, VUELTA, ACCESO, CARRETERA = 18080567, 2, 1, 232367069
+TIERRA = {VUELTA}; LAGO_VIAS = {VUELTA, ACCESO}                      # el camino de vuelta es de tierra; el acceso, asfaltado
+CASAS = {1060445418: 1., 232367078: .55, 232367077: .55, 1069383808: .55, 1069383809: .55, 1418878850: .55, 1418878852: .55, 1418878854: .55, 1418878857: .55, 893135010: 1., 893145678: 1., 746604813: 1., 1388838664: 1.}      # menos de 1: el camping, que se aprieta sobre su centro
+CAMPING = np.array([-4620., 1872.])
 E = json.load(open("data/osm/circuito.json", encoding="utf-8"))["elements"]
+def _reduce():
+    """Cambia en E lo del embalse real por su version reducida, en latitud y longitud, para que el resto del programa no note la diferencia."""
+    from matplotlib.path import Path; from skimage.measure import find_contours
+    r = lambda x: np.array([ll(q) for q in x["geometry"]])-T; de = {x["id"]: x for x in E if x.get("geometry")}; lejos = lambda c: np.hypot(*(c-_a)) > 330
+    lat = lambda P: [dict(lat=round(float(y/KN+LAT), 9), lon=round(float(x/KE+LON), 9)) for x, y in P]; nuevo = lambda i, tags, P: dict(type="way", id=i, tags=tags, geometry=lat(P))
+    O = a_lago(r(de[LAGO])); n = 2.; x0 = O.min(0)-80; s = ((O.max(0)+80-x0)/n).astype(int); g = np.dstack(np.meshgrid(np.arange(s[0])*n, np.arange(s[1])*n))+x0
+    m = Path(O).contains_points(g.reshape(-1, 2)).reshape(g.shape[:2]); d = (nd.distance_transform_edt(~m)-nd.distance_transform_edt(m))*n
+    an = max(find_contours(nd.gaussian_filter(nd.distance_transform_edt(~nd.binary_closing(np.pad(m, 20), iterations=9)[20:-20, 20:-20])*n, 7), 17.), key=len)[:, ::-1]*n+x0      # la vuelta: paralela a la orilla, sin sus entrantes mas cerrados
+    an = nd.gaussian_filter1d(remuestra(an[:-1], 3., True), 4, 0, mode="wrap")
+    c = a_lago(r(de[CARRETERA])); c = c if c[0, 1] < c[-1, 1] else c[::-1]; c = c[c[:, 1] < a_lago((0, 985))[1]]; k = int(np.hypot(*(an-c[-1]).T).argmin()); an = np.roll(an, -k, 0)[::5]; an = np.vstack([an, an[:1]])      # el acceso es el final sur de la carretera real, que va a la nacional
+    L = [nuevo(LAGO, de[LAGO]["tags"], O), nuevo(VUELTA, dict(highway="unclassified", surface="unpaved", name="CHE-0904"), an), nuevo(ACCESO, dict(highway="tertiary", surface="asphalt"), np.vstack([c[:-1], an[:1]]))]
+    L += [nuevo(x["id"], x["tags"], a_lago(r(x))) for x in E if x.get("geometry") and x["tags"].get("waterway") == "dam"]
+    via = cKDTree(np.vstack([remuestra(an, 2.), remuestra(c, 2.)])); puestas = []; dd = lambda p: nd.map_coordinates(d, ((p-x0)/n).T[::-1], order=1, mode="nearest")
+    for i, f in CASAS.items():
+        P = r(de[i]); m_ = P.mean(0); q = a_lago(m_) if f == 1 else a_lago(CAMPING)+(m_-CAMPING)*f; P = P-m_+q; h = q-_a; h /= np.hypot(*h)
+        for _ in range(60):                                          # hacia fuera hasta librar el agua, el camino y las demas
+            if dd(P).min() > 3 and via.query(remuestra(np.vstack([P, P.mean(0)]), 1.5))[0].min() > 7 and all(np.hypot(*(P[:, None]-o[None]).transpose(2, 0, 1)).min() > 3 for o in puestas): break
+            P = P+h*2
+        puestas.append(P); L.append(nuevo(i, de[i]["tags"], P))
+    return [x for x in E if (not x.get("geometry") or (lambda c: c[1] > 2330 and lejos(c))(r(x).mean(0))) and x["id"] not in (55801987, ) and not (x["type"] == "node" and (ll(x)-T)[1] < 2330)]+L
+def remuestra(P, paso, cerrado=False):
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; n = max(2, round(d[-1]/paso)); s = np.linspace(0, d[-1], n+1); s = s[:-1] if cerrado else s; return np.c_[np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])]
+E = _reduce()
 W = [(x["id"], x["tags"], np.array([ll(q) for q in x["geometry"]])) for x in E if x.get("geometry") and len(x["geometry"]) > 1]
 NODOS = [(x["tags"], ll(x)) for x in E if x["type"] == "node"]
 def dentro(p, m=0.):
-    """En el recuadro del circuito (al este y al norte estan el karting y nuestras carreteras) o, mas abajo, en el de La Estanca."""
-    x, y = np.asarray(p)-T; return bool(-7060+m < x < -4628-m and 2330+m < y < 3994-m or -7060+m < x < -3900-m and 410+m < y <= 2330+m)
-def remuestra(P, paso, cerrado=False):
-    d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; n = max(2, round(d[-1]/paso)); s = np.linspace(0, d[-1], n+1); s = s[:-1] if cerrado else s; return np.c_[np.interp(s, d, P[:, 0]), np.interp(s, d, P[:, 1])]
+    """En el recuadro del circuito (al este y al norte estan el karting y nuestras carreteras) o en el hueco de La Estanca."""
+    q = np.asarray(p)-T; return bool(-7060+m < q[0] < -4628-m and 2330+m < q[1] < 3994-m or np.hypot(*(q-_a)) < 400)
 def alisa(q, k, cerrado):
     r = nd.gaussian_filter1d(q, k, 0, mode="wrap" if cerrado else "nearest")
     if not cerrado: r[0], r[-1] = q[0], q[-1]
@@ -50,8 +73,8 @@ if AREA < 0: PISTA = PISTA[::-1].copy()                               # area pos
 VIALES = [(i, alisa(remuestra(P, PASO), 1.5, False), 4. if t["highway"] in ("tertiary",) else 3.2, t) for i, t, P in W if t.get("highway") in ("service", "tertiary", "unclassified") and t.get("service") != "parking_aisle" and len(P) > 1 and np.hypot(*np.diff(P, axis=0).T).sum() > 6]
 CORTE = -5800.+T[0]                                                   # al este de aqui, en la rotonda norte, sigue nuestra TE-V-1336: la carretera real se corta y se empalma (scripts/red/red.py)
 ESTE = lambda q: (q[..., 0] > CORTE) & (q[..., 1]-T[1] > 3400)         # parque tecnologico y segunda rotonda: su sitio lo ocupa la TE-V-1336 a la escala del juego
-VIALES = [(i, q[~ESTE(q) & (RECORTA[i](q) if i in RECORTA else True)], w, t) for i, q, w, t in VIALES if i in LAGO_VIAS or all(dentro(x, 30) and x[1]-T[1] > 2360 for x in (q[0], q[-1])) and (~ESTE(q)).sum() > 3]
-ORILLA = next((P for i, _, P in W if i == LAGO), None); AGUA = float(J["agua"])+SUBE; PRESA = next((P for _, t, P in W if t.get("waterway") == "dam"), None)
+VIALES = [(i, q[~ESTE(q) & True], w, t) for i, q, w, t in VIALES if i in LAGO_VIAS or all(dentro(x, 30) and x[1]-T[1] > 2360 for x in (q[0], q[-1])) and (~ESTE(q)).sum() > 3]
+ORILLA = next((P for i, _, P in W if i == LAGO), None); AGUA = float(LE["agua"]); PRESA = next((P for _, t, P in W if t.get("waterway") == "dam"), None)
 POL = lambda f: [P for _, t, P in W if f(t) and np.allclose(P[0], P[-1]) and len(P) > 3 and dentro(P.mean(0), 10)]
 GRAVA = POL(lambda t: t.get("natural") == "sand"); CESPED = POL(lambda t: t.get("landuse") == "grass"); APARCA = POL(lambda t: t.get("amenity") == "parking" or t.get("area:highway")); PLAZAS = POL(lambda t: t.get("amenity") == "parking_space")
 GRADAS = [P for P in POL(lambda t: t.get("leisure") == "bleachers") if P[:, 0].max() < -5250+T[0]]
@@ -60,9 +83,14 @@ VALLAS = [P for _, t, P in W if t.get("barrier") == "fence" and all(dentro(q, 10
 # --- alturas: modelo del terreno de 5 m, con cada pista y cada vial a su cota alisada
 def _mdt():
     import tifffile; Z = nd.gaussian_filter(tifffile.imread("data/grande/ign/mdt05_oeste.tif").astype(np.float32), 1.1); return Z
-def crudo(p, _m=[]):
+def _real(p, _m=[]):
     if not _m: _m.append(_mdt())
-    p = np.asarray(p, float); u = a_utm(p.reshape(-1, 2)); return (nd.map_coordinates(_m[0], [(4552500-u[:, 1])/5-.5, (u[:, 0]-733700)/5-.5], order=1, mode="nearest")+SUBE).reshape(p.shape[:-1])
+    u = a_utm(p); return nd.map_coordinates(_m[0], [(4552500-u[:, 1])/5-.5, (u[:, 0]-733700)/5-.5], order=1, mode="nearest")+SUBE
+def crudo(p):
+    """Terreno real; alrededor de La Estanca, el de sus orillas de verdad, reducido, que pasado su camino se funde en 80 m con el del sitio."""
+    p = np.asarray(p, float); f = p.reshape(-1, 2); h = _real(f); k = np.flatnonzero(np.hypot(*(f-T-_a).T) < 400)
+    if len(k): l = lago(f[k]); w = 1-suave((l-42)/80); r = AGUA+np.clip((_real((f[k]-T-_a)/KL+_de+T)-float(J["agua"])-SUBE)*LE["kv"], .4, 14); h[k] = h[k]*(1-w)+r*w
+    return h.reshape(p.shape[:-1])
 def sin_cuesta(p, h, m=.075):
     """Rellena las trincheras de los viales (la del tunel bajo la pista): ninguna cuesta pasa de m. p: puntos seguidos cada 2,5 m."""
     ij = cKDTree(p).query_pairs(4., output_type="ndarray"); ij = np.vstack([ij, ij[:, ::-1]]); d = np.hypot(*(p[ij[:, 0]]-p[ij[:, 1]]).T); h = h.copy()
@@ -101,10 +129,10 @@ def huella():
         if len(q) > 1: D.line(pt(q), fill=1, width=7)
     for P in GRADAS+APARCA+[P for *_, P in EDIF]+GRAVA:
         if len(P) > 2: D.polygon(pt(P), fill=1)
-    M = nd.binary_closing(np.pad(np.array(im), 30), iterations=12)[30:-30, 30:-30]; M = nd.binary_fill_holes(M); l, n = nd.label(M); M = l == l[tuple(((PISTA[0]-X0)/4).astype(int)[::-1])]
+    M = nd.binary_closing(np.pad(np.array(im), 30), iterations=12)[30:-30, 30:-30]; M = nd.binary_fill_holes(M); l, n = nd.label(M); M = np.isin(l, [l[tuple(((q-X0)/4).astype(int)[::-1])] for q in (PISTA[0], ORILLA[0])])
     return M
 def distancia():
     """Metros hasta la huella del circuito; lo que esta pegado a nuestras carreteras de fuera es de ellas."""
-    M = huella(); G = np.dstack(np.meshgrid(np.arange(M.shape[1])*4.+X0[0], np.arange(M.shape[0])*4.+X0[1])); f = np.vstack([de_juego(np.array(e["eje"])) for e in json.load(open("data/red.json", encoding="utf-8"))["enlaces"] if "s_motorland" not in (e["de"], e["a"])]); d = cKDTree(f).query(G.reshape(-1, 2))[0].reshape(M.shape)
+    M = huella(); G = np.dstack(np.meshgrid(np.arange(M.shape[1])*4.+X0[0], np.arange(M.shape[0])*4.+X0[1])); f = np.vstack([de_juego(np.array(e["eje"])) for e in json.load(open("data/red.json", encoding="utf-8"))["enlaces"] if not {"s_motorland", "s_estanca"} & {e["de"], e["a"]}]); d = cKDTree(f).query(G.reshape(-1, 2))[0].reshape(M.shape)
     return (nd.distance_transform_edt(~(M & (d > 50)))*4).astype(np.float32)
 RECINTO = 24.                                                         # metros alrededor de la huella que aun son del circuito

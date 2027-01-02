@@ -1,0 +1,8 @@
+SiiNunit
+{
+# da de alta el almacen de Cantavieja: sin esto no salen cargas en la ciudad
+company_def : .ba11_cantav {
+	city: ba11_cantav
+	prefab: ibe250
+}
+}

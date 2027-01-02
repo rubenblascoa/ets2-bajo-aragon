@@ -33,8 +33,13 @@ def _ajuste():
     assert np.abs(M@c-U).max() < 1; return c
 def _pol(la, lo): a, b = la-41.05, lo+.13; return np.stack([a**i*b**j for i in range(4) for j in range(4-i)], -1)
 CU = _ajuste()
+SIL = json.load(open("data/silencio.json", encoding="utf-8")); MONTE = (.07, .07); PENDS = {"A-1702": .09, "A-2403": .09}      # Ruta del Silencio: lo que se suma alli a GENERAL y a FFUERA, y sus rampas
+def al_sur(p, z0, z1):
+    """1 en la zona de la Ruta del Silencio, 0 en el resto; entra poco a poco entre z0 y z1, y antes de la A-1409."""
+    return suave((p[..., 1]-z0)/(z1-z0))*suave((-49900-p[..., 0])/300)
 def a_real(p):
     """Posicion en el juego -> UTM y metros reales por metro de juego."""
+    p = p-np.array(SIL["mueve"])*al_sur(p, *SIL["z"])[..., None]      # la ruta va corrida hacia el sur (decision 041), y su terreno con ella
     d = p-ALC; n = np.hypot(d[..., 0], d[..., 1])+1e-9
     c1 = r1(d); r = encoge(n, c1); q = ALC+d*(r/n)[..., None]
     a, b = J["a"], J["b"]; X, Z = q[..., 0]-J["tx"], q[..., 1]-J["tz"]; D = a*a+b*b
@@ -54,17 +59,26 @@ def campo(p, ciudad=True):
     U, n = a_real(p); rc = [(4570000-U[..., 1])/25-.5, (U[..., 0]-700000)/25-.5]
     h = map_coordinates(TG, rc, order=1, mode="nearest"); g = map_coordinates(TL, rc, order=1, mode="nearest")
     y = Y0+((g-GENLACE)*GENERAL+(h-g)*FFUERA)*suave((np.hypot(*(p-LLANO).T).T-190)/500)        # junto al enlace, llano y a la altura de SCS
+    w = al_sur(p, 49450., 50000.); y = y+((g-GGARGALLO)*MONTE[0]+(h-g)*MONTE[1])*w
     if not ciudad: return y
     y = y+CI.en_borde(p, SALTO)*(1-suave((n-C1)/(RF-C1)))       # en el borde de la ciudad, su altura real; la diferencia se reparte hacia fuera
     hr, w = CM.real(p); y = np.where(w > 0, y*(1-w)+(hr-CI.BAJA)*w, y)      # alrededor del circuito, sus alturas reales
     return np.where(n < C1, CI.alt(p)-CI.BAJA, y)
 _u, _n = a_real(ENLACE[None]); GENLACE = float(map_coordinates(TL, [(4570000-_u[:, 1])/25, (_u[:, 0]-700000)/25], order=1)[0])
+_u, _n = a_real((np.array(SIL["gargallo_ejulve"][0])+SIL["mueve"])[None]); GGARGALLO = float(map_coordinates(TL, [(4570000-_u[:, 1])/25, (_u[:, 0]-700000)/25], order=1)[0])
 SALTO = CI.alt(CI.BORDE)-CI.BAJA-campo(CI.BORDE, False)
 
 # --- rasantes ---------------------------------------------------------------------------------------------------
-def rasante(eje, ya, yb, fijo):
+def rasante(eje, ya, yb, fijo, PEND=PEND):
     """Perfil suave con extremos a nivel (los cruces son llanos) y pendiente bajo PEND. fijo: [(indice, altura)]."""
     n = len(eje); g = campo(eje); s = np.r_[0, np.cumsum(np.hypot(*np.diff(eje, axis=0).T))]; H = s[-1]/(n-1)
+    if PEND > .07:                                                 # montaña: el perfil mas parecido al real que no pasa de la pendiente, y luego alisado
+        from scipy.optimize import lsq_linear
+        m = max(8, n//4); sm = np.linspace(0, s[-1], m); gm = np.interp(sm, s, gaussian_filter(g, 6.)); w = np.ones(m); paso = sm[1]
+        for k, y in ((0, ya), (-1, yb)):
+            if y is not None: gm[k] = y; w[k] = 1e4
+        A = np.c_[np.ones(m), np.tril(np.full((m, m-1), paso), -1)]; q = np.full(m-1, PEND*.95); q[:2] = q[-2:] = 1e-6; v = lsq_linear(A*w[:, None], gm*w, (np.r_[-1e4, -q], np.r_[1e4, q])).x      # los dos extremos, a nivel: ahi empiezan los cruces
+        g = gaussian_filter(np.pad(np.interp(s, sm, A@v), 12, mode="edge"), 3.)[12:-12]; g += np.interp(s, [0, 40, s[-1]-40, s[-1]], [0 if ya is None else ya-g[0], 0, 0, 0 if yb is None else yb-g[-1]]); return g, np.abs(np.diff(g)).max()/H
     D = sp.diags([1., -2., 1.], [0, 1, 2], shape=(n-2, n)).tocsr(); P = np.full(n, 1.); t = g.copy()
     for k in range(4):
         if ya is not None: t[k] = ya; P[k] = 1e7
@@ -85,7 +99,7 @@ def resolver(R):
         for e in E:
             a, b = h.get(e["de"], Y0 if e["de"] == "zaragoza" else None), h.get(e["a"])
             if a is None or b is None: continue
-            x = abs(b-a)-.036*max(e["largo"]-24, 1)
+            x = abs(b-a)-PENDS.get(e["via"], PEND)*.6*max(e["largo"]-24, 1)
             if x > .01:
                 peor = max(peor, x); q = (e["de"] in h and e["de"] not in FIJA)+(e["a"] in h and e["a"] not in FIJA); v = math.copysign(x/max(q, 1), b-a)      # las salidas de la ciudad no se mueven
                 if e["de"] in h and e["de"] not in FIJA: h[e["de"]] += v
@@ -94,7 +108,7 @@ def resolver(R):
     Y = []
     for i, e in enumerate(E):
         f = []
-        y, m = rasante(X[i], Y0 if e["de"] == "zaragoza" else h.get(e["de"]), h.get(e["a"]), f); Y.append(y); e["pendiente"] = round(float(m), 4)
+        y, m = rasante(X[i], Y0 if e["de"] == "zaragoza" else h.get(e["de"]), h.get(e["a"]), f, PENDS.get(e["via"], PEND)); Y.append(y); e["pendiente"] = round(float(m), 4)
     G = RI.rio(R); puentes = []                                    # rio: el agua baja siempre hacia el este y pasa 5 m por debajo de cada puente
     w = CI.niveles(G); d = np.hypot(*(G-ALC).T)                    # el agua: los escalones reales dentro de la ciudad, y sus dos extremos hacia fuera
     for i, x in enumerate(X):
@@ -114,7 +128,8 @@ def mezcla(p, inc, d0, tr=None):
     U, n = a_real(p); W = US.pesos(U, p, 0*n); r = US.ruido(p, 3.1)
     c = np.clip((.965-inc)/.06, 0, 1)*.9; g = np.clip(1.1-(d0-MEDIA)/5+.35*r, 0, 1)*.75; u = 0*c
     if PLANTAS is not None: u = (1-c)*suave(1.45-PLANTAS.query(p.reshape(-1, 2))[0].reshape(d0.shape)/22+.15*r)
-    k = (1-c)*(1-g)*(1-u); W = W*k[..., None]; W[..., US.TIERRA] += c*(1-u); fr = suave((25-d0)/7+.2*r)                                       # delante de las fachadas, asfalto; detras, grava
+    sil = al_sur(p, *SIL["z"]); c = c*(1-sil)+np.clip((.90-inc)/.07+.25*r, 0, 1)*.9*sil; k = (1-c)*(1-g)*(1-u);      # en la sierra, roca solo en lo muy empinado
+    W[..., US.TIERRA] += c*(1-u)*(1-sil); W[..., US.ROCA] += c*(1-u)*sil; fr = suave((25-d0)/7+.2*r)                                       # delante de las fachadas, asfalto; detras, grava
     W[..., US.URBANO] += g*(1-c)*(1-u)+u*(1-fr); W[..., US.ASFALTO] += u*fr
     dr = RIO["t"].query(p.reshape(-1, 2))[0].reshape(d0.shape); o = suave((20-dr)/5)*(d0 > 9); W *= (1-o)[..., None]; W[..., US.RIBERA] += o     # orillas con cañas
     lejos = suave((d0-15)/4)*(1-c); h = (np.floor(p[..., 0]/17).astype(np.int64)*73856093 ^ np.floor(p[..., 1]/13).astype(np.int64)*19349663) % 100      # detras de las casas: patios, huertos y solares
@@ -124,7 +139,8 @@ def mezcla(p, inc, d0, tr=None):
 VES = json.load(open("data/tramo_vestido.json", encoding="utf-8")); ACERA = {tuple(t) for t in VES["acera"]}
 def _puntos(q): a, b, c, d = np.array(q); return np.array([a+(b-a)*u+(d-a)*v for u in np.linspace(0, 1, 7) for v in np.linspace(0, 1, 7)])
 LEJOS = np.array([[1e7, 1e7]]); CASTILLO = LEJOS[0]                 # el castillo va dentro de la ciudad
-PL = [_puntos(b["planta"] if b["s"] >= 0 else np.mean(b["planta"], 0)+(np.array(b["planta"])-np.mean(b["planta"], 0))*1.15) for b in VES["edificios"]]; PLANTAS = cKDTree(np.vstack([LEJOS, *[q for q, b in zip(PL, VES["edificios"]) if b["s"] >= 0]]))
+PL = [_puntos(b["planta"] if b["s"] >= 0 else np.mean(b["planta"], 0)+(np.array(b["planta"])-np.mean(b["planta"], 0))*1.15) for b in VES["edificios"]]; CASAS = [_puntos(c) if len(c) == 4 else np.vstack([c, np.mean(c, 0)[None], (np.array(c)+np.mean(c, 0))/2]) for c in json.load(open("data/silencio_casas.json"))] if os.path.exists("data/silencio_casas.json") else []      # pueblos de la Ruta (scripts/silencio)
+PLANTAS = cKDTree(np.vstack([LEJOS, *CASAS, *[q for q, b in zip(PL, VES["edificios"]) if b["s"] >= 0]]))
 CERRO = 9.                                                         # el cerro del castillo, 9 m mas alto que a escala 1:2, para que se vea por encima de los tejados (decision 022)
 RIO = None; CAUCE, PUENTE = 8., 30.                                # medio ancho del agua y media luz de los puentes
 class Suelo:

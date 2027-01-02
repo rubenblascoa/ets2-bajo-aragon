@@ -24,4 +24,29 @@ city_data : city.ba11_alcaniz
 	map_y_offsets[]: 0
 	map_y_offsets[]: 0
 }
+
+city_data : city.ba11_cantav
+{
+	city_name: "Cantavieja"
+	country: spain
+	population: 685
+
+	# obligatorio: sin estas 8 posiciones por eje el juego se cierra al dibujar el rotulo en el GPS
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_x_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+	map_y_offsets[]: 0
+}
 }

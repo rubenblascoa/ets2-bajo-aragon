@@ -6,7 +6,7 @@
 
 <h3>The Bajo Aragón district of Spain, to drive in Euro Truck Simulator 2</h3>
 
-<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.6-C4562E?style=for-the-badge" alt="mod-v0.3.6"> <img src="https://img.shields.io/badge/in%20development-B5261E?style=for-the-badge" alt="in development"> <img src="https://img.shields.io/badge/license-GPL%20v2-6F7A45?style=for-the-badge" alt="license-GPL v2">
+<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.5.1-C4562E?style=for-the-badge" alt="mod-v0.5.1"> <img src="https://img.shields.io/badge/in%20development-B5261E?style=for-the-badge" alt="in development"> <img src="https://img.shields.io/badge/license-GPL%20v2-6F7A45?style=for-the-badge" alt="license-GPL v2">
 
 [The district](#comarca) · [Roads](#carreteras) · [Alcañiz](#alcaniz) · [Ruta del Silencio](#silencio) · [Villages](#pueblos) · [How it is made](#dentro) · [Roadmap](#camino) · [Install](#instalar)
 
@@ -20,7 +20,11 @@ The base game drives straight past this part of Teruel. This mod adds it **in it
 
 <img src="docs/readme/mapa-en.png" alt="Map of the district, built and planned" width="100%">
 
-Roads use the game scale (1:19.9). Alcañiz is the exception: it is **full size**, street by street.
+Roads use the game scale (1:19.9). Alcañiz and MotorLand are the exception: they are **full size**.
+
+<img src="docs/readme/mapa-juego.jpg" alt="In-game map with each area in its own colour" width="100%">
+
+On the in-game map, the roads of each area have their own colour and name, so you always know where you are.
 
 <br>
 
@@ -41,7 +45,7 @@ Roads use the game scale (1:19.9). Alcañiz is the exception: it is **full size*
 </tr>
 </table>
 
-About **22 km of in-game road** are built today, with speed limits and two fixed speed cameras at their real kilometre points. The rest of the network is laid out and opens in stages.
+About **27 km of in-game road** are built today outside Alcañiz, with speed limits and two fixed speed cameras at their real kilometre points. The rest of the network is laid out and opens in stages.
 
 <br>
 
@@ -108,7 +112,7 @@ There are also petrol stations, workshops, a garage and companies with cargo. Di
 
 ### MotorLand Aragón and La Estanca
 
-Both at real size and side by side, as far apart as they really are. At MotorLand you can drive the 5.3 km track and its variants, and the paddock takes and sends cargo. At La Estanca you can drive all the way round the lake.
+Side by side, as they really are. MotorLand is at real size: you can drive the 5.3 km track and its variants, and the paddock takes and sends cargo. La Estanca is reduced to 1:5, keeping its shape, to make room for the Ruta del Silencio; you can drive all the way round it.
 
 <table>
 <tr>
@@ -126,7 +130,20 @@ Both at real size and side by side, as far apart as they really are. At MotorLan
 
 <h2 id="silencio"><img src="docs/readme/r-silencio-en.png" alt="Ruta del Silencio" width="520"></h2>
 
-**Up next.** The A-1702 from Gargallo to Cantavieja: 65 real km of bends through the Maestrazgo, past Órganos de Montoro and Villarluengo. It is not built yet; this is its real elevation profile.
+**Under construction.** The A-1702 from Gargallo to Cantavieja: 65 real km of bends through the Maestrazgo. You can already drive all of it in the game, with its four villages and Órganos de Montoro. Still to come: viewpoints, more pine forest and rock walls by the roadside.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/organos.jpg" alt="Órganos de Montoro"><br><b>Órganos de Montoro</b><br>Our own model: vertical rock walls right beside the road.</td>
+<td width="50%" valign="top"><img src="docs/readme/silencio.jpg" alt="The A-1702"><br><b>The A-1702</b><br>Bends and gradients of up to 9 %, between rocky slopes.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/ejulve.jpg" alt="Ejulve"><br><b>Ejulve</b><br>The main street, with the real house plans from the land registry.</td>
+<td width="50%" valign="top"><img src="docs/readme/villarluengo.jpg" alt="Villarluengo"><br><b>Villarluengo</b><br>Halfway along, just after the Órganos.</td>
+</tr>
+</table>
+
+This is its real elevation profile:
 
 <img src="docs/readme/ruta-en.png" alt="A-1702 elevation profile" width="100%">
 
@@ -134,7 +151,7 @@ Both at real size and side by side, as far apart as they really are. At MotorLan
 
 <h2 id="pueblos"><img src="docs/readme/r-pueblos-en.png" alt="Villages and surroundings" width="520"></h2>
 
-Planned, not built yet. Every village on the road will get its main street and whatever makes it recognisable.
+Gargallo, Ejulve, Villarluengo and Cantavieja already have their main street: the stretch with the most houses, at real size. The rest are planned. Every village on the road will get its main street and whatever makes it recognisable.
 
 | Area | What is included |
 |---|---|
@@ -142,7 +159,6 @@ Planned, not built yet. Every village on the road will get its main street and w
 | **North** | Híjar, Albalate del Arzobispo, Andorra, Caspe |
 | **West** | Calanda, Alcorisa, Mas de las Matas, Castellote |
 | **East and south** | Valdealgorfa, Castelserás, Monroyo, Morella |
-| **Maestrazgo** | Ejulve, Villarluengo, Cantavieja |
 
 <br>
 
@@ -150,7 +166,7 @@ Planned, not built yet. Every village on the road will get its main street and w
 
 <img src="docs/readme/proceso-en.png" alt="From open data to the mod" width="100%">
 
-No placing thousands of houses by hand: a custom generator turns public data into a game map. Before packaging, a validator checks more than **21,000 items**; if anything fails, nothing is installed.
+No placing thousands of houses by hand: a custom generator turns public data into a game map. Before packaging, a validator checks more than **32,000 items**; if anything fails, nothing is installed.
 
 **Real and replica.** Plaza de la Constitución and the bullring: the aerial photo on the left, the design simulation on the right.
 
@@ -181,8 +197,8 @@ No placing thousands of houses by hand: a custom generator turns public data int
 |---|---|---|
 | v0.1 | Roads around Alcañiz and link to Zaragoza | done, full test pending |
 | v0.2 | Sample stretch at final quality | done, full test pending |
-| **v0.3 – v0.5** | **Alcañiz, services and surroundings** | **in progress** |
-| v0.6 | Ruta del Silencio | next |
+| v0.3 – v0.5 | Alcañiz, services, MotorLand and La Estanca | done, full test pending |
+| **v0.6** | **Ruta del Silencio** | **in progress** |
 | v0.7 | Villages | pending |
 | v0.8 – v1.0 | Map, traffic and polish | pending |
 
@@ -211,7 +227,7 @@ The town is prepared first with `scripts/replica/cadena.sh`. [Large data files](
 
 **Code:** [GPL v2](LICENSE), because it uses [TruckLib](https://github.com/sk-zk/TruckLib).<br>
 **Data:** © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL); terrain and aerial photo, CC BY 4.0 [scne.es](https://www.scne.es); buildings, Dirección General del Catastro. Full list in [CREDITOS.md](CREDITOS.md).<br>
-**Pictures:** game screenshots with the mod, versions 0.2 to 0.3.5; only the panels and the pointer were removed.
+**Pictures:** game screenshots with the mod, versions 0.2 to 0.5.1; only the panels and the pointer were removed.
 
 Euro Truck Simulator 2 belongs to SCS Software. This project is not affiliated with them and includes no game files. Shop names belong to their owners.
 

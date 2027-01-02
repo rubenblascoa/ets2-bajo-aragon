@@ -190,6 +190,7 @@ Lo que no es como en la realidad, y por qué:
 «Tienes que recrearlo perfectamente […] el circuito tiene que tener su nombre real». Sustituye a la condición de la 011 (nombre ficticio). Trazado, desniveles, boxes, torre, gradas, paddock, karting y accesos, como los reales. Los rótulos se dibujan desde cero, como los de los comercios (032): el nombre va en letra propia y no se meten en el mod archivos de logos ni fotos ajenas.
 
 ## 038 - La Estanca, a tamaño real y pegada a MotorLand (2027-01-02, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
+**Sustituida por la 041 en el tamaño:** La Estanca ya no va a 1:1.
 Cabe a 1:1 justo al sur del circuito, con la misma posición entre los dos que en la realidad: SCS no tiene nada ahí y nuestras carreteras pasan a más de 50 m. Usa el mismo recinto y los mismos programas que el circuito (`scripts/circuito`). Lámina a 342 m (MDT05) y 136,7 ha según el contorno de OpenStreetMap. Lleva la presa, el camping, La Perca, los dos observatorios de aves, la CHE-0904 y el camino que rodea todo el embalse.
 
 Lo que no es como en la realidad, y por qué:
@@ -203,3 +204,20 @@ Los pasos de peatones elevados del paseo Andrade se quedan a ras de calle. No ha
 
 ## 040 - Calles de Alcañiz a las que no se puede llegar (2027-01-02, decidida por Claude según la 015; pendiente del visto bueno de Rubén)
 Hay 10 trozos de red sueltos. Siete quedan junto al borde de la ciudad: son caminos cuyo enlace cae fuera, y el camino de la Estanca, que solo enlaza por una pista de servicio. Los otros tres (90 m) son de la calle de los Toros y del pasaje Belmonte: en la realidad se entra por **pasadizos bajo los edificios** y aquí las casas son macizas. Están dibujados, pero sin acceso. Abrir los pasadizos queda como mejora posible.
+
+## 041 - La Estanca reducida y la Ruta del Silencio en su sitio (2027-01-02, Rubén: «La estanca la puedes escalar para q todo entre bien en su sitio»)
+A tamaño real, La Estanca tapaba el sitio de la N-211 y de la A-1702. Ahora el embalse va a **1:5**, con su forma, entre MotorLand y la N-211, y tiene otra entrada desde la N-211, como en la realidad. Las casas del camping y la presa siguen a tamaño real; el agua y los caminos, no.
+Del resto, decidido por Claude según la 015 y pendiente del visto bueno de Rubén:
+- **Trazado:** la A-1702 entera, de Gargallo a Cantavieja, a 1:19,9 (2,25 km de juego). Va corrida 57 m al este y 324 m al sur para no pisar MotorLand, que está a tamaño real. El encargo pedía 1:1, pero la escala de fuera de Alcañiz la fija la 007.
+- **Curvas:** radio mínimo de 30 m; las reales, reducidas a esa escala, no se podrían tomar con ningún vehículo.
+- **Cuestas:** hasta el 9 %. La forma del perfil se parece a la real, pero los desniveles cortos se suavizan.
+- **Pueblos:** las casas van a tamaño real, así que de cada travesía entra el trozo con más casas (130 a 170 m), no el pueblo entero.
+- **Órganos de Montoro:** modelo propio de unos 50 m de alto. Los reales pasan de 200 m, que a escala serían 10 y no se reconocerían.
+- **Majalinos:** la A-2403 sale de Ejulve y está cortada a los 190 m.
+
+## 042 - Cada zona, de un color en el mapa (2027-01-02, Rubén: «En el mapa pinta o algo cada zona» y «Así no, pinta las carreteras solo del color»)
+En el mapa y en el navegador, las carreteras de cada zona van de un color, con su nombre al lado: Alcañiz naranja, MotorLand rojo, La Estanca azul, la Ruta del Silencio verde y los pueblos rosa. Las carreteras de paso (N-232, N-211...) siguen en gris. Primero se probó con manchas de color y Rubén las descartó.
+- El juego no deja elegir el color de una carretera: encima va una cinta de color, un cuadrilátero por tramo recto. Las formas que no son convexas las rellena por dentro.
+- Los nombres se dibujan igual, letra a letra, para que crezcan con el zoom. El mapa del juego va girado unos 11° respecto a sus coordenadas y los nombres lo compensan.
+- Los colores se añaden al final de la lista de `def/map_data.sii`. Ese archivo se copia del juego al montar y no va a git. **Riesgo:** si otro mod trae el suyo (ProMods, por ejemplo), gana el de más prioridad y los colores pueden no salir.
+Lo hacen `scripts/red/zonas.py` y `Zona.Manchas`.

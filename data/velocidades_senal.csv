@@ -1,2 +1,6 @@
 via,de,a,desde,hasta,sentido,limite,fuente
 N-232,n232_n211,s_n232_este,0,0.26,ida,70,"señales R-301 vistas en vídeo aLLAy9NP_SM (70 en el km 131,18 y 90 en el 131,97), sitio aproximado"
+A-1702,gargallo,ejulve,0.12,0.68,ambos,50,"norma: travesía (RGC art. 50), señal sin ver"
+A-1702,ejulve,cantavieja,0,0.125,ambos,50,"norma: travesía (RGC art. 50), señal sin ver"
+A-1702,ejulve,cantavieja,0.345,0.455,ambos,50,"norma: travesía (RGC art. 50), señal sin ver"
+A-1702,ejulve,cantavieja,0.865,1,ambos,50,"norma: travesía (RGC art. 50), señal sin ver"

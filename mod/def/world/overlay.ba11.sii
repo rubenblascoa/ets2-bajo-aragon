@@ -26,8 +26,5 @@ overlay_def : .overlay
 	road_names[]: "ba11_21"
 	road_names[]: "ba11_22"
 	road_names[]: "ba11_23"
-	road_names[]: "ba11_24"
-	road_names[]: "ba11_25"
-	road_names[]: "ba11_26"
 }
 }

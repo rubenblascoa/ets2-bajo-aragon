@@ -27,7 +27,7 @@ sealed class Validador
     string carpeta = "";
     string EnDisco(string ruta) => Path.Combine(carpeta, ruta.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
     bool Propio(string ruta) => ruta.Contains("/ba11/") && File.Exists(EnDisco(ruta));
-    static readonly Regex DeCiudad = new(@"^(model_def model\.(alc|als|ml[esgtv])_|prefab_model prefab\.(alx|mlx)_|sign_model sign\.(ch|cm)_)\w+$");
+    static readonly Regex DeCiudad = new(@"^(model_def model\.(alc|als|ml[esgtv]|sil)_|prefab_model prefab\.(alx|mlx)_|sign_model sign\.(ch|cm|cs)_)\w+$");
 
     // 1. Nodos sueltos y referencias rotas
     public void Enlaces(Map mod, IReadOnlySet<ulong> nodosScs, IReadOnlySet<ulong> elementosScs)
@@ -135,6 +135,10 @@ sealed class Validador
                     if (o.Type != OverlayType.RoadName) Errores.Add($"rotulo del mapa de tipo no previsto: {o.Type} {Donde(o)}");
                     else if (!propias.TryGetValue("overlay_def .overlay", out var nombres) || !nombres.Contains($"\"{o.Look}\"")) Errores.Add($"rotulo del mapa sin declarar: {o.Look} {Donde(o)}");
                     break;
+                case MapArea a:
+                    if (a.Nodes.Count < 3) Errores.Add($"mancha del mapa con {a.Nodes.Count} puntos {Donde(a)}");
+                    if (a.Color >= Zona.ColoresScs && (!propias.ContainsKey("map_data .map.data") || a.Color >= Zona.ColoresScs + System.Text.RegularExpressions.Regex.Matches(propias["map_data .map.data"], @"map_area_color_name\[\]: ""ba11_").Count)) Errores.Add($"mancha del mapa con un color sin declarar: {a.Color} {Donde(a)}");
+                    break;
                 default: Avisos.Add($"tipo sin comprobacion de tokens: {i.GetType().Name} {Donde(i)}"); break;
             }
     }
@@ -157,7 +161,7 @@ sealed class Validador
             foreach (var (k, v) in u)
             {
                 if (!propias.TryAdd(k, v)) Errores.Add($"{nombre}: unidad repetida {k}");
-                if (!k.Contains("ba11") && k != "overlay_def .overlay" && !DeCiudad.IsMatch(k)) Errores.Add($"{nombre}: {k} no lleva el prefijo ba11");
+                if (!k.Contains("ba11") && k is not ("overlay_def .overlay" or "map_data .map.data") && !DeCiudad.IsMatch(k)) Errores.Add($"{nombre}: {k} no lleva el prefijo ba11");
                 foreach (Match r in Regex.Matches(v, "\"(/[^\"|]*/ba11/[^\"|]+)\"")) if (vistos.Add(r.Groups[1].Value) && !File.Exists(EnDisco(r.Groups[1].Value))) Errores.Add($"{nombre}: {k} usa {r.Groups[1].Value}, que no esta en el mod");
                 if (k == "overlay_def .overlay")
                     foreach (Match r in Regex.Matches(v, "road_names\\[\\]:\\s*\"([^\"]+)\""))

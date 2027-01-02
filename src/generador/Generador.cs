@@ -40,7 +40,7 @@ static class Generador
         foreach (var r in enlace) { r.Node.FreeRotation = true; r.Node.Rotation = Giro(d); }
         foreach (var n in pf.Nodes) n.Rotation = Giro(d);
         autovia.Node.FreeRotation = true; autovia.Node.Rotation = fin.Rotation;
-        zona.Carreteras(pf); zona.Detalles(velocidades); zona.Arcenes(); zona.Nombres("data/rotulos.json"); if (!Zona.Sin("paisaje")) zona.Paisaje("salida/paisaje.json"); zona.Terreno(vertices); if (!Zona.Sin("vestido")) zona.Vestir("data/tramo_vestido.json"); zona.QuitarMuros(); zona.Catalogo();
+        zona.Carreteras(pf); zona.Detalles(velocidades); zona.Arcenes(); zona.Nombres("data/rotulos.json"); if (!Zona.Sin("manchas")) zona.Manchas("data/zonas_mapa.json"); if (!Zona.Sin("paisaje")) zona.Paisaje("salida/paisaje.json"); zona.Terreno(vertices); if (!Zona.Sin("vestido")) zona.Vestir("data/tramo_vestido.json"); zona.QuitarMuros(); zona.Catalogo();
 
         // ramal existente: sale en el mapa del jugador y con lineas pintadas
         var ficheros = Sectores.SelectMany(q => new[] { q + ".base", q + ".aux" }).ToDictionary(q => q, q => File.ReadAllBytes(Path.Combine(original, q)));
@@ -73,16 +73,18 @@ static class Generador
         Console.WriteLine($"otros modelos a menos de 500 m de la red: {otros.Count} {string.Join(" ", otros.Take(8).Select(t => $"{t.x.Name}@{t.d:F0}"))}");
         zona.LineasAutovia([.. ramal.OfType<Road>().Where(r => r.RoadType == "ibe6"), .. enlace]);
 
-        var ci = CityArea.Add(m, new(-48830.8f, 25, 48301.6f), "ba11_alcaniz", 2600, 2600); ci.ShowInUi = ci.TriggerVisit = true;
+        var ci = CityArea.Add(m, new(-48830.8f, 25, 48301.6f), "ba11_alcaniz", 2600, 2600); ci.ShowInUi = ci.TriggerVisit = true; var can = JsonDocument.Parse(File.ReadAllText("salida/relieve.json")).RootElement.GetProperty("piezas").EnumerateArray().First(q => q.GetProperty("nombre").GetString() == "cantavieja"); var cc = can.GetProperty("centro");
+        var ci2 = CityArea.Add(m, new(cc[0].GetSingle(), can.GetProperty("y").GetSingle(), cc[1].GetSingle()), "ba11_cantav", 300, 300); ci2.ShowInUi = ci2.TriggerVisit = true;
 
         foreach (var n in m.Nodes.Values) n.ForwardCountry = n.BackwardCountry = 42;
-        ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0;
+        ci.Node.ForwardCountry = ci.Node.BackwardCountry = 0; ci2.Node.ForwardCountry = ci2.Node.BackwardCountry = 0;
         foreach (var i in m.MapItems.Values.Where(i => i is not Terrain)) Comun.Caja(i, i switch { Road => 60, Prefab => 120, CityArea => 1500, Model mm when mm.Name == "1143" => 700, _ => 40 });
-        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m, carpetaJuego, zona); circuito?.Poner(m, carpetaJuego, zona);
+        zona.Replica(); if (Environment.GetEnvironmentVariable("BA11_CIUDAD") is { Length: > 0 } ciu) new CiudadReal(ciu).Poner(m, carpetaJuego, zona); circuito?.Poner(m, carpetaJuego, zona); if (Environment.GetEnvironmentVariable("BA11_SILENCIO") is { Length: > 0 } sil) Silencio.Poner(m, sil);
 
         var tmp = Directory.CreateTempSubdirectory("ba11e").FullName; m.Save(tmp, false); Insercion.RepartirNodos(Path.Combine(tmp, "t"), m);
         var fijos = Identificador.Tabla(m);
         if (Directory.Exists(mod)) Directory.Delete(mod, true);
+        if (!Zona.Sin("manchas")) Zona.Colores(juego.Con("/def/map_data.sii").Extract("/def/map_data.sii")[0], "data/zonas_mapa.json", mod);
         var dest = Directory.CreateDirectory(Path.Combine(mod, "map", "europe")).FullName;
         foreach (var s in m.Sectors.Keys.Select(k => $"sec{k.X:+0000;-0000}{k.Z:+0000;-0000}").Union(Sectores))
         {

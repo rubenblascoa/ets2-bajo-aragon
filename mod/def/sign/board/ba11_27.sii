@@ -5,7 +5,7 @@ sign_board_template : _nameless.ba11.1b00 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 9
+ items: 8
  items[0]: _nameless.ba11.1b01
  items[1]: _nameless.ba11.1b02
  items[2]: _nameless.ba11.1b03
@@ -14,7 +14,6 @@ sign_board_template : _nameless.ba11.1b00 {
  items[5]: _nameless.ba11.1b06
  items[6]: _nameless.ba11.1b07
  items[7]: _nameless.ba11.1b08
- items[8]: _nameless.ba11.1b09
  dynamic_attributes: 0
 }
 
@@ -110,7 +109,7 @@ sign_template_text : _nameless.ba11.1b05 {
 }
 
 sign_template_text : _nameless.ba11.1b06 {
- text: "Zaragoza"
+ text: "Calanda"
  font_face: "/font/sign/es_sr.font"
  font_size: &3ea3d70a
  text_halign: center
@@ -135,53 +134,38 @@ sign_template_image : _nameless.ba11.1b07 {
  image_idx: 0
  color: 0
  opacity: 1
- hflip: false
+ hflip: true
  vflip: false
  image_overridable: false
  id: 1007
  area_name: ""
  area_idx: nil
- coords_l: &40000000
- coords_r: &40266666
+ coords_l: &3f23d70a
+ coords_r: &3f9eb852
  coords_t: &3ffd70a4
  coords_b: &3fcb851f
  z_order: 7
  tag: ""
 }
 
-sign_template_frame : _nameless.ba11.1b08 {
- frame_path: "/def/sign/frame/frame_orange_es.sii"
- color: 16777215
- opacity: 1
- id: 1008
- area_name: ""
- area_idx: nil
- coords_l: &40033333
- coords_r: &4045c28f
- coords_t: &3f970a3d
- coords_b: &3f5eb852
- z_order: 8
- tag: ""
-}
-
-sign_template_text : _nameless.ba11.1b09 {
- text: "A-2405"
+sign_template_text : _nameless.ba11.1b08 {
+ text: "La Estanca"
  font_face: "/font/sign/es_sr.font"
- font_size: &3e8a3d71
+ font_size: &3e5b6db7
  text_halign: center
  text_valign: center
  font_color: 0
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
- id: 1009
+ id: 1008
  area_name: ""
  area_idx: nil
- coords_l: &40033333
- coords_r: &4045c28f
+ coords_l: &3dcccccd
+ coords_r: &3fa66666
  coords_t: &3f970a3d
- coords_b: &3f5eb852
- z_order: 9
+ coords_b: &3f547ae1
+ z_order: 8
  tag: ""
 }
 

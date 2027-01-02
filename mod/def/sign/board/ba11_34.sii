@@ -5,7 +5,7 @@ sign_board_template : _nameless.ba11.2200 {
  width: &4051eb85
  height: &40847ae1
  model_name: ibe_16008
- items: 7
+ items: 9
  items[0]: _nameless.ba11.2201
  items[1]: _nameless.ba11.2202
  items[2]: _nameless.ba11.2203
@@ -13,6 +13,8 @@ sign_board_template : _nameless.ba11.2200 {
  items[4]: _nameless.ba11.2205
  items[5]: _nameless.ba11.2206
  items[6]: _nameless.ba11.2207
+ items[7]: _nameless.ba11.2208
+ items[8]: _nameless.ba11.2209
  dynamic_attributes: 0
 }
 
@@ -31,68 +33,66 @@ sign_template_frame : _nameless.ba11.2201 {
  tag: ""
 }
 
-sign_template_frame : _nameless.ba11.2202 {
- frame_path: "/def/sign/frame/frame_red_es.sii"
- color: 16777215
+sign_template_image : _nameless.ba11.2202 {
+ atlas_path: "/def/sign/atlas/arrow_up_diagram_tail_es.sii"
+ image_idx: 0
+ color: 0
  opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
  id: 1002
  area_name: ""
  area_idx: nil
- coords_l: &3f5d70a4
- coords_r: &401a8f5c
- coords_t: &40733333
- coords_b: &404ccccd
+ coords_l: &3fb70a3d
+ coords_r: &3fe7ae14
+ coords_t: &40300000
+ coords_b: &400b851f
  z_order: 2
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.2203 {
+sign_template_frame : _nameless.ba11.2203 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
+ z_order: 3
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.2204 {
  text: "N-211"
  font_face: "/font/sign/es_sr.font"
- font_size: &3f000000
+ font_size: &3e8a3d71
  text_halign: center
  text_valign: center
  font_color: 16777215
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
- id: 1003
- area_name: ""
- area_idx: nil
- coords_l: &3f5d70a4
- coords_r: &401a8f5c
- coords_t: &40733333
- coords_b: &404ccccd
- z_order: 3
- tag: ""
-}
-
-sign_template_text : _nameless.ba11.2204 {
- text: "Alca\xc3\xb1iz"
- font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: left
- text_valign: center
- font_color: 0
- font_opacity: 1
- line_spacing: &3e4ccccd
- letter_spacing: 0
  id: 1004
  area_name: ""
  area_idx: nil
- coords_l: &3e4ccccd
- coords_r: &4009999a
- coords_t: &40300000
- coords_b: &40066666
+ coords_l: &3f97ae14
+ coords_r: &4004cccd
+ coords_t: &407d70a4
+ coords_b: &4069999a
  z_order: 4
  tag: ""
 }
 
 sign_template_text : _nameless.ba11.2205 {
- text: "6"
+ text: "Alca\xc3\xb1iz"
  font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: right
+ font_size: &3ea3d70a
+ text_halign: center
  text_valign: center
  font_color: 0
  font_opacity: 1
@@ -101,10 +101,10 @@ sign_template_text : _nameless.ba11.2205 {
  id: 1005
  area_name: ""
  area_idx: nil
- coords_l: &40033333
- coords_r: &40451eb8
- coords_t: &40300000
- coords_b: &40066666
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &4065c28f
+ coords_b: &404f5c29
  z_order: 5
  tag: ""
 }
@@ -112,8 +112,8 @@ sign_template_text : _nameless.ba11.2205 {
 sign_template_text : _nameless.ba11.2206 {
  text: "Zaragoza"
  font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: left
+ font_size: &3ea3d70a
+ text_halign: center
  text_valign: center
  font_color: 0
  font_opacity: 1
@@ -122,32 +122,66 @@ sign_template_text : _nameless.ba11.2206 {
  id: 1006
  area_name: ""
  area_idx: nil
- coords_l: &3e4ccccd
- coords_r: &4009999a
- coords_t: &3fcccccd
- coords_b: &3f733333
+ coords_l: &3e19999a
+ coords_r: &40470a3d
+ coords_t: &404eb852
+ coords_b: &403851ec
  z_order: 6
  tag: ""
 }
 
-sign_template_text : _nameless.ba11.2207 {
- text: "104"
+sign_template_image : _nameless.ba11.2207 {
+ atlas_path: "/def/sign/atlas/arrow_right_diagram_es.sii"
+ image_idx: 0
+ color: 0
+ opacity: 1
+ hflip: false
+ vflip: false
+ image_overridable: false
+ id: 1007
+ area_name: ""
+ area_idx: nil
+ coords_l: &40000000
+ coords_r: &40266666
+ coords_t: &3ffd70a4
+ coords_b: &3fcb851f
+ z_order: 7
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.2208 {
+ frame_path: "/def/sign/frame/frame_orange_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1008
+ area_name: ""
+ area_idx: nil
+ coords_l: &40033333
+ coords_r: &4045c28f
+ coords_t: &3f970a3d
+ coords_b: &3f5eb852
+ z_order: 8
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.2209 {
+ text: "A-2405"
  font_face: "/font/sign/es_sr.font"
- font_size: &3eeb851f
- text_halign: right
+ font_size: &3e8a3d71
+ text_halign: center
  text_valign: center
  font_color: 0
  font_opacity: 1
  line_spacing: &3e4ccccd
  letter_spacing: 0
- id: 1007
+ id: 1009
  area_name: ""
  area_idx: nil
  coords_l: &40033333
- coords_r: &40451eb8
- coords_t: &3fcccccd
- coords_b: &3f733333
- z_order: 7
+ coords_r: &4045c28f
+ coords_t: &3f970a3d
+ coords_b: &3f5eb852
+ z_order: 9
  tag: ""
 }
 

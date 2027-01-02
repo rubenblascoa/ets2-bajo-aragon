@@ -12,7 +12,7 @@ FOTOS = {"n232": ("222116_n232/f03_1", "Carretera N-232"), "cruce": ("222116_n23
     "castillo": ("234046_r4/f08_1", "Castillo de los Calatravos"), "santa-maria": ("233608_r2/f09_1", "Santa María la Mayor"), "plaza-espana": ("000847_cuesta/f02_1", "Plaza de España"), "torreones": ("233608_r2/f06_1", "Torreones del Corcho"),
     "fuente": ("234046_r4/f03_1", "Fuente de los 72 caños"), "glorieta": ("233608_r2/f04_1", "La Glorieta"), "andrade": ("232054_vista9/f04_1", "Paseo de Andrade"), "toros": ("233347_r1/f09_1", "Plaza de toros"), "avenida-aragon": ("000237_bloques/f05_1", "Avenida Aragón"),
     "ronda-belchite": ("000847_cuesta/f04_1", "Ronda Belchite"), "galan-bergua": ("000237_bloques/f06_1", "Avenida Galán Bergua"), "calle-mayor": ("233608_r2/f08_1", "Calle Mayor"), "zaragoza": ("233347_r1/f06_1", "Carretera de Zaragoza"), "hospital": ("233347_r1/f01_1", "Hospital nuevo"), "ciudad": ("233608_r2/f02_1", "Alcañiz desde el sur"), "senales": ("233753_r3/f07_1", "Señales"), "noche": ("221821_noche/f01_1", "Avenida Aragón, de noche"),
-    "motorland": ("143021_lectura1/f08_1", "MotorLand Aragón"), "estanca": ("143021_lectura1/f07_1", "La Estanca"), "tambor": ("143021_lectura1/f05_1", "Monumento al tambor"), "estacion": ("143209_lectura2/f02_1", "Estación de autobuses"), "caminante": ("143021_lectura1/f03_1", "Mujer caminante")}
+    "motorland": ("143021_lectura1/f08_1", "MotorLand Aragón"), "estanca": ("165033_silencio1/f14_1", "La Estanca"), "organos": ("170631_organos2/f04_1", "Órganos de Montoro"), "silencio": ("165930_organos/f12_1", "Ruta del Silencio, A-1702"), "ejulve": ("165930_organos/f09_1", "Ejulve"), "villarluengo": ("165930_organos/f11_1", "Villarluengo"), "tambor": ("143021_lectura1/f05_1", "Monumento al tambor"), "estacion": ("143209_lectura2/f02_1", "Estación de autobuses"), "caminante": ("143021_lectura1/f03_1", "Mujer caminante")}
 def foto(f):
     im = Image.open(f"{FOT}/{f}.png").convert("RGB"); x, y, a, b = 953, 533, 26, 34
     m = Image.new("L", (a, b), 0); ImageDraw.Draw(m).rectangle((3, 3, a-4, b-4), fill=255); im.paste(im.crop((x+a, y, x+2*a, y+b)), (x, y), m.filter(ImageFilter.GaussianBlur(1.5))); return im.crop((0, 26, 1470, 853))
@@ -41,6 +41,8 @@ PIEZAS.append(("portada.jpg", 1600, 800, f"""<img src="{uri(foto('222116_n232/f0
 <div style="position:absolute;right:80px;top:84px;text-align:right"><span class=esc style="background:{ROJ}">N-232</span><br><br><span class=esc style="background:{ROJ}">N-211</span><br><br><span class=esc style="background:{ROJ}">N-420</span></div>"""))
 # --- fotos con placa
 for n, (f, t) in FOTOS.items(): PIEZAS.append((n+".jpg", 1470, 827, f'<img src="{uri(foto(f))}" style="display:block"><div class=placa>{t}</div>'))
+# --- captura del mapa del juego, sin los botones
+MAPA = "165001_mapa/f_1"; Image.open(f"{FOT}/{MAPA}.png").convert("RGB").crop((600, 180, 1700, 972)).save(f"{SAL}/mapa-juego.jpg", quality=88, optimize=True)
 # --- mapa
 K = json.load(open("data/escala_juego.json", encoding="utf-8"))
 def plano(la, lo): x, z = lo*111.32*math.cos(math.radians(41)), -la*111.2; return K["a"]*x-K["b"]*z+K["tx"], K["a"]*z+K["b"]*x+K["tz"]
@@ -56,13 +58,14 @@ BOCAS = [("Zaragoza", "N-232 norte"), ("Lleida", "N-211 este"), ("Tarragona", "N
 REAL = json.load(open("data/tramos_reales.json", encoding="utf-8")); km_ = lambda la, lo: (lo*111.32*math.cos(math.radians(40.85)), -la*111.2)
 TR = []                                                             # (tramo, puntos reales en km, hecho?)
 for t, r in zip(T, REAL):
-    for l, k in zip(t["lineas"], r["lineas"]): n = min(len(l), len(k)); TR.append((t, np.array([km_(*q) for q in k[:n]]), HECHO.query(np.array(l)[:n, :2])[0] <= 45))
+    for l, k in zip(t["lineas"], r["lineas"]): n = min(len(l), len(k)); TR.append((t, np.array([km_(*q) for q in k[:n]]), (HECHO.query(np.array(l)[:n, :2])[0] <= 45) | t["nombre"].startswith("A-1702")))
 _A = np.vstack([q for _, q, _ in TR]); X0, Z0 = _A.min(0)-(8, 9); E = 1600/(np.ptp(_A[:, 0])+16); ALTO = int((np.ptp(_A[:, 1])+17)*E); print("mapa", ALTO)
 def mapa(idi):
-    es = idi == "es"; S = ""; Lg = ("Hecho", "Ruta del Silencio, lo siguiente", "Previsto", "Calles de Alcañiz, a escala 1:1") if es else ("Built", "Ruta del Silencio, up next", "Planned", "Streets of Alcañiz, at 1:1 scale")
+    es = idi == "es"; S = ""; Lg = ("Hecho", "Ruta del Silencio, en curso", "Previsto", "Calles de Alcañiz, a escala 1:1") if es else ("Built", "Ruta del Silencio, in progress", "Planned", "Streets of Alcañiz, at 1:1 scale")
     for paso in (0, 1, 2):                                          # previsto, Ruta del Silencio y, encima, lo hecho
         for t, q, h in TR:
             if paso == 2:
+                if t["version"] == "v0.6": S += linea(q, f'stroke="{MOR}" stroke-width="8"') if h.any() else ""; continue
                 c = np.flatnonzero(np.diff(np.r_[0, h.astype(int), 0]))
                 for a, z in zip(c[::2], c[1::2]): S += linea(q[a:z], f'stroke="{ASF}" stroke-width="8"') if z-a > 4 else ""
             elif paso == (t["version"] == "v0.6"): S += linea(q, f'stroke="{MOR}" stroke-width="6"' if paso else 'stroke="#9A917E" stroke-width="3" stroke-dasharray="2 8"')

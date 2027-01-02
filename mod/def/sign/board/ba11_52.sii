@@ -1,0 +1,66 @@
+SiiNunit
+{
+sign_board_template : _nameless.ba11.3400 {
+ board_name: "ba11 52"
+ width: &4051eb85
+ height: &40847ae1
+ model_name: ibe_16008
+ items: 3
+ items[0]: _nameless.ba11.3401
+ items[1]: _nameless.ba11.3402
+ items[2]: _nameless.ba11.3403
+ dynamic_attributes: 0
+}
+
+sign_template_frame : _nameless.ba11.3401 {
+ frame_path: "/def/sign/frame/frame_red_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1001
+ area_name: ""
+ area_idx: nil
+ coords_l: &3d4ccccd
+ coords_r: &404eb852
+ coords_t: &404ccccd
+ coords_b: &3ff33333
+ z_order: 1
+ tag: ""
+}
+
+sign_template_frame : _nameless.ba11.3402 {
+ frame_path: "/def/sign/frame/frame_white1_round_es.sii"
+ color: 16777215
+ opacity: 1
+ id: 1002
+ area_name: ""
+ area_idx: nil
+ coords_l: &3de147ae
+ coords_r: &404ae148
+ coords_t: &4048f5c3
+ coords_b: &3ffae148
+ z_order: 2
+ tag: ""
+}
+
+sign_template_text : _nameless.ba11.3403 {
+ text: "Cantavieja"
+ font_face: "/font/sign/es_sr.font"
+ font_size: &3f1eb852
+ text_halign: center
+ text_valign: center
+ font_color: 0
+ font_opacity: 1
+ line_spacing: &3e4ccccd
+ letter_spacing: 0
+ id: 1003
+ area_name: ""
+ area_idx: nil
+ coords_l: &3e4ccccd
+ coords_r: &40451eb8
+ coords_t: &40466666
+ coords_b: &40000000
+ z_order: 3
+ tag: ""
+}
+
+}

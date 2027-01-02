@@ -6,7 +6,7 @@
 
 <h3>La comarca del Bajo Aragón, para conducirla en Euro Truck Simulator 2</h3>
 
-<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.6-C4562E?style=for-the-badge" alt="mod-v0.3.6"> <img src="https://img.shields.io/badge/en%20desarrollo-B5261E?style=for-the-badge" alt="en desarrollo"> <img src="https://img.shields.io/badge/licencia-GPL%20v2-6F7A45?style=for-the-badge" alt="licencia-GPL v2">
+<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.5.1-C4562E?style=for-the-badge" alt="mod-v0.5.1"> <img src="https://img.shields.io/badge/en%20desarrollo-B5261E?style=for-the-badge" alt="en desarrollo"> <img src="https://img.shields.io/badge/licencia-GPL%20v2-6F7A45?style=for-the-badge" alt="licencia-GPL v2">
 
 [La comarca](#comarca) · [Carreteras](#carreteras) · [Alcañiz](#alcaniz) · [Ruta del Silencio](#silencio) · [Pueblos](#pueblos) · [Cómo está hecho](#dentro) · [Hoja de ruta](#camino) · [Instalar](#instalar)
 
@@ -20,7 +20,11 @@ El juego base pasa de largo por esta parte de Teruel. Este mod la añade **en su
 
 <img src="docs/readme/mapa-es.png" alt="Mapa de la comarca con lo hecho y lo previsto" width="100%">
 
-Las carreteras van a la escala del juego (1:19,9). Alcañiz es la excepción: está a **tamaño real**, calle por calle.
+Las carreteras van a la escala del juego (1:19,9). Alcañiz y MotorLand son la excepción: están a **tamaño real**.
+
+<img src="docs/readme/mapa-juego.jpg" alt="Mapa del juego con cada zona de un color" width="100%">
+
+En el mapa del juego, las carreteras de cada zona van de un color y con su nombre, para saber siempre dónde se está.
 
 <br>
 
@@ -41,7 +45,7 @@ Las carreteras van a la escala del juego (1:19,9). Alcañiz es la excepción: es
 </tr>
 </table>
 
-Hoy hay unos **22 km de juego** construidos, con sus límites de velocidad y dos radares fijos en su punto kilométrico real. El resto de la red está trazado y se abre por etapas.
+Hoy hay unos **27 km de juego** construidos fuera de Alcañiz, con sus límites de velocidad y dos radares fijos en su punto kilométrico real. El resto de la red está trazado y se abre por etapas.
 
 <br>
 
@@ -108,7 +112,7 @@ También hay gasolineras, talleres, garaje y empresas con carga. Las señales de
 
 ### MotorLand Aragón y La Estanca
 
-Los dos a tamaño real y uno junto al otro, a la misma distancia que en la realidad. En MotorLand se conduce la pista de 5,3 km con sus variantes, y el paddock tiene carga y descarga. A La Estanca se le da la vuelta entera.
+Uno junto al otro, como en la realidad. MotorLand está a tamaño real:se conduce la pista de 5,3 km con sus variantes, y el paddock tiene carga y descarga. La Estanca va reducida a 1:5, con su forma, para dejar sitio a la Ruta del Silencio; se le da la vuelta entera.
 
 <table>
 <tr>
@@ -126,7 +130,20 @@ Los dos a tamaño real y uno junto al otro, a la misma distancia que en la reali
 
 <h2 id="silencio"><img src="docs/readme/r-silencio-es.png" alt="Ruta del Silencio" width="520"></h2>
 
-**Lo siguiente.** La A-1702, de Gargallo a Cantavieja: 65 km reales de curvas por el Maestrazgo, pasando por los Órganos de Montoro y Villarluengo. Todavía no está construida; este es su perfil real.
+**En construcción.** La A-1702, de Gargallo a Cantavieja: 65 km reales de curvas por el Maestrazgo. Ya se recorre entera en el juego, con sus cuatro pueblos y los Órganos de Montoro. Falta vestirla: miradores, más pinar y paredes de roca junto a la calzada.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/organos.jpg" alt="Órganos de Montoro"><br><b>Órganos de Montoro</b><br>Modelo propio: paredes de roca en vertical, al borde de la carretera.</td>
+<td width="50%" valign="top"><img src="docs/readme/silencio.jpg" alt="La A-1702"><br><b>La A-1702</b><br>Curvas y cuestas de hasta el 9 %, entre laderas de roca.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/ejulve.jpg" alt="Ejulve"><br><b>Ejulve</b><br>La travesía, con la planta real de las casas del Catastro.</td>
+<td width="50%" valign="top"><img src="docs/readme/villarluengo.jpg" alt="Villarluengo"><br><b>Villarluengo</b><br>A mitad de ruta, pasados los Órganos.</td>
+</tr>
+</table>
+
+Este es su perfil real:
 
 <img src="docs/readme/ruta-es.png" alt="Perfil de altitud de la A-1702" width="100%">
 
@@ -134,7 +151,7 @@ Los dos a tamaño real y uno junto al otro, a la misma distancia que en la reali
 
 <h2 id="pueblos"><img src="docs/readme/r-pueblos-es.png" alt="Pueblos y alrededores" width="520"></h2>
 
-Previstos, aún sin construir. Cada pueblo que cruza la carretera tendrá su travesía y lo que lo hace reconocible.
+Gargallo, Ejulve, Villarluengo y Cantavieja ya tienen su travesía: el trozo con más casas, a tamaño real. El resto está previsto. Cada pueblo que cruza la carretera tendrá su travesía y lo que lo hace reconocible.
 
 | Zona | Qué entra |
 |---|---|
@@ -142,7 +159,6 @@ Previstos, aún sin construir. Cada pueblo que cruza la carretera tendrá su tra
 | **Hacia el norte** | Híjar, Albalate del Arzobispo, Andorra, Caspe |
 | **Hacia el oeste** | Calanda, Alcorisa, Mas de las Matas, Castellote |
 | **Hacia el este y el sur** | Valdealgorfa, Castelserás, Monroyo, Morella |
-| **Maestrazgo** | Ejulve, Villarluengo, Cantavieja |
 
 <br>
 
@@ -150,7 +166,7 @@ Previstos, aún sin construir. Cada pueblo que cruza la carretera tendrá su tra
 
 <img src="docs/readme/proceso-es.png" alt="De los datos abiertos al mod" width="100%">
 
-Nada de colocar miles de casas a mano: un generador propio convierte datos públicos en mapa del juego. Antes de empaquetar, un validador revisa más de **21.000 elementos**; si algo falla, no se instala.
+Nada de colocar miles de casas a mano: un generador propio convierte datos públicos en mapa del juego. Antes de empaquetar, un validador revisa más de **32.000 elementos**; si algo falla, no se instala.
 
 **Real y réplica.** La plaza de la Constitución y la plaza de toros: a la izquierda, la ortofoto; a la derecha, la simulación con la que se diseñó.
 
@@ -181,8 +197,8 @@ Nada de colocar miles de casas a mano: un generador propio convierte datos públ
 |---|---|---|
 | v0.1 | Carreteras alrededor de Alcañiz y unión con Zaragoza | hecha, falta probarla entera |
 | v0.2 | Tramo de muestra con calidad final | hecha, falta probarla entera |
-| **v0.3 – v0.5** | **Alcañiz, servicios y alrededores** | **en curso** |
-| v0.6 | Ruta del Silencio | siguiente |
+| v0.3 – v0.5 | Alcañiz, servicios, MotorLand y La Estanca | hecha, falta probarla entera |
+| **v0.6** | **Ruta del Silencio** | **en curso** |
 | v0.7 | Pueblos | pendiente |
 | v0.8 – v1.0 | Mapa, tráfico y pulido | pendiente |
 
@@ -211,7 +227,7 @@ La ciudad se prepara antes con `scripts/replica/cadena.sh`. Los [datos grandes](
 
 **Código:** [GPL v2](LICENSE), por usar [TruckLib](https://github.com/sk-zk/TruckLib).<br>
 **Datos:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL); relieve y ortofoto, CC BY 4.0 [scne.es](https://www.scne.es); edificios, Dirección General del Catastro. Lista completa en [CREDITOS.md](CREDITOS.md).<br>
-**Fotos:** capturas del juego con el mod, de las versiones 0.2 a 0.3.5; solo se han quitado los paneles y el puntero.
+**Fotos:** capturas del juego con el mod, de las versiones 0.2 a 0.5.1; solo se han quitado los paneles y el puntero.
 
 Euro Truck Simulator 2 es de SCS Software. Este proyecto no tiene relación con ellos ni incluye archivos del juego. Los nombres de comercios son de sus dueños.
 

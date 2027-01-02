@@ -1,5 +1,5 @@
 """Nombres de calles, barrios y entradas de Alcañiz para el mapa del juego (pedido por Rubén, decision 024).
-Lee data/nombres_mapa.csv (nombre;tipo;sitio) y OSM. sitio: vacio = la calle de ese nombre en OSM; pieza:<cruce>; o lat,lon.
+Lee data/nombres_mapa.csv (nombre;tipo;sitio) y OSM. sitio: vacio = la calle de ese nombre en OSM; pieza:<cruce>; juego:x,z; o lat,lon.
 -> mod/material/ui/map/road/road_ba11_NN.{dds,tobj,mat}, mod/def/world/overlay.ba11.sii y data/rotulos.json   Uso: python scripts/red/rotulos.py"""
 import csv, json, os, struct, sys
 import numpy as np
@@ -9,10 +9,10 @@ sys.path[:0] = ["scripts/datos", "scripts/red"]; sys.stdout.reconfigure(encoding
 from rio import _g, rio
 RUTA = "material/ui/map/road"; os.makedirs(f"mod/{RUTA}", exist_ok=True); os.makedirs("mod/def/world", exist_ok=True)
 # el juego dibuja cada rotulo en un cuadrado fijo (icon_size de map_data.sii, 37 pixeles a 1080p con el zoom maximo): texto en lineas y lienzo cuadrado
-COLOR = {"calle": (255, 255, 255), "avenida": (255, 255, 255), "zona": (255, 214, 120), "entrada": (150, 220, 255), "agua": (120, 190, 255)}
+COLOR = {"calle": (255, 255, 255), "avenida": (255, 255, 255), "zona": (255, 214, 120), "entrada": (150, 220, 255), "pueblo": (255, 255, 255), "comarca": (255, 214, 120), "agua": (120, 190, 255)}
 LADO, SEP = 64, 50.; LETRA = os.path.join(matplotlib.get_data_path(), "fonts/ttf/DejaVuSans-Bold.ttf")       # letra libre; SEP = metros minimos entre rotulos
 # zooms 0-1 navegador 3D, 2-3 minimapa, 4 mapa de cerca, 5 medio, 6-7 Europa. El bit 17+n del elemento lo esconde en el zoom n (visto en el juego)
-OCULTO = {"calle": (2, 3, 5, 6, 7), "avenida": (2, 3, 5, 6, 7), "agua": (2, 3, 5, 6, 7), "zona": (3, 5, 6, 7), "entrada": (3, 5, 6, 7)}
+OCULTO = {"calle": (2, 3, 5, 6, 7), "avenida": (2, 3, 5, 6, 7), "agua": (2, 3, 5, 6, 7), "zona": (3, 5, 6, 7), "entrada": (3, 5, 6, 7), "pueblo": (3, 6, 7), "comarca": (3, 6, 7)}
 def dibuja(t, color):
     L = t.split("|"); im = Image.new("RGBA", (LADO, LADO), (0, 0, 0, 0)); d = ImageDraw.Draw(im); alto = LADO/len(L)
     tam = next(k for k in range(26, 6, -1) if k*1.12 <= alto and max(ImageFont.truetype(LETRA, k).getlength(x) for x in L) <= LADO-5); f = ImageFont.truetype(LETRA, tam)
@@ -29,7 +29,7 @@ for e in json.load(open("data/osm/alcaniz_vias.json", encoding="utf-8"))["elemen
 PZ = {p["nombre"]: p["centro"] for p in json.load(open("data/red.json", encoding="utf-8"))["piezas"]}; S = []; hoja = []; puestos = []; EJE = np.array(rio(json.load(open("data/red.json", encoding="utf-8"))))
 for i, r in enumerate(csv.DictReader(open("data/nombres_mapa.csv", encoding="utf-8"), delimiter=";")):
     s = r["sitio"]
-    q = EJE if s == "rio" else np.array([SAL[s[7:]]["p"]]) if s.startswith("salida:") else np.array([PZ[s[6:]]]) if s.startswith("pieza:") else np.array([_g(*map(float, s.split(",")))]) if s else np.array([_g(*c) for c in calles[r["nombre"]]])
+    q = EJE if s == "rio" else np.array([SAL[s[7:]]["p"]]) if s.startswith("salida:") else np.array([PZ[s[6:]]]) if s.startswith("pieza:") else np.array([list(map(float, s[6:].split(",")))]) if s.startswith("juego:") else np.array([_g(*map(float, s.split(",")))]) if s else np.array([_g(*c) for c in calles[r["nombre"]]])
     libre = np.array([all(np.hypot(*(p-o)) > SEP for o in puestos) for p in q]); nombre = r["rotulo"].replace("-|", "").replace("|", " ")
     if not libre.any(): print("no cabe:", nombre); continue                      # manda el orden del csv
     p = q[np.where(libre, np.hypot(*(q-q.mean(0)).T), 1e9).argmin()]; puestos.append(p)      # el punto libre de la calle mas cercano a su centro

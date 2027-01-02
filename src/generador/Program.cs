@@ -47,6 +47,7 @@ switch (args.FirstOrDefault())
     case "plantas": Plantas.Ver(args[1], args[2].Split(','), args[3..]); break;
     case "campos": Campos.Ver(args[1], args[2], args[3..]); break;
     case "nudos": CiudadReal.Comprobar(args[1]); break;
+    case "silencio": Silencio.Ficheros(args[1], args[2]); break;
     case "ciudadreal": new CiudadReal(args[2]).Ficheros(args[1], args[3]); break;
     case "ficha": Ficha.Ver(args[1], args[2..]); break;
     case "invisibles": Invisibles.Ver(args[1], args[2], args[3..]); break;

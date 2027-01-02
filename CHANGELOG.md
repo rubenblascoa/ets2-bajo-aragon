@@ -2,6 +2,13 @@
 
 La versión está en `mod/manifest.sii`.
 
+## 0.5.1 (2027-01-02), avance de la 0.6
+- **Ruta del Silencio**: la A-1702 entera, de Gargallo a Cantavieja, con sus curvas y cuestas, el desvío a Majalinos, límites y carteles.
+- Travesías de Gargallo, Ejulve, Villarluengo y Cantavieja, con la planta real de sus casas. Cantavieja, con entregas.
+- **Órganos de Montoro**, modelo propio al borde de la carretera.
+- **Mapa del juego**: las carreteras de Alcañiz, MotorLand, La Estanca, la Ruta y los pueblos, cada una de su color y con su nombre.
+- La Estanca, reducida a 1:5 para dejar sitio a la N-211 y a la A-1702.
+
 ## 0.3.6 (2027-01-02)
 - **MotorLand Aragón**, a tamaño real y conducible: pista de 5,3 km con sus variantes, pianos, parrilla y meta, boxes, gradas, paddock, centro médico, vallas, pasarelas y el anillo de rotondas. Se entra por la TE-V-1336, con carteles. Carga y descarga en el paddock y dos plazas para dormir.
 - **La Estanca**, a tamaño real y al lado del circuito: el embalse, la presa, el camping, el Monumento al tambor y el camino que le da la vuelta entera.
