@@ -6,6 +6,7 @@ La versión está en `mod/manifest.sii`.
 - **MotorLand Aragón**, a tamaño real y conducible: pista de 5,3 km con sus variantes, pianos, parrilla y meta, boxes, gradas, paddock, centro médico, vallas, pasarelas y el anillo de rotondas. Se entra por la TE-V-1336, con carteles. Carga y descarga en el paddock y dos plazas para dormir.
 - **La Estanca**, a tamaño real y al lado del circuito: el embalse, la presa, el camping, el Monumento al tambor y el camino que le da la vuelta entera.
 - Alcañiz: estación de autobuses de la Avenida Maestrazgo, Hospital comarcal y Hospital nuevo con su forma; las casas de la ladera del castillo ya no cuelgan.
+- Estatuas: el Tamborilero del teatro, la Mujer caminante, el Canto a la Vida y el Monumento al tambor de La Estanca.
 
 ## 0.3.5 (2027-01-01)
 - Alcañiz, 189 señales más: límites de 30, 40 y 50, calles sin salida, aparcamientos y 40 flechas de dirección (Zaragoza, Teruel, Castellón, Caspe, centro, hospital, estación de autobuses, plaza de toros).

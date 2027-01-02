@@ -30,7 +30,7 @@ La planta es el rectángulo que encierra la parcela edificada: puede incluir edi
 | Cabezo del Cuervo | 41,0416, -0,1237 | mirador [O], 411 m [M] | 3 |
 | Salada entre Alcañiz y Calanda | 40,9918, -0,2118 | [O]; color de la costra SV | 2 |
 | El Palao (poblado ibérico) | 41,0256, -0,1835 | [O] | 3 |
-| Monumento al tambor | 41,0588, -0,1952 | [O] | 2. Hecho a ojo en la v0.3.6 (tamborilero de piedra sobre pedestal); en 2020 se anunció su traslado al Cuartelillo, sin confirmar |
+| Monumento al tambor | 41,0588, -0,1952 | [O] | 2. Hecho a ojo en la v0.3.6, mirando fotos; en 2020 se anunció su traslado al Cuartelillo, sin confirmar |
 
 ## Ruta del Silencio (A-1702)
 | Hito | Lat, lon | Datos | Prioridad |

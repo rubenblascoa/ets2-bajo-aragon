@@ -6,7 +6,7 @@
 
 <h3>La comarca del Bajo Aragón, para conducirla en Euro Truck Simulator 2</h3>
 
-<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.5-C4562E?style=for-the-badge" alt="mod-v0.3.5"> <img src="https://img.shields.io/badge/en%20desarrollo-B5261E?style=for-the-badge" alt="en desarrollo"> <img src="https://img.shields.io/badge/licencia-GPL%20v2-6F7A45?style=for-the-badge" alt="licencia-GPL v2">
+<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.6-C4562E?style=for-the-badge" alt="mod-v0.3.6"> <img src="https://img.shields.io/badge/en%20desarrollo-B5261E?style=for-the-badge" alt="en desarrollo"> <img src="https://img.shields.io/badge/licencia-GPL%20v2-6F7A45?style=for-the-badge" alt="licencia-GPL v2">
 
 [La comarca](#comarca) · [Carreteras](#carreteras) · [Alcañiz](#alcaniz) · [Ruta del Silencio](#silencio) · [Pueblos](#pueblos) · [Cómo está hecho](#dentro) · [Hoja de ruta](#camino) · [Instalar](#instalar)
 
@@ -98,9 +98,29 @@ La capital de la comarca, a tamaño real: más de **2.600 edificios** con su pla
 <td width="50%" valign="top"><img src="docs/readme/hospital.jpg" alt="Hospital nuevo"><br><b>Hospital nuevo</b><br>A las afueras, junto a su propia avenida.</td>
 <td width="50%" valign="top"><img src="docs/readme/ciudad.jpg" alt="Alcañiz desde el sur"><br><b>Alcañiz desde el sur</b><br>El ensanche y, al fondo, el castillo y Santa María.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/estacion.jpg" alt="Estación de autobuses"><br><b>Estación de autobuses</b><br>En la Avenida Maestrazgo, con sus dársenas.</td>
+<td width="50%"></td>
+</tr>
 </table>
 
 También hay gasolineras, talleres, garaje y empresas con carga. Las señales de dirección se calculan con el camino más corto: no copian los carteles reales.
+
+### MotorLand Aragón y La Estanca
+
+Los dos a tamaño real y uno junto al otro, a la misma distancia que en la realidad. En MotorLand se conduce la pista de 5,3 km con sus variantes, y el paddock tiene carga y descarga. A La Estanca se le da la vuelta entera.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/motorland.jpg" alt="MotorLand Aragón"><br><b>MotorLand Aragón</b><br>La recta de meta, con la parrilla y las gradas.</td>
+<td width="50%" valign="top"><img src="docs/readme/estanca.jpg" alt="La Estanca"><br><b>La Estanca</b><br>El embalse y el camping, desde el aire.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/tambor.jpg" alt="Monumento al tambor"><br><b>Monumento al tambor</b><br>A la orilla del embalse.</td>
+<td width="50%" valign="top"><img src="docs/readme/caminante.jpg" alt="Mujer caminante"><br><b>Mujer caminante</b><br>En su rotonda. También están el Tamborilero y el Canto a la Vida.</td>
+</tr>
+</table>
+
 
 <br>
 
@@ -118,7 +138,7 @@ Previstos, aún sin construir. Cada pueblo que cruza la carretera tendrá su tra
 
 | Zona | Qué entra |
 |---|---|
-| **Alrededores de Alcañiz** | La Estanca, el circuito de velocidad y el polígono Las Horcas |
+| **Alrededores de Alcañiz** | Más empresas en el polígono Las Horcas |
 | **Hacia el norte** | Híjar, Albalate del Arzobispo, Andorra, Caspe |
 | **Hacia el oeste** | Calanda, Alcorisa, Mas de las Matas, Castellote |
 | **Hacia el este y el sur** | Valdealgorfa, Castelserás, Monroyo, Morella |

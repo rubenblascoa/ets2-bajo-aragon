@@ -6,7 +6,7 @@
 
 <h3>The Bajo Aragón district of Spain, to drive in Euro Truck Simulator 2</h3>
 
-<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.5-C4562E?style=for-the-badge" alt="mod-v0.3.5"> <img src="https://img.shields.io/badge/in%20development-B5261E?style=for-the-badge" alt="in development"> <img src="https://img.shields.io/badge/license-GPL%20v2-6F7A45?style=for-the-badge" alt="license-GPL v2">
+<img src="https://img.shields.io/badge/ETS2-1.52-25282C?style=for-the-badge" alt="ETS2-1.52"> <img src="https://img.shields.io/badge/DLC-Iberia-25282C?style=for-the-badge" alt="DLC-Iberia"> <img src="https://img.shields.io/badge/mod-v0.3.6-C4562E?style=for-the-badge" alt="mod-v0.3.6"> <img src="https://img.shields.io/badge/in%20development-B5261E?style=for-the-badge" alt="in development"> <img src="https://img.shields.io/badge/license-GPL%20v2-6F7A45?style=for-the-badge" alt="license-GPL v2">
 
 [The district](#comarca) · [Roads](#carreteras) · [Alcañiz](#alcaniz) · [Ruta del Silencio](#silencio) · [Villages](#pueblos) · [How it is made](#dentro) · [Roadmap](#camino) · [Install](#instalar)
 
@@ -98,9 +98,29 @@ The district capital at full size: more than **2,600 buildings** with their Cada
 <td width="50%" valign="top"><img src="docs/readme/hospital.jpg" alt="New hospital"><br><b>New hospital</b><br>On the outskirts, by its own avenue.</td>
 <td width="50%" valign="top"><img src="docs/readme/ciudad.jpg" alt="Alcañiz from the south"><br><b>Alcañiz from the south</b><br>The newer town, with the castle and Santa María behind.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/estacion.jpg" alt="Bus station"><br><b>Bus station</b><br>On Avenida Maestrazgo, with its bays.</td>
+<td width="50%"></td>
+</tr>
 </table>
 
 There are also petrol stations, workshops, a garage and companies with cargo. Direction signs use the shortest route: they do not copy the real panels.
+
+### MotorLand Aragón and La Estanca
+
+Both at real size and side by side, as far apart as they really are. At MotorLand you can drive the 5.3 km track and its variants, and the paddock takes and sends cargo. At La Estanca you can drive all the way round the lake.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/motorland.jpg" alt="MotorLand Aragón"><br><b>MotorLand Aragón</b><br>The pit straight, with the grid and the stands.</td>
+<td width="50%" valign="top"><img src="docs/readme/estanca.jpg" alt="La Estanca"><br><b>La Estanca</b><br>The lake and the campsite, from the air.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/readme/tambor.jpg" alt="Drum monument"><br><b>Drum monument</b><br>On the lake shore.</td>
+<td width="50%" valign="top"><img src="docs/readme/caminante.jpg" alt="Walking woman"><br><b>Walking woman</b><br>On her roundabout. The Drummer and the Song to Life are there too.</td>
+</tr>
+</table>
+
 
 <br>
 
@@ -118,7 +138,7 @@ Planned, not built yet. Every village on the road will get its main street and w
 
 | Area | What is included |
 |---|---|
-| **Around Alcañiz** | La Estanca lake, the race circuit and the Las Horcas industrial estate |
+| **Around Alcañiz** | More companies in the Las Horcas industrial estate |
 | **North** | Híjar, Albalate del Arzobispo, Andorra, Caspe |
 | **West** | Calanda, Alcorisa, Mas de las Matas, Castellote |
 | **East and south** | Valdealgorfa, Castelserás, Monroyo, Morella |

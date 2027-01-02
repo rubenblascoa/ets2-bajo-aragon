@@ -44,3 +44,40 @@ def fuente72(M):
         for k in range(35): x = (k-17)*l/35; cano(p(x, s*(.775 if abs(x) < 1.7 else .475)), v*s)
         cano(p(s*l/2, 0), u*s)
     assert n == 72; piedra(M)
+# --- estatuas. Sitio: OpenStreetMap. Postura, altos y colores, a ojo mirando fotos; hacia donde miran es una suposicion
+BRONCE, PATINA, OXIDO, GRIS = (.29, .26, .20), (.17, .31, .30), (.44, .23, .14), (.56, .54, .50)
+ESTATUAS = {"alc_tambori": (120.4, -119.2), "alc_mujer": (-446.2, 181.8), "alc_canto": (128.6, -47.1)}
+def miembro(M, P, R, col, n=9):
+    """Tubo que pasa por los puntos P con los radios R (uno, o dos si es ovalado), cerrado por las puntas."""
+    P = np.array(P, float); A = []; lado = np.array([0, 1., 0]); an = np.linspace(0, 2*np.pi, n+1)
+    for i, p in enumerate(P):
+        t = P[min(i+1, len(P)-1)]-P[max(i-1, 0)]; t /= np.linalg.norm(t); u = lado-t*(lado@t) if abs(lado@t) < .95 else np.array([1., 0, 0])-t*t[0]; u /= np.linalg.norm(u); v = np.cross(t, u); a, b = np.broadcast_to(R[i], 2); A.append(p+np.outer(np.cos(an), u)*a+np.outer(np.sin(an), v)*b)
+    for a, b in zip(A, A[1:]): [M.tri([a[i], a[i+1], b[i+1], a[i], b[i+1], b[i]], 3, col) for i in range(n)]
+    for i in range(n): M.tri([P[-1], A[-1][i], A[-1][i+1]], 3, col); M.tri([P[0], A[0][i+1], A[0][i]], 3, col)
+class Figura:
+    """Dibuja en medidas propias (delante, izquierda, alto), y las lleva a su sitio, rumbo y tamaño."""
+    def __init__(s, M, c, z, rumbo, k=1.): g = np.radians(rumbo); s.M, s.k, s.o = M, k, np.array([*c, z]); s.B = np.array([[np.cos(g), np.sin(g), 0], [-np.sin(g), np.cos(g), 0], [0, 0, 1.]])
+    def tubo(s, P, R, col, n=9): miembro(s.M, s.o+np.array(P, float)@s.B*s.k, [np.array(r)*s.k for r in R], col, n)
+    def cabeza(s, x, z, col, r=.125): s.tubo([(x, 0, z-r*1.3), (x, 0, z-r*.7), (x, 0, z), (x, 0, z+r*.8), (x, 0, z+r*1.25)], [r*.45, r*.85, r, r*.75, r*.2], col)
+def tamborilero(M, c, z, rumbo, k, col):
+    """De pie, con tunica hasta el suelo, la cabeza cubierta y el tambor delante. 2,5 m con k = 1."""
+    f = Figura(M, c, z, rumbo, k); f.tubo([(0, 0, 0), (0, 0, .5), (0, 0, 1.35), (0, 0, 1.9), (0, 0, 2.06), (0, 0, 2.16)], [(.36, .33), (.30, .26), (.21, .17), (.31, .19), (.2, .14), .08], col); f.cabeza(.03, 2.32, col)
+    f.tubo([(-.02, 0, 2.5), (-.1, 0, 2.36), (-.17, 0, 2.05), (-.2, 0, 1.55)], [(.08, .05), (.16, .08), (.17, .06), (.15, .04)], col)      # el paño que cae por la espalda
+    for s in (1, -1): f.tubo([(0, s*.28, 1.94), (.08, s*.40, 1.55), (.40, s*.26, 1.52)], [.09, .075, .05], col); f.tubo([(.36, s*.3, 1.54), (.52, s*.02, 1.44)], [.018, .018], col, 5)      # brazos y palillos
+    t = np.array([.18, 0, .98]); p = np.array([.44, 0, 1.2]); q = lambda a, r, c_=col: f.tubo([p+t*a[0], p+t*a[1]], [r, r], c_, 14); q((-.17, .17), .27); q((-.19, -.13), .295); q((.13, .19), .295)
+def tambori(M): c = np.array(ESTATUAS["alc_tambori"]); z = float(e.alt(c[None])[0]); M.caja(c, 1, 0, 1.3, 1.3, z-1, z+.25, 3, PIEDRA); tamborilero(M, c, z+.25, -60, 1., PATINA); piedra(M)
+def mujer(M):
+    """Mujer caminante: muy alta y delgada, con un pie delante, sobre un arco de hierro."""
+    c = np.array(ESTATUAS["alc_mujer"]); z = float(e.alt(c[None])[0]); x = np.linspace(-1.5, 1.5, 9); f = Figura(M, c, z, 180)
+    for a, b in zip(x, x[1:]): h = .75*(1-((a+b)/3)**2)+.1; M.caja(c+((a+b)/2, 0), 1, 0, b-a+.05, .6, z+h-.25, z+h, 3, OXIDO)
+    M.caja(c, 1, 0, .5, .5, z-1, z+.7, 3, OXIDO); f = Figura(M, c, z+.8, 180)
+    f.tubo([(.42, .08, 0), (.24, .09, .95), (.02, .09, 1.85)], [.06, .085, .13], BRONCE); f.tubo([(-.38, -.08, 0), (-.16, -.09, .95), (0, -.09, 1.85)], [.06, .085, .13], BRONCE); [f.tubo([(a-.08, s*.08, .04), (a+.2, s*.08, .03)], [.055, .035], BRONCE) for a, s in ((.42, 1), (-.38, -1))]
+    f.tubo([(0, 0, 1.75), (0, 0, 2.0), (0, 0, 2.35), (0, 0, 2.85), (0, 0, 2.98), (0, 0, 3.12)], [(.2, .14), (.19, .13), (.13, .1), (.21, .12), (.12, .08), .055], BRONCE); f.cabeza(.02, 3.28, BRONCE)
+    [f.tubo([(0, s*.22, 2.86), (-.03, s*.27, 2.35), (.04, s*.25, 1.85)], [.055, .045, .03], BRONCE) for s in (1, -1)]
+def canto(M):
+    """Canto a la Vida: una figura de pie que levanta a un niño, sobre un zocalo de piedra."""
+    c = np.array(ESTATUAS["alc_canto"]); z = float(e.alt(c[None])[0]); M.caja(c, 1, 0, 2.2, 1.6, z-1, z+.9, 1, PIEDRA); M.caja(c, 1, 0, 2.3, 1.7, z+.9, z+1.0, 3, PIEDRA); M.caja(c, 1, 0, .9, .8, z+1.0, z+1.15, 3, BRONCE); f = Figura(M, c, z+1.15, -90)
+    [f.tubo([(.06*s, .12*s, 0), (.07, .12*s, .5), (0, .1*s, 1.0)], [.07, .09, .13], BRONCE) for s in (1, -1)]; f.tubo([(0, 0, .92), (-.02, 0, 1.15), (.02, 0, 1.55), (.02, 0, 1.68), (.02, 0, 1.78)], [(.2, .15), (.17, .13), (.22, .14), (.13, .1), .06], BRONCE); f.cabeza(-.01, 1.93, BRONCE)
+    [f.tubo([(.02, s*.21, 1.58), (.24, s*.2, 1.85), (.34, s*.1, 2.2)], [.065, .055, .04], BRONCE) for s in (1, -1)]
+    f.tubo([(.36, 0, 2.12), (.34, 0, 2.3), (.3, 0, 2.52), (.3, 0, 2.58)], [(.1, .09), (.1, .08), (.11, .08), .04], BRONCE); f.cabeza(.29, 2.7, BRONCE, .095); [f.tubo([(.36, s*.05, 2.15), (.5, s*.09, 1.98), (.42, s*.09, 1.78)], [.05, .04, .025], BRONCE) for s in (1, -1)]; [f.tubo([(.3, s*.1, 2.5), (.38, s*.24, 2.62), (.42, s*.3, 2.78)], [.035, .03, .02], BRONCE) for s in (1, -1)]
+    piedra(M)

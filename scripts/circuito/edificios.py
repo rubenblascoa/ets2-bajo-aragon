@@ -76,17 +76,12 @@ def presa(M):
         d = (q-p)/np.hypot(*(q-p)); n = np.array([-d[1], d[0]]); l = float(np.hypot(*(q-p)))+.02; m = (p+q)/2; zt = b.AGUA+1.6; M.caja(m, *d, l, 5., min(alt(p), alt(q), b.AGUA)-4, zt, 3, HORM)
         for s in (1, -1): M.caja(m+n*s*2.4, *d, l, .2, zt, zt+1., 3, GRIS)
 def tamborilero(M):
-    """Monumento al tambor, en la orilla de La Estanca: tamborilero de piedra con tunica y tercerol sobre un pedestal blanco. Medidas a ojo, comparando con la gente que sale a su lado en la prensa."""
-    c = np.array([-5257., 949.])+T; z = float(alt(c)); an = np.linspace(0, 2*np.pi, 13); PIED, CARA = (.56, .51, .43), (.64, .59, .50); d = lambda e, n: c+np.array([e, n])
-    def tubo(o, niv, col, sx=1., sy=.8):      # cuerpo torneado: (radio, alto) de abajo arriba
-        R = [(o+r*np.c_[sx*np.cos(an), sy*np.sin(an)], h) for r, h in niv]
-        for (a, h0), (q, h1) in zip(R, R[1:]): [M.tri([[*a[i], h0], [*a[i+1], h0], [*q[i+1], h1], [*a[i], h0], [*q[i+1], h1], [*q[i], h1]], 3, col) for i in range(12)]
-        a, h = R[-1]; [M.tri([[*o, h], [*a[i], h], [*a[i+1], h]], 3, col) for i in range(12)]
-    M.caja(c, 1, 0, 3.4, 3.4, z-1., z+.25, 3, HORM); M.caja(c, 1, 0, 1.5, 1.5, z+.25, z+2.2, 3, BLANCO); M.caja(c, 1, 0, 2., 1.9, z+2.2, z+3., 3, BLANCO); M.caja(c, 1, 0, 1.6, 1.5, z+3., z+3.3, 3, BLANCO); z += 3.3
-    tubo(c, [(.72, z), (.62, z+.5), (.50, z+1.6), (.44, z+1.9), (.56, z+2.5), (.52, z+2.75), (.17, z+2.9)], PIED); tubo(c, [(.15, z+2.85), (.21, z+3.05), (.21, z+3.25), (.13, z+3.38)], CARA, 1., 1.)
-    tubo(c, [(.25, z+3.22), (.24, z+3.36), (.05, z+3.62)], PIED, 1., 1.); M.caja(d(0, .2), 1, 0, .5, .16, z+2.3, z+3.25, 3, PIED)          # tercerol: capucha y caida por la espalda
-    tubo(d(.12, -.72), [(.42, z+1.55), (.42, z+2.)], PIED, 1., 1.); [tubo(d(.12, -.72), [(.45, z+h), (.45, z+h+.07)], CARA, 1., 1.) for h in (1.53, 1.95)]
-    [M.caja(d(s*.52, -.3), 0, 1, .75, .17, z+2.05, z+2.28, 3, PIED) for s in (1, -1)]
+    """Monumento al tambor, en la orilla de La Estanca: la misma figura que la estatua del teatro, en piedra gris, sobre bloques y un pedestal blanco. A ojo, mirando fotos."""
+    import monumentos as MO; c = np.array([-5257., 949.])+T; z = float(alt(c)); az = np.random.default_rng(1968)
+    M.caja(c, 1, 0, 3.4, 3.4, z-1., z+.2, 3, HORM); M.caja(c, 1, 0, 1.6, 1.6, z+.2, z+1.6, 3, BLANCO); M.caja(c, 1, 0, 1.5, 1.5, z+1.5, z+3.4, 3, (.30, .28, .26))
+    for k in range(3):      # bloques salidos a distinta medida
+        for e_, n in ((-.45, -.45), (.45, -.45), (-.45, .45), (.45, .45)): o = az.uniform(-.07, .07, 2); M.caja(c+(e_, n)+o, 1, 0, .93, .93, z+1.6+.6*k, z+2.16+.6*k, 3, tuple(np.array([.37, .35, .32])*az.uniform(.85, 1.15)))
+    MO.tamborilero(M, c, z+3.4, -90, 1.5, MO.GRIS)
 def mastil(p, alto, g): return lambda M: (M.caja(p, 1, 0, g*2.2, g*2.2, alt(p)-1, alt(p)+.8, 3, HORM), [M.caja(p, 1, 0, g*(1-.6*i/6), g*(1-.6*i/6), alt(p)+alto*i/6, alt(p)+alto*(i+1)/6, 3, ROJO if i % 2 else BLANCO) for i in range(6)])
 def totem(p, hacia, n, w=10.):
     def f(M): q = np.array(p)+T; d = np.array(hacia, float); d /= np.hypot(*d); d = np.array([-d[1], d[0]]); z = alt(q); M.caja(q, *d, w+1, .6, z-.8, z+w/8+1.1, 3, NEGRO); [cartel(M, q+np.array([d[1], -d[0]])*s*.33, d*s, z+.7, w, w/8, n) for s in (1, -1)]
